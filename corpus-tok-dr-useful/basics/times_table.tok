@@ -1,0 +1,8 @@
+// A small multiplication grid, aligned by hand.
+fn pad(n:i64) !io { if n < 10 { print("  ") } else { print(" ") }; print(n) }
+fn main() !io {
+  for row in 1..7 {
+    for col in 1..7 { pad(row * col) }
+    print("\n")
+  }
+}

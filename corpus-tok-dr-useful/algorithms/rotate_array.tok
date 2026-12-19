@@ -1,0 +1,19 @@
+// Rotate left by k using reversal.
+fn reverse_range(xs:[]i64, lo:i64, hi:i64) {
+  i := lo
+  j := hi
+  for i < j { t := xs[i]; xs[i] = xs[j]; xs[j] = t; i += 1; j -= 1 }
+}
+fn rotate(xs:[]i64, k:i64) {
+  n := len(xs)
+  r := k % n
+  reverse_range(xs, 0, r - 1)
+  reverse_range(xs, r, n - 1)
+  reverse_range(xs, 0, n - 1)
+}
+fn main() !io {
+  xs := [1, 2, 3, 4, 5, 6]
+  rotate(xs, 2)
+  for x in xs { print(x); print(" ") }
+  print("\n")
+}

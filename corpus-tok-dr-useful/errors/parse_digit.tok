@@ -1,0 +1,16 @@
+// Parse one digit or fail with a code.
+fn digit(c:u8) -> !i64 {
+  if c < '0' || c > '9' { ret err(2) }
+  ret ok(i64(c) - 48)
+}
+fn two_digits(a:u8, b:u8) -> !i64 {
+  hi := digit(a)?
+  lo := digit(b)?
+  ret ok(hi * 10 + lo)
+}
+fn main() !io {
+  print(match two_digits('4', '2') { Ok(v) => v, Err(e) => 0 - e })
+  print(" ")
+  print(match two_digits('4', 'x') { Ok(v) => v, Err(e) => 0 - e })
+  print("\n")
+}

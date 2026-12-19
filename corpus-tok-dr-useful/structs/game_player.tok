@@ -1,0 +1,17 @@
+// Player health, damage and healing with clamps.
+struct Player { name:[]u8, hp:i64, max_hp:i64, level:i64 }
+fn damage(p:Player, amount:i64) -> Player {
+  hp := p.hp - amount
+  if hp < 0 { hp = 0 }
+  ret Player{name:p.name, hp:hp, max_hp:p.max_hp, level:p.level}
+}
+fn heal(p:Player, amount:i64) -> Player {
+  hp := p.hp + amount
+  if hp > p.max_hp { hp = p.max_hp }
+  ret Player{name:p.name, hp:hp, max_hp:p.max_hp, level:p.level}
+}
+fn main() !io {
+  hero := Player{name:"minim", hp:80, max_hp:100, level:3}
+  hero = heal(damage(hero, 55), 10)
+  print(hero.name); print(" hp="); print(hero.hp); print("\n")
+}

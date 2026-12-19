@@ -1,0 +1,6 @@
+fn main() !io {
+  pages := [0x1000, 0x2000, 0x9000, 0x4000]
+  va := 2 * 4096 + 123
+  pa := pages[va >> 12] + (va & 0xfff)
+  print(pa); print("\n")
+}

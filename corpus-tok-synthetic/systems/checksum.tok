@@ -1,0 +1,6 @@
+fn checksum(data:[]u8) -> i64 {
+  sum := 0
+  for c in data { sum = (sum + i64(c)) & 0xff }
+  ret sum
+}
+fn main() !io { print(checksum("gist")); print("\n") }

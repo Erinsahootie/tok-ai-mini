@@ -1,0 +1,8 @@
+// Seed C rand and roll a few dice.
+extern fn srand(seed:i32) !io
+extern fn rand() -> i32 !io
+fn main() !io {
+  srand(42)
+  for i in 0..5 { print(rand() % 6 + 1); print(" ") }
+  print("\n")
+}

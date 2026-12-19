@@ -1,0 +1,13 @@
+fn scratch_sum(n:i64) -> i64 {
+  mark := arena_mark()
+  xs := alloc(i64, n)
+  for i in 0..n { xs[i] = i * i }
+  s := 0
+  for x in xs { s += x }
+  arena_reset(mark)
+  ret s
+}
+fn main() !io {
+  print(scratch_sum(10)); print(" ")
+  print(scratch_sum(10)); print("\n")
+}

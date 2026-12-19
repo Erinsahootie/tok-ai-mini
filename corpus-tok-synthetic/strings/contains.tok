@@ -1,0 +1,12 @@
+fn contains(s:[]u8, needle:[]u8) -> bool {
+  if len(needle) == 0 { ret true }
+  for i in 0..len(s) - len(needle) + 1 {
+    ok := true
+    for j in 0..len(needle) {
+      if s[i + j] != needle[j] { ok = false }
+    }
+    if ok { ret true }
+  }
+  ret false
+}
+fn main() !io { print(contains("gist browser", "browser")); print("\n") }

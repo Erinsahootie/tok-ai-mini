@@ -1,0 +1,6 @@
+// C abs and labs on narrow integers.
+extern fn abs(x:i32) -> i32
+fn main() !io {
+  print(abs(i32(0 - 42))); print(" ")
+  print(abs(7)); print("\n")
+}

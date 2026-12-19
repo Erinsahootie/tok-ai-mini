@@ -1,0 +1,9 @@
+fn gcd(a:i64, b:i64) -> i64 {
+  for b != 0 {
+    t := b
+    b = a % b
+    a = t
+  }
+  ret a
+}
+fn main() !io { print(gcd(1071, 462)); print("\n") }

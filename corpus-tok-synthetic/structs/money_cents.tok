@@ -1,0 +1,9 @@
+struct Money { cents:i64 }
+fn add(a:Money, b:Money) -> Money { ret Money{cents:a.cents + b.cents} }
+fn show(m:Money) !io {
+  print(m.cents / 100); print(".")
+  c := m.cents % 100
+  if c < 10 { print("0") }
+  print(c); print("\n")
+}
+fn main() !io { show(add(Money{cents:150}, Money{cents:275})) }

@@ -1,0 +1,15 @@
+// Caesar shift over lowercase letters.
+fn caesar(s:[]u8, shift:i64) -> []u8 {
+  out := alloc(u8, len(s))
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 'a' && c <= 'z' {
+      out[i] = u8(97 + (i64(c) - 97 + shift) % 26)
+    } else { out[i] = c }
+  }
+  ret out
+}
+fn main() !io {
+  print(caesar("hello", 3)); print(" ")
+  print(caesar("khoor", 23)); print("\n")
+}

@@ -1,0 +1,8 @@
+// Prefix sums answer range-sum queries in O(1).
+fn main() !io {
+  xs := [3, 1, 4, 1, 5, 9, 2]
+  prefix := alloc(i64, len(xs) + 1)
+  for i in 0..len(xs) { prefix[i + 1] = prefix[i] + xs[i] }
+  print("sum[1..5]="); print(prefix[5] - prefix[1]); print("\n")
+  print("total="); print(prefix[len(xs)]); print("\n")
+}

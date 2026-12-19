@@ -1,0 +1,7 @@
+struct Rect { w:i64, h:i64 }
+fn area(r:Rect) -> i64 { ret r.w * r.h }
+fn perimeter(r:Rect) -> i64 { ret 2 * (r.w + r.h) }
+fn main() !io {
+  r := Rect{w:640, h:480}
+  print(area(r)); print(" "); print(perimeter(r)); print("\n")
+}

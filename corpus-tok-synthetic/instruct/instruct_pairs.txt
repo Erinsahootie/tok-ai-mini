@@ -1,0 +1,351 @@
+<instruction>Write a Tok function that doubles a number and print it for 21.<response>
+```tok
+fn double(n:i64) -> i64 { ret n * 2 }
+fn main() !io { print(double(21)); print("\n") }
+```
+
+<instruction>In Tok, check whether a number is prime.<response>
+```tok
+fn is_prime(n:i64) -> bool {
+  if n < 2 { ret false }
+  d := 2
+  for d * d <= n {
+    if n % d == 0 { ret false }
+    d += 1
+  }
+  ret true
+}
+fn main() !io { print(is_prime(97)); print("\n") }
+```
+
+<instruction>Write Tok code to sum a slice of i64.<response>
+```tok
+fn sum(xs:[]i64) -> i64 {
+  s := 0
+  for x in xs { s += x }
+  ret s
+}
+fn main() !io { print(sum([3, 1, 4])); print("\n") }
+```
+
+<instruction>In Tok, reverse a string.<response>
+```tok
+fn reverse(s:[]u8) -> []u8 {
+  out := alloc(u8, len(s))
+  for i in 0..len(s) { out[i] = s[len(s) - 1 - i] }
+  ret out
+}
+fn main() !io { print(reverse("tok")); print("\n") }
+```
+
+<instruction>Write a Tok struct for a point with a Manhattan distance function.<response>
+```tok
+struct Point { x:i64, y:i64 }
+fn manhattan(a:Point, b:Point) -> i64 {
+  dx := a.x - b.x
+  if dx < 0 { dx = 0 - dx }
+  dy := a.y - b.y
+  if dy < 0 { dy = 0 - dy }
+  ret dx + dy
+}
+fn main() !io {
+  print(manhattan(Point{x:0, y:0}, Point{x:3, y:4})); print("\n")
+}
+```
+
+<instruction>In Tok, divide safely returning an error value on divide by zero.<response>
+```tok
+fn div(a:i64, b:i64) -> !i64 {
+  if b == 0 { ret err(1) }
+  ret ok(a / b)
+}
+fn main() !io {
+  print(match div(10, 0) { Ok(v) => v, Err(e) => e })
+  print("\n")
+}
+```
+
+<instruction>Write Tok FizzBuzz up to 15.<response>
+```tok
+fn main() !io {
+  for i in 1..16 {
+    if i % 15 == 0 { print("FizzBuzz\n") }
+    else if i % 3 == 0 { print("Fizz\n") }
+    else if i % 5 == 0 { print("Buzz\n") }
+    else { print(i); print("\n") }
+  }
+}
+```
+
+<instruction>In Tok, count vowels in a string.<response>
+```tok
+fn vowels(s:[]u8) -> i64 {
+  n := 0
+  for c in s {
+    if c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u' { n += 1 }
+  }
+  ret n
+}
+fn main() !io { print(vowels("browser")); print("\n") }
+```
+
+<instruction>Write a Tok enum for traffic lights with a next function.<response>
+```tok
+enum Light { Red, Green, Yellow }
+fn next(l:Light) -> Light {
+  ret match l {
+    Red => Light.Green,
+    Green => Light.Yellow,
+    Yellow => Light.Red
+  }
+}
+fn main() !io {
+  print(match next(Light.Red) {
+    Red => "red", Green => "green", Yellow => "yellow"
+  })
+  print("\n")
+}
+```
+
+<instruction>In Tok, find the maximum in a slice.<response>
+```tok
+fn maximum(xs:[]i64) -> i64 {
+  m := xs[0]
+  for x in xs {
+    if x > m { m = x }
+  }
+  ret m
+}
+fn main() !io { print(maximum([3, 9, 4])); print("\n") }
+```
+
+<instruction>Write Tok code to compute Fibonacci iteratively.<response>
+```tok
+fn fib(n:i64) -> i64 {
+  a := 0
+  b := 1
+  for i in 0..n { t := a + b; a = b; b = t }
+  ret a
+}
+fn main() !io { print(fib(20)); print("\n") }
+```
+
+<instruction>In Tok, parse a non-negative integer from a string with errors.<response>
+```tok
+fn parse(s:[]u8) -> !i64 {
+  n := 0
+  for c in s {
+    if c < '0' || c > '9' { ret err(2) }
+    n = n * 10 + i64(c - '0')
+  }
+  ret ok(n)
+}
+fn main() !io {
+  print(match parse("123") { Ok(n) => n, Err(e) => 0 - e })
+  print("\n")
+}
+```
+
+<instruction>Write Tok code that reads a file and prints its length.<response>
+```tok
+fn main() !io {
+  data := readfile(arg(1))
+  print(len(data))
+  print("\n")
+}
+```
+
+<instruction>In Tok, test if a string is a palindrome.<response>
+```tok
+fn palindrome(s:[]u8) -> bool {
+  i := 0
+  j := len(s) - 1
+  for i < j {
+    if s[i] != s[j] { ret false }
+    i += 1
+    j -= 1
+  }
+  ret true
+}
+fn main() !io { print(palindrome("level")); print("\n") }
+```
+
+<instruction>Write a Tok bubble sort.<response>
+```tok
+fn sort(xs:[]i64) {
+  for i in 0..len(xs) {
+    for j in 0..len(xs) - 1 - i {
+      if xs[j] > xs[j + 1] {
+        t := xs[j]; xs[j] = xs[j + 1]; xs[j + 1] = t
+      }
+    }
+  }
+}
+fn main() !io {
+  xs := [4, 1, 3]
+  sort(xs)
+  for x in xs { print(x); print(" ") }
+  print("\n")
+}
+```
+
+<instruction>In Tok, compute a dot product of f64 slices.<response>
+```tok
+fn dot(a:[]f64, b:[]f64) -> f64 {
+  s := 0.0
+  for i in 0..len(a) { s += a[i] * b[i] }
+  ret s
+}
+fn main() !io { print(dot([1.0, 2.0], [3.0, 4.0])); print("\n") }
+```
+
+<instruction>Write Tok code to count set bits.<response>
+```tok
+fn popcount(x:i64) -> i64 {
+  n := 0
+  for x != 0 { n += x & 1; x = x >> 1 }
+  ret n
+}
+fn main() !io { print(popcount(255)); print("\n") }
+```
+
+<instruction>In Tok, clamp a value between lo and hi.<response>
+```tok
+fn clamp(x:i64, lo:i64, hi:i64) -> i64 {
+  if x < lo { ret lo }
+  if x > hi { ret hi }
+  ret x
+}
+fn main() !io { print(clamp(42, 0, 10)); print("\n") }
+```
+
+<instruction>Write a Tok stack using a struct and arena slice.<response>
+```tok
+struct Stack { data:[]i64, top:i64 }
+fn push(s:Stack, x:i64) -> Stack {
+  s.data[s.top] = x
+  s.top += 1
+  ret s
+}
+fn main() !io {
+  s := Stack{data:alloc(i64, 4), top:0}
+  s = push(s, 7)
+  print(s.data[0]); print("\n")
+}
+```
+
+<instruction>In Tok, greet the first command-line argument.<response>
+```tok
+fn main() !io {
+  if nargs() < 2 { eprint("usage: greet NAME\n"); exit(2) }
+  print("hello, "); print(arg(1)); print("\n")
+}
+```
+
+<instruction>Write Tok code for gcd using Euclid.<response>
+```tok
+fn gcd(a:i64, b:i64) -> i64 {
+  for b != 0 { t := b; b = a % b; a = t }
+  ret a
+}
+fn main() !io { print(gcd(48, 36)); print("\n") }
+```
+
+<instruction>In Tok, uppercase a string.<response>
+```tok
+fn upper(s:[]u8) -> []u8 {
+  out := alloc(u8, len(s))
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 'a' && c <= 'z' { c -= 32 }
+    out[i] = c
+  }
+  ret out
+}
+fn main() !io { print(upper("gist")); print("\n") }
+```
+
+<instruction>Write a Tok function returning circle area as f64.<response>
+```tok
+fn area(r:f64) -> f64 { ret 3.141592653589793 * r * r }
+fn main() !io { print(area(1.0)); print("\n") }
+```
+
+<instruction>In Tok, check if a slice is sorted.<response>
+```tok
+fn sorted(xs:[]i64) -> bool {
+  for i in 1..len(xs) {
+    if xs[i] < xs[i - 1] { ret false }
+  }
+  ret true
+}
+fn main() !io { print(sorted([1, 2, 3])); print("\n") }
+```
+
+<instruction>Write Tok code to pack RGB into one i64.<response>
+```tok
+fn pack(r:i64, g:i64, b:i64) -> i64 {
+  ret (r << 16) | (g << 8) | b
+}
+fn main() !io { print(pack(0x40, 0xe0, 0xd0)); print("\n") }
+```
+
+<instruction>In Tok, propagate an error with the ? operator.<response>
+```tok
+fn div(a:i64, b:i64) -> !i64 {
+  if b == 0 { ret err(1) }
+  ret ok(a / b)
+}
+fn calc() -> !i64 {
+  x := div(20, 2)?
+  ret ok(x + 1)
+}
+fn main() !io {
+  print(match calc() { Ok(v) => v, Err(e) => 0 - e })
+  print("\n")
+}
+```
+
+<instruction>Write a Tok enum Shape with area via match.<response>
+```tok
+enum Shape { Circle(i64), Square(i64), Empty }
+fn area(s:Shape) -> i64 {
+  ret match s {
+    Circle(r) => 3 * r * r,
+    Square(side) => side * side,
+    Empty => 0
+  }
+}
+fn main() !io { print(area(Shape.Square(6))); print("\n") }
+```
+
+<instruction>In Tok, count words in a string.<response>
+```tok
+fn words(s:[]u8) -> i64 {
+  n := 0
+  inside := false
+  for c in s {
+    if c == ' ' { inside = false }
+    else if !inside { inside = true; n += 1 }
+  }
+  ret n
+}
+fn main() !io { print(words("light and beautiful")); print("\n") }
+```
+
+<instruction>Write Tok code for a xorshift PRNG step.<response>
+```tok
+fn next(state:i64) -> i64 {
+  x := state
+  x ^= x << 13
+  x ^= x >> 7
+  x ^= x << 17
+  ret x
+}
+fn main() !io { print(next(12345) & 0xffff); print("\n") }
+```
+
+<instruction>In Tok, export an add function for a C host.<response>
+```tok
+export fn tok_add(a:i64, b:i64) -> i64 { ret a + b }
+```

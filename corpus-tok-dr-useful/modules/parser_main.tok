@@ -1,0 +1,8 @@
+use "parser_lib.tok"
+// Module: a digit parser with errors.
+fn main() !io {
+  print(match parse_number("407") { Ok(v) => v, Err(e) => e })
+  print(" ")
+  print(match parse_number("4x7") { Ok(v) => v, Err(e) => e })
+  print("\n")
+}

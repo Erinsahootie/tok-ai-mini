@@ -1,0 +1,6 @@
+count := 0
+export fn tok_bump() -> i64 {
+  count += 1
+  ret count
+}
+export fn tok_count() -> i64 { ret count }

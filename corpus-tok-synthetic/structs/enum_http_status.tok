@@ -1,0 +1,5 @@
+enum Status { Ok, NotFound, ServerError }
+fn code(s:Status) -> i64 {
+  ret match s { Ok => 200, NotFound => 404, ServerError => 500 }
+}
+fn main() !io { print(code(Status.NotFound)); print("\n") }

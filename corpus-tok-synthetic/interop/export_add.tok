@@ -1,0 +1,2 @@
+export fn tok_add(a:i64, b:i64) -> i64 { ret a + b }
+export fn tok_square(n:i64) -> i64 { ret n * n }

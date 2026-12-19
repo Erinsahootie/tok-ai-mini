@@ -1,0 +1,11 @@
+// trywritefile round trip with error propagation.
+fn save(path:[]u8, text:[]u8) -> !bool !io {
+  ok_flag := trywritefile(path, text)?
+  ret ok(ok_flag)
+}
+fn main() !io {
+  print(match save("/tmp/tok-note.txt", "gistfall\n") {
+    Ok(b) => b, Err(e) => false
+  })
+  print("\n")
+}

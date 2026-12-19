@@ -1,0 +1,6 @@
+fn average(xs:[]f64) -> f64 {
+  s := 0.0
+  for x in xs { s += x }
+  ret s / f64(len(xs))
+}
+fn main() !io { print(average([1.5, 2.5, 4.0, 2.0])); print("\n") }

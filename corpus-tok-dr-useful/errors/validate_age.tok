@@ -1,0 +1,18 @@
+// Validation chain with distinct error codes.
+fn validate_age(age:i64) -> !i64 {
+  if age < 0 { ret err(1) }
+  if age > 130 { ret err(2) }
+  ret ok(age)
+}
+fn ticket(age:i64) -> !i64 {
+  a := validate_age(age)?
+  if a < 13 { ret ok(700) }
+  ret ok(1400)
+}
+fn main() !io {
+  for age in [9, 40, -1, 200] {
+    print(match ticket(age) { Ok(v) => v, Err(e) => 0 - e })
+    print(" ")
+  }
+  print("\n")
+}

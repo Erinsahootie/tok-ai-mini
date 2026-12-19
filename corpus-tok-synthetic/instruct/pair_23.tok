@@ -1,0 +1,7 @@
+fn sorted(xs:[]i64) -> bool {
+  for i in 1..len(xs) {
+    if xs[i] < xs[i - 1] { ret false }
+  }
+  ret true
+}
+fn main() !io { print(sorted([1, 2, 3])); print("\n") }

@@ -1,0 +1,9 @@
+// tok-ui .tui snippet (not tokc-compiled)
+window "rustos" {
+  dock {
+    button "Files" icon=folder primary
+    button "Term" icon=term ghost
+    spacer
+    label "21:59" icon=clock dim
+  }
+}

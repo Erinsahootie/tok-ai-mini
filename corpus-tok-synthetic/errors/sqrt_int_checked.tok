@@ -1,0 +1,10 @@
+fn isqrt(n:i64) -> !i64 {
+  if n < 0 { ret err(5) }
+  r := 0
+  for (r + 1) * (r + 1) <= n { r += 1 }
+  ret ok(r)
+}
+fn main() !io {
+  print(match isqrt(144) { Ok(r) => r, Err(e) => 0 - e })
+  print("\n")
+}

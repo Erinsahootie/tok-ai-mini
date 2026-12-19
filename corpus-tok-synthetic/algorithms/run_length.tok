@@ -1,0 +1,13 @@
+fn main() !io {
+  s := "aaabbbbcdd"
+  run := 1
+  for i in 1..len(s) {
+    if s[i] == s[i - 1] { run += 1 }
+    else {
+      print(sub(s, i - 1, i)); print(run)
+      run = 1
+    }
+  }
+  print(sub(s, len(s) - 1, len(s))); print(run)
+  print("\n")
+}

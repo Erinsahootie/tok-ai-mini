@@ -1,0 +1,12 @@
+// Minutes since midnight to a 12-hour clock label.
+fn show(minutes:i64) !io {
+  h24 := (minutes / 60) % 24
+  m := minutes % 60
+  h := h24 % 12
+  if h == 0 { h = 12 }
+  print(h); print(":")
+  if m < 10 { print("0") }
+  print(m)
+  if h24 < 12 { print(" AM\n") } else { print(" PM\n") }
+}
+fn main() !io { show(0); show(545); show(720); show(1439) }

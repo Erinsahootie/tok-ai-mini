@@ -1,0 +1,12 @@
+fn digits(n:i64) -> []u8 {
+  if n == 0 { ret "0" }
+  buf := alloc(u8, 20)
+  i := 20
+  for n > 0 {
+    i -= 1
+    buf[i] = u8(i64('0') + n % 10)
+    n = n / 10
+  }
+  ret sub(buf, i, 20)
+}
+fn main() !io { print(digits(2026)); print("\n") }

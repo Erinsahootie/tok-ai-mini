@@ -1,0 +1,9 @@
+// Split a virtual address into page indices and offset.
+fn main() !io {
+  addr := 0x00007F3A2B1C4000
+  print("offset="); print(addr & 4095)
+  print(" l1="); print((addr >> 12) & 511)
+  print(" l2="); print((addr >> 21) & 511)
+  print(" l3="); print((addr >> 30) & 511)
+  print("\n")
+}

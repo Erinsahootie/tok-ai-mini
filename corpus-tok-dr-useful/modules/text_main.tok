@@ -1,0 +1,5 @@
+use "text_lib.tok"
+// Module: text helpers.
+fn main() !io {
+  print(count_vowels("assembly")); print("\n")
+}

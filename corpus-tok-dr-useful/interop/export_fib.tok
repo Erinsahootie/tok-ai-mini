@@ -1,0 +1,8 @@
+// Library: iterative Fibonacci for a host. Compile with --lib.
+export fn fib(n:i64) -> i64 {
+  a := 0
+  b := 1
+  for i in 0..n { t := a + b; a = b; b = t }
+  ret a
+}
+export fn version() -> i64 { ret 1 }

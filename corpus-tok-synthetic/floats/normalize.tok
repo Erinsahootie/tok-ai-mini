@@ -1,0 +1,6 @@
+fn main() !io {
+  xs := [3.0, 4.0]
+  norm := 5.0
+  for x in xs { print(x / norm); print(" ") }
+  print("\n")
+}

@@ -1,0 +1,7 @@
+// math helpers
+fn square(n:i64) -> i64 { ret n * n }
+fn clamp(x:i64, lo:i64, hi:i64) -> i64 {
+  if x < lo { ret lo }
+  if x > hi { ret hi }
+  ret x
+}

@@ -1,0 +1,17 @@
+// Sensor readings: average and hottest.
+struct Reading { room:[]u8, tenths:i64 }
+fn main() !io {
+  rs := alloc(Reading, 4)
+  rs[0] = Reading{room:"kitchen", tenths:215}
+  rs[1] = Reading{room:"attic", tenths:312}
+  rs[2] = Reading{room:"cellar", tenths:140}
+  rs[3] = Reading{room:"porch", tenths:260}
+  sum := 0
+  hot := 0
+  for i in 0..len(rs) {
+    sum += rs[i].tenths
+    if rs[i].tenths > rs[hot].tenths { hot = i }
+  }
+  print("avg tenths="); print(sum / len(rs))
+  print(" hottest="); print(rs[hot].room); print("\n")
+}

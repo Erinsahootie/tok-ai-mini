@@ -1,0 +1,18 @@
+fn sort(xs:[]i64) {
+  n := len(xs)
+  for i in 0..n {
+    for j in 0..n - 1 - i {
+      if xs[j] > xs[j + 1] {
+        t := xs[j]
+        xs[j] = xs[j + 1]
+        xs[j + 1] = t
+      }
+    }
+  }
+}
+fn main() !io {
+  xs := [5, 2, 9, 1, 7, 3]
+  sort(xs)
+  for x in xs { print(x); print(" ") }
+  print("\n")
+}

@@ -1,0 +1,11 @@
+fn fib(n:i64) -> i64 {
+  a := 0
+  b := 1
+  for i in 0..n {
+    t := a + b
+    a = b
+    b = t
+  }
+  ret a
+}
+fn main() !io { print(fib(50)); print("\n") }

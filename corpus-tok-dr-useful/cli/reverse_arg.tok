@@ -1,0 +1,9 @@
+// Print the first argument backwards.
+fn main() -> i64 !io {
+  if nargs() < 2 { eprint("usage: rev WORD\n"); ret 2 }
+  word := arg(1)
+  out := alloc(u8, len(word))
+  for i in 0..len(word) { out[i] = word[len(word) - 1 - i] }
+  print(out); print("\n")
+  ret 0
+}

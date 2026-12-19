@@ -1,0 +1,15 @@
+fn find(xs:[]i64, want:i64) -> i64 {
+  lo := 0
+  hi := len(xs) - 1
+  for lo <= hi {
+    mid := (lo + hi) / 2
+    if xs[mid] == want { ret mid }
+    if xs[mid] < want { lo = mid + 1 } else { hi = mid - 1 }
+  }
+  ret 0 - 1
+}
+fn main() !io {
+  xs := [2, 5, 8, 12, 16, 23, 38]
+  print(find(xs, 16)); print(" ")
+  print(find(xs, 99)); print("\n")
+}

@@ -1,0 +1,17 @@
+fn has_flag(want:[]u8) -> bool !io {
+  for i in 1..nargs() {
+    a := arg(i)
+    if len(a) == len(want) {
+      same := true
+      for j in 0..len(a) {
+        if a[j] != want[j] { same = false }
+      }
+      if same { ret true }
+    }
+  }
+  ret false
+}
+fn main() !io {
+  if has_flag("--verbose") { print("verbose on\n") }
+  print("done\n")
+}

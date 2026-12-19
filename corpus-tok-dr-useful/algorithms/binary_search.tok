@@ -1,0 +1,15 @@
+// Binary search returns an index or -1.
+fn search(xs:[]i64, target:i64) -> i64 {
+  lo := 0
+  hi := len(xs) - 1
+  for lo <= hi {
+    mid := (lo + hi) / 2
+    if xs[mid] == target { ret mid }
+    if xs[mid] < target { lo = mid + 1 } else { hi = mid - 1 }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [2, 4, 6, 8, 10, 12]
+  print(search(xs, 8)); print(" "); print(search(xs, 7)); print("\n")
+}

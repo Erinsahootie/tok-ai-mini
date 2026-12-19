@@ -1,0 +1,16 @@
+// Traffic light state machine with durations.
+enum Light { Red, Green, Yellow }
+fn next(l:Light) -> Light {
+  ret match l { Red => Light.Green, Green => Light.Yellow, Yellow => Light.Red }
+}
+fn seconds(l:Light) -> i64 {
+  ret match l { Red => 30, Green => 25, Yellow => 4 }
+}
+fn main() !io {
+  light := Light.Red
+  for i in 0..6 {
+    print(seconds(light)); print("s ")
+    light = next(light)
+  }
+  print("\n")
+}

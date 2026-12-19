@@ -1,0 +1,10 @@
+// Decode opcode and register fields of an instruction word.
+fn main() !io {
+  insn := (0x33) | (5 << 7) | (2 << 12) | (6 << 15) | (7 << 20)
+  print("opcode="); print(insn & 127)
+  print(" rd="); print((insn >> 7) & 31)
+  print(" funct3="); print((insn >> 12) & 7)
+  print(" rs1="); print((insn >> 15) & 31)
+  print(" rs2="); print((insn >> 20) & 31)
+  print("\n")
+}

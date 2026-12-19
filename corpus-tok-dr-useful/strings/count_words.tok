@@ -1,0 +1,14 @@
+// Count whitespace-separated words.
+fn is_space(c:u8) -> bool { ret c == ' ' || c == '\t' || c == '\n' }
+fn count_words(s:[]u8) -> i64 {
+  n := 0
+  inside := false
+  for c in s {
+    if is_space(c) { inside = false }
+    else if !inside { inside = true; n += 1 }
+  }
+  ret n
+}
+fn main() !io {
+  print(count_words("the quick  brown fox")); print("\n")
+}

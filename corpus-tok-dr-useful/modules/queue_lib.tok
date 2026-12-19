@@ -1,0 +1,13 @@
+// Ring queue over a struct.
+struct Queue { buf:[]i64, head:i64, tail:i64, count:i64 }
+fn new_queue(cap:i64) -> Queue {
+  ret Queue{buf:alloc(i64, cap), head:0, tail:0, count:0}
+}
+fn enqueue(q:Queue, v:i64) -> Queue {
+  q.buf[q.tail] = v
+  ret Queue{buf:q.buf, head:q.head, tail:(q.tail + 1) % len(q.buf), count:q.count + 1}
+}
+fn dequeue(q:Queue) -> Queue {
+  ret Queue{buf:q.buf, head:(q.head + 1) % len(q.buf), tail:q.tail, count:q.count - 1}
+}
+fn front(q:Queue) -> i64 { ret q.buf[q.head] }

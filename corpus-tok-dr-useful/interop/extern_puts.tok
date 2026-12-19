@@ -1,0 +1,6 @@
+// Call C puts through an extern declaration.
+extern fn puts(s:[]u8) -> i32 !io
+fn main() !io {
+  print(puts("hello from libc"))
+  print("\n")
+}

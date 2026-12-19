@@ -1,0 +1,13 @@
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:6, y:4 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}

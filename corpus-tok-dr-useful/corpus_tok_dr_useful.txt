@@ -1,0 +1,2233 @@
+<tok>
+// dr-useful/algorithms/binary_search.tok
+// Binary search returns an index or -1.
+fn search(xs:[]i64, target:i64) -> i64 {
+  lo := 0
+  hi := len(xs) - 1
+  for lo <= hi {
+    mid := (lo + hi) / 2
+    if xs[mid] == target { ret mid }
+    if xs[mid] < target { lo = mid + 1 } else { hi = mid - 1 }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [2, 4, 6, 8, 10, 12]
+  print(search(xs, 8)); print(" "); print(search(xs, 7)); print("\n")
+}
+
+<tok>
+// dr-useful/algorithms/bubble_sort.tok
+// Bubble sort in place over a slice.
+fn bubble(xs:[]i64) {
+  n := len(xs)
+  for i in 0..n {
+    for j in 0..n - 1 - i {
+      if xs[j] > xs[j + 1] { t := xs[j]; xs[j] = xs[j + 1]; xs[j + 1] = t }
+    }
+  }
+}
+fn main() !io {
+  xs := [9, 3, 7, 1, 8, 2]
+  bubble(xs)
+  for x in xs { print(x); print(" ") }
+  print("\n")
+}
+
+<tok>
+// dr-useful/algorithms/fast_power.tok
+// Exponentiation by squaring.
+fn power(base:i64, exp:i64) -> i64 {
+  result := 1
+  b := base
+  e := exp
+  for e > 0 {
+    if e % 2 == 1 { result *= b }
+    b *= b
+    e = e / 2
+  }
+  ret result
+}
+fn main() !io {
+  print(power(2, 10)); print(" "); print(power(3, 5)); print("\n")
+}
+
+<tok>
+// dr-useful/algorithms/gcd_lcm.tok
+// Euclid's algorithm, then least common multiple.
+fn gcd(a:i64, b:i64) -> i64 {
+  x := a
+  y := b
+  for y != 0 { t := x % y; x = y; y = t }
+  ret x
+}
+fn lcm(a:i64, b:i64) -> i64 { ret a / gcd(a, b) * b }
+fn main() !io {
+  print(gcd(48, 36)); print(" "); print(lcm(6, 8)); print("\n")
+}
+
+<tok>
+// dr-useful/algorithms/histogram.tok
+// Count dice rolls into buckets and draw bars.
+fn main() !io {
+  rolls := [1, 3, 3, 6, 2, 3, 5, 6, 6, 1, 4, 3]
+  buckets := alloc(i64, 7)
+  for r in rolls { buckets[r] += 1 }
+  for face in 1..7 {
+    print(face); print(": ")
+    for i in 0..buckets[face] { print("#") }
+    print("\n")
+  }
+}
+
+<tok>
+// dr-useful/algorithms/insertion_sort.tok
+// Insertion sort: grow a sorted prefix.
+fn insertion(xs:[]i64) {
+  for i in 1..len(xs) {
+    key := xs[i]
+    j := i - 1
+    for j >= 0 && xs[j] > key { xs[j + 1] = xs[j]; j -= 1 }
+    xs[j + 1] = key
+  }
+}
+fn main() !io {
+  xs := [5, 2, 9, 2, 7, 0, 4]
+  insertion(xs)
+  for x in xs { print(x); print(" ") }
+  print("\n")
+}
+
+<tok>
+// dr-useful/algorithms/knapsack.tok
+// 0/1 knapsack over a flattened DP table.
+fn main() !io {
+  weights := [2, 3, 4, 5]
+  values := [3, 4, 5, 6]
+  cap := 8
+  dp := alloc(i64, cap + 1)
+  for item in 0..len(weights) {
+    w := weights[item]
+    c := cap
+    for c >= w {
+      cand := dp[c - w] + values[item]
+      if cand > dp[c] { dp[c] = cand }
+      c -= 1
+    }
+  }
+  print("best value="); print(dp[cap]); print("\n")
+}
+
+<tok>
+// dr-useful/algorithms/merge_sorted.tok
+// Merge two sorted slices into a fresh one.
+fn merge(a:[]i64, b:[]i64) -> []i64 {
+  out := alloc(i64, len(a) + len(b))
+  i := 0
+  j := 0
+  k := 0
+  for i < len(a) && j < len(b) {
+    if a[i] <= b[j] { out[k] = a[i]; i += 1 } else { out[k] = b[j]; j += 1 }
+    k += 1
+  }
+  for i < len(a) { out[k] = a[i]; i += 1; k += 1 }
+  for j < len(b) { out[k] = b[j]; j += 1; k += 1 }
+  ret out
+}
+fn main() !io {
+  merged := merge([1, 4, 9], [2, 3, 10, 11])
+  for x in merged { print(x); print(" ") }
+  print("\n")
+}
+
+<tok>
+// dr-useful/algorithms/prefix_sums.tok
+// Prefix sums answer range-sum queries in O(1).
+fn main() !io {
+  xs := [3, 1, 4, 1, 5, 9, 2]
+  prefix := alloc(i64, len(xs) + 1)
+  for i in 0..len(xs) { prefix[i + 1] = prefix[i] + xs[i] }
+  print("sum[1..5]="); print(prefix[5] - prefix[1]); print("\n")
+  print("total="); print(prefix[len(xs)]); print("\n")
+}
+
+<tok>
+// dr-useful/algorithms/rotate_array.tok
+// Rotate left by k using reversal.
+fn reverse_range(xs:[]i64, lo:i64, hi:i64) {
+  i := lo
+  j := hi
+  for i < j { t := xs[i]; xs[i] = xs[j]; xs[j] = t; i += 1; j -= 1 }
+}
+fn rotate(xs:[]i64, k:i64) {
+  n := len(xs)
+  r := k % n
+  reverse_range(xs, 0, r - 1)
+  reverse_range(xs, r, n - 1)
+  reverse_range(xs, 0, n - 1)
+}
+fn main() !io {
+  xs := [1, 2, 3, 4, 5, 6]
+  rotate(xs, 2)
+  for x in xs { print(x); print(" ") }
+  print("\n")
+}
+
+<tok>
+// dr-useful/algorithms/sieve.tok
+// Sieve of Eratosthenes with a bool slice.
+fn main() !io {
+  n := 50
+  composite := alloc(bool, n)
+  for i in 2..n {
+    if !composite[i] {
+      print(i); print(" ")
+      j := i * i
+      for j < n { composite[j] = true; j += i }
+    }
+  }
+  print("\n")
+}
+
+<tok>
+// dr-useful/basics/clock_math.tok
+// Minutes since midnight to a 12-hour clock label.
+fn show(minutes:i64) !io {
+  h24 := (minutes / 60) % 24
+  m := minutes % 60
+  h := h24 % 12
+  if h == 0 { h = 12 }
+  print(h); print(":")
+  if m < 10 { print("0") }
+  print(m)
+  if h24 < 12 { print(" AM\n") } else { print(" PM\n") }
+}
+fn main() !io { show(0); show(545); show(720); show(1439) }
+
+<tok>
+// dr-useful/basics/collatz_steps.tok
+// Collatz sequence length for a starting value.
+fn steps(start:i64) -> i64 {
+  n := start
+  count := 0
+  for n != 1 {
+    if n % 2 == 0 { n = n / 2 } else { n = 3 * n + 1 }
+    count += 1
+  }
+  ret count
+}
+fn main() !io {
+  best := 1
+  for n in 2..100 { if steps(n) > steps(best) { best = n } }
+  print("longest under 100: "); print(best)
+  print(" steps="); print(steps(best)); print("\n")
+}
+
+<tok>
+// dr-useful/basics/digit_sum.tok
+// Sum and count the decimal digits of a number.
+fn digit_sum(n:i64) -> i64 {
+  total := 0
+  x := n
+  for x > 0 { total += x % 10; x = x / 10 }
+  ret total
+}
+fn main() !io {
+  for n in [0, 7, 42, 12345, 999999] {
+    print(n); print(" -> "); print(digit_sum(n)); print("\n")
+  }
+}
+
+<tok>
+// dr-useful/basics/fizzbuzz_words.tok
+// Word ladder: multiples become words, others stay numbers.
+fn main() !io {
+  for i in 1..21 {
+    if i % 3 == 0 && i % 5 == 0 { print("fizzbuzz ") }
+    else if i % 3 == 0 { print("fizz ") }
+    else if i % 5 == 0 { print("buzz ") }
+    else { print(i); print(" ") }
+  }
+  print("\n")
+}
+
+<tok>
+// dr-useful/basics/grade_bands.tok
+// Letter grade for a percentage score.
+fn grade(score:i64) -> []u8 {
+  if score >= 90 { ret "A" }
+  if score >= 80 { ret "B" }
+  if score >= 70 { ret "C" }
+  if score >= 60 { ret "D" }
+  ret "F"
+}
+fn main() !io {
+  scores := [95, 83, 71, 64, 42]
+  for s in scores { print(s); print("="); print(grade(s)); print(" ") }
+  print("\n")
+}
+
+<tok>
+// dr-useful/basics/leap_years.tok
+// Leap years in a range, Gregorian rule.
+fn is_leap(y:i64) -> bool {
+  if y % 400 == 0 { ret true }
+  if y % 100 == 0 { ret false }
+  ret y % 4 == 0
+}
+fn main() !io {
+  count := 0
+  for y in 1990..2031 {
+    if is_leap(y) { print(y); print(" "); count += 1 }
+  }
+  print("\ncount="); print(count); print("\n")
+}
+
+<tok>
+// dr-useful/basics/max_of_three.tok
+// Largest of three, plus a tiny self-check.
+fn max3(a:i64, b:i64, c:i64) -> i64 {
+  m := a
+  if b > m { m = b }
+  if c > m { m = c }
+  ret m
+}
+fn main() !io {
+  print(max3(3, 9, 4)); print(" ")
+  print(max3(-1, -5, -2)); print(" ")
+  print(max3(7, 7, 7)); print("\n")
+}
+
+<tok>
+// dr-useful/basics/rocket_countdown.tok
+// Rocket countdown with a hold at three.
+fn main() !io {
+  for i in 0..11 {
+    n := 10 - i
+    if n == 3 { print("hold... resume\n") }
+    if n == 0 { print("liftoff\n") } else { print(n); print("\n") }
+  }
+}
+
+<tok>
+// dr-useful/basics/temperature_table.tok
+// Celsius to Fahrenheit table, integer arithmetic.
+fn to_f(c:i64) -> i64 { ret c * 9 / 5 + 32 }
+fn main() !io {
+  c := -10
+  for c <= 40 {
+    print(c); print("C = "); print(to_f(c)); print("F\n")
+    c += 10
+  }
+}
+
+<tok>
+// dr-useful/basics/ticket_price.tok
+// Cinema ticket pricing by age band.
+fn price_cents(age:i64) -> i64 {
+  if age < 5 { ret 0 }
+  if age < 13 { ret 700 }
+  if age >= 65 { ret 900 }
+  ret 1400
+}
+fn main() !io {
+  ages := [3, 9, 30, 70]
+  total := 0
+  for a in ages { total += price_cents(a) }
+  print("family total cents="); print(total); print("\n")
+}
+
+<tok>
+// dr-useful/basics/times_table.tok
+// A small multiplication grid, aligned by hand.
+fn pad(n:i64) !io { if n < 10 { print("  ") } else { print(" ") }; print(n) }
+fn main() !io {
+  for row in 1..7 {
+    for col in 1..7 { pad(row * col) }
+    print("\n")
+  }
+}
+
+<tok>
+// dr-useful/cli/cat_file.tok
+// Print a file, or complain on stderr.
+fn main() -> i64 !io {
+  if nargs() < 2 { eprint("usage: cat FILE\n"); ret 2 }
+  data := readfile(arg(1))
+  if len(data) == 0 { eprint("empty or missing\n"); ret 1 }
+  print(data)
+  ret 0
+}
+
+<tok>
+// dr-useful/cli/copy_file.tok
+// Copy one file to another.
+fn main() -> i64 !io {
+  if nargs() < 3 { eprint("usage: cp SRC DST\n"); ret 2 }
+  data := readfile(arg(1))
+  if len(data) == 0 { eprint("empty or missing source\n"); ret 1 }
+  if !writefile(arg(2), data) { eprint("write failed\n"); ret 1 }
+  print(len(data)); print(" bytes copied\n")
+  ret 0
+}
+
+<tok>
+// dr-useful/cli/echo_args.tok
+// Echo every argument after the program name.
+fn main() !io {
+  for i in 1..nargs() {
+    if i > 1 { print(" ") }
+    print(arg(i))
+  }
+  print("\n")
+}
+
+<tok>
+// dr-useful/cli/exit_codes.tok
+// Exit status as a tiny protocol.
+fn main() -> i64 !io {
+  if nargs() < 2 { print("no command\n"); ret 2 }
+  cmd := arg(1)
+  if len(cmd) > 0 && cmd[0] == 'o' { print("ok\n"); ret 0 }
+  print("unknown\n")
+  ret 1
+}
+
+<tok>
+// dr-useful/cli/flag_parse.tok
+// Parse --verbose and --count N style flags.
+fn eq(a:[]u8, b:[]u8) -> bool {
+  if len(a) != len(b) { ret false }
+  for i in 0..len(a) { if a[i] != b[i] { ret false } }
+  ret true
+}
+fn main() !io {
+  verbose := false
+  count := 1
+  i := 1
+  for i < nargs() {
+    if eq(arg(i), "--verbose") { verbose = true; i += 1 }
+    else if eq(arg(i), "--count") && i + 1 < nargs() {
+      count = i64(arg(i + 1)[0]) - 48
+      i += 2
+    } else { i += 1 }
+  }
+  print("verbose="); print(verbose)
+  print(" count="); print(count); print("\n")
+}
+
+<tok>
+// dr-useful/cli/grep_lines.tok
+// Print lines containing a needle word.
+fn contains(line:[]u8, needle:[]u8) -> bool {
+  if len(needle) > len(line) { ret false }
+  for i in 0..len(line) - len(needle) + 1 {
+    hit := true
+    for j in 0..len(needle) { if line[i + j] != needle[j] { hit = false } }
+    if hit { ret true }
+  }
+  ret false
+}
+fn main() -> i64 !io {
+  if nargs() < 3 { eprint("usage: grep WORD FILE\n"); ret 2 }
+  data := readfile(arg(2))
+  start := 0
+  for i in 0..len(data) + 1 {
+    if i == len(data) || data[i] == '\n' {
+      line := sub(data, start, i)
+      if contains(line, arg(1)) { print(line); print("\n") }
+      start = i + 1
+    }
+  }
+  ret 0
+}
+
+<tok>
+// dr-useful/cli/head_lines.tok
+// Print the first ten lines of a file.
+fn main() -> i64 !io {
+  if nargs() < 2 { eprint("usage: head FILE\n"); ret 2 }
+  data := readfile(arg(1))
+  shown := 0
+  start := 0
+  for i in 0..len(data) {
+    if data[i] == '\n' && shown < 10 {
+      print(sub(data, start, i + 1))
+      shown += 1
+      start = i + 1
+    }
+  }
+  ret 0
+}
+
+<tok>
+// dr-useful/cli/reverse_arg.tok
+// Print the first argument backwards.
+fn main() -> i64 !io {
+  if nargs() < 2 { eprint("usage: rev WORD\n"); ret 2 }
+  word := arg(1)
+  out := alloc(u8, len(word))
+  for i in 0..len(word) { out[i] = word[len(word) - 1 - i] }
+  print(out); print("\n")
+  ret 0
+}
+
+<tok>
+// dr-useful/cli/sum_args.tok
+// Sum integer command-line arguments.
+fn parse(s:[]u8) -> i64 {
+  value := 0
+  sign := 1
+  start := 0
+  if len(s) > 0 && s[0] == '-' { sign = -1; start = 1 }
+  for i in start..len(s) { value = value * 10 + i64(s[i]) - 48 }
+  ret sign * value
+}
+fn main() -> i64 !io {
+  if nargs() < 2 { eprint("usage: sum N...\n"); ret 2 }
+  total := 0
+  for i in 1..nargs() { total += parse(arg(i)) }
+  print(total); print("\n")
+  ret 0
+}
+
+<tok>
+// dr-useful/cli/word_count.tok
+// Count bytes, lines and words in a file.
+fn main() -> i64 !io {
+  if nargs() < 2 { eprint("usage: wc FILE\n"); ret 2 }
+  data := readfile(arg(1))
+  lines := 0
+  words := 0
+  inside := false
+  for c in data {
+    if c == '\n' { lines += 1 }
+    if c == ' ' || c == '\n' || c == '\t' { inside = false }
+    else if !inside { inside = true; words += 1 }
+  }
+  print(lines); print(" "); print(words); print(" ")
+  print(len(data)); print("\n")
+  ret 0
+}
+
+<tok>
+// dr-useful/errors/checked_add.tok
+// Checked addition near the i64 ceiling.
+fn checked_add(a:i64, b:i64) -> !i64 {
+  if b > 0 && a > 9223372036854775807 - b { ret err(9) }
+  ret ok(a + b)
+}
+fn main() !io {
+  print(match checked_add(40, 2) { Ok(v) => v, Err(e) => e }); print(" ")
+  print(match checked_add(9223372036854775807, 1) { Ok(v) => v, Err(e) => e })
+  print("\n")
+}
+
+<tok>
+// dr-useful/errors/load_config_len.tok
+// tryreadfile: length on success, code on failure.
+fn config_len(path:[]u8) -> !i64 !io {
+  data := tryreadfile(path)?
+  ret ok(len(data))
+}
+fn main() !io {
+  print(match config_len("definitely-missing.cfg") {
+    Ok(n) => n, Err(e) => e
+  })
+  print("\n")
+}
+
+<tok>
+// dr-useful/errors/lookup_price.tok
+// Parallel-slice lookup that can miss.
+fn price_of(names:[]u8, prices:[]i64, want:u8) -> !i64 {
+  for i in 0..len(names) {
+    if names[i] == want { ret ok(prices[i]) }
+  }
+  ret err(7)
+}
+fn main() !io {
+  codes := "abc"
+  prices := [100, 250, 999]
+  print(match price_of(codes, prices, 'b') { Ok(v) => v, Err(e) => e })
+  print(" ")
+  print(match price_of(codes, prices, 'z') { Ok(v) => v, Err(e) => e })
+  print("\n")
+}
+
+<tok>
+// dr-useful/errors/parse_digit.tok
+// Parse one digit or fail with a code.
+fn digit(c:u8) -> !i64 {
+  if c < '0' || c > '9' { ret err(2) }
+  ret ok(i64(c) - 48)
+}
+fn two_digits(a:u8, b:u8) -> !i64 {
+  hi := digit(a)?
+  lo := digit(b)?
+  ret ok(hi * 10 + lo)
+}
+fn main() !io {
+  print(match two_digits('4', '2') { Ok(v) => v, Err(e) => 0 - e })
+  print(" ")
+  print(match two_digits('4', 'x') { Ok(v) => v, Err(e) => 0 - e })
+  print("\n")
+}
+
+<tok>
+// dr-useful/errors/retry_parse.tok
+// Try a primary parse, fall back to a default.
+fn parse_port(s:[]u8) -> !i64 {
+  if len(s) == 0 { ret err(1) }
+  value := 0
+  for c in s {
+    if c < '0' || c > '9' { ret err(2) }
+    value = value * 10 + i64(c) - 48
+  }
+  if value > 65535 { ret err(3) }
+  ret ok(value)
+}
+fn port_or(s:[]u8, fallback:i64) -> i64 {
+  ret match parse_port(s) { Ok(v) => v, Err(e) => fallback }
+}
+fn main() !io {
+  print(port_or("8080", 80)); print(" ")
+  print(port_or("http", 80)); print(" ")
+  print(port_or("99999", 80)); print("\n")
+}
+
+<tok>
+// dr-useful/errors/safe_divide.tok
+// Division that reports instead of trapping.
+fn divide(a:i64, b:i64) -> !i64 {
+  if b == 0 { ret err(1) }
+  ret ok(a / b)
+}
+fn show(r:!i64) !io {
+  print(match r { Ok(v) => v, Err(e) => 0 - e })
+  print(" ")
+}
+fn main() !io {
+  show(divide(20, 4))
+  show(divide(20, 0))
+  show(divide(-9, 3))
+  print("\n")
+}
+
+<tok>
+// dr-useful/errors/safe_index.tok
+// Bounds-checked lookup as a value, not a trap.
+fn get(xs:[]i64, idx:i64) -> !i64 {
+  if idx < 0 || idx >= len(xs) { ret err(404) }
+  ret ok(xs[idx])
+}
+fn main() !io {
+  xs := [10, 20, 30]
+  print(match get(xs, 1) { Ok(v) => v, Err(e) => e }); print(" ")
+  print(match get(xs, 9) { Ok(v) => v, Err(e) => e }); print("\n")
+}
+
+<tok>
+// dr-useful/errors/save_note.tok
+// trywritefile round trip with error propagation.
+fn save(path:[]u8, text:[]u8) -> !bool !io {
+  ok_flag := trywritefile(path, text)?
+  ret ok(ok_flag)
+}
+fn main() !io {
+  print(match save("/tmp/tok-note.txt", "gistfall\n") {
+    Ok(b) => b, Err(e) => false
+  })
+  print("\n")
+}
+
+<tok>
+// dr-useful/errors/validate_age.tok
+// Validation chain with distinct error codes.
+fn validate_age(age:i64) -> !i64 {
+  if age < 0 { ret err(1) }
+  if age > 130 { ret err(2) }
+  ret ok(age)
+}
+fn ticket(age:i64) -> !i64 {
+  a := validate_age(age)?
+  if a < 13 { ret ok(700) }
+  ret ok(1400)
+}
+fn main() !io {
+  for age in [9, 40, -1, 200] {
+    print(match ticket(age) { Ok(v) => v, Err(e) => 0 - e })
+    print(" ")
+  }
+  print("\n")
+}
+
+<tok>
+// dr-useful/errors/withdraw.tok
+// Withdrawal with insufficient-funds error.
+fn withdraw(balance:i64, amount:i64) -> !i64 {
+  if amount <= 0 { ret err(1) }
+  if amount > balance { ret err(2) }
+  ret ok(balance - amount)
+}
+fn main() !io {
+  bal := 500
+  bal = match withdraw(bal, 125) { Ok(v) => v, Err(e) => bal }
+  print(bal); print(" ")
+  print(match withdraw(bal, 9999) { Ok(v) => v, Err(e) => e })
+  print("\n")
+}
+
+<tok>
+// dr-useful/floats/average_temps.tok
+// Mean of float readings.
+fn mean(xs:[]f64) -> f64 {
+  total := 0.0
+  for x in xs { total += x }
+  ret total / f64(len(xs))
+}
+fn main() !io {
+  print(mean([21.5, 22.0, 19.5, 23.0])); print("\n")
+}
+
+<tok>
+// dr-useful/floats/bmi.tok
+// Body mass index with a band label.
+fn bmi(kg:f64, metres:f64) -> f64 { ret kg / (metres * metres) }
+fn band(v:f64) -> []u8 {
+  if v < 18.5 { ret "under" }
+  if v < 25.0 { ret "healthy" }
+  ret "over"
+}
+fn main() !io {
+  v := bmi(70.0, 1.75)
+  print(v); print(" "); print(band(v)); print("\n")
+}
+
+<tok>
+// dr-useful/floats/circle_geometry.tok
+// Circle area and circumference.
+fn area(r:f64) -> f64 { ret 3.141592653589793 * r * r }
+fn circumference(r:f64) -> f64 { ret 2.0 * 3.141592653589793 * r }
+fn main() !io {
+  print(area(2.0)); print(" "); print(circumference(2.0)); print("\n")
+}
+
+<tok>
+// dr-useful/floats/distance_f64.tok
+// Euclidean distance via Newton square root.
+fn sqrt(x:f64) -> f64 {
+  guess := x / 2.0
+  for i in 0..40 { guess = (guess + x / guess) / 2.0 }
+  ret guess
+}
+fn main() !io {
+  dx := 3.0
+  dy := 4.0
+  print(sqrt(dx * dx + dy * dy)); print("\n")
+}
+
+<tok>
+// dr-useful/floats/float_compare.tok
+// Epsilon comparison for float equality.
+fn near(a:f64, b:f64) -> bool {
+  diff := a - b
+  if diff < 0.0 { diff = 0.0 - diff }
+  ret diff < 0.000001
+}
+fn main() !io {
+  print(0.1 + 0.2 == 0.3); print(" ")
+  print(near(0.1 + 0.2, 0.3)); print("\n")
+}
+
+<tok>
+// dr-useful/floats/lerp_clamp.tok
+// Linear interpolation and clamping.
+fn clamp(x:f64, lo:f64, hi:f64) -> f64 {
+  if x < lo { ret lo }
+  if x > hi { ret hi }
+  ret x
+}
+fn lerp(a:f64, b:f64, t:f64) -> f64 { ret a + (b - a) * clamp(t, 0.0, 1.0) }
+fn main() !io {
+  print(lerp(10.0, 20.0, 0.25)); print(" ")
+  print(lerp(10.0, 20.0, 2.0)); print("\n")
+}
+
+<tok>
+// dr-useful/floats/loan_interest.tok
+// Simple interest over a few years.
+fn balance(principal:f64, rate:f64, years:i64) -> f64 {
+  b := principal
+  for i in 0..years { b += b * rate }
+  ret b
+}
+fn main() !io {
+  print(balance(1000.0, 0.05, 3)); print("\n")
+}
+
+<tok>
+// dr-useful/floats/projectile.tok
+// Projectile height at sampled times.
+fn height(v0:f64, t:f64) -> f64 { ret v0 * t - 4.9 * t * t }
+fn main() !io {
+  for step in 0..7 {
+    t := f64(step) * 0.5
+    print(height(20.0, t)); print(" ")
+  }
+  print("\n")
+}
+
+<tok>
+// dr-useful/floats/unit_convert.tok
+// Miles, kilometres and a round trip.
+fn miles_to_km(mi:f64) -> f64 { ret mi * 1.609344 }
+fn km_to_miles(km:f64) -> f64 { ret km / 1.609344 }
+fn main() !io {
+  print(miles_to_km(26.2)); print(" ")
+  print(km_to_miles(miles_to_km(26.2))); print("\n")
+}
+
+<tok>
+// dr-useful/floats/weighted_grade.tok
+// Weighted grade from component scores.
+fn main() !io {
+  scores := [88.0, 92.0, 76.0]
+  weights := [0.3, 0.5, 0.2]
+  total := 0.0
+  for i in 0..len(scores) { total += scores[i] * weights[i] }
+  print(total); print("\n")
+}
+
+<tok>
+// dr-useful/interop/export_checksum.tok
+// Library: checksum a host byte slice. Compile with --lib.
+export fn checksum(data:[]u8) -> i64 {
+  acc := 5381
+  for b in data { acc = acc * 33 ^ i64(b) }
+  ret acc
+}
+export fn count_byte(data:[]u8, want:u8) -> i64 {
+  n := 0
+  for b in data { if b == want { n += 1 } }
+  ret n
+}
+
+<tok>
+// dr-useful/interop/export_counter.tok
+// Library: a counter a C host can bump. Compile with --lib.
+counter := 0
+export fn bump(by:i64) -> i64 {
+  counter += by
+  ret counter
+}
+export fn current() -> i64 { ret counter }
+export fn reset() { counter = 0 }
+
+<tok>
+// dr-useful/interop/export_fib.tok
+// Library: iterative Fibonacci for a host. Compile with --lib.
+export fn fib(n:i64) -> i64 {
+  a := 0
+  b := 1
+  for i in 0..n { t := a + b; a = b; b = t }
+  ret a
+}
+export fn version() -> i64 { ret 1 }
+
+<tok>
+// dr-useful/interop/export_math.tok
+// Library: small math helpers for a host. Compile with --lib.
+export fn clamp(x:i64, lo:i64, hi:i64) -> i64 {
+  if x < lo { ret lo }
+  if x > hi { ret hi }
+  ret x
+}
+export fn gcd(a:i64, b:i64) -> i64 {
+  x := a
+  y := b
+  for y != 0 { t := x % y; x = y; y = t }
+  ret x
+}
+
+<tok>
+// dr-useful/interop/export_rng.tok
+// Library: a seeded xorshift RNG. Compile with --lib.
+state := 88172645463325252
+export fn seed_rng(seed:i64) {
+  state = seed
+  if state == 0 { state = 1 }
+}
+export fn next_rand() -> i64 {
+  state ^= state << 13
+  state ^= state >> 7
+  state ^= state << 17
+  ret state
+}
+
+<tok>
+// dr-useful/interop/extern_abs.tok
+// C abs and labs on narrow integers.
+extern fn abs(x:i32) -> i32
+fn main() !io {
+  print(abs(i32(0 - 42))); print(" ")
+  print(abs(7)); print("\n")
+}
+
+<tok>
+// dr-useful/interop/extern_putchar.tok
+// Print a banner one C putchar at a time.
+extern fn putchar(c:i32) -> i32 !io
+fn main() !io {
+  for c in "tok!" { putchar(i32(c)) }
+  putchar(10)
+}
+
+<tok>
+// dr-useful/interop/extern_puts.tok
+// Call C puts through an extern declaration.
+extern fn puts(s:[]u8) -> i32 !io
+fn main() !io {
+  print(puts("hello from libc"))
+  print("\n")
+}
+
+<tok>
+// dr-useful/interop/extern_rand.tok
+// Seed C rand and roll a few dice.
+extern fn srand(seed:i32) !io
+extern fn rand() -> i32 !io
+fn main() !io {
+  srand(42)
+  for i in 0..5 { print(rand() % 6 + 1); print(" ") }
+  print("\n")
+}
+
+<tok>
+// dr-useful/interop/extern_time.tok
+// Ask libc for the current epoch second.
+extern fn time(t:i64) -> i64 !io
+fn main() !io {
+  print(time(0))
+  print("\n")
+}
+
+<tok>
+// dr-useful/modules/color_lib.tok
+// RGB packing helpers.
+fn pack(r:i64, g:i64, b:i64) -> i64 { ret (r << 16) | (g << 8) | b }
+fn red(c:i64) -> i64 { ret (c >> 16) & 255 }
+fn green(c:i64) -> i64 { ret (c >> 8) & 255 }
+fn blue(c:i64) -> i64 { ret c & 255 }
+
+<tok>
+// dr-useful/modules/color_main.tok
+use "color_lib.tok"
+// Module: colour packing.
+fn main() !io {
+  c := pack(62, 136, 255)
+  print(red(c)); print(","); print(green(c)); print(","); print(blue(c)); print("\n")
+}
+
+<tok>
+// dr-useful/modules/config_lib.tok
+// Configuration record and defaults.
+struct Config { port:i64, verbose:bool, retries:i64 }
+fn defaults() -> Config {
+  ret Config{port:8080, verbose:false, retries:3}
+}
+
+<tok>
+// dr-useful/modules/config_main.tok
+use "config_lib.tok"
+// Module: config defaults.
+fn main() !io {
+  cfg := defaults()
+  print(cfg.port); print(" "); print(cfg.verbose); print("\n")
+}
+
+<tok>
+// dr-useful/modules/game_lib.tok
+// Scoring: pages owned, gist quality, centre bonus.
+fn score(owned:i64, avg_quality:i64, holds_centre:bool) -> i64 {
+  total := owned * avg_quality / 10
+  if holds_centre { total += 25 }
+  ret total
+}
+
+<tok>
+// dr-useful/modules/game_main.tok
+use "game_lib.tok"
+// Module: game scoring.
+fn main() !io {
+  print(score(4, 67, true)); print("\n")
+}
+
+<tok>
+// dr-useful/modules/geometry_lib.tok
+// Geometry types and measures.
+struct Rect { w:i64, h:i64 }
+fn area(r:Rect) -> i64 { ret r.w * r.h }
+fn perimeter(r:Rect) -> i64 { ret 2 * (r.w + r.h) }
+
+<tok>
+// dr-useful/modules/geometry_main.tok
+use "geometry_lib.tok"
+// Module: geometry over a shared struct.
+fn main() !io {
+  r := Rect{w:6, h:7}
+  print(area(r)); print(" "); print(perimeter(r)); print("\n")
+}
+
+<tok>
+// dr-useful/modules/math_lib.tok
+// Arithmetic helpers, included with use.
+fn square(n:i64) -> i64 { ret n * n }
+fn cube(n:i64) -> i64 { ret n * square(n) }
+
+<tok>
+// dr-useful/modules/math_main.tok
+use "math_lib.tok"
+// Module: arithmetic helpers.
+fn main() !io {
+  print(square(9)); print(" "); print(cube(4)); print("\n")
+}
+
+<tok>
+// dr-useful/modules/parser_lib.tok
+// Number parsing that can fail.
+fn parse_number(s:[]u8) -> !i64 {
+  if len(s) == 0 { ret err(1) }
+  value := 0
+  for c in s {
+    if c < '0' || c > '9' { ret err(2) }
+    value = value * 10 + i64(c) - 48
+  }
+  ret ok(value)
+}
+
+<tok>
+// dr-useful/modules/parser_main.tok
+use "parser_lib.tok"
+// Module: a digit parser with errors.
+fn main() !io {
+  print(match parse_number("407") { Ok(v) => v, Err(e) => e })
+  print(" ")
+  print(match parse_number("4x7") { Ok(v) => v, Err(e) => e })
+  print("\n")
+}
+
+<tok>
+// dr-useful/modules/queue_lib.tok
+// Ring queue over a struct.
+struct Queue { buf:[]i64, head:i64, tail:i64, count:i64 }
+fn new_queue(cap:i64) -> Queue {
+  ret Queue{buf:alloc(i64, cap), head:0, tail:0, count:0}
+}
+fn enqueue(q:Queue, v:i64) -> Queue {
+  q.buf[q.tail] = v
+  ret Queue{buf:q.buf, head:q.head, tail:(q.tail + 1) % len(q.buf), count:q.count + 1}
+}
+fn dequeue(q:Queue) -> Queue {
+  ret Queue{buf:q.buf, head:(q.head + 1) % len(q.buf), tail:q.tail, count:q.count - 1}
+}
+fn front(q:Queue) -> i64 { ret q.buf[q.head] }
+
+<tok>
+// dr-useful/modules/queue_main.tok
+use "queue_lib.tok"
+// Module: a job queue.
+fn main() !io {
+  q := new_queue(4)
+  q = enqueue(q, 11)
+  q = enqueue(q, 22)
+  print(front(q)); print(" ")
+  q = dequeue(q)
+  print(front(q)); print("\n")
+}
+
+<tok>
+// dr-useful/modules/rng_lib.tok
+// Deterministic RNG with global state.
+rng_state := 1
+fn seed_rng(seed:i64) { rng_state = seed }
+fn next_raw() -> i64 {
+  rng_state = rng_state * 6364136223846793005 + 1442695040888963407
+  ret (rng_state >> 33) & 2147483647
+}
+fn next_below(n:i64) -> i64 { ret next_raw() % n }
+
+<tok>
+// dr-useful/modules/rng_main.tok
+use "rng_lib.tok"
+// Module: a tiny deterministic RNG.
+fn main() !io {
+  seed_rng(12345)
+  for i in 0..5 { print(next_below(100)); print(" ") }
+  print("\n")
+}
+
+<tok>
+// dr-useful/modules/text_lib.tok
+// Text helpers.
+fn is_vowel(c:u8) -> bool {
+  ret c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u'
+}
+fn count_vowels(s:[]u8) -> i64 {
+  n := 0
+  for c in s { if is_vowel(c) { n += 1 } }
+  ret n
+}
+
+<tok>
+// dr-useful/modules/text_main.tok
+use "text_lib.tok"
+// Module: text helpers.
+fn main() !io {
+  print(count_vowels("assembly")); print("\n")
+}
+
+<tok>
+// dr-useful/modules/units_lib.tok
+// Fixed-point unit conversions (x100).
+fn km_to_miles_x100(km:i64) -> i64 { ret km * 62 }
+fn kg_to_lb_x100(kg:i64) -> i64 { ret kg * 220 }
+
+<tok>
+// dr-useful/modules/units_main.tok
+use "units_lib.tok"
+// Module: unit conversions.
+fn main() !io {
+  print(km_to_miles_x100(100)); print("\n")
+}
+
+<tok>
+// dr-useful/strings/caesar_cipher.tok
+// Caesar shift over lowercase letters.
+fn caesar(s:[]u8, shift:i64) -> []u8 {
+  out := alloc(u8, len(s))
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 'a' && c <= 'z' {
+      out[i] = u8(97 + (i64(c) - 97 + shift) % 26)
+    } else { out[i] = c }
+  }
+  ret out
+}
+fn main() !io {
+  print(caesar("hello", 3)); print(" ")
+  print(caesar("khoor", 23)); print("\n")
+}
+
+<tok>
+// dr-useful/strings/count_substring.tok
+// Count non-overlapping occurrences of a needle.
+fn count_sub(s:[]u8, needle:[]u8) -> i64 {
+  n := 0
+  i := 0
+  for i + len(needle) <= len(s) {
+    hit := true
+    for j in 0..len(needle) { if s[i + j] != needle[j] { hit = false } }
+    if hit { n += 1; i += len(needle) } else { i += 1 }
+  }
+  ret n
+}
+fn main() !io {
+  print(count_sub("banana", "ana")); print(" ")
+  print(count_sub("tok tok tok", "tok")); print("\n")
+}
+
+<tok>
+// dr-useful/strings/count_words.tok
+// Count whitespace-separated words.
+fn is_space(c:u8) -> bool { ret c == ' ' || c == '\t' || c == '\n' }
+fn count_words(s:[]u8) -> i64 {
+  n := 0
+  inside := false
+  for c in s {
+    if is_space(c) { inside = false }
+    else if !inside { inside = true; n += 1 }
+  }
+  ret n
+}
+fn main() !io {
+  print(count_words("the quick  brown fox")); print("\n")
+}
+
+<tok>
+// dr-useful/strings/csv_fields.tok
+// Print each comma-separated field on its own line.
+fn main() !io {
+  line := "red,green,blue,gold"
+  start := 0
+  for i in 0..len(line) + 1 {
+    if i == len(line) || line[i] == ',' {
+      print(sub(line, start, i)); print("\n")
+      start = i + 1
+    }
+  }
+}
+
+<tok>
+// dr-useful/strings/format_int.tok
+// Format an integer into a fresh byte buffer.
+fn format_int(n:i64) -> []u8 {
+  if n == 0 { ret "0" }
+  neg := n < 0
+  x := n
+  if neg { x = 0 - x }
+  digits := alloc(u8, 20)
+  count := 0
+  for x > 0 { digits[count] = u8(48 + x % 10); count += 1; x = x / 10 }
+  out := alloc(u8, count + 1)
+  pos := 0
+  if neg { out[0] = '-'; pos = 1 }
+  for i in 0..count { out[pos + i] = digits[count - 1 - i] }
+  ret sub(out, 0, pos + count)
+}
+fn main() !io {
+  print(format_int(0)); print(" "); print(format_int(-407)); print("\n")
+}
+
+<tok>
+// dr-useful/strings/initials.tok
+// Initials from a full name.
+fn main() !io {
+  name := "ada lovelace byron"
+  print(sub(name, 0, 1))
+  for i in 0..len(name) - 1 {
+    if name[i] == ' ' { print(sub(name, i + 1, i + 2)) }
+  }
+  print("\n")
+}
+
+<tok>
+// dr-useful/strings/palindrome.tok
+// Palindrome check ignoring case.
+fn lower(c:u8) -> u8 {
+  if c >= 'A' && c <= 'Z' { ret c + 32 }
+  ret c
+}
+fn is_palindrome(s:[]u8) -> bool {
+  i := 0
+  j := len(s) - 1
+  for i < j {
+    if lower(s[i]) != lower(s[j]) { ret false }
+    i += 1
+    j -= 1
+  }
+  ret true
+}
+fn main() !io {
+  print(is_palindrome("Racecar")); print(" ")
+  print(is_palindrome("tok")); print("\n")
+}
+
+<tok>
+// dr-useful/strings/parse_int.tok
+// Parse a decimal integer, sign included.
+fn parse_int(s:[]u8) -> i64 {
+  i := 0
+  sign := 1
+  if len(s) > 0 && s[0] == '-' { sign = -1; i = 1 }
+  value := 0
+  for i < len(s) {
+    value = value * 10 + i64(s[i]) - 48
+    i += 1
+  }
+  ret sign * value
+}
+fn main() !io {
+  print(parse_int("1234") + parse_int("-34")); print("\n")
+}
+
+<tok>
+// dr-useful/strings/shout_copy.tok
+// Uppercase copy of a string into arena memory.
+fn shout(s:[]u8) -> []u8 {
+  out := alloc(u8, len(s))
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 'a' && c <= 'z' { out[i] = c - 32 } else { out[i] = c }
+  }
+  ret out
+}
+fn main() !io { print(shout("tok is quiet")); print("\n") }
+
+<tok>
+// dr-useful/strings/starts_ends.tok
+// Prefix and suffix tests without slice equality.
+fn starts_with(s:[]u8, prefix:[]u8) -> bool {
+  if len(prefix) > len(s) { ret false }
+  for i in 0..len(prefix) { if s[i] != prefix[i] { ret false } }
+  ret true
+}
+fn ends_with(s:[]u8, suffix:[]u8) -> bool {
+  if len(suffix) > len(s) { ret false }
+  off := len(s) - len(suffix)
+  for i in 0..len(suffix) { if s[off + i] != suffix[i] { ret false } }
+  ret true
+}
+fn main() !io {
+  print(starts_with("tok-lang", "tok")); print(" ")
+  print(ends_with("main.tok", ".tok")); print("\n")
+}
+
+<tok>
+// dr-useful/strings/trim_spaces.tok
+// Trim spaces by returning a sub-slice view.
+fn trim(s:[]u8) -> []u8 {
+  lo := 0
+  hi := len(s)
+  for lo < hi && s[lo] == ' ' { lo += 1 }
+  for hi > lo && s[hi - 1] == ' ' { hi -= 1 }
+  ret sub(s, lo, hi)
+}
+fn main() !io {
+  print("["); print(trim("   padded   ")); print("]\n")
+}
+
+<tok>
+// dr-useful/structs/bank_account.tok
+// An account mutated through a slice of accounts.
+struct Account { owner:[]u8, cents:i64 }
+fn deposit(accts:[]Account, idx:i64, amount:i64) {
+  accts[idx].cents += amount
+}
+fn main() !io {
+  accts := alloc(Account, 2)
+  accts[0] = Account{owner:"joel", cents:1000}
+  accts[1] = Account{owner:"erin", cents:2500}
+  deposit(accts, 0, 750)
+  for a in accts { print(a.owner); print(":"); print(a.cents); print(" ") }
+  print("\n")
+}
+
+<tok>
+// dr-useful/structs/date_compare.tok
+// Dates compared field by field.
+struct Date { year:i64, month:i64, day:i64 }
+fn before(a:Date, b:Date) -> bool {
+  if a.year != b.year { ret a.year < b.year }
+  if a.month != b.month { ret a.month < b.month }
+  ret a.day < b.day
+}
+fn main() !io {
+  launch := Date{year:2026, month:12, day:18}
+  party := Date{year:2027, month:1, day:1}
+  print(before(launch, party)); print(" ")
+  print(before(party, launch)); print("\n")
+}
+
+<tok>
+// dr-useful/structs/game_player.tok
+// Player health, damage and healing with clamps.
+struct Player { name:[]u8, hp:i64, max_hp:i64, level:i64 }
+fn damage(p:Player, amount:i64) -> Player {
+  hp := p.hp - amount
+  if hp < 0 { hp = 0 }
+  ret Player{name:p.name, hp:hp, max_hp:p.max_hp, level:p.level}
+}
+fn heal(p:Player, amount:i64) -> Player {
+  hp := p.hp + amount
+  if hp > p.max_hp { hp = p.max_hp }
+  ret Player{name:p.name, hp:hp, max_hp:p.max_hp, level:p.level}
+}
+fn main() !io {
+  hero := Player{name:"minim", hp:80, max_hp:100, level:3}
+  hero = heal(damage(hero, 55), 10)
+  print(hero.name); print(" hp="); print(hero.hp); print("\n")
+}
+
+<tok>
+// dr-useful/structs/inventory.tok
+// Inventory items and total stock value.
+struct Item { name:[]u8, price:i64, stock:i64 }
+fn value(it:Item) -> i64 { ret it.price * it.stock }
+fn main() !io {
+  items := alloc(Item, 3)
+  items[0] = Item{name:"bolt", price:25, stock:40}
+  items[1] = Item{name:"gear", price:499, stock:6}
+  items[2] = Item{name:"spring", price:120, stock:15}
+  total := 0
+  for it in items {
+    print(it.name); print("="); print(value(it)); print(" ")
+    total += value(it)
+  }
+  print("\ntotal="); print(total); print("\n")
+}
+
+<tok>
+// dr-useful/structs/linked_list.tok
+// Linked list as indices into a node slice.
+struct Node { value:i64, next:i64 }
+fn list_sum(nodes:[]Node, head:i64) -> i64 {
+  total := 0
+  cur := head
+  for cur >= 0 { total += nodes[cur].value; cur = nodes[cur].next }
+  ret total
+}
+fn main() !io {
+  nodes := alloc(Node, 4)
+  nodes[0] = Node{value:5, next:1}
+  nodes[1] = Node{value:8, next:2}
+  nodes[2] = Node{value:13, next:3}
+  nodes[3] = Node{value:21, next:-1}
+  print(list_sum(nodes, 0)); print("\n")
+}
+
+<tok>
+// dr-useful/structs/point_ops.tok
+// Points: squared distance and midpoint.
+struct Point { x:i64, y:i64 }
+fn dist2(a:Point, b:Point) -> i64 {
+  dx := a.x - b.x
+  dy := a.y - b.y
+  ret dx * dx + dy * dy
+}
+fn midpoint(a:Point, b:Point) -> Point {
+  ret Point{x:(a.x + b.x) / 2, y:(a.y + b.y) / 2}
+}
+fn main() !io {
+  a := Point{x:0, y:0}
+  b := Point{x:3, y:4}
+  m := midpoint(a, b)
+  print(dist2(a, b)); print(" mid="); print(m.x); print(","); print(m.y); print("\n")
+}
+
+<tok>
+// dr-useful/structs/queue_ring.tok
+// Ring-buffer queue of job ids.
+struct Queue { buf:[]i64, head:i64, tail:i64, count:i64 }
+fn enqueue(q:Queue, v:i64) -> Queue {
+  q.buf[q.tail] = v
+  ret Queue{buf:q.buf, head:q.head, tail:(q.tail + 1) % len(q.buf), count:q.count + 1}
+}
+fn dequeue(q:Queue) -> Queue {
+  ret Queue{buf:q.buf, head:(q.head + 1) % len(q.buf), tail:q.tail, count:q.count - 1}
+}
+fn main() !io {
+  q := Queue{buf:alloc(i64, 4), head:0, tail:0, count:0}
+  q = enqueue(q, 11)
+  q = enqueue(q, 22)
+  q = enqueue(q, 33)
+  print(q.buf[q.head]); print(" ")
+  q = dequeue(q)
+  print(q.buf[q.head]); print(" count="); print(q.count); print("\n")
+}
+
+<tok>
+// dr-useful/structs/sensor_readings.tok
+// Sensor readings: average and hottest.
+struct Reading { room:[]u8, tenths:i64 }
+fn main() !io {
+  rs := alloc(Reading, 4)
+  rs[0] = Reading{room:"kitchen", tenths:215}
+  rs[1] = Reading{room:"attic", tenths:312}
+  rs[2] = Reading{room:"cellar", tenths:140}
+  rs[3] = Reading{room:"porch", tenths:260}
+  sum := 0
+  hot := 0
+  for i in 0..len(rs) {
+    sum += rs[i].tenths
+    if rs[i].tenths > rs[hot].tenths { hot = i }
+  }
+  print("avg tenths="); print(sum / len(rs))
+  print(" hottest="); print(rs[hot].room); print("\n")
+}
+
+<tok>
+// dr-useful/structs/stack_machine.tok
+// A tiny stack machine over a struct-held slice.
+struct Stack { data:[]i64, top:i64 }
+fn push(s:Stack, v:i64) -> Stack {
+  s.data[s.top] = v
+  ret Stack{data:s.data, top:s.top + 1}
+}
+fn pop(s:Stack) -> i64 { ret s.data[s.top - 1] }
+fn main() !io {
+  st := Stack{data:alloc(i64, 8), top:0}
+  st = push(st, 10)
+  st = push(st, 32)
+  a := pop(st)
+  st = Stack{data:st.data, top:st.top - 1}
+  print(pop(st) + a); print("\n")
+}
+
+<tok>
+// dr-useful/structs/token_kinds.tok
+// Enum of lexer tokens with match-based naming.
+enum Token { Number(i64), Word([]u8), Plus, End }
+fn describe(t:Token) -> []u8 {
+  ret match t {
+    Number(n) => "number",
+    Word(w) => "word",
+    Plus => "plus",
+    End => "end"
+  }
+}
+fn main() !io {
+  toks := alloc(Token, 4)
+  toks[0] = Token.Word("total")
+  toks[1] = Token.Plus
+  toks[2] = Token.Number(42)
+  toks[3] = Token.End
+  for t in toks { print(describe(t)); print(" ") }
+  print("\n")
+}
+
+<tok>
+// dr-useful/structs/traffic_light.tok
+// Traffic light state machine with durations.
+enum Light { Red, Green, Yellow }
+fn next(l:Light) -> Light {
+  ret match l { Red => Light.Green, Green => Light.Yellow, Yellow => Light.Red }
+}
+fn seconds(l:Light) -> i64 {
+  ret match l { Red => 30, Green => 25, Yellow => 4 }
+}
+fn main() !io {
+  light := Light.Red
+  for i in 0..6 {
+    print(seconds(light)); print("s ")
+    light = next(light)
+  }
+  print("\n")
+}
+
+<tok>
+// dr-useful/systems/arena_scratch.tok
+// Arena mark/reset for per-round scratch space.
+fn round_work(seed:i64) -> i64 {
+  mark := arena_mark()
+  buf := alloc(i64, 128)
+  total := 0
+  for i in 0..len(buf) { buf[i] = seed + i; total += buf[i] }
+  arena_reset(mark)
+  ret total
+}
+fn main() !io {
+  total := 0
+  for r in 0..1000 { total += round_work(r) }
+  print(total); print("\n")
+}
+
+<tok>
+// dr-useful/systems/byte_swap.tok
+// Swap the bytes of a 32-bit word held in an i64.
+fn swap32(x:i64) -> i64 {
+  ret ((x & 255) << 24) | ((x >> 8 & 255) << 16) |
+      ((x >> 16 & 255) << 8) | (x >> 24 & 255)
+}
+fn main() !io {
+  print(swap32(0x01020304)); print("\n")
+}
+
+<tok>
+// dr-useful/systems/framebuffer_pixel.tok
+// Framebuffer index math for a 1024x768 display.
+fn pixel_index(x:i64, y:i64, width:i64) -> i64 { ret y * width + x }
+fn main() !io {
+  fb := alloc(i64, 1024 * 768)
+  fb[pixel_index(512, 384, 1024)] = 0x3E88FF
+  print(fb[pixel_index(512, 384, 1024)]); print("\n")
+}
+
+<tok>
+// dr-useful/systems/instruction_decode.tok
+// Decode opcode and register fields of an instruction word.
+fn main() !io {
+  insn := (0x33) | (5 << 7) | (2 << 12) | (6 << 15) | (7 << 20)
+  print("opcode="); print(insn & 127)
+  print(" rd="); print((insn >> 7) & 31)
+  print(" funct3="); print((insn >> 12) & 7)
+  print(" rs1="); print((insn >> 15) & 31)
+  print(" rs2="); print((insn >> 20) & 31)
+  print("\n")
+}
+
+<tok>
+// dr-useful/systems/pack_rgb.tok
+// Pack and unpack an RGB colour in one i64.
+fn pack(r:i64, g:i64, b:i64) -> i64 { ret (r << 16) | (g << 8) | b }
+fn channel(colour:i64, shift:i64) -> i64 { ret (colour >> shift) & 255 }
+fn main() !io {
+  c := pack(62, 136, 255)
+  print(c); print(" ")
+  print(channel(c, 16)); print(",")
+  print(channel(c, 8)); print(",")
+  print(channel(c, 0)); print("\n")
+}
+
+<tok>
+// dr-useful/systems/page_table_index.tok
+// Split a virtual address into page indices and offset.
+fn main() !io {
+  addr := 0x00007F3A2B1C4000
+  print("offset="); print(addr & 4095)
+  print(" l1="); print((addr >> 12) & 511)
+  print(" l2="); print((addr >> 21) & 511)
+  print(" l3="); print((addr >> 30) & 511)
+  print("\n")
+}
+
+<tok>
+// dr-useful/systems/permission_flags.tok
+// Unix-style permission bits with bitwise ops.
+fn main() !io {
+  read_bit := 4
+  write_bit := 2
+  exec_bit := 1
+  mode := read_bit | write_bit
+  print(mode); print(" ")
+  print(mode & exec_bit); print(" ")
+  mode |= exec_bit
+  mode &= ~write_bit
+  print(mode); print("\n")
+}
+
+<tok>
+// dr-useful/systems/popcount.tok
+// Count set bits by clearing the lowest one.
+fn popcount(x:i64) -> i64 {
+  n := 0
+  v := x
+  for v != 0 { v &= v - 1; n += 1 }
+  ret n
+}
+fn main() !io {
+  print(popcount(255)); print(" ")
+  print(popcount(1024)); print(" ")
+  print(popcount(0xF0F0)); print("\n")
+}
+
+<tok>
+// dr-useful/systems/register_decode.tok
+// Decode fields from a hardware status register.
+fn field(reg:i64, shift:i64, mask:i64) -> i64 {
+  ret (reg >> shift) & mask
+}
+fn main() !io {
+  status := (1 << 31) | (5 << 8) | 42
+  print("ready="); print(field(status, 31, 1))
+  print(" mode="); print(field(status, 8, 15))
+  print(" count="); print(field(status, 0, 255))
+  print("\n")
+}
+
+<tok>
+// dr-useful/systems/uart_baud.tok
+// UART baud-rate divisor from a clock frequency.
+fn divisor(clock_hz:i64, baud:i64) -> i64 {
+  ret (clock_hz + baud / 2) / baud
+}
+fn main() !io {
+  for baud in [9600, 57600, 115200] {
+    print(baud); print(" -> "); print(divisor(48000000, baud)); print("\n")
+  }
+}
+
+<tok>
+// dr-useful/systems/xor_checksum.tok
+// XOR checksum over a byte string.
+fn checksum(data:[]u8) -> i64 {
+  acc := 0
+  for b in data { acc ^= i64(b) }
+  ret acc
+}
+fn main() !io {
+  print(checksum("gistfall")); print(" ")
+  print(checksum("gistfall!")); print("\n")
+}
+
+<instruction>Write a Tok program that prints the leap years from 1990 to 2030 and how many there are.</instruction>
+<response>
+```tok
+// Leap years in a range, Gregorian rule.
+fn is_leap(y:i64) -> bool {
+  if y % 400 == 0 { ret true }
+  if y % 100 == 0 { ret false }
+  ret y % 4 == 0
+}
+fn main() !io {
+  count := 0
+  for y in 1990..2031 {
+    if is_leap(y) { print(y); print(" "); count += 1 }
+  }
+  print("\ncount="); print(count); print("\n")
+}
+```
+</response>
+
+<instruction>Write a Tok function for Collatz step counts and find the longest chain under 100.</instruction>
+<response>
+```tok
+// Collatz sequence length for a starting value.
+fn steps(start:i64) -> i64 {
+  n := start
+  count := 0
+  for n != 1 {
+    if n % 2 == 0 { n = n / 2 } else { n = 3 * n + 1 }
+    count += 1
+  }
+  ret count
+}
+fn main() !io {
+  best := 1
+  for n in 2..100 { if steps(n) > steps(best) { best = n } }
+  print("longest under 100: "); print(best)
+  print(" steps="); print(steps(best)); print("\n")
+}
+```
+</response>
+
+<instruction>Write bubble sort in Tok over a []i64 slice and print the sorted result.</instruction>
+<response>
+```tok
+// Bubble sort in place over a slice.
+fn bubble(xs:[]i64) {
+  n := len(xs)
+  for i in 0..n {
+    for j in 0..n - 1 - i {
+      if xs[j] > xs[j + 1] { t := xs[j]; xs[j] = xs[j + 1]; xs[j + 1] = t }
+    }
+  }
+}
+fn main() !io {
+  xs := [9, 3, 7, 1, 8, 2]
+  bubble(xs)
+  for x in xs { print(x); print(" ") }
+  print("\n")
+}
+```
+</response>
+
+<instruction>Write binary search in Tok returning an index or -1.</instruction>
+<response>
+```tok
+// Binary search returns an index or -1.
+fn search(xs:[]i64, target:i64) -> i64 {
+  lo := 0
+  hi := len(xs) - 1
+  for lo <= hi {
+    mid := (lo + hi) / 2
+    if xs[mid] == target { ret mid }
+    if xs[mid] < target { lo = mid + 1 } else { hi = mid - 1 }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [2, 4, 6, 8, 10, 12]
+  print(search(xs, 8)); print(" "); print(search(xs, 7)); print("\n")
+}
+```
+</response>
+
+<instruction>Write the sieve of Eratosthenes in Tok using a []bool slice.</instruction>
+<response>
+```tok
+// Sieve of Eratosthenes with a bool slice.
+fn main() !io {
+  n := 50
+  composite := alloc(bool, n)
+  for i in 2..n {
+    if !composite[i] {
+      print(i); print(" ")
+      j := i * i
+      for j < n { composite[j] = true; j += i }
+    }
+  }
+  print("\n")
+}
+```
+</response>
+
+<instruction>Write a 0/1 knapsack solver in Tok with a flattened DP slice.</instruction>
+<response>
+```tok
+// 0/1 knapsack over a flattened DP table.
+fn main() !io {
+  weights := [2, 3, 4, 5]
+  values := [3, 4, 5, 6]
+  cap := 8
+  dp := alloc(i64, cap + 1)
+  for item in 0..len(weights) {
+    w := weights[item]
+    c := cap
+    for c >= w {
+      cand := dp[c - w] + values[item]
+      if cand > dp[c] { dp[c] = cand }
+      c -= 1
+    }
+  }
+  print("best value="); print(dp[cap]); print("\n")
+}
+```
+</response>
+
+<instruction>Write a case-insensitive palindrome check in Tok.</instruction>
+<response>
+```tok
+// Palindrome check ignoring case.
+fn lower(c:u8) -> u8 {
+  if c >= 'A' && c <= 'Z' { ret c + 32 }
+  ret c
+}
+fn is_palindrome(s:[]u8) -> bool {
+  i := 0
+  j := len(s) - 1
+  for i < j {
+    if lower(s[i]) != lower(s[j]) { ret false }
+    i += 1
+    j -= 1
+  }
+  ret true
+}
+fn main() !io {
+  print(is_palindrome("Racecar")); print(" ")
+  print(is_palindrome("tok")); print("\n")
+}
+```
+</response>
+
+<instruction>Write a Caesar cipher in Tok that shifts lowercase letters.</instruction>
+<response>
+```tok
+// Caesar shift over lowercase letters.
+fn caesar(s:[]u8, shift:i64) -> []u8 {
+  out := alloc(u8, len(s))
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 'a' && c <= 'z' {
+      out[i] = u8(97 + (i64(c) - 97 + shift) % 26)
+    } else { out[i] = c }
+  }
+  ret out
+}
+fn main() !io {
+  print(caesar("hello", 3)); print(" ")
+  print(caesar("khoor", 23)); print("\n")
+}
+```
+</response>
+
+<instruction>Write a Tok function that parses a signed decimal integer from []u8.</instruction>
+<response>
+```tok
+// Parse a decimal integer, sign included.
+fn parse_int(s:[]u8) -> i64 {
+  i := 0
+  sign := 1
+  if len(s) > 0 && s[0] == '-' { sign = -1; i = 1 }
+  value := 0
+  for i < len(s) {
+    value = value * 10 + i64(s[i]) - 48
+    i += 1
+  }
+  ret sign * value
+}
+fn main() !io {
+  print(parse_int("1234") + parse_int("-34")); print("\n")
+}
+```
+</response>
+
+<instruction>Write a Tok program that prints each comma-separated field on its own line.</instruction>
+<response>
+```tok
+// Print each comma-separated field on its own line.
+fn main() !io {
+  line := "red,green,blue,gold"
+  start := 0
+  for i in 0..len(line) + 1 {
+    if i == len(line) || line[i] == ',' {
+      print(sub(line, start, i)); print("\n")
+      start = i + 1
+    }
+  }
+}
+```
+</response>
+
+<instruction>Model inventory items as a Tok struct and print each item's stock value and the total.</instruction>
+<response>
+```tok
+// Inventory items and total stock value.
+struct Item { name:[]u8, price:i64, stock:i64 }
+fn value(it:Item) -> i64 { ret it.price * it.stock }
+fn main() !io {
+  items := alloc(Item, 3)
+  items[0] = Item{name:"bolt", price:25, stock:40}
+  items[1] = Item{name:"gear", price:499, stock:6}
+  items[2] = Item{name:"spring", price:120, stock:15}
+  total := 0
+  for it in items {
+    print(it.name); print("="); print(value(it)); print(" ")
+    total += value(it)
+  }
+  print("\ntotal="); print(total); print("\n")
+}
+```
+</response>
+
+<instruction>Define a lexer Token enum in Tok and describe each token with match.</instruction>
+<response>
+```tok
+// Enum of lexer tokens with match-based naming.
+enum Token { Number(i64), Word([]u8), Plus, End }
+fn describe(t:Token) -> []u8 {
+  ret match t {
+    Number(n) => "number",
+    Word(w) => "word",
+    Plus => "plus",
+    End => "end"
+  }
+}
+fn main() !io {
+  toks := alloc(Token, 4)
+  toks[0] = Token.Word("total")
+  toks[1] = Token.Plus
+  toks[2] = Token.Number(42)
+  toks[3] = Token.End
+  for t in toks { print(describe(t)); print(" ") }
+  print("\n")
+}
+```
+</response>
+
+<instruction>Build a linked list in Tok as indices into a node slice and sum it.</instruction>
+<response>
+```tok
+// Linked list as indices into a node slice.
+struct Node { value:i64, next:i64 }
+fn list_sum(nodes:[]Node, head:i64) -> i64 {
+  total := 0
+  cur := head
+  for cur >= 0 { total += nodes[cur].value; cur = nodes[cur].next }
+  ret total
+}
+fn main() !io {
+  nodes := alloc(Node, 4)
+  nodes[0] = Node{value:5, next:1}
+  nodes[1] = Node{value:8, next:2}
+  nodes[2] = Node{value:13, next:3}
+  nodes[3] = Node{value:21, next:-1}
+  print(list_sum(nodes, 0)); print("\n")
+}
+```
+</response>
+
+<instruction>Write division in Tok that returns !i64 instead of trapping on zero.</instruction>
+<response>
+```tok
+// Division that reports instead of trapping.
+fn divide(a:i64, b:i64) -> !i64 {
+  if b == 0 { ret err(1) }
+  ret ok(a / b)
+}
+fn show(r:!i64) !io {
+  print(match r { Ok(v) => v, Err(e) => 0 - e })
+  print(" ")
+}
+fn main() !io {
+  show(divide(20, 4))
+  show(divide(20, 0))
+  show(divide(-9, 3))
+  print("\n")
+}
+```
+</response>
+
+<instruction>Parse two digits in Tok with !i64 errors propagated by ?.</instruction>
+<response>
+```tok
+// Parse one digit or fail with a code.
+fn digit(c:u8) -> !i64 {
+  if c < '0' || c > '9' { ret err(2) }
+  ret ok(i64(c) - 48)
+}
+fn two_digits(a:u8, b:u8) -> !i64 {
+  hi := digit(a)?
+  lo := digit(b)?
+  ret ok(hi * 10 + lo)
+}
+fn main() !io {
+  print(match two_digits('4', '2') { Ok(v) => v, Err(e) => 0 - e })
+  print(" ")
+  print(match two_digits('4', 'x') { Ok(v) => v, Err(e) => 0 - e })
+  print("\n")
+}
+```
+</response>
+
+<instruction>Use tryreadfile in Tok to report a file's length or an error code.</instruction>
+<response>
+```tok
+// tryreadfile: length on success, code on failure.
+fn config_len(path:[]u8) -> !i64 !io {
+  data := tryreadfile(path)?
+  ret ok(len(data))
+}
+fn main() !io {
+  print(match config_len("definitely-missing.cfg") {
+    Ok(n) => n, Err(e) => e
+  })
+  print("\n")
+}
+```
+</response>
+
+<instruction>Compute a Euclidean distance in Tok with a Newton-iteration square root.</instruction>
+<response>
+```tok
+// Euclidean distance via Newton square root.
+fn sqrt(x:f64) -> f64 {
+  guess := x / 2.0
+  for i in 0..40 { guess = (guess + x / guess) / 2.0 }
+  ret guess
+}
+fn main() !io {
+  dx := 3.0
+  dy := 4.0
+  print(sqrt(dx * dx + dy * dy)); print("\n")
+}
+```
+</response>
+
+<instruction>Write clamp and lerp for f64 in Tok.</instruction>
+<response>
+```tok
+// Linear interpolation and clamping.
+fn clamp(x:f64, lo:f64, hi:f64) -> f64 {
+  if x < lo { ret lo }
+  if x > hi { ret hi }
+  ret x
+}
+fn lerp(a:f64, b:f64, t:f64) -> f64 { ret a + (b - a) * clamp(t, 0.0, 1.0) }
+fn main() !io {
+  print(lerp(10.0, 20.0, 0.25)); print(" ")
+  print(lerp(10.0, 20.0, 2.0)); print("\n")
+}
+```
+</response>
+
+<instruction>Show float equality pitfalls in Tok and write an epsilon comparison.</instruction>
+<response>
+```tok
+// Epsilon comparison for float equality.
+fn near(a:f64, b:f64) -> bool {
+  diff := a - b
+  if diff < 0.0 { diff = 0.0 - diff }
+  ret diff < 0.000001
+}
+fn main() !io {
+  print(0.1 + 0.2 == 0.3); print(" ")
+  print(near(0.1 + 0.2, 0.3)); print("\n")
+}
+```
+</response>
+
+<instruction>Pack and unpack an RGB colour in one i64 using Tok bitwise operators.</instruction>
+<response>
+```tok
+// Pack and unpack an RGB colour in one i64.
+fn pack(r:i64, g:i64, b:i64) -> i64 { ret (r << 16) | (g << 8) | b }
+fn channel(colour:i64, shift:i64) -> i64 { ret (colour >> shift) & 255 }
+fn main() !io {
+  c := pack(62, 136, 255)
+  print(c); print(" ")
+  print(channel(c, 16)); print(",")
+  print(channel(c, 8)); print(",")
+  print(channel(c, 0)); print("\n")
+}
+```
+</response>
+
+<instruction>Count set bits in Tok by clearing the lowest set bit.</instruction>
+<response>
+```tok
+// Count set bits by clearing the lowest one.
+fn popcount(x:i64) -> i64 {
+  n := 0
+  v := x
+  for v != 0 { v &= v - 1; n += 1 }
+  ret n
+}
+fn main() !io {
+  print(popcount(255)); print(" ")
+  print(popcount(1024)); print(" ")
+  print(popcount(0xF0F0)); print("\n")
+}
+```
+</response>
+
+<instruction>Decode bit fields from a hardware status register in Tok.</instruction>
+<response>
+```tok
+// Decode fields from a hardware status register.
+fn field(reg:i64, shift:i64, mask:i64) -> i64 {
+  ret (reg >> shift) & mask
+}
+fn main() !io {
+  status := (1 << 31) | (5 << 8) | 42
+  print("ready="); print(field(status, 31, 1))
+  print(" mode="); print(field(status, 8, 15))
+  print(" count="); print(field(status, 0, 255))
+  print("\n")
+}
+```
+</response>
+
+<instruction>Use arena_mark and arena_reset in Tok for per-round scratch memory.</instruction>
+<response>
+```tok
+// Arena mark/reset for per-round scratch space.
+fn round_work(seed:i64) -> i64 {
+  mark := arena_mark()
+  buf := alloc(i64, 128)
+  total := 0
+  for i in 0..len(buf) { buf[i] = seed + i; total += buf[i] }
+  arena_reset(mark)
+  ret total
+}
+fn main() !io {
+  total := 0
+  for r in 0..1000 { total += round_work(r) }
+  print(total); print("\n")
+}
+```
+</response>
+
+<instruction>Write a Tok CLI that sums integer arguments and exits 2 on usage error.</instruction>
+<response>
+```tok
+// Sum integer command-line arguments.
+fn parse(s:[]u8) -> i64 {
+  value := 0
+  sign := 1
+  start := 0
+  if len(s) > 0 && s[0] == '-' { sign = -1; start = 1 }
+  for i in start..len(s) { value = value * 10 + i64(s[i]) - 48 }
+  ret sign * value
+}
+fn main() -> i64 !io {
+  if nargs() < 2 { eprint("usage: sum N...\n"); ret 2 }
+  total := 0
+  for i in 1..nargs() { total += parse(arg(i)) }
+  print(total); print("\n")
+  ret 0
+}
+```
+</response>
+
+<instruction>Write a Tok grep that prints lines containing a needle word.</instruction>
+<response>
+```tok
+// Print lines containing a needle word.
+fn contains(line:[]u8, needle:[]u8) -> bool {
+  if len(needle) > len(line) { ret false }
+  for i in 0..len(line) - len(needle) + 1 {
+    hit := true
+    for j in 0..len(needle) { if line[i + j] != needle[j] { hit = false } }
+    if hit { ret true }
+  }
+  ret false
+}
+fn main() -> i64 !io {
+  if nargs() < 3 { eprint("usage: grep WORD FILE\n"); ret 2 }
+  data := readfile(arg(2))
+  start := 0
+  for i in 0..len(data) + 1 {
+    if i == len(data) || data[i] == '\n' {
+      line := sub(data, start, i)
+      if contains(line, arg(1)) { print(line); print("\n") }
+      start = i + 1
+    }
+  }
+  ret 0
+}
+```
+</response>
+
+<instruction>Parse --verbose and --count flags in a Tok CLI.</instruction>
+<response>
+```tok
+// Parse --verbose and --count N style flags.
+fn eq(a:[]u8, b:[]u8) -> bool {
+  if len(a) != len(b) { ret false }
+  for i in 0..len(a) { if a[i] != b[i] { ret false } }
+  ret true
+}
+fn main() !io {
+  verbose := false
+  count := 1
+  i := 1
+  for i < nargs() {
+    if eq(arg(i), "--verbose") { verbose = true; i += 1 }
+    else if eq(arg(i), "--count") && i + 1 < nargs() {
+      count = i64(arg(i + 1)[0]) - 48
+      i += 2
+    } else { i += 1 }
+  }
+  print("verbose="); print(verbose)
+  print(" count="); print(count); print("\n")
+}
+```
+</response>
+
+<instruction>Call C puts from Tok with an extern fn declaration.</instruction>
+<response>
+```tok
+// Call C puts through an extern declaration.
+extern fn puts(s:[]u8) -> i32 !io
+fn main() !io {
+  print(puts("hello from libc"))
+  print("\n")
+}
+```
+</response>
+
+<instruction>Write a Tok library counter a C host can bump; note it compiles with --lib.</instruction>
+<response>
+```tok
+// Library: a counter a C host can bump. Compile with --lib.
+counter := 0
+export fn bump(by:i64) -> i64 {
+  counter += by
+  ret counter
+}
+export fn current() -> i64 { ret counter }
+export fn reset() { counter = 0 }
+```
+</response>
+
+<instruction>Use a Tok module with a deterministic RNG and print five numbers under 100.</instruction>
+<response>
+```tok
+use "rng_lib.tok"
+// Module: a tiny deterministic RNG.
+fn main() !io {
+  seed_rng(12345)
+  for i in 0..5 { print(next_below(100)); print(" ") }
+  print("\n")
+}
+```
+</response>
+
+<instruction>Convert minutes since midnight to a 12-hour clock label in Tok.</instruction>
+<response>
+```tok
+// Minutes since midnight to a 12-hour clock label.
+fn show(minutes:i64) !io {
+  h24 := (minutes / 60) % 24
+  m := minutes % 60
+  h := h24 % 12
+  if h == 0 { h = 12 }
+  print(h); print(":")
+  if m < 10 { print("0") }
+  print(m)
+  if h24 < 12 { print(" AM\n") } else { print(" PM\n") }
+}
+fn main() !io { show(0); show(545); show(720); show(1439) }
+```
+</response>

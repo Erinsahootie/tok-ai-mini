@@ -1,0 +1,9 @@
+// Projectile height at sampled times.
+fn height(v0:f64, t:f64) -> f64 { ret v0 * t - 4.9 * t * t }
+fn main() !io {
+  for step in 0..7 {
+    t := f64(step) * 0.5
+    print(height(20.0, t)); print(" ")
+  }
+  print("\n")
+}

@@ -1,0 +1,15 @@
+tok_ai_mini.elf
+tok_ai_mini_v2.elf
+tok_ai_mini.s
+__pycache__/
+corpus.txt
+train.log
+weights_1000.bin
+weights_v2.bin
+magicoder_sample.txt
+codefeedback_sample.txt
+instruct_mix.txt
+stack_corpus.txt
+provenance.tsv
+train*.log
+*.s.o

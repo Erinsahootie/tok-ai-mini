@@ -1,0 +1,15 @@
+// tok-ui .tui snippet (not tokc-compiled)
+window "gist" {
+  col {
+    row {
+      button "<" ghost
+      button ">" ghost
+      input "https://example.com" grow=1
+      button "Go" primary
+    }
+    panel grow=1 {
+      heading "Example Domain"
+      label "Essence rendering, budgeted."
+    }
+  }
+}

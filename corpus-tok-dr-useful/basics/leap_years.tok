@@ -1,0 +1,13 @@
+// Leap years in a range, Gregorian rule.
+fn is_leap(y:i64) -> bool {
+  if y % 400 == 0 { ret true }
+  if y % 100 == 0 { ret false }
+  ret y % 4 == 0
+}
+fn main() !io {
+  count := 0
+  for y in 1990..2031 {
+    if is_leap(y) { print(y); print(" "); count += 1 }
+  }
+  print("\ncount="); print(count); print("\n")
+}

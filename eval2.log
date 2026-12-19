@@ -1,0 +1,14 @@
+dedup removed code 500 instruct 0 chars
+code 339307 tokens
+inst 282904 tokens
+held_code 13755 tokens
+held_inst 12416 tokens
+chars/token code 1.6952582764281314 inst 1.8633458699770946
+heldout bpc 2.806 nll/tok 3.438
+coding compile 2/8 repetition 0.03
+with retrieval prefix: compile 2/8 repetition 0.06
+speculative ngram: 1.22 tokens/forward, accepted 13/60
+prune 30% matrix weights: bpc 2.833
+prune 50% matrix weights: bpc 2.947
+prune 70% matrix weights: bpc 3.480
+early-exit (1 layers): bpc 3.144

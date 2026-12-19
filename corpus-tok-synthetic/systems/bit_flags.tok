@@ -1,0 +1,9 @@
+fn main() !io {
+  read := 1
+  write := 2
+  exec := 4
+  mode := read | write
+  print(mode & read); print(" ")
+  print(mode & exec); print(" ")
+  print(mode | exec); print("\n")
+}

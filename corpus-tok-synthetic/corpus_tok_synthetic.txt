@@ -1,0 +1,1962 @@
+<tok>
+// algorithms/binary_search.tok
+fn find(xs:[]i64, want:i64) -> i64 {
+  lo := 0
+  hi := len(xs) - 1
+  for lo <= hi {
+    mid := (lo + hi) / 2
+    if xs[mid] == want { ret mid }
+    if xs[mid] < want { lo = mid + 1 } else { hi = mid - 1 }
+  }
+  ret 0 - 1
+}
+fn main() !io {
+  xs := [2, 5, 8, 12, 16, 23, 38]
+  print(find(xs, 16)); print(" ")
+  print(find(xs, 99)); print("\n")
+}
+
+<tok>
+// algorithms/bubble_sort.tok
+fn sort(xs:[]i64) {
+  n := len(xs)
+  for i in 0..n {
+    for j in 0..n - 1 - i {
+      if xs[j] > xs[j + 1] {
+        t := xs[j]
+        xs[j] = xs[j + 1]
+        xs[j + 1] = t
+      }
+    }
+  }
+}
+fn main() !io {
+  xs := [5, 2, 9, 1, 7, 3]
+  sort(xs)
+  for x in xs { print(x); print(" ") }
+  print("\n")
+}
+
+<tok>
+// algorithms/count_occurrences.tok
+fn count(xs:[]i64, want:i64) -> i64 {
+  n := 0
+  for x in xs {
+    if x == want { n += 1 }
+  }
+  ret n
+}
+fn main() !io { print(count([4, 4, 1, 4, 2], 4)); print("\n") }
+
+<tok>
+// algorithms/digit_sum.tok
+fn digit_sum(n:i64) -> i64 {
+  s := 0
+  for n > 0 {
+    s += n % 10
+    n = n / 10
+  }
+  ret s
+}
+fn main() !io { print(digit_sum(987654)); print("\n") }
+
+<tok>
+// algorithms/fib_iterative.tok
+fn fib(n:i64) -> i64 {
+  a := 0
+  b := 1
+  for i in 0..n {
+    t := a + b
+    a = b
+    b = t
+  }
+  ret a
+}
+fn main() !io { print(fib(50)); print("\n") }
+
+<tok>
+// algorithms/gcd_lcm.tok
+fn gcd(a:i64, b:i64) -> i64 {
+  for b != 0 { t := b; b = a % b; a = t }
+  ret a
+}
+fn lcm(a:i64, b:i64) -> i64 { ret a / gcd(a, b) * b }
+fn main() !io { print(lcm(12, 18)); print("\n") }
+
+<tok>
+// algorithms/hanoi.tok
+// pegs are numbers: slices would exceed the register budget
+fn hanoi(n:i64, from:i64, to:i64, spare:i64) !io {
+  if n == 0 { ret }
+  hanoi(n - 1, from, spare, to)
+  print("move "); print(from); print(" -> "); print(to); print("\n")
+  hanoi(n - 1, spare, to, from)
+}
+fn main() !io { hanoi(3, 1, 3, 2) }
+
+<tok>
+// algorithms/hash_fnv.tok
+fn fnv(s:[]u8) -> i64 {
+  h := 0xcbf29ce484222325
+  for c in s {
+    h ^= i64(c)
+    h *= 0x100000001b3
+  }
+  ret h
+}
+fn main() !io { print(fnv("tok")); print("\n") }
+
+<tok>
+// algorithms/insertion_sort.tok
+fn sort(xs:[]i64) {
+  for i in 1..len(xs) {
+    key := xs[i]
+    j := i - 1
+    for j >= 0 && xs[j] > key {
+      xs[j + 1] = xs[j]
+      j -= 1
+    }
+    xs[j + 1] = key
+  }
+}
+fn main() !io {
+  xs := [8, 3, 6, 3, 9, 1]
+  sort(xs)
+  for x in xs { print(x); print(" ") }
+  print("\n")
+}
+
+<tok>
+// algorithms/is_sorted.tok
+fn is_sorted(xs:[]i64) -> bool {
+  for i in 1..len(xs) {
+    if xs[i] < xs[i - 1] { ret false }
+  }
+  ret true
+}
+fn main() !io {
+  print(is_sorted([1, 2, 2, 9])); print(" ")
+  print(is_sorted([1, 9, 2])); print("\n")
+}
+
+<tok>
+// algorithms/linear_search.tok
+fn index_of(xs:[]i64, want:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == want { ret i }
+  }
+  ret 0 - 1
+}
+fn main() !io { print(index_of([9, 4, 7, 4], 7)); print("\n") }
+
+<tok>
+// algorithms/merge_sorted.tok
+fn merge(a:[]i64, b:[]i64) -> []i64 {
+  out := alloc(i64, len(a) + len(b))
+  i := 0
+  j := 0
+  k := 0
+  for i < len(a) && j < len(b) {
+    if a[i] <= b[j] { out[k] = a[i]; i += 1 }
+    else { out[k] = b[j]; j += 1 }
+    k += 1
+  }
+  for i < len(a) { out[k] = a[i]; i += 1; k += 1 }
+  for j < len(b) { out[k] = b[j]; j += 1; k += 1 }
+  ret out
+}
+fn main() !io {
+  for x in merge([1, 4, 9], [2, 3, 10]) { print(x); print(" ") }
+  print("\n")
+}
+
+<tok>
+// algorithms/min_max_avg.tok
+fn main() !io {
+  xs := [14, 3, 27, 8, 19, 3]
+  lo := xs[0]
+  hi := xs[0]
+  sum := 0
+  for x in xs {
+    if x < lo { lo = x }
+    if x > hi { hi = x }
+    sum += x
+  }
+  print("min="); print(lo)
+  print(" max="); print(hi)
+  print(" avg="); print(sum / len(xs))
+  print("\n")
+}
+
+<tok>
+// algorithms/prefix_sums.tok
+fn prefix(xs:[]i64) -> []i64 {
+  out := alloc(i64, len(xs))
+  s := 0
+  for i in 0..len(xs) {
+    s += xs[i]
+    out[i] = s
+  }
+  ret out
+}
+fn main() !io {
+  for x in prefix([3, 1, 4, 1, 5]) { print(x); print(" ") }
+  print("\n")
+}
+
+<tok>
+// algorithms/queue_ring.tok
+struct Queue { buf:[]i64, head:i64, tail:i64 }
+fn enqueue(q:Queue, x:i64) -> Queue {
+  q.buf[q.tail % len(q.buf)] = x
+  q.tail += 1
+  ret q
+}
+fn dequeue(q:Queue) -> i64 {
+  x := q.buf[q.head % len(q.buf)]
+  q.head += 1
+  ret x
+}
+fn main() !io {
+  q := Queue{buf:alloc(i64, 4), head:0, tail:0}
+  q = enqueue(q, 1)
+  q = enqueue(q, 2)
+  q = enqueue(q, 3)
+  print(dequeue(q)); print(" ")
+  print(dequeue(q)); print("\n")
+}
+
+<tok>
+// algorithms/reverse_slice.tok
+fn reverse(xs:[]i64) {
+  i := 0
+  j := len(xs) - 1
+  for i < j {
+    t := xs[i]
+    xs[i] = xs[j]
+    xs[j] = t
+    i += 1
+    j -= 1
+  }
+}
+fn main() !io {
+  xs := [1, 2, 3, 4, 5]
+  reverse(xs)
+  for x in xs { print(x); print(" ") }
+  print("\n")
+}
+
+<tok>
+// algorithms/run_length.tok
+fn main() !io {
+  s := "aaabbbbcdd"
+  run := 1
+  for i in 1..len(s) {
+    if s[i] == s[i - 1] { run += 1 }
+    else {
+      print(sub(s, i - 1, i)); print(run)
+      run = 1
+    }
+  }
+  print(sub(s, len(s) - 1, len(s))); print(run)
+  print("\n")
+}
+
+<tok>
+// algorithms/sieve.tok
+fn main() !io {
+  n := 50
+  prime := alloc(bool, n + 1)
+  for i in 2..n + 1 { prime[i] = true }
+  for p in 2..n + 1 {
+    if prime[p] {
+      print(p); print(" ")
+      m := p * p
+      for m <= n {
+        prime[m] = false
+        m += p
+      }
+    }
+  }
+  print("\n")
+}
+
+<tok>
+// algorithms/stack.tok
+struct Stack { data:[]i64, top:i64 }
+fn push(s:Stack, x:i64) -> Stack {
+  s.data[s.top] = x
+  s.top += 1
+  ret s
+}
+fn pop(s:Stack) -> i64 {
+  s.top -= 1
+  ret s.data[s.top]
+}
+fn main() !io {
+  s := Stack{data:alloc(i64, 8), top:0}
+  s = push(s, 10)
+  s = push(s, 20)
+  print(pop(s)); print(" ")
+  print(s.top); print("\n")
+}
+
+<tok>
+// algorithms/two_sum.tok
+fn main() !io {
+  xs := [2, 7, 11, 15]
+  target := 18
+  for i in 0..len(xs) {
+    for j in i + 1..len(xs) {
+      if xs[i] + xs[j] == target {
+        print(i); print(" "); print(j); print("\n")
+      }
+    }
+  }
+}
+
+<tok>
+// basics/abs_clamp.tok
+fn clamp(x:i64, lo:i64, hi:i64) -> i64 {
+  if x < lo { ret lo }
+  if x > hi { ret hi }
+  ret x
+}
+fn main() !io {
+  print(clamp(150, 0, 100)); print(" ")
+  print(clamp(0 - 5, 0, 100)); print("\n")
+}
+
+<tok>
+// basics/collatz.tok
+fn steps(n:i64) -> i64 {
+  c := 0
+  for n != 1 {
+    if n % 2 == 0 { n = n / 2 } else { n = 3 * n + 1 }
+    c += 1
+  }
+  ret c
+}
+fn main() !io { print(steps(27)); print("\n") }
+
+<tok>
+// basics/countdown.tok
+fn main() !io {
+  n := 5
+  for n > 0 {
+    print(n); print("\n")
+    n -= 1
+  }
+  print("liftoff\n")
+}
+
+<tok>
+// basics/even_odd.tok
+fn label(n:i64) -> []u8 {
+  if n % 2 == 0 { ret "even" }
+  ret "odd"
+}
+fn main() !io {
+  for i in 0..6 {
+    print(i); print(" is "); print(label(i)); print("\n")
+  }
+}
+
+<tok>
+// basics/factorial.tok
+fn fact(n:i64) -> i64 {
+  if n <= 1 { ret 1 }
+  ret n * fact(n - 1)
+}
+fn main() !io {
+  for i in 0..10 { print(fact(i)); print(" ") }
+  print("\n")
+}
+
+<tok>
+// basics/gcd.tok
+fn gcd(a:i64, b:i64) -> i64 {
+  for b != 0 {
+    t := b
+    b = a % b
+    a = t
+  }
+  ret a
+}
+fn main() !io { print(gcd(1071, 462)); print("\n") }
+
+<tok>
+// basics/globals_counter.tok
+count := 0
+fn bump() -> i64 {
+  count += 1
+  ret count
+}
+fn main() !io {
+  print(bump()); print(" ")
+  print(bump()); print(" ")
+  print(bump()); print("\n")
+}
+
+<tok>
+// basics/grade.tok
+fn grade(score:i64) -> []u8 {
+  if score >= 90 { ret "A" }
+  if score >= 80 { ret "B" }
+  if score >= 70 { ret "C" }
+  if score >= 60 { ret "D" }
+  ret "F"
+}
+fn main() !io { print(grade(87)); print("\n") }
+
+<tok>
+// basics/hello_name.tok
+// greet by name
+fn greet(name:[]u8) !io {
+  print("hello, ")
+  print(name)
+  print("!\n")
+}
+fn main() !io { greet("erin") }
+
+<tok>
+// basics/leap_year.tok
+fn leap(y:i64) -> bool {
+  if y % 400 == 0 { ret true }
+  if y % 100 == 0 { ret false }
+  ret y % 4 == 0
+}
+fn main() !io {
+  for y in [1900, 2000, 2024, 2026] {
+    print(y); print(" "); print(leap(y)); print("\n")
+  }
+}
+
+<tok>
+// basics/max_of_three.tok
+fn max3(a:i64, b:i64, c:i64) -> i64 {
+  m := a
+  if b > m { m = b }
+  if c > m { m = c }
+  ret m
+}
+fn main() !io { print(max3(7, 42, 13)); print("\n") }
+
+<tok>
+// basics/nested_loops_grid.tok
+fn main() !io {
+  for y in 0..4 {
+    for x in 0..6 {
+      if x == y { print("#") } else { print(".") }
+    }
+    print("\n")
+  }
+}
+
+<tok>
+// basics/power.tok
+fn powi(base:i64, exp:i64) -> i64 {
+  r := 1
+  for exp > 0 {
+    if exp % 2 == 1 { r *= base }
+    base *= base
+    exp = exp / 2
+  }
+  ret r
+}
+fn main() !io { print(powi(2, 20)); print("\n") }
+
+<tok>
+// basics/sum_range.tok
+fn sum_to(n:i64) -> i64 {
+  s := 0
+  for i in 1..n + 1 { s += i }
+  ret s
+}
+fn main() !io { print(sum_to(100)); print("\n") }
+
+<tok>
+// basics/temperature.tok
+fn to_f(c:i64) -> i64 { ret c * 9 / 5 + 32 }
+fn main() !io {
+  for c in [0, 20, 37, 100] {
+    print(c); print("C = "); print(to_f(c)); print("F\n")
+  }
+}
+
+<tok>
+// cli/args_count.tok
+fn main() !io {
+  print("args=")
+  print(nargs() - 1)
+  print("\n")
+}
+
+<tok>
+// cli/args_echo.tok
+fn main() !io {
+  for i in 1..nargs() {
+    print(arg(i))
+    print("\n")
+  }
+}
+
+<tok>
+// cli/cat_file.tok
+fn main() !io {
+  if nargs() < 2 { eprint("usage: cat FILE\n"); exit(2) }
+  data := readfile(arg(1))
+  if len(data) == 0 { eprint("cannot read\n"); exit(1) }
+  print(data)
+}
+
+<tok>
+// cli/exit_code.tok
+fn main() !io {
+  print("checking\n")
+  exit(0)
+}
+
+<tok>
+// cli/flag_scan.tok
+fn has_flag(want:[]u8) -> bool !io {
+  for i in 1..nargs() {
+    a := arg(i)
+    if len(a) == len(want) {
+      same := true
+      for j in 0..len(a) {
+        if a[j] != want[j] { same = false }
+      }
+      if same { ret true }
+    }
+  }
+  ret false
+}
+fn main() !io {
+  if has_flag("--verbose") { print("verbose on\n") }
+  print("done\n")
+}
+
+<tok>
+// cli/usage.tok
+fn main() !io {
+  if nargs() < 2 {
+    eprint("usage: greet NAME\n")
+    exit(2)
+  }
+  print("hello, ")
+  print(arg(1))
+  print("\n")
+}
+
+<tok>
+// cli/wc_lines.tok
+fn main() !io {
+  data := readfile(arg(1))
+  lines := 0
+  for c in data {
+    if c == '\n' { lines += 1 }
+  }
+  print(lines); print(" lines, ")
+  print(len(data)); print(" bytes\n")
+}
+
+<tok>
+// cli/write_note.tok
+fn main() !io {
+  if writefile("/tmp/note.txt", "written by tok\n") {
+    print("saved\n")
+  } else {
+    eprint("save failed\n")
+    exit(1)
+  }
+}
+
+<tok>
+// errors/chain_calc.tok
+fn div(a:i64, b:i64) -> !i64 {
+  if b == 0 { ret err(1) }
+  ret ok(a / b)
+}
+fn calc() -> !i64 {
+  a := div(100, 4)?
+  b := div(a, 5)?
+  ret ok(b + 1)
+}
+fn main() !io {
+  print(match calc() { Ok(v) => v, Err(e) => 0 - e })
+  print("\n")
+}
+
+<tok>
+// errors/checked_index.tok
+fn get(xs:[]i64, i:i64) -> !i64 {
+  if i < 0 || i >= len(xs) { ret err(3) }
+  ret ok(xs[i])
+}
+fn main() !io {
+  xs := [10, 20, 30]
+  print(match get(xs, 1) { Ok(v) => v, Err(e) => 0 - e })
+  print(" ")
+  print(match get(xs, 9) { Ok(v) => v, Err(e) => e })
+  print("\n")
+}
+
+<tok>
+// errors/error_codes_named.tok
+fn fail(code:i64) -> []u8 {
+  if code == 1 { ret "divide by zero" }
+  if code == 2 { ret "bad digit" }
+  if code == 3 { ret "out of range" }
+  ret "unknown"
+}
+fn main() !io { print(fail(2)); print("\n") }
+
+<tok>
+// errors/propagate.tok
+fn parse_digit(c:u8) -> !i64 {
+  if c < '0' || c > '9' { ret err(2) }
+  ret ok(i64(c - '0'))
+}
+fn two_digits(a:u8, b:u8) -> !i64 {
+  x := parse_digit(a)?
+  y := parse_digit(b)?
+  ret ok(x * 10 + y)
+}
+fn main() !io {
+  print(match two_digits('4', '2') { Ok(n) => n, Err(e) => 0 - e })
+  print("\n")
+}
+
+<tok>
+// errors/read_file_len.tok
+fn file_len(path:[]u8) -> !i64 !io {
+  data := tryreadfile(path)?
+  ret ok(len(data))
+}
+fn main() !io {
+  print(match file_len("nope-xyz.txt") {
+    Ok(n) => n, Err(e) => 0 - e
+  })
+  print("\n")
+}
+
+<tok>
+// errors/safe_div.tok
+fn div(a:i64, b:i64) -> !i64 {
+  if b == 0 { ret err(1) }
+  ret ok(a / b)
+}
+fn main() !io {
+  print(match div(84, 2) { Ok(v) => v, Err(e) => 0 - e })
+  print(" ")
+  print(match div(1, 0) { Ok(v) => v, Err(e) => e })
+  print("\n")
+}
+
+<tok>
+// errors/sqrt_int_checked.tok
+fn isqrt(n:i64) -> !i64 {
+  if n < 0 { ret err(5) }
+  r := 0
+  for (r + 1) * (r + 1) <= n { r += 1 }
+  ret ok(r)
+}
+fn main() !io {
+  print(match isqrt(144) { Ok(r) => r, Err(e) => 0 - e })
+  print("\n")
+}
+
+<tok>
+// errors/unwrap_or.tok
+fn div(a:i64, b:i64) -> !i64 {
+  if b == 0 { ret err(1) }
+  ret ok(a / b)
+}
+fn or_default(r:!i64, fallback:i64) -> i64 {
+  ret match r { Ok(v) => v, Err(e) => fallback }
+}
+fn main() !io {
+  print(or_default(div(9, 3), 0)); print(" ")
+  print(or_default(div(9, 0), 42)); print("\n")
+}
+
+<tok>
+// errors/validate_port.tok
+fn port(n:i64) -> !i64 {
+  if n < 1 || n > 65535 { ret err(4) }
+  ret ok(n)
+}
+fn main() !io {
+  for p in [80, 8766, 70000] {
+    print(match port(p) { Ok(v) => v, Err(e) => 0 - e })
+    print(" ")
+  }
+  print("\n")
+}
+
+<tok>
+// errors/write_report.tok
+fn save(path:[]u8, text:[]u8) -> !bool !io {
+  okk := trywritefile(path, text)?
+  ret ok(okk)
+}
+fn main() !io {
+  print(match save("/tmp/tok-note.txt", "gist\n") {
+    Ok(v) => v, Err(e) => false
+  })
+  print("\n")
+}
+
+<tok>
+// floats/average_float.tok
+fn average(xs:[]f64) -> f64 {
+  s := 0.0
+  for x in xs { s += x }
+  ret s / f64(len(xs))
+}
+fn main() !io { print(average([1.5, 2.5, 4.0, 2.0])); print("\n") }
+
+<tok>
+// floats/circle.tok
+fn area(r:f64) -> f64 { ret 3.141592653589793 * r * r }
+fn circumference(r:f64) -> f64 { ret 2.0 * 3.141592653589793 * r }
+fn main() !io {
+  print(area(2.0)); print(" ")
+  print(circumference(2.0)); print("\n")
+}
+
+<tok>
+// floats/clamp_float.tok
+fn clamp(x:f64, lo:f64, hi:f64) -> f64 {
+  if x < lo { ret lo }
+  if x > hi { ret hi }
+  ret x
+}
+fn main() !io {
+  print(clamp(1.7, 0.0, 1.0)); print(" ")
+  print(clamp(0.25, 0.0, 1.0)); print("\n")
+}
+
+<tok>
+// floats/dot_product.tok
+fn dot(a:[]f64, b:[]f64) -> f64 {
+  s := 0.0
+  for i in 0..len(a) { s += a[i] * b[i] }
+  ret s
+}
+fn main() !io {
+  print(dot([1.0, 2.0, 3.0], [4.0, 5.0, 6.0])); print("\n")
+}
+
+<tok>
+// floats/interest.tok
+fn grow(principal:f64, rate:f64, years:i64) -> f64 {
+  amount := principal
+  for i in 0..years { amount *= 1.0 + rate }
+  ret amount
+}
+fn main() !io { print(grow(100.0, 0.05, 10)); print("\n") }
+
+<tok>
+// floats/lerp.tok
+fn lerp(a:f64, b:f64, t:f64) -> f64 { ret a + (b - a) * t }
+fn main() !io {
+  for i in 0..5 {
+    print(lerp(0.0, 100.0, f64(i) / 4.0)); print(" ")
+  }
+  print("\n")
+}
+
+<tok>
+// floats/newton_sqrt.tok
+fn sqrt(x:f64) -> f64 {
+  guess := x / 2.0
+  for i in 0..20 {
+    guess = (guess + x / guess) / 2.0
+  }
+  ret guess
+}
+fn main() !io { print(sqrt(2.0)); print("\n") }
+
+<tok>
+// floats/normalize.tok
+fn main() !io {
+  xs := [3.0, 4.0]
+  norm := 5.0
+  for x in xs { print(x / norm); print(" ") }
+  print("\n")
+}
+
+<tok>
+// floats/physics_fall.tok
+fn distance(t:f64) -> f64 { ret 0.5 * 9.8 * t * t }
+fn main() !io {
+  for i in 0..4 {
+    print(distance(f64(i))); print(" ")
+  }
+  print("\n")
+}
+
+<tok>
+// floats/softmax_small.tok
+fn exp(x:f64) -> f64 {
+  sum := 1.0
+  term := 1.0
+  for i in 1..20 {
+    term = term * x / f64(i)
+    sum += term
+  }
+  ret sum
+}
+fn main() !io {
+  a := exp(1.0)
+  b := exp(2.0)
+  print(a / (a + b)); print(" ")
+  print(b / (a + b)); print("\n")
+}
+
+<tok>
+// interop/export_add.tok
+export fn tok_add(a:i64, b:i64) -> i64 { ret a + b }
+export fn tok_square(n:i64) -> i64 { ret n * n }
+
+<tok>
+// interop/export_counter.tok
+count := 0
+export fn tok_bump() -> i64 {
+  count += 1
+  ret count
+}
+export fn tok_count() -> i64 { ret count }
+
+<tok>
+// interop/export_slice_sum.tok
+export fn tok_sum(xs:[]i64) -> i64 {
+  s := 0
+  for x in xs { s += x }
+  ret s
+}
+
+<tok>
+// interop/extern_abs.tok
+extern fn labs(x:i64) -> i64
+fn main() !io {
+  print(labs(0 - 42))
+  print("\n")
+}
+
+<tok>
+// interop/extern_puts.tok
+extern fn puts(s:i64) -> i64
+fn main() !io {
+  msg := "hello from C\0"
+  puts(addr(msg))
+}
+
+<tok>
+// interop/extern_strlen.tok
+extern fn strlen(s:i64) -> i64
+fn main() !io {
+  word := "assembly\0"
+  print(strlen(addr(word)))
+  print("\n")
+}
+
+<tok>
+// modules/mathapp/main.tok
+use "math.tok"
+use "text.tok"
+fn main() !io {
+  banner(6)
+  print(clamp(150, 0, 100)); print("\n")
+}
+
+<tok>
+// modules/mathapp/math.tok
+// math helpers
+fn square(n:i64) -> i64 { ret n * n }
+fn clamp(x:i64, lo:i64, hi:i64) -> i64 {
+  if x < lo { ret lo }
+  if x > hi { ret hi }
+  ret x
+}
+
+<tok>
+// modules/mathapp/text.tok
+use "math.tok"
+fn banner(n:i64) !io {
+  print("square="); print(square(n)); print("\n")
+}
+
+<tok>
+// modules/shapesapp/main.tok
+use "shapes.tok"
+fn main() !io {
+  print(area(Shape.Square(9))); print("\n")
+}
+
+<tok>
+// modules/shapesapp/shapes.tok
+enum Shape { Circle(i64), Square(i64), Empty }
+fn area(s:Shape) -> i64 {
+  ret match s {
+    Circle(r) => 3 * r * r,
+    Square(side) => side * side,
+    Empty => 0
+  }
+}
+
+<tok>
+// modules/textapp/main.tok
+use "strings.tok"
+fn main() !io {
+  print(upper("gist")); print(" ")
+  print(count_vowels("browser")); print("\n")
+}
+
+<tok>
+// modules/textapp/strings.tok
+fn upper(s:[]u8) -> []u8 {
+  out := alloc(u8, len(s))
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 'a' && c <= 'z' { c -= 32 }
+    out[i] = c
+  }
+  ret out
+}
+fn count_vowels(s:[]u8) -> i64 {
+  n := 0
+  for c in s {
+    if c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u' { n += 1 }
+  }
+  ret n
+}
+
+<tok>
+// strings/caesar.tok
+fn shift(s:[]u8, k:i64) -> []u8 {
+  out := alloc(u8, len(s))
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 'a' && c <= 'z' {
+      out[i] = u8(i64('a') + (i64(c - 'a') + k) % 26)
+    } else { out[i] = c }
+  }
+  ret out
+}
+fn main() !io { print(shift("hello", 3)); print("\n") }
+
+<tok>
+// strings/concat.tok
+fn cat(a:[]u8, b:[]u8) -> []u8 {
+  out := alloc(u8, len(a) + len(b))
+  for i in 0..len(a) { out[i] = a[i] }
+  for i in 0..len(b) { out[len(a) + i] = b[i] }
+  ret out
+}
+fn main() !io { print(cat("tok", "-gpt")); print("\n") }
+
+<tok>
+// strings/contains.tok
+fn contains(s:[]u8, needle:[]u8) -> bool {
+  if len(needle) == 0 { ret true }
+  for i in 0..len(s) - len(needle) + 1 {
+    ok := true
+    for j in 0..len(needle) {
+      if s[i + j] != needle[j] { ok = false }
+    }
+    if ok { ret true }
+  }
+  ret false
+}
+fn main() !io { print(contains("gist browser", "browser")); print("\n") }
+
+<tok>
+// strings/count_char.tok
+fn count(s:[]u8, want:u8) -> i64 {
+  n := 0
+  for c in s {
+    if c == want { n += 1 }
+  }
+  ret n
+}
+fn main() !io { print(count("banana", 'a')); print("\n") }
+
+<tok>
+// strings/ends_with.tok
+fn ends(s:[]u8, suffix:[]u8) -> bool {
+  if len(suffix) > len(s) { ret false }
+  off := len(s) - len(suffix)
+  for i in 0..len(suffix) {
+    if s[off + i] != suffix[i] { ret false }
+  }
+  ret true
+}
+fn main() !io { print(ends("main.tok", ".tok")); print("\n") }
+
+<tok>
+// strings/equals.tok
+fn eq(a:[]u8, b:[]u8) -> bool {
+  if len(a) != len(b) { ret false }
+  for i in 0..len(a) {
+    if a[i] != b[i] { ret false }
+  }
+  ret true
+}
+fn main() !io { print(eq("gist", "gist")); print("\n") }
+
+<tok>
+// strings/hex_encode.tok
+fn hex(s:[]u8) -> []u8 {
+  digits := "0123456789abcdef"
+  out := alloc(u8, len(s) * 2)
+  for i in 0..len(s) {
+    out[i * 2] = digits[i64(s[i]) >> 4]
+    out[i * 2 + 1] = digits[i64(s[i]) & 15]
+  }
+  ret out
+}
+fn main() !io { print(hex("tok")); print("\n") }
+
+<tok>
+// strings/int_to_string.tok
+fn digits(n:i64) -> []u8 {
+  if n == 0 { ret "0" }
+  buf := alloc(u8, 20)
+  i := 20
+  for n > 0 {
+    i -= 1
+    buf[i] = u8(i64('0') + n % 10)
+    n = n / 10
+  }
+  ret sub(buf, i, 20)
+}
+fn main() !io { print(digits(2026)); print("\n") }
+
+<tok>
+// strings/palindrome.tok
+fn palindrome(s:[]u8) -> bool {
+  i := 0
+  j := len(s) - 1
+  for i < j {
+    if s[i] != s[j] { ret false }
+    i += 1
+    j -= 1
+  }
+  ret true
+}
+fn main() !io {
+  print(palindrome("racecar")); print(" ")
+  print(palindrome("tok")); print("\n")
+}
+
+<tok>
+// strings/parse_int.tok
+fn parse(s:[]u8) -> !i64 {
+  if len(s) == 0 { ret err(1) }
+  n := 0
+  for c in s {
+    if c < '0' || c > '9' { ret err(2) }
+    n = n * 10 + i64(c - '0')
+  }
+  ret ok(n)
+}
+fn main() !io {
+  print(match parse("4213") { Ok(n) => n, Err(e) => 0 - e })
+  print("\n")
+}
+
+<tok>
+// strings/replace_char.tok
+fn replace(s:[]u8, from:u8, to:u8) -> []u8 {
+  out := alloc(u8, len(s))
+  for i in 0..len(s) {
+    if s[i] == from { out[i] = to } else { out[i] = s[i] }
+  }
+  ret out
+}
+fn main() !io { print(replace("tok-ui", '-', '_')); print("\n") }
+
+<tok>
+// strings/split_count.tok
+fn words(s:[]u8) -> i64 {
+  n := 0
+  inside := false
+  for c in s {
+    if c == ' ' { inside = false }
+    else if !inside { inside = true; n += 1 }
+  }
+  ret n
+}
+fn main() !io { print(words("as light as possible")); print("\n") }
+
+<tok>
+// strings/starts_with.tok
+fn starts(s:[]u8, prefix:[]u8) -> bool {
+  if len(prefix) > len(s) { ret false }
+  for i in 0..len(prefix) {
+    if s[i] != prefix[i] { ret false }
+  }
+  ret true
+}
+fn main() !io {
+  print(starts("tok-ui", "tok")); print(" ")
+  print(starts("pluto", "tok")); print("\n")
+}
+
+<tok>
+// strings/to_upper.tok
+fn upper(s:[]u8) -> []u8 {
+  out := alloc(u8, len(s))
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 'a' && c <= 'z' { c -= 32 }
+    out[i] = c
+  }
+  ret out
+}
+fn main() !io { print(upper("tok ui")); print("\n") }
+
+<tok>
+// strings/trim_spaces.tok
+fn trim(s:[]u8) -> []u8 {
+  lo := 0
+  hi := len(s)
+  for lo < hi && s[lo] == ' ' { lo += 1 }
+  for hi > lo && s[hi - 1] == ' ' { hi -= 1 }
+  ret sub(s, lo, hi)
+}
+fn main() !io { print("["); print(trim("  hi  ")); print("]\n") }
+
+<tok>
+// structs/color_rgb.tok
+struct Color { r:u8, g:u8, b:u8 }
+fn luminance(c:Color) -> i64 {
+  ret (i64(c.r) * 3 + i64(c.g) * 6 + i64(c.b)) / 10
+}
+fn main() !io {
+  violet := Color{r:0x8f, g:0x00, b:0xff}
+  print(luminance(violet)); print("\n")
+}
+
+<tok>
+// structs/date.tok
+struct Date { year:i64, month:i64, day:i64 }
+fn before(a:Date, b:Date) -> bool {
+  if a.year != b.year { ret a.year < b.year }
+  if a.month != b.month { ret a.month < b.month }
+  ret a.day < b.day
+}
+fn main() !io {
+  print(before(Date{year:2026, month:12, day:17},
+               Date{year:2026, month:12, day:18}))
+  print("\n")
+}
+
+<tok>
+// structs/enum_direction.tok
+enum Dir { North, South, East, West }
+fn opposite(d:Dir) -> Dir {
+  ret match d {
+    North => Dir.South,
+    South => Dir.North,
+    East => Dir.West,
+    West => Dir.East
+  }
+}
+fn name(d:Dir) -> []u8 {
+  ret match d {
+    North => "north", South => "south",
+    East => "east", West => "west"
+  }
+}
+fn main() !io { print(name(opposite(Dir.East))); print("\n") }
+
+<tok>
+// structs/enum_http_status.tok
+enum Status { Ok, NotFound, ServerError }
+fn code(s:Status) -> i64 {
+  ret match s { Ok => 200, NotFound => 404, ServerError => 500 }
+}
+fn main() !io { print(code(Status.NotFound)); print("\n") }
+
+<tok>
+// structs/enum_result_shape.tok
+enum Shape { Circle(i64), Square(i64), Empty }
+fn area(s:Shape) -> i64 {
+  ret match s {
+    Circle(r) => 3 * r * r,
+    Square(side) => side * side,
+    Empty => 0
+  }
+}
+fn main() !io {
+  shapes := [Shape.Circle(2), Shape.Square(5), Shape.Empty]
+  total := 0
+  for s in shapes { total += area(s) }
+  print(total); print("\n")
+}
+
+<tok>
+// structs/enum_token_kind.tok
+enum Kind { Ident, Number, Plus, Eof }
+fn describe(k:Kind) -> []u8 {
+  ret match k {
+    Ident => "identifier", Number => "number",
+    Plus => "plus", Eof => "end"
+  }
+}
+fn main() !io {
+  for k in [Kind.Ident, Kind.Plus, Kind.Number, Kind.Eof] {
+    print(describe(k)); print(" ")
+  }
+  print("\n")
+}
+
+<tok>
+// structs/linked_list_arena.tok
+struct Node { value:i64, next:i64 }
+fn main() !io {
+  nodes := alloc(Node, 4)
+  for i in 0..4 {
+    nodes[i].value = (i + 1) * 10
+    nodes[i].next = i + 1
+  }
+  nodes[3].next = 0 - 1
+  at := 0
+  for at >= 0 {
+    print(nodes[at].value); print(" ")
+    at = nodes[at].next
+  }
+  print("\n")
+}
+
+<tok>
+// structs/money_cents.tok
+struct Money { cents:i64 }
+fn add(a:Money, b:Money) -> Money { ret Money{cents:a.cents + b.cents} }
+fn show(m:Money) !io {
+  print(m.cents / 100); print(".")
+  c := m.cents % 100
+  if c < 10 { print("0") }
+  print(c); print("\n")
+}
+fn main() !io { show(add(Money{cents:150}, Money{cents:275})) }
+
+<tok>
+// structs/nested_struct.tok
+struct Size { w:i64, h:i64 }
+struct Window { title:[]u8, size:Size, open:bool }
+fn pixels(w:Window) -> i64 { ret w.size.w * w.size.h }
+fn main() !io {
+  win := Window{title:"gist", size:Size{w:800, h:600}, open:true}
+  print(win.title); print(" "); print(pixels(win)); print("\n")
+}
+
+<tok>
+// structs/player.tok
+struct Player { name:[]u8, score:i64, tokens:i64 }
+fn winner(a:Player, b:Player) -> []u8 {
+  if a.score >= b.score { ret a.name }
+  ret b.name
+}
+fn main() !io {
+  minim := Player{name:"MINIM", score:5, tokens:29}
+  velvet := Player{name:"VELVET", score:6, tokens:1}
+  print(winner(minim, velvet)); print("\n")
+}
+
+<tok>
+// structs/point_distance.tok
+struct Point { x:i64, y:i64 }
+fn dist2(a:Point, b:Point) -> i64 {
+  dx := a.x - b.x
+  dy := a.y - b.y
+  ret dx * dx + dy * dy
+}
+fn main() !io {
+  print(dist2(Point{x:0, y:0}, Point{x:3, y:4})); print("\n")
+}
+
+<tok>
+// structs/rect.tok
+struct Rect { w:i64, h:i64 }
+fn area(r:Rect) -> i64 { ret r.w * r.h }
+fn perimeter(r:Rect) -> i64 { ret 2 * (r.w + r.h) }
+fn main() !io {
+  r := Rect{w:640, h:480}
+  print(area(r)); print(" "); print(perimeter(r)); print("\n")
+}
+
+<tok>
+// structs/state_machine.tok
+enum State { Idle, Running, Paused, Done }
+fn next(s:State) -> State {
+  ret match s {
+    Idle => State.Running,
+    Running => State.Paused,
+    Paused => State.Running,
+    Done => State.Done
+  }
+}
+fn label(s:State) -> []u8 {
+  ret match s {
+    Idle => "idle", Running => "running",
+    Paused => "paused", Done => "done"
+  }
+}
+fn main() !io {
+  s := State.Idle
+  for i in 0..3 { s = next(s); print(label(s)); print(" ") }
+  print("\n")
+}
+
+<tok>
+// structs/token_budget.tok
+struct Budget { total:i64, spent:i64 }
+fn left(b:Budget) -> i64 { ret b.total - b.spent }
+fn spend(b:Budget, cost:i64) -> Budget {
+  b.spent += cost
+  ret b
+}
+fn main() !io {
+  b := Budget{total:1200, spent:0}
+  b = spend(b, 150)
+  b = spend(b, 60)
+  print(left(b)); print("\n")
+}
+
+<tok>
+// structs/vec2_float.tok
+struct Vec { x:f64, y:f64 }
+fn add(a:Vec, b:Vec) -> Vec { ret Vec{x:a.x + b.x, y:a.y + b.y} }
+fn dot(a:Vec, b:Vec) -> f64 { ret a.x * b.x + a.y * b.y }
+fn main() !io {
+  v := add(Vec{x:1.5, y:2.0}, Vec{x:0.5, y:3.0})
+  print(v.x); print(" "); print(dot(v, v)); print("\n")
+}
+
+<tok>
+// systems/align_up.tok
+fn align_up(x:i64, align:i64) -> i64 {
+  ret (x + align - 1) & ~(align - 1)
+}
+fn main() !io {
+  print(align_up(13, 8)); print(" ")
+  print(align_up(16, 8)); print(" ")
+  print(align_up(100, 64)); print("\n")
+}
+
+<tok>
+// systems/arena_scratch.tok
+fn scratch_sum(n:i64) -> i64 {
+  mark := arena_mark()
+  xs := alloc(i64, n)
+  for i in 0..n { xs[i] = i * i }
+  s := 0
+  for x in xs { s += x }
+  arena_reset(mark)
+  ret s
+}
+fn main() !io {
+  print(scratch_sum(10)); print(" ")
+  print(scratch_sum(10)); print("\n")
+}
+
+<tok>
+// systems/bit_flags.tok
+fn main() !io {
+  read := 1
+  write := 2
+  exec := 4
+  mode := read | write
+  print(mode & read); print(" ")
+  print(mode & exec); print(" ")
+  print(mode | exec); print("\n")
+}
+
+<tok>
+// systems/byte_buffer.tok
+struct Buffer { data:[]u8, len:i64 }
+fn put(b:Buffer, c:u8) -> Buffer {
+  b.data[b.len] = c
+  b.len += 1
+  ret b
+}
+fn main() !io {
+  b := Buffer{data:alloc(u8, 16), len:0}
+  b = put(b, 't')
+  b = put(b, 'o')
+  b = put(b, 'k')
+  print(sub(b.data, 0, b.len)); print("\n")
+}
+
+<tok>
+// systems/checksum.tok
+fn checksum(data:[]u8) -> i64 {
+  sum := 0
+  for c in data { sum = (sum + i64(c)) & 0xff }
+  ret sum
+}
+fn main() !io { print(checksum("gist")); print("\n") }
+
+<tok>
+// systems/endian_write.tok
+fn put_u32(buf:[]u8, at:i64, v:i64) {
+  buf[at] = u8(v & 0xff)
+  buf[at + 1] = u8((v >> 8) & 0xff)
+  buf[at + 2] = u8((v >> 16) & 0xff)
+  buf[at + 3] = u8((v >> 24) & 0xff)
+}
+fn get_u32(buf:[]u8, at:i64) -> i64 {
+  ret i64(buf[at]) | (i64(buf[at + 1]) << 8) |
+      (i64(buf[at + 2]) << 16) | (i64(buf[at + 3]) << 24)
+}
+fn main() !io {
+  buf := alloc(u8, 4)
+  put_u32(buf, 0, 0xdeadbeef)
+  print(get_u32(buf, 0) == 0xdeadbeef); print("\n")
+}
+
+<tok>
+// systems/is_power_of_two.tok
+fn is_pow2(x:i64) -> bool {
+  if x <= 0 { ret false }
+  ret x & (x - 1) == 0
+}
+fn main() !io {
+  for x in [1, 2, 3, 64, 100] {
+    print(x); print(" "); print(is_pow2(x)); print("\n")
+  }
+}
+
+<tok>
+// systems/mem_copy.tok
+fn copy(dst:[]u8, src:[]u8) -> i64 {
+  n := len(src)
+  if len(dst) < n { n = len(dst) }
+  for i in 0..n { dst[i] = src[i] }
+  ret n
+}
+fn main() !io {
+  buf := alloc(u8, 8)
+  print(copy(buf, "pluto")); print(" ")
+  print(sub(buf, 0, 5)); print("\n")
+}
+
+<tok>
+// systems/page_table_walk.tok
+fn main() !io {
+  pages := [0x1000, 0x2000, 0x9000, 0x4000]
+  va := 2 * 4096 + 123
+  pa := pages[va >> 12] + (va & 0xfff)
+  print(pa); print("\n")
+}
+
+<tok>
+// systems/popcount.tok
+fn popcount(x:i64) -> i64 {
+  n := 0
+  for x != 0 {
+    n += x & 1
+    x = x >> 1
+  }
+  ret n
+}
+fn main() !io { print(popcount(0xff0f)); print("\n") }
+
+<tok>
+// systems/prng_xorshift.tok
+fn next(state:i64) -> i64 {
+  x := state
+  x ^= x << 13
+  x ^= x >> 7
+  x ^= x << 17
+  ret x
+}
+fn main() !io {
+  s := 88172645463325252
+  for i in 0..5 {
+    s = next(s)
+    print(s & 0xffff); print(" ")
+  }
+  print("\n")
+}
+
+<tok>
+// systems/rgb_pack.tok
+fn pack(r:i64, g:i64, b:i64) -> i64 {
+  ret (r << 16) | (g << 8) | b
+}
+fn red(c:i64) -> i64 { ret (c >> 16) & 0xff }
+fn main() !io {
+  violet := pack(0x8f, 0x00, 0xff)
+  print(violet); print(" "); print(red(violet)); print("\n")
+}
+
+<tok>
+// systems/ring_log.tok
+fn main() !io {
+  log := alloc(i64, 4)
+  for i in 0..10 { log[i % 4] = i }
+  for x in log { print(x); print(" ") }
+  print("\n")
+}
+
+<tok>
+// systems/swap_xor.tok
+fn main() !io {
+  a := 17
+  b := 42
+  a ^= b
+  b ^= a
+  a ^= b
+  print(a); print(" "); print(b); print("\n")
+}
+
+<tok>
+// systems/uart_puts_shape.tok
+// bare-metal shape: write bytes one at a time
+fn puts(s:[]u8) !io {
+  for c in s {
+    print(sub(s, 0, 0))
+    print(i64(c))
+    print(" ")
+  }
+  print("\n")
+}
+fn main() !io { puts("hi") }
+
+<tok>
+// tok-ui/article.tui
+// tok-ui .tui snippet (not tokc-compiled)
+window "article" {
+  col {
+    heading "The Gist"
+    label "Compression is combat." dim
+    label "Summarize well and the territory is yours."
+    button "Read more" ghost
+  }
+}
+
+<tok>
+// tok-ui/browser_chrome.tui
+// tok-ui .tui snippet (not tokc-compiled)
+window "gist" {
+  col {
+    row {
+      button "<" ghost
+      button ">" ghost
+      input "https://example.com" grow=1
+      button "Go" primary
+    }
+    panel grow=1 {
+      heading "Example Domain"
+      label "Essence rendering, budgeted."
+    }
+  }
+}
+
+<tok>
+// tok-ui/dialog.tui
+// tok-ui .tui snippet (not tokc-compiled)
+window "confirm" {
+  dialog {
+    heading "Delete file?"
+    label "This cannot be undone."
+    row {
+      button "Cancel" ghost
+      button "Delete" primary
+    }
+  }
+}
+
+<tok>
+// tok-ui/dock.tui
+// tok-ui .tui snippet (not tokc-compiled)
+window "rustos" {
+  dock {
+    button "Files" icon=folder primary
+    button "Term" icon=term ghost
+    spacer
+    label "21:59" icon=clock dim
+  }
+}
+
+<tok>
+// tok-ui/hello_window.tui
+// tok-ui .tui snippet (not tokc-compiled)
+window "hello" {
+  col {
+    heading "Hello from tok-ui"
+    label "As light as possible" dim
+    button "Go" primary
+  }
+}
+
+<tok>
+// tok-ui/settings.tui
+// tok-ui .tui snippet (not tokc-compiled)
+window "settings" {
+  col {
+    heading "Appearance"
+    row { label "Dark mode"; toggle on }
+    row { label "Accent"; badge "violet" }
+    slider value=70
+    button "Save" primary
+  }
+}
+
+<instruction>Write a Tok function that doubles a number and print it for 21.<response>
+```tok
+fn double(n:i64) -> i64 { ret n * 2 }
+fn main() !io { print(double(21)); print("\n") }
+```
+
+<instruction>In Tok, check whether a number is prime.<response>
+```tok
+fn is_prime(n:i64) -> bool {
+  if n < 2 { ret false }
+  d := 2
+  for d * d <= n {
+    if n % d == 0 { ret false }
+    d += 1
+  }
+  ret true
+}
+fn main() !io { print(is_prime(97)); print("\n") }
+```
+
+<instruction>Write Tok code to sum a slice of i64.<response>
+```tok
+fn sum(xs:[]i64) -> i64 {
+  s := 0
+  for x in xs { s += x }
+  ret s
+}
+fn main() !io { print(sum([3, 1, 4])); print("\n") }
+```
+
+<instruction>In Tok, reverse a string.<response>
+```tok
+fn reverse(s:[]u8) -> []u8 {
+  out := alloc(u8, len(s))
+  for i in 0..len(s) { out[i] = s[len(s) - 1 - i] }
+  ret out
+}
+fn main() !io { print(reverse("tok")); print("\n") }
+```
+
+<instruction>Write a Tok struct for a point with a Manhattan distance function.<response>
+```tok
+struct Point { x:i64, y:i64 }
+fn manhattan(a:Point, b:Point) -> i64 {
+  dx := a.x - b.x
+  if dx < 0 { dx = 0 - dx }
+  dy := a.y - b.y
+  if dy < 0 { dy = 0 - dy }
+  ret dx + dy
+}
+fn main() !io {
+  print(manhattan(Point{x:0, y:0}, Point{x:3, y:4})); print("\n")
+}
+```
+
+<instruction>In Tok, divide safely returning an error value on divide by zero.<response>
+```tok
+fn div(a:i64, b:i64) -> !i64 {
+  if b == 0 { ret err(1) }
+  ret ok(a / b)
+}
+fn main() !io {
+  print(match div(10, 0) { Ok(v) => v, Err(e) => e })
+  print("\n")
+}
+```
+
+<instruction>Write Tok FizzBuzz up to 15.<response>
+```tok
+fn main() !io {
+  for i in 1..16 {
+    if i % 15 == 0 { print("FizzBuzz\n") }
+    else if i % 3 == 0 { print("Fizz\n") }
+    else if i % 5 == 0 { print("Buzz\n") }
+    else { print(i); print("\n") }
+  }
+}
+```
+
+<instruction>In Tok, count vowels in a string.<response>
+```tok
+fn vowels(s:[]u8) -> i64 {
+  n := 0
+  for c in s {
+    if c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u' { n += 1 }
+  }
+  ret n
+}
+fn main() !io { print(vowels("browser")); print("\n") }
+```
+
+<instruction>Write a Tok enum for traffic lights with a next function.<response>
+```tok
+enum Light { Red, Green, Yellow }
+fn next(l:Light) -> Light {
+  ret match l {
+    Red => Light.Green,
+    Green => Light.Yellow,
+    Yellow => Light.Red
+  }
+}
+fn main() !io {
+  print(match next(Light.Red) {
+    Red => "red", Green => "green", Yellow => "yellow"
+  })
+  print("\n")
+}
+```
+
+<instruction>In Tok, find the maximum in a slice.<response>
+```tok
+fn maximum(xs:[]i64) -> i64 {
+  m := xs[0]
+  for x in xs {
+    if x > m { m = x }
+  }
+  ret m
+}
+fn main() !io { print(maximum([3, 9, 4])); print("\n") }
+```
+
+<instruction>Write Tok code to compute Fibonacci iteratively.<response>
+```tok
+fn fib(n:i64) -> i64 {
+  a := 0
+  b := 1
+  for i in 0..n { t := a + b; a = b; b = t }
+  ret a
+}
+fn main() !io { print(fib(20)); print("\n") }
+```
+
+<instruction>In Tok, parse a non-negative integer from a string with errors.<response>
+```tok
+fn parse(s:[]u8) -> !i64 {
+  n := 0
+  for c in s {
+    if c < '0' || c > '9' { ret err(2) }
+    n = n * 10 + i64(c - '0')
+  }
+  ret ok(n)
+}
+fn main() !io {
+  print(match parse("123") { Ok(n) => n, Err(e) => 0 - e })
+  print("\n")
+}
+```
+
+<instruction>Write Tok code that reads a file and prints its length.<response>
+```tok
+fn main() !io {
+  data := readfile(arg(1))
+  print(len(data))
+  print("\n")
+}
+```
+
+<instruction>In Tok, test if a string is a palindrome.<response>
+```tok
+fn palindrome(s:[]u8) -> bool {
+  i := 0
+  j := len(s) - 1
+  for i < j {
+    if s[i] != s[j] { ret false }
+    i += 1
+    j -= 1
+  }
+  ret true
+}
+fn main() !io { print(palindrome("level")); print("\n") }
+```
+
+<instruction>Write a Tok bubble sort.<response>
+```tok
+fn sort(xs:[]i64) {
+  for i in 0..len(xs) {
+    for j in 0..len(xs) - 1 - i {
+      if xs[j] > xs[j + 1] {
+        t := xs[j]; xs[j] = xs[j + 1]; xs[j + 1] = t
+      }
+    }
+  }
+}
+fn main() !io {
+  xs := [4, 1, 3]
+  sort(xs)
+  for x in xs { print(x); print(" ") }
+  print("\n")
+}
+```
+
+<instruction>In Tok, compute a dot product of f64 slices.<response>
+```tok
+fn dot(a:[]f64, b:[]f64) -> f64 {
+  s := 0.0
+  for i in 0..len(a) { s += a[i] * b[i] }
+  ret s
+}
+fn main() !io { print(dot([1.0, 2.0], [3.0, 4.0])); print("\n") }
+```
+
+<instruction>Write Tok code to count set bits.<response>
+```tok
+fn popcount(x:i64) -> i64 {
+  n := 0
+  for x != 0 { n += x & 1; x = x >> 1 }
+  ret n
+}
+fn main() !io { print(popcount(255)); print("\n") }
+```
+
+<instruction>In Tok, clamp a value between lo and hi.<response>
+```tok
+fn clamp(x:i64, lo:i64, hi:i64) -> i64 {
+  if x < lo { ret lo }
+  if x > hi { ret hi }
+  ret x
+}
+fn main() !io { print(clamp(42, 0, 10)); print("\n") }
+```
+
+<instruction>Write a Tok stack using a struct and arena slice.<response>
+```tok
+struct Stack { data:[]i64, top:i64 }
+fn push(s:Stack, x:i64) -> Stack {
+  s.data[s.top] = x
+  s.top += 1
+  ret s
+}
+fn main() !io {
+  s := Stack{data:alloc(i64, 4), top:0}
+  s = push(s, 7)
+  print(s.data[0]); print("\n")
+}
+```
+
+<instruction>In Tok, greet the first command-line argument.<response>
+```tok
+fn main() !io {
+  if nargs() < 2 { eprint("usage: greet NAME\n"); exit(2) }
+  print("hello, "); print(arg(1)); print("\n")
+}
+```
+
+<instruction>Write Tok code for gcd using Euclid.<response>
+```tok
+fn gcd(a:i64, b:i64) -> i64 {
+  for b != 0 { t := b; b = a % b; a = t }
+  ret a
+}
+fn main() !io { print(gcd(48, 36)); print("\n") }
+```
+
+<instruction>In Tok, uppercase a string.<response>
+```tok
+fn upper(s:[]u8) -> []u8 {
+  out := alloc(u8, len(s))
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 'a' && c <= 'z' { c -= 32 }
+    out[i] = c
+  }
+  ret out
+}
+fn main() !io { print(upper("gist")); print("\n") }
+```
+
+<instruction>Write a Tok function returning circle area as f64.<response>
+```tok
+fn area(r:f64) -> f64 { ret 3.141592653589793 * r * r }
+fn main() !io { print(area(1.0)); print("\n") }
+```
+
+<instruction>In Tok, check if a slice is sorted.<response>
+```tok
+fn sorted(xs:[]i64) -> bool {
+  for i in 1..len(xs) {
+    if xs[i] < xs[i - 1] { ret false }
+  }
+  ret true
+}
+fn main() !io { print(sorted([1, 2, 3])); print("\n") }
+```
+
+<instruction>Write Tok code to pack RGB into one i64.<response>
+```tok
+fn pack(r:i64, g:i64, b:i64) -> i64 {
+  ret (r << 16) | (g << 8) | b
+}
+fn main() !io { print(pack(0x40, 0xe0, 0xd0)); print("\n") }
+```
+
+<instruction>In Tok, propagate an error with the ? operator.<response>
+```tok
+fn div(a:i64, b:i64) -> !i64 {
+  if b == 0 { ret err(1) }
+  ret ok(a / b)
+}
+fn calc() -> !i64 {
+  x := div(20, 2)?
+  ret ok(x + 1)
+}
+fn main() !io {
+  print(match calc() { Ok(v) => v, Err(e) => 0 - e })
+  print("\n")
+}
+```
+
+<instruction>Write a Tok enum Shape with area via match.<response>
+```tok
+enum Shape { Circle(i64), Square(i64), Empty }
+fn area(s:Shape) -> i64 {
+  ret match s {
+    Circle(r) => 3 * r * r,
+    Square(side) => side * side,
+    Empty => 0
+  }
+}
+fn main() !io { print(area(Shape.Square(6))); print("\n") }
+```
+
+<instruction>In Tok, count words in a string.<response>
+```tok
+fn words(s:[]u8) -> i64 {
+  n := 0
+  inside := false
+  for c in s {
+    if c == ' ' { inside = false }
+    else if !inside { inside = true; n += 1 }
+  }
+  ret n
+}
+fn main() !io { print(words("light and beautiful")); print("\n") }
+```
+
+<instruction>Write Tok code for a xorshift PRNG step.<response>
+```tok
+fn next(state:i64) -> i64 {
+  x := state
+  x ^= x << 13
+  x ^= x >> 7
+  x ^= x << 17
+  ret x
+}
+fn main() !io { print(next(12345) & 0xffff); print("\n") }
+```
+
+<instruction>In Tok, export an add function for a C host.<response>
+```tok
+export fn tok_add(a:i64, b:i64) -> i64 { ret a + b }
+```

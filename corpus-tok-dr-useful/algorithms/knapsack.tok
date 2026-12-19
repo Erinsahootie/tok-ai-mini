@@ -1,0 +1,17 @@
+// 0/1 knapsack over a flattened DP table.
+fn main() !io {
+  weights := [2, 3, 4, 5]
+  values := [3, 4, 5, 6]
+  cap := 8
+  dp := alloc(i64, cap + 1)
+  for item in 0..len(weights) {
+    w := weights[item]
+    c := cap
+    for c >= w {
+      cand := dp[c - w] + values[item]
+      if cand > dp[c] { dp[c] = cand }
+      c -= 1
+    }
+  }
+  print("best value="); print(dp[cap]); print("\n")
+}

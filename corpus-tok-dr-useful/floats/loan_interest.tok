@@ -1,0 +1,9 @@
+// Simple interest over a few years.
+fn balance(principal:f64, rate:f64, years:i64) -> f64 {
+  b := principal
+  for i in 0..years { b += b * rate }
+  ret b
+}
+fn main() !io {
+  print(balance(1000.0, 0.05, 3)); print("\n")
+}

@@ -1,0 +1,11 @@
+fn port(n:i64) -> !i64 {
+  if n < 1 || n > 65535 { ret err(4) }
+  ret ok(n)
+}
+fn main() !io {
+  for p in [80, 8766, 70000] {
+    print(match port(p) { Ok(v) => v, Err(e) => 0 - e })
+    print(" ")
+  }
+  print("\n")
+}

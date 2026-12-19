@@ -1,0 +1,8 @@
+fn main() !io {
+  for y in 0..4 {
+    for x in 0..6 {
+      if x == y { print("#") } else { print(".") }
+    }
+    print("\n")
+  }
+}

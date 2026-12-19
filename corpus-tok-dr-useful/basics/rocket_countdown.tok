@@ -1,0 +1,8 @@
+// Rocket countdown with a hold at three.
+fn main() !io {
+  for i in 0..11 {
+    n := 10 - i
+    if n == 3 { print("hold... resume\n") }
+    if n == 0 { print("liftoff\n") } else { print(n); print("\n") }
+  }
+}

@@ -1,0 +1,13 @@
+// Sieve of Eratosthenes with a bool slice.
+fn main() !io {
+  n := 50
+  composite := alloc(bool, n)
+  for i in 2..n {
+    if !composite[i] {
+      print(i); print(" ")
+      j := i * i
+      for j < n { composite[j] = true; j += i }
+    }
+  }
+  print("\n")
+}

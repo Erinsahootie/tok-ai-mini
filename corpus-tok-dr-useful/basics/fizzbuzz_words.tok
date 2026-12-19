@@ -1,0 +1,10 @@
+// Word ladder: multiples become words, others stay numbers.
+fn main() !io {
+  for i in 1..21 {
+    if i % 3 == 0 && i % 5 == 0 { print("fizzbuzz ") }
+    else if i % 3 == 0 { print("fizz ") }
+    else if i % 5 == 0 { print("buzz ") }
+    else { print(i); print(" ") }
+  }
+  print("\n")
+}

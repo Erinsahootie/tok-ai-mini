@@ -1,0 +1,5 @@
+use "strings.tok"
+fn main() !io {
+  print(upper("gist")); print(" ")
+  print(count_vowels("browser")); print("\n")
+}

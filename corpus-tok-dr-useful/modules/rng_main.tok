@@ -1,0 +1,7 @@
+use "rng_lib.tok"
+// Module: a tiny deterministic RNG.
+fn main() !io {
+  seed_rng(12345)
+  for i in 0..5 { print(next_below(100)); print(" ") }
+  print("\n")
+}

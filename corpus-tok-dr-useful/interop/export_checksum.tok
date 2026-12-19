@@ -1,0 +1,11 @@
+// Library: checksum a host byte slice. Compile with --lib.
+export fn checksum(data:[]u8) -> i64 {
+  acc := 5381
+  for b in data { acc = acc * 33 ^ i64(b) }
+  ret acc
+}
+export fn count_byte(data:[]u8, want:u8) -> i64 {
+  n := 0
+  for b in data { if b == want { n += 1 } }
+  ret n
+}

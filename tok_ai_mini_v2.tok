@@ -1,0 +1,461 @@
+// tok-ai-mini v2 inference, written in Tok. BPE tokenizer (merges in
+// weights file), RoPE, RMSNorm, SwiGLU/GELU/ReLU, tied embeddings,
+// KV cache, online-softmax (flash-style) attention, repetition
+// penalty + top-k/top-p sampling. Flags in header select variants;
+// v1 char weights still load. Training in Python (train2.py).
+V := 0
+D := 0
+NL := 0
+NH := 0
+CTX := 0
+MLP := 0
+W := alloc(f64, 1)
+VOC := alloc(u8, 1)
+X := alloc(f64, 1)
+H := alloc(f64, 1)
+QKV := alloc(f64, 1)
+AO := alloc(f64, 1)
+PRE := alloc(f64, 1)
+TMP := alloc(f64, 1)
+LOGITS := alloc(f64, 1)
+SC := alloc(f64, 1)
+KC := alloc(f64, 1)
+VC := alloc(f64, 1)
+CUR := 0
+FLAGS := 0
+VER := 1
+NMERGE := 0
+MERGEA := alloc(i64, 1)
+MERGEB := alloc(i64, 1)
+TOKOFF := alloc(i64, 1)
+TOKLEN := alloc(i64, 1)
+TOKSTR := alloc(u8, 1)
+PRE2 := alloc(f64, 1)
+SEEN := alloc(i64, 1)
+RNG := 88172645463325252
+
+fn sq(x: f64) -> f64 {
+  if x <= 0.0 { ret 0.0 }
+  y := 1.0
+  if x > 1.0 { y = x }
+  for i in 0..60 { y = (y + x / y) / 2.0 }
+  ret y
+}
+fn ex(x: f64) -> f64 {
+  if x < -30.0 { x = -30.0 }
+  if x > 30.0 { x = 30.0 }
+  k := i64(x / 0.6931471805599453 + 0.5)
+  if x < 0.0 { k = i64(x / 0.6931471805599453 - 0.5) }
+  r := x - f64(k) * 0.6931471805599453
+  s := 1.0
+  term := 1.0
+  for i in 1..12 { term = term * r / f64(i); s += term }
+  for i in 0..k { s = s * 2.0 }
+  for i in 0..(0 - k) { s = s / 2.0 }
+  ret s
+}
+fn ssn(x: f64) -> f64 {
+  for i in 0..10 {
+    if x > 3.141592653589793 { x -= 6.283185307179586 }
+    if x < -3.141592653589793 { x += 6.283185307179586 }
+  }
+  t := x
+  term := x
+  for i in 1..8 { term = term * (0.0 - x * x) / f64((2 * i) * (2 * i + 1)); t += term }
+  ret t
+}
+fn csn(x: f64) -> f64 { ret ssn(x + 1.5707963267948966) }
+fn ln_(x: f64) -> f64 {
+  // ln via range reduction + atanh series
+  k := 0
+  for i in 0..40 { if x > 1.41421356 { x = x / 2.0; k += 1 } }
+  for i in 0..40 { if x < 0.70710678 { x = x * 2.0; k -= 1 } }
+  y := (x - 1.0) / (x + 1.0)
+  y2 := y * y
+  term := y
+  sum := y
+  for i in 1..10 { term = term * y2; sum += term / f64(2 * i + 1) }
+  ret 2.0 * sum + f64(k) * 0.6931471805599453
+}
+fn loglog(u: f64) -> f64 { ret ln_(0.0 - ln_(u)) }
+fn u32le(b: []u8, o: i64) -> i64 {
+  ret i64(b[o]) | (i64(b[o + 1]) << 8) | (i64(b[o + 2]) << 16) | (i64(b[o + 3]) << 24)
+}
+fn f32at(b: []u8, o: i64) -> f64 {
+  bits := u32le(b, o)
+  sign := 1.0
+  if (bits >> 31) & 1 == 1 { sign = -1.0 }
+  e := (bits >> 23) & 255
+  m := bits & 8388607
+  if e == 0 { ret 0.0 }
+  v := 1.0 + f64(m) / 8388608.0
+  p := e - 127
+  for i in 0..p { v = v * 2.0 }
+  for i in 0..(0 - p) { v = v / 2.0 }
+  ret sign * v
+}
+fn has(flag: i64) -> bool { ret (FLAGS & flag) != 0 }
+fn ln_sz() -> i64 { if has(16) { ret D } ret 2 * D }
+fn mlp_sz() -> i64 {
+  if has(4) { ret 2 * (D * MLP + MLP) + MLP * D + D }
+  ret D * MLP + MLP + MLP * D + D
+}
+fn layer_off(i: i64) -> i64 {
+  base := V * D
+  if has(1) == false { base += CTX * D }
+  sz := ln_sz() + D * 3 * D + 3 * D + D * D + D + ln_sz() + mlp_sz()
+  ret base + i * sz
+}
+fn final_off() -> i64 { ret layer_off(NL) }
+// layernorm single row X -> H
+fn ln(go: i64, bo: i64) {
+  if has(16) {
+    va := 0.0
+    for j in 0..D { va += X[j] * X[j] }
+    inv := 1.0 / sq(va / f64(D) + 0.00001)
+    for j in 0..D { H[j] = X[j] * inv * W[go + j] }
+    ret
+  }
+  mu := 0.0
+  for j in 0..D { mu += X[j] }
+  mu = mu / f64(D)
+  va := 0.0
+  for j in 0..D { c := X[j] - mu; va += c * c }
+  inv2 := 1.0 / sq(va / f64(D) + 0.00001)
+  for j in 0..D { H[j] = (X[j] - mu) * inv2 * W[go + j] + W[bo + j] }
+}
+// fused matmul+bias, single row, axpy order (contiguous W rows,
+// dst accumulation) so Tok vectorisation proofs can fire.
+// mode: 0:H->QKV 1:AO->TMP 2:H->PRE 3:PRE->TMP(relu-sparse) 4:H->LOGITS
+fn mm(mode: i64, wo: i64, bo: i64, ind: i64, outd: i64) {
+  src := H
+  dst := QKV
+  if mode == 1 { src = AO; dst = TMP }
+  if mode == 2 { src = H; dst = PRE }
+  if mode == 3 { src = PRE; dst = TMP }
+  if mode == 4 { src = H; dst = LOGITS }
+  if mode == 5 { src = H; dst = PRE2 }
+  for o in 0..outd { dst[o] = W[bo + o] }
+  for j in 0..ind {
+    a := src[j]
+    if a != 0.0 {
+      base := wo + j * outd
+      for o in 0..outd { dst[o] += a * W[base + o] }
+    }
+  }
+}
+fn add_tmp() { for i in 0..D { X[i] += TMP[i] } }
+// One token through the transformer with KV cache: O(ctx*d) attention,
+// no recompute of earlier positions. head=true also fills LOGITS.
+fn rope_rot(base: i64, pos: i64, hd: i64) {
+  // rotate Q (base=0) or K (base=D) pairs in QKV, per head
+  for h in 0..NH {
+    for i in 0..(hd / 2) {
+      freq := ex(-9.210340371976184 * f64(2 * i) / f64(hd))
+      ang := f64(pos) * freq
+      c := csn(ang)
+      snv := ssn(ang)
+      j := base + h * hd + 2 * i
+      a := QKV[j]
+      b := QKV[j + 1]
+      QKV[j] = a * c - b * snv
+      QKV[j + 1] = a * snv + b * c
+    }
+  }
+}
+fn step_token(id: i64, head: bool) {
+  pos := CUR
+  for j in 0..D {
+    X[j] = W[id * D + j]
+    if has(1) == false { X[j] += W[V * D + pos * D + j] }
+  }
+  hd := D / NH
+  scale := 1.0 / sq(f64(hd))
+  for li in 0..NL {
+    o := layer_off(li)
+    ln(o, o + D)
+    o += ln_sz()
+    mm(0, o, o + D * 3 * D, D, 3 * D)
+    o += D * 3 * D + 3 * D
+    if has(1) { rope_rot(0, pos, hd); rope_rot(D, pos, hd) }
+    koff := li * CTX * D + pos * D
+    for j in 0..D { KC[koff + j] = QKV[D + j]; VC[koff + j] = QKV[2 * D + j] }
+    // online-softmax (flash-style) attention: single pass over KV,
+    // running max/sum rescaling, no score array materialised.
+    for h in 0..NH {
+      mx := -1000000000.0
+      sum := 0.0
+      for j in 0..hd { AO[h * hd + j] = 0.0 }
+      for s in 0..(pos + 1) {
+        dot := 0.0
+        for j in 0..hd { dot += QKV[h * hd + j] * KC[li * CTX * D + s * D + h * hd + j] }
+        sc := dot * scale
+        if sc > mx {
+          corr := ex(mx - sc)
+          if s == 0 { corr = 0.0 }
+          sum = sum * corr
+          for j in 0..hd { AO[h * hd + j] = AO[h * hd + j] * corr }
+          mx = sc
+        }
+        w := ex(sc - mx)
+        sum += w
+        for j in 0..hd { AO[h * hd + j] += w * VC[li * CTX * D + s * D + h * hd + j] }
+      }
+      for j in 0..hd { AO[h * hd + j] = AO[h * hd + j] / sum }
+    }
+    mm(1, o, o + D * D, D, D)
+    o += D * D + D
+    add_tmp()
+    ln(o, o + D)
+    o += ln_sz()
+    if has(4) {
+      mm(2, o, o + D * MLP, D, MLP)
+      o += D * MLP + MLP
+      mm(5, o, o + D * MLP, D, MLP)
+      o += D * MLP + MLP
+      for i in 0..MLP {
+        g := PRE[i]
+        PRE[i] = g / (1.0 + ex(0.0 - g)) * PRE2[i]
+      }
+    }
+    if has(4) == false {
+      mm(2, o, o + D * MLP, D, MLP)
+      o += D * MLP + MLP
+      for i in 0..MLP {
+        if has(8) {
+          x := PRE[i]
+          u := 0.7978845608 * (x + 0.044715 * x * x * x)
+          e2 := ex(2.0 * u)
+          PRE[i] = 0.5 * x * (1.0 + (e2 - 1.0) / (e2 + 1.0))
+        }
+        if has(8) == false { if PRE[i] < 0.0 { PRE[i] = 0.0 } }
+      }
+    }
+    mm(3, o, o + MLP * D, MLP, D)
+    add_tmp()
+  }
+  CUR += 1
+  if head {
+    fo := final_off()
+    ln(fo, fo + D)
+    if has(2) {
+      // tied head: logits = H . tok_emb rows (contiguous rows)
+      for v in 0..V {
+        acc := 0.0
+        base := v * D
+        for j in 0..D { acc += H[j] * W[base + j] }
+        LOGITS[v] = acc
+      }
+    }
+    if has(2) == false {
+      ho := fo + ln_sz()
+      mm(4, ho, ho + D * V, D, V)
+    }
+  }
+}
+fn forward(ids: []i64, t: i64) {
+  CUR = 0
+  start := 0
+  if t > CTX { start = t - CTX }
+  for r in start..t { step_token(ids[r], r == t - 1) }
+}
+fn rnd() -> f64 {
+  RNG = RNG ^ (RNG << 13)
+  RNG = RNG ^ (RNG >> 7)
+  RNG = RNG ^ (RNG << 17)
+  ret f64((RNG >> 11) & 9007199254740991) / 9007199254740992.0
+}
+fn parse_int(s: []u8) -> i64 {
+  v := 0
+  for i in 0..len(s) { if s[i] >= 48 { if s[i] <= 57 { v = v * 10 + i64(s[i]) - 48 } } }
+  ret v
+}
+fn parse_f64(s: []u8) -> f64 {
+  v := 0.0
+  frac := 0.1
+  dot := false
+  for i in 0..len(s) {
+    if s[i] == 46 { dot = true }
+    if s[i] >= 48 { if s[i] <= 57 {
+      if dot { v += f64(i64(s[i]) - 48) * frac; frac = frac / 10.0 }
+      if dot == false { v = v * 10.0 + f64(i64(s[i]) - 48) }
+    } }
+  }
+  ret v
+}
+fn char_id(c: u8) -> i64 {
+  if VER == 2 {
+    // base alphabet: printable ASCII 32..126 -> 0..94, newline 95, doc-sep 96
+    if c == 10 { ret 95 }
+    if c >= 32 { if c < 127 { ret i64(c) - 32 } }
+    ret 0
+  }
+  for i in 0..V { if VOC[i] == c { ret i } }
+  for i in 0..V { if VOC[i] == 32 { ret i } }
+  ret 0
+}
+fn is_space(c: u8) -> i64 {
+  if c == 32 { ret 1 }
+  if c == 10 { ret 1 }
+  if c == 9 { ret 1 }
+  ret 0
+}
+fn bpe_encode(prompt: []u8, ids: []i64) -> i64 {
+  // chunk = whitespace run or non-whitespace run; greedy lowest-rank merges
+  t := 0
+  i := 0
+  chunk := alloc(i64, 4096)
+  for i < len(prompt) {
+    sp := is_space(prompt[i])
+    cn := 0
+    for i < len(prompt) {
+      if is_space(prompt[i]) != sp { break }
+      chunk[cn] = char_id(prompt[i]); cn += 1; i += 1
+    }
+    for cn > 1 {
+      best := 1000000
+      bi := -1
+      for j in 0..(cn - 1) {
+        for m in 0..NMERGE {
+          if MERGEA[m] == chunk[j] { if MERGEB[m] == chunk[j + 1] {
+            if m < best { best = m; bi = j }
+          } }
+        }
+      }
+      if bi < 0 { break }
+      chunk[bi] = 97 + best
+      for j in (bi + 1)..(cn - 1) { chunk[j] = chunk[j + 1] }
+      cn -= 1
+    }
+    for j in 0..cn { ids[t] = chunk[j]; t += 1 }
+  }
+  ret t
+}
+fn print_token(id: i64) !io {
+  if VER == 2 {
+    for j in 0..TOKLEN[id] {
+      c := TOKSTR[TOKOFF[id] + j]
+      if c == 0 { c = 10 }
+      one := alloc(u8, 1)
+      one[0] = c
+      print(one)
+    }
+    ret
+  }
+  one2 := alloc(u8, 1)
+  one2[0] = VOC[id]
+  print(one2)
+}
+fn load(path: []u8) -> !i64 !io {
+  raw := tryreadfile(path)?
+  VER = i64(raw[7]) - 48
+  V = u32le(raw, 8); D = u32le(raw, 12); NL = u32le(raw, 16)
+  NH = u32le(raw, 20); CTX = u32le(raw, 24); MLP = u32le(raw, 28)
+  woff := 32 + V
+  if VER == 2 {
+    FLAGS = u32le(raw, 32)
+    NMERGE = u32le(raw, 36)
+    MERGEA = alloc(i64, NMERGE + 1); MERGEB = alloc(i64, NMERGE + 1)
+    for m in 0..NMERGE {
+      MERGEA[m] = u32le(raw, 40 + m * 8)
+      MERGEB[m] = u32le(raw, 44 + m * 8)
+    }
+    off := 40 + NMERGE * 8
+    TOKOFF = alloc(i64, V); TOKLEN = alloc(i64, V)
+    TOKSTR = alloc(u8, len(raw))
+    so := 0
+    for v in 0..V {
+      ln := i64(raw[off]); off += 1
+      TOKOFF[v] = so; TOKLEN[v] = ln
+      for j in 0..ln { TOKSTR[so + j] = raw[off + j] }
+      so += ln; off += ln
+    }
+    woff = off
+  }
+  if VER == 1 {
+    VOC = alloc(u8, V)
+    for i in 0..V { VOC[i] = raw[32 + i] }
+  }
+  n := (len(raw) - woff) / 4
+  W = alloc(f64, n)
+  for i in 0..n { W[i] = f32at(raw, woff + i * 4) }
+  X = alloc(f64, D); H = alloc(f64, D)
+  QKV = alloc(f64, 3 * D); AO = alloc(f64, D)
+  PRE = alloc(f64, MLP); PRE2 = alloc(f64, MLP); TMP = alloc(f64, D)
+  KC = alloc(f64, NL * CTX * D); VC = alloc(f64, NL * CTX * D)
+  LOGITS = alloc(f64, V); SC = alloc(f64, CTX + V)
+  SEEN = alloc(i64, V)
+  ret ok(n)
+}
+fn main() !io {
+  // usage: tok_ai_mini weights.bin "prompt" [n] [temp] [seed]
+  //        tok_ai_mini --logits weights.bin "prompt"
+  logits_mode := false
+  ai := 1
+  if nargs() > 1 { if arg(1)[0] == 45 { logits_mode = true; ai = 2 } }
+  loaded := match load(arg(ai)) { Ok(v) => v, Err(e) => 0 - e }
+  prompt := arg(ai + 1)
+  ids := alloc(i64, CTX + 8192)
+  t := 0
+  if VER == 2 { t = bpe_encode(prompt, ids) }
+  if VER == 1 {
+    for i in 0..len(prompt) { ids[t] = char_id(prompt[i]); t += 1 }
+  }
+  if t == 0 { ids[0] = char_id(32); t = 1 }
+  for i in 0..t { SEEN[ids[i]] += 1 }
+  if logits_mode {
+    forward(ids, t)
+    for i in 0..V { print(LOGITS[i]); print(" ") }
+    print("\n")
+    exit(0)
+  }
+  n := 160
+  temp := 0.8
+  if nargs() > ai + 2 { n = parse_int(arg(ai + 2)) }
+  if nargs() > ai + 3 { temp = parse_f64(arg(ai + 3)) }
+  if nargs() > ai + 4 { RNG = parse_int(arg(ai + 4)) * 2654435761 + 97 }
+  one := alloc(u8, 1)
+  for i in 0..len(prompt) { one[0] = prompt[i]; print(one) }
+  rep := 1.15
+  if nargs() > ai + 5 { rep = parse_f64(arg(ai + 5)) }
+  forward(ids, t)
+  for step in 0..n {
+    if rep != 1.0 {
+      for i in 0..V {
+        if SEEN[i] > 0 {
+          if LOGITS[i] > 0.0 { LOGITS[i] = LOGITS[i] / rep }
+          if LOGITS[i] <= 0.0 { LOGITS[i] = LOGITS[i] * rep }
+        }
+      }
+    }
+    // min-p (0.05) + Gumbel-max sampling: O(V) single pass, exact
+    // categorical draw over kept tokens, no exp/sum/top-k scans.
+    mx := -1000000000.0
+    for i in 0..V { if LOGITS[i] > mx { mx = LOGITS[i] } }
+    thresh := mx + temp * -3.0
+    chosen := 0
+    best := -1000000000.0
+    for i in 0..V {
+      if LOGITS[i] >= thresh {
+        u := rnd()
+        if u < 0.000001 { u = 0.000001 }
+        if u > 0.999999 { u = 0.999999 }
+        g := 0.0 - loglog(u)
+        score := LOGITS[i] / temp + g
+        if score > best { best = score; chosen = i }
+      }
+    }
+    ids[t] = chosen
+    t += 1
+    SEEN[chosen] += 1
+    print_token(chosen)
+    if CUR >= CTX {
+      // context full: drop oldest half, rebuild KV cache (amortised)
+      keep := CTX / 2
+      CUR = 0
+      for i in 0..keep { step_token(ids[t - keep + i], i == keep - 1) }
+    }
+    if CUR < CTX { step_token(chosen, true) }
+  }
+  print("\n")
+}

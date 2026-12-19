@@ -1,0 +1,18 @@
+dedup removed code 500 instruct 0 chars
+code 339307 tokens
+inst 282904 tokens
+held_code 13755 tokens
+held_inst 12416 tokens
+chars/token code 1.6952582764281314 inst 1.8633458699770946
+A bpe+relu+pos+untied, old recipe: params 157824 time 152s ema bpc 3.538 raw bpc 3.538 nll/tok 4.335
+B A + trick recipe: params 157824 time 173s ema bpc 4.683 raw bpc 3.676 nll/tok 5.739
+C rope+swiglu+tied+rms + recipe: params 140992 time 178s ema bpc 4.754 raw bpc 3.661 nll/tok 5.825
+D rope+gelu+tied+rms + recipe: params 116032 time 188s ema bpc 4.738 raw bpc 3.615 nll/tok 5.806
+dedup removed code 500 instruct 0 chars
+code 339307 tokens
+inst 282904 tokens
+held_code 13755 tokens
+held_inst 12416 tokens
+chars/token code 1.6952582764281314 inst 1.8633458699770946
+E rope+gelu+tied+rms, old recipe: time 174s ema bpc 3.788 raw bpc 3.788
+F E + clip/warmup/adamw/ema.995, no dropout/label: time 176s ema bpc 4.156 raw bpc 3.666

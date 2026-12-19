@@ -1,0 +1,16 @@
+fn main() !io {
+  n := 50
+  prime := alloc(bool, n + 1)
+  for i in 2..n + 1 { prime[i] = true }
+  for p in 2..n + 1 {
+    if prime[p] {
+      print(p); print(" ")
+      m := p * p
+      for m <= n {
+        prime[m] = false
+        m += p
+      }
+    }
+  }
+  print("\n")
+}

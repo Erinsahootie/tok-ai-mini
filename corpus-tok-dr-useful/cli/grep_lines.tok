@@ -1,0 +1,23 @@
+// Print lines containing a needle word.
+fn contains(line:[]u8, needle:[]u8) -> bool {
+  if len(needle) > len(line) { ret false }
+  for i in 0..len(line) - len(needle) + 1 {
+    hit := true
+    for j in 0..len(needle) { if line[i + j] != needle[j] { hit = false } }
+    if hit { ret true }
+  }
+  ret false
+}
+fn main() -> i64 !io {
+  if nargs() < 3 { eprint("usage: grep WORD FILE\n"); ret 2 }
+  data := readfile(arg(2))
+  start := 0
+  for i in 0..len(data) + 1 {
+    if i == len(data) || data[i] == '\n' {
+      line := sub(data, start, i)
+      if contains(line, arg(1)) { print(line); print("\n") }
+      start = i + 1
+    }
+  }
+  ret 0
+}

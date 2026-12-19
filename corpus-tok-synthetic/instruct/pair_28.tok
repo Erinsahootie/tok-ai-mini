@@ -1,0 +1,8 @@
+fn next(state:i64) -> i64 {
+  x := state
+  x ^= x << 13
+  x ^= x >> 7
+  x ^= x << 17
+  ret x
+}
+fn main() !io { print(next(12345) & 0xffff); print("\n") }

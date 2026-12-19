@@ -1,0 +1,16 @@
+// Collatz sequence length for a starting value.
+fn steps(start:i64) -> i64 {
+  n := start
+  count := 0
+  for n != 1 {
+    if n % 2 == 0 { n = n / 2 } else { n = 3 * n + 1 }
+    count += 1
+  }
+  ret count
+}
+fn main() !io {
+  best := 1
+  for n in 2..100 { if steps(n) > steps(best) { best = n } }
+  print("longest under 100: "); print(best)
+  print(" steps="); print(steps(best)); print("\n")
+}

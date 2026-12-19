@@ -1,0 +1,10 @@
+// tok-ui .tui snippet (not tokc-compiled)
+window "settings" {
+  col {
+    heading "Appearance"
+    row { label "Dark mode"; toggle on }
+    row { label "Accent"; badge "violet" }
+    slider value=70
+    button "Save" primary
+  }
+}

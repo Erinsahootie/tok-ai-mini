@@ -1,0 +1,19 @@
+// Enum of lexer tokens with match-based naming.
+enum Token { Number(i64), Word([]u8), Plus, End }
+fn describe(t:Token) -> []u8 {
+  ret match t {
+    Number(n) => "number",
+    Word(w) => "word",
+    Plus => "plus",
+    End => "end"
+  }
+}
+fn main() !io {
+  toks := alloc(Token, 4)
+  toks[0] = Token.Word("total")
+  toks[1] = Token.Plus
+  toks[2] = Token.Number(42)
+  toks[3] = Token.End
+  for t in toks { print(describe(t)); print(" ") }
+  print("\n")
+}

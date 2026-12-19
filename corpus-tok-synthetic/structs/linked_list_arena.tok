@@ -1,0 +1,15 @@
+struct Node { value:i64, next:i64 }
+fn main() !io {
+  nodes := alloc(Node, 4)
+  for i in 0..4 {
+    nodes[i].value = (i + 1) * 10
+    nodes[i].next = i + 1
+  }
+  nodes[3].next = 0 - 1
+  at := 0
+  for at >= 0 {
+    print(nodes[at].value); print(" ")
+    at = nodes[at].next
+  }
+  print("\n")
+}

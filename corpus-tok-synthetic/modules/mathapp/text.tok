@@ -1,0 +1,4 @@
+use "math.tok"
+fn banner(n:i64) !io {
+  print("square="); print(square(n)); print("\n")
+}

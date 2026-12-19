@@ -1,0 +1,2 @@
+fn double(n:i64) -> i64 { ret n * 2 }
+fn main() !io { print(double(21)); print("\n") }

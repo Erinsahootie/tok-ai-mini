@@ -1,0 +1,4 @@
+fn main() !io {
+  if nargs() < 2 { eprint("usage: greet NAME\n"); exit(2) }
+  print("hello, "); print(arg(1)); print("\n")
+}

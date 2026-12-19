@@ -1,0 +1,13 @@
+struct Buffer { data:[]u8, len:i64 }
+fn put(b:Buffer, c:u8) -> Buffer {
+  b.data[b.len] = c
+  b.len += 1
+  ret b
+}
+fn main() !io {
+  b := Buffer{data:alloc(u8, 16), len:0}
+  b = put(b, 't')
+  b = put(b, 'o')
+  b = put(b, 'k')
+  print(sub(b.data, 0, b.len)); print("\n")
+}

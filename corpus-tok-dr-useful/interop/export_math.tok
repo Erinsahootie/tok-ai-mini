@@ -1,0 +1,12 @@
+// Library: small math helpers for a host. Compile with --lib.
+export fn clamp(x:i64, lo:i64, hi:i64) -> i64 {
+  if x < lo { ret lo }
+  if x > hi { ret hi }
+  ret x
+}
+export fn gcd(a:i64, b:i64) -> i64 {
+  x := a
+  y := b
+  for y != 0 { t := x % y; x = y; y = t }
+  ret x
+}

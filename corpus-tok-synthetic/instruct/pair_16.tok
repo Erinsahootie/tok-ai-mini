@@ -1,0 +1,6 @@
+fn popcount(x:i64) -> i64 {
+  n := 0
+  for x != 0 { n += x & 1; x = x >> 1 }
+  ret n
+}
+fn main() !io { print(popcount(255)); print("\n") }

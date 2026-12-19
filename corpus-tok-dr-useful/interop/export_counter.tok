@@ -1,0 +1,8 @@
+// Library: a counter a C host can bump. Compile with --lib.
+counter := 0
+export fn bump(by:i64) -> i64 {
+  counter += by
+  ret counter
+}
+export fn current() -> i64 { ret counter }
+export fn reset() { counter = 0 }

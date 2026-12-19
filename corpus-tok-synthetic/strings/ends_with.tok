@@ -1,0 +1,9 @@
+fn ends(s:[]u8, suffix:[]u8) -> bool {
+  if len(suffix) > len(s) { ret false }
+  off := len(s) - len(suffix)
+  for i in 0..len(suffix) {
+    if s[off + i] != suffix[i] { ret false }
+  }
+  ret true
+}
+fn main() !io { print(ends("main.tok", ".tok")); print("\n") }

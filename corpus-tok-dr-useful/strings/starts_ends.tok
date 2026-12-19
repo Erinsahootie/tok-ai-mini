@@ -1,0 +1,16 @@
+// Prefix and suffix tests without slice equality.
+fn starts_with(s:[]u8, prefix:[]u8) -> bool {
+  if len(prefix) > len(s) { ret false }
+  for i in 0..len(prefix) { if s[i] != prefix[i] { ret false } }
+  ret true
+}
+fn ends_with(s:[]u8, suffix:[]u8) -> bool {
+  if len(suffix) > len(s) { ret false }
+  off := len(s) - len(suffix)
+  for i in 0..len(suffix) { if s[off + i] != suffix[i] { ret false } }
+  ret true
+}
+fn main() !io {
+  print(starts_with("tok-lang", "tok")); print(" ")
+  print(ends_with("main.tok", ".tok")); print("\n")
+}

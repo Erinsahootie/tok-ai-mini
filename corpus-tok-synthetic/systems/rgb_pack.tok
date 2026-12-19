@@ -1,0 +1,8 @@
+fn pack(r:i64, g:i64, b:i64) -> i64 {
+  ret (r << 16) | (g << 8) | b
+}
+fn red(c:i64) -> i64 { ret (c >> 16) & 0xff }
+fn main() !io {
+  violet := pack(0x8f, 0x00, 0xff)
+  print(violet); print(" "); print(red(violet)); print("\n")
+}

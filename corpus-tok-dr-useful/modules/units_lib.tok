@@ -1,0 +1,3 @@
+// Fixed-point unit conversions (x100).
+fn km_to_miles_x100(km:i64) -> i64 { ret km * 62 }
+fn kg_to_lb_x100(kg:i64) -> i64 { ret kg * 220 }

@@ -1,0 +1,10 @@
+use "queue_lib.tok"
+// Module: a job queue.
+fn main() !io {
+  q := new_queue(4)
+  q = enqueue(q, 11)
+  q = enqueue(q, 22)
+  print(front(q)); print(" ")
+  q = dequeue(q)
+  print(front(q)); print("\n")
+}

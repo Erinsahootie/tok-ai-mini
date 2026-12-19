@@ -1,0 +1,10 @@
+count := 0
+fn bump() -> i64 {
+  count += 1
+  ret count
+}
+fn main() !io {
+  print(bump()); print(" ")
+  print(bump()); print(" ")
+  print(bump()); print("\n")
+}

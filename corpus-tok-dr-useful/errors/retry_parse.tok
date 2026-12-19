@@ -1,0 +1,19 @@
+// Try a primary parse, fall back to a default.
+fn parse_port(s:[]u8) -> !i64 {
+  if len(s) == 0 { ret err(1) }
+  value := 0
+  for c in s {
+    if c < '0' || c > '9' { ret err(2) }
+    value = value * 10 + i64(c) - 48
+  }
+  if value > 65535 { ret err(3) }
+  ret ok(value)
+}
+fn port_or(s:[]u8, fallback:i64) -> i64 {
+  ret match parse_port(s) { Ok(v) => v, Err(e) => fallback }
+}
+fn main() !io {
+  print(port_or("8080", 80)); print(" ")
+  print(port_or("http", 80)); print(" ")
+  print(port_or("99999", 80)); print("\n")
+}

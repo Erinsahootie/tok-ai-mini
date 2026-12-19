@@ -1,0 +1,11 @@
+struct Date { year:i64, month:i64, day:i64 }
+fn before(a:Date, b:Date) -> bool {
+  if a.year != b.year { ret a.year < b.year }
+  if a.month != b.month { ret a.month < b.month }
+  ret a.day < b.day
+}
+fn main() !io {
+  print(before(Date{year:2026, month:12, day:17},
+               Date{year:2026, month:12, day:18}))
+  print("\n")
+}

@@ -1,0 +1,15 @@
+// Print the first ten lines of a file.
+fn main() -> i64 !io {
+  if nargs() < 2 { eprint("usage: head FILE\n"); ret 2 }
+  data := readfile(arg(1))
+  shown := 0
+  start := 0
+  for i in 0..len(data) {
+    if data[i] == '\n' && shown < 10 {
+      print(sub(data, start, i + 1))
+      shown += 1
+      start = i + 1
+    }
+  }
+  ret 0
+}

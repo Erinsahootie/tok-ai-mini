@@ -1,0 +1,12 @@
+// Sum and count the decimal digits of a number.
+fn digit_sum(n:i64) -> i64 {
+  total := 0
+  x := n
+  for x > 0 { total += x % 10; x = x / 10 }
+  ret total
+}
+fn main() !io {
+  for n in [0, 7, 42, 12345, 999999] {
+    print(n); print(" -> "); print(digit_sum(n)); print("\n")
+  }
+}

@@ -1,0 +1,6 @@
+fn main() !io {
+  log := alloc(i64, 4)
+  for i in 0..10 { log[i % 4] = i }
+  for x in log { print(x); print(" ") }
+  print("\n")
+}

@@ -1,0 +1,10 @@
+// Bounds-checked lookup as a value, not a trap.
+fn get(xs:[]i64, idx:i64) -> !i64 {
+  if idx < 0 || idx >= len(xs) { ret err(404) }
+  ret ok(xs[idx])
+}
+fn main() !io {
+  xs := [10, 20, 30]
+  print(match get(xs, 1) { Ok(v) => v, Err(e) => e }); print(" ")
+  print(match get(xs, 9) { Ok(v) => v, Err(e) => e }); print("\n")
+}

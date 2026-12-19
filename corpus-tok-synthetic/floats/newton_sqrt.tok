@@ -1,0 +1,8 @@
+fn sqrt(x:f64) -> f64 {
+  guess := x / 2.0
+  for i in 0..20 {
+    guess = (guess + x / guess) / 2.0
+  }
+  ret guess
+}
+fn main() !io { print(sqrt(2.0)); print("\n") }

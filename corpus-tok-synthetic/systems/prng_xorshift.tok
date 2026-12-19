@@ -1,0 +1,15 @@
+fn next(state:i64) -> i64 {
+  x := state
+  x ^= x << 13
+  x ^= x >> 7
+  x ^= x << 17
+  ret x
+}
+fn main() !io {
+  s := 88172645463325252
+  for i in 0..5 {
+    s = next(s)
+    print(s & 0xffff); print(" ")
+  }
+  print("\n")
+}

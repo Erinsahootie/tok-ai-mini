@@ -1,0 +1,11 @@
+fn shift(s:[]u8, k:i64) -> []u8 {
+  out := alloc(u8, len(s))
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 'a' && c <= 'z' {
+      out[i] = u8(i64('a') + (i64(c - 'a') + k) % 26)
+    } else { out[i] = c }
+  }
+  ret out
+}
+fn main() !io { print(shift("hello", 3)); print("\n") }

@@ -1,0 +1,17 @@
+fn sort(xs:[]i64) {
+  for i in 1..len(xs) {
+    key := xs[i]
+    j := i - 1
+    for j >= 0 && xs[j] > key {
+      xs[j + 1] = xs[j]
+      j -= 1
+    }
+    xs[j + 1] = key
+  }
+}
+fn main() !io {
+  xs := [8, 3, 6, 3, 9, 1]
+  sort(xs)
+  for x in xs { print(x); print(" ") }
+  print("\n")
+}

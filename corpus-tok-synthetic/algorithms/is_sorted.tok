@@ -1,0 +1,10 @@
+fn is_sorted(xs:[]i64) -> bool {
+  for i in 1..len(xs) {
+    if xs[i] < xs[i - 1] { ret false }
+  }
+  ret true
+}
+fn main() !io {
+  print(is_sorted([1, 2, 2, 9])); print(" ")
+  print(is_sorted([1, 9, 2])); print("\n")
+}

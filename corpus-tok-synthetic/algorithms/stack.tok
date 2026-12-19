@@ -1,0 +1,17 @@
+struct Stack { data:[]i64, top:i64 }
+fn push(s:Stack, x:i64) -> Stack {
+  s.data[s.top] = x
+  s.top += 1
+  ret s
+}
+fn pop(s:Stack) -> i64 {
+  s.top -= 1
+  ret s.data[s.top]
+}
+fn main() !io {
+  s := Stack{data:alloc(i64, 8), top:0}
+  s = push(s, 10)
+  s = push(s, 20)
+  print(pop(s)); print(" ")
+  print(s.top); print("\n")
+}

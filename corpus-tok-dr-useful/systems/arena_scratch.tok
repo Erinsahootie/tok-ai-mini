@@ -1,0 +1,14 @@
+// Arena mark/reset for per-round scratch space.
+fn round_work(seed:i64) -> i64 {
+  mark := arena_mark()
+  buf := alloc(i64, 128)
+  total := 0
+  for i in 0..len(buf) { buf[i] = seed + i; total += buf[i] }
+  arena_reset(mark)
+  ret total
+}
+fn main() !io {
+  total := 0
+  for r in 0..1000 { total += round_work(r) }
+  print(total); print("\n")
+}

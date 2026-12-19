@@ -1,0 +1,15 @@
+// Inventory items and total stock value.
+struct Item { name:[]u8, price:i64, stock:i64 }
+fn value(it:Item) -> i64 { ret it.price * it.stock }
+fn main() !io {
+  items := alloc(Item, 3)
+  items[0] = Item{name:"bolt", price:25, stock:40}
+  items[1] = Item{name:"gear", price:499, stock:6}
+  items[2] = Item{name:"spring", price:120, stock:15}
+  total := 0
+  for it in items {
+    print(it.name); print("="); print(value(it)); print(" ")
+    total += value(it)
+  }
+  print("\ntotal="); print(total); print("\n")
+}

@@ -1,0 +1,11 @@
+// Body mass index with a band label.
+fn bmi(kg:f64, metres:f64) -> f64 { ret kg / (metres * metres) }
+fn band(v:f64) -> []u8 {
+  if v < 18.5 { ret "under" }
+  if v < 25.0 { ret "healthy" }
+  ret "over"
+}
+fn main() !io {
+  v := bmi(70.0, 1.75)
+  print(v); print(" "); print(band(v)); print("\n")
+}

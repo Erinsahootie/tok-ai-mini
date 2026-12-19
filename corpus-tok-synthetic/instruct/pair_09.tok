@@ -1,0 +1,8 @@
+fn maximum(xs:[]i64) -> i64 {
+  m := xs[0]
+  for x in xs {
+    if x > m { m = x }
+  }
+  ret m
+}
+fn main() !io { print(maximum([3, 9, 4])); print("\n") }

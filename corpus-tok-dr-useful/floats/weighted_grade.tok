@@ -1,0 +1,8 @@
+// Weighted grade from component scores.
+fn main() !io {
+  scores := [88.0, 92.0, 76.0]
+  weights := [0.3, 0.5, 0.2]
+  total := 0.0
+  for i in 0..len(scores) { total += scores[i] * weights[i] }
+  print(total); print("\n")
+}

@@ -1,0 +1,10 @@
+struct Player { name:[]u8, score:i64, tokens:i64 }
+fn winner(a:Player, b:Player) -> []u8 {
+  if a.score >= b.score { ret a.name }
+  ret b.name
+}
+fn main() !io {
+  minim := Player{name:"MINIM", score:5, tokens:29}
+  velvet := Player{name:"VELVET", score:6, tokens:1}
+  print(winner(minim, velvet)); print("\n")
+}

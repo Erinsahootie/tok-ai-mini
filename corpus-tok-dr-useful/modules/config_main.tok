@@ -1,0 +1,6 @@
+use "config_lib.tok"
+// Module: config defaults.
+fn main() !io {
+  cfg := defaults()
+  print(cfg.port); print(" "); print(cfg.verbose); print("\n")
+}

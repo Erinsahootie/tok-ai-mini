@@ -1,0 +1,6 @@
+// Ask libc for the current epoch second.
+extern fn time(t:i64) -> i64 !io
+fn main() !io {
+  print(time(0))
+  print("\n")
+}

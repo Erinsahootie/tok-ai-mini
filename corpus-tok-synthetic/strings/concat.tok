@@ -1,0 +1,7 @@
+fn cat(a:[]u8, b:[]u8) -> []u8 {
+  out := alloc(u8, len(a) + len(b))
+  for i in 0..len(a) { out[i] = a[i] }
+  for i in 0..len(b) { out[len(a) + i] = b[i] }
+  ret out
+}
+fn main() !io { print(cat("tok", "-gpt")); print("\n") }

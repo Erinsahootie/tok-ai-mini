@@ -1,0 +1,11 @@
+// Print each comma-separated field on its own line.
+fn main() !io {
+  line := "red,green,blue,gold"
+  start := 0
+  for i in 0..len(line) + 1 {
+    if i == len(line) || line[i] == ',' {
+      print(sub(line, start, i)); print("\n")
+      start = i + 1
+    }
+  }
+}

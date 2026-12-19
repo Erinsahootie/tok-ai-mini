@@ -1,0 +1,5 @@
+use "math_lib.tok"
+// Module: arithmetic helpers.
+fn main() !io {
+  print(square(9)); print(" "); print(cube(4)); print("\n")
+}

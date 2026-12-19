@@ -1,0 +1,591 @@
+<instruction>Write a Tok program that prints the leap years from 1990 to 2030 and how many there are.</instruction>
+<response>
+```tok
+// Leap years in a range, Gregorian rule.
+fn is_leap(y:i64) -> bool {
+  if y % 400 == 0 { ret true }
+  if y % 100 == 0 { ret false }
+  ret y % 4 == 0
+}
+fn main() !io {
+  count := 0
+  for y in 1990..2031 {
+    if is_leap(y) { print(y); print(" "); count += 1 }
+  }
+  print("\ncount="); print(count); print("\n")
+}
+```
+</response>
+
+<instruction>Write a Tok function for Collatz step counts and find the longest chain under 100.</instruction>
+<response>
+```tok
+// Collatz sequence length for a starting value.
+fn steps(start:i64) -> i64 {
+  n := start
+  count := 0
+  for n != 1 {
+    if n % 2 == 0 { n = n / 2 } else { n = 3 * n + 1 }
+    count += 1
+  }
+  ret count
+}
+fn main() !io {
+  best := 1
+  for n in 2..100 { if steps(n) > steps(best) { best = n } }
+  print("longest under 100: "); print(best)
+  print(" steps="); print(steps(best)); print("\n")
+}
+```
+</response>
+
+<instruction>Write bubble sort in Tok over a []i64 slice and print the sorted result.</instruction>
+<response>
+```tok
+// Bubble sort in place over a slice.
+fn bubble(xs:[]i64) {
+  n := len(xs)
+  for i in 0..n {
+    for j in 0..n - 1 - i {
+      if xs[j] > xs[j + 1] { t := xs[j]; xs[j] = xs[j + 1]; xs[j + 1] = t }
+    }
+  }
+}
+fn main() !io {
+  xs := [9, 3, 7, 1, 8, 2]
+  bubble(xs)
+  for x in xs { print(x); print(" ") }
+  print("\n")
+}
+```
+</response>
+
+<instruction>Write binary search in Tok returning an index or -1.</instruction>
+<response>
+```tok
+// Binary search returns an index or -1.
+fn search(xs:[]i64, target:i64) -> i64 {
+  lo := 0
+  hi := len(xs) - 1
+  for lo <= hi {
+    mid := (lo + hi) / 2
+    if xs[mid] == target { ret mid }
+    if xs[mid] < target { lo = mid + 1 } else { hi = mid - 1 }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [2, 4, 6, 8, 10, 12]
+  print(search(xs, 8)); print(" "); print(search(xs, 7)); print("\n")
+}
+```
+</response>
+
+<instruction>Write the sieve of Eratosthenes in Tok using a []bool slice.</instruction>
+<response>
+```tok
+// Sieve of Eratosthenes with a bool slice.
+fn main() !io {
+  n := 50
+  composite := alloc(bool, n)
+  for i in 2..n {
+    if !composite[i] {
+      print(i); print(" ")
+      j := i * i
+      for j < n { composite[j] = true; j += i }
+    }
+  }
+  print("\n")
+}
+```
+</response>
+
+<instruction>Write a 0/1 knapsack solver in Tok with a flattened DP slice.</instruction>
+<response>
+```tok
+// 0/1 knapsack over a flattened DP table.
+fn main() !io {
+  weights := [2, 3, 4, 5]
+  values := [3, 4, 5, 6]
+  cap := 8
+  dp := alloc(i64, cap + 1)
+  for item in 0..len(weights) {
+    w := weights[item]
+    c := cap
+    for c >= w {
+      cand := dp[c - w] + values[item]
+      if cand > dp[c] { dp[c] = cand }
+      c -= 1
+    }
+  }
+  print("best value="); print(dp[cap]); print("\n")
+}
+```
+</response>
+
+<instruction>Write a case-insensitive palindrome check in Tok.</instruction>
+<response>
+```tok
+// Palindrome check ignoring case.
+fn lower(c:u8) -> u8 {
+  if c >= 'A' && c <= 'Z' { ret c + 32 }
+  ret c
+}
+fn is_palindrome(s:[]u8) -> bool {
+  i := 0
+  j := len(s) - 1
+  for i < j {
+    if lower(s[i]) != lower(s[j]) { ret false }
+    i += 1
+    j -= 1
+  }
+  ret true
+}
+fn main() !io {
+  print(is_palindrome("Racecar")); print(" ")
+  print(is_palindrome("tok")); print("\n")
+}
+```
+</response>
+
+<instruction>Write a Caesar cipher in Tok that shifts lowercase letters.</instruction>
+<response>
+```tok
+// Caesar shift over lowercase letters.
+fn caesar(s:[]u8, shift:i64) -> []u8 {
+  out := alloc(u8, len(s))
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 'a' && c <= 'z' {
+      out[i] = u8(97 + (i64(c) - 97 + shift) % 26)
+    } else { out[i] = c }
+  }
+  ret out
+}
+fn main() !io {
+  print(caesar("hello", 3)); print(" ")
+  print(caesar("khoor", 23)); print("\n")
+}
+```
+</response>
+
+<instruction>Write a Tok function that parses a signed decimal integer from []u8.</instruction>
+<response>
+```tok
+// Parse a decimal integer, sign included.
+fn parse_int(s:[]u8) -> i64 {
+  i := 0
+  sign := 1
+  if len(s) > 0 && s[0] == '-' { sign = -1; i = 1 }
+  value := 0
+  for i < len(s) {
+    value = value * 10 + i64(s[i]) - 48
+    i += 1
+  }
+  ret sign * value
+}
+fn main() !io {
+  print(parse_int("1234") + parse_int("-34")); print("\n")
+}
+```
+</response>
+
+<instruction>Write a Tok program that prints each comma-separated field on its own line.</instruction>
+<response>
+```tok
+// Print each comma-separated field on its own line.
+fn main() !io {
+  line := "red,green,blue,gold"
+  start := 0
+  for i in 0..len(line) + 1 {
+    if i == len(line) || line[i] == ',' {
+      print(sub(line, start, i)); print("\n")
+      start = i + 1
+    }
+  }
+}
+```
+</response>
+
+<instruction>Model inventory items as a Tok struct and print each item's stock value and the total.</instruction>
+<response>
+```tok
+// Inventory items and total stock value.
+struct Item { name:[]u8, price:i64, stock:i64 }
+fn value(it:Item) -> i64 { ret it.price * it.stock }
+fn main() !io {
+  items := alloc(Item, 3)
+  items[0] = Item{name:"bolt", price:25, stock:40}
+  items[1] = Item{name:"gear", price:499, stock:6}
+  items[2] = Item{name:"spring", price:120, stock:15}
+  total := 0
+  for it in items {
+    print(it.name); print("="); print(value(it)); print(" ")
+    total += value(it)
+  }
+  print("\ntotal="); print(total); print("\n")
+}
+```
+</response>
+
+<instruction>Define a lexer Token enum in Tok and describe each token with match.</instruction>
+<response>
+```tok
+// Enum of lexer tokens with match-based naming.
+enum Token { Number(i64), Word([]u8), Plus, End }
+fn describe(t:Token) -> []u8 {
+  ret match t {
+    Number(n) => "number",
+    Word(w) => "word",
+    Plus => "plus",
+    End => "end"
+  }
+}
+fn main() !io {
+  toks := alloc(Token, 4)
+  toks[0] = Token.Word("total")
+  toks[1] = Token.Plus
+  toks[2] = Token.Number(42)
+  toks[3] = Token.End
+  for t in toks { print(describe(t)); print(" ") }
+  print("\n")
+}
+```
+</response>
+
+<instruction>Build a linked list in Tok as indices into a node slice and sum it.</instruction>
+<response>
+```tok
+// Linked list as indices into a node slice.
+struct Node { value:i64, next:i64 }
+fn list_sum(nodes:[]Node, head:i64) -> i64 {
+  total := 0
+  cur := head
+  for cur >= 0 { total += nodes[cur].value; cur = nodes[cur].next }
+  ret total
+}
+fn main() !io {
+  nodes := alloc(Node, 4)
+  nodes[0] = Node{value:5, next:1}
+  nodes[1] = Node{value:8, next:2}
+  nodes[2] = Node{value:13, next:3}
+  nodes[3] = Node{value:21, next:-1}
+  print(list_sum(nodes, 0)); print("\n")
+}
+```
+</response>
+
+<instruction>Write division in Tok that returns !i64 instead of trapping on zero.</instruction>
+<response>
+```tok
+// Division that reports instead of trapping.
+fn divide(a:i64, b:i64) -> !i64 {
+  if b == 0 { ret err(1) }
+  ret ok(a / b)
+}
+fn show(r:!i64) !io {
+  print(match r { Ok(v) => v, Err(e) => 0 - e })
+  print(" ")
+}
+fn main() !io {
+  show(divide(20, 4))
+  show(divide(20, 0))
+  show(divide(-9, 3))
+  print("\n")
+}
+```
+</response>
+
+<instruction>Parse two digits in Tok with !i64 errors propagated by ?.</instruction>
+<response>
+```tok
+// Parse one digit or fail with a code.
+fn digit(c:u8) -> !i64 {
+  if c < '0' || c > '9' { ret err(2) }
+  ret ok(i64(c) - 48)
+}
+fn two_digits(a:u8, b:u8) -> !i64 {
+  hi := digit(a)?
+  lo := digit(b)?
+  ret ok(hi * 10 + lo)
+}
+fn main() !io {
+  print(match two_digits('4', '2') { Ok(v) => v, Err(e) => 0 - e })
+  print(" ")
+  print(match two_digits('4', 'x') { Ok(v) => v, Err(e) => 0 - e })
+  print("\n")
+}
+```
+</response>
+
+<instruction>Use tryreadfile in Tok to report a file's length or an error code.</instruction>
+<response>
+```tok
+// tryreadfile: length on success, code on failure.
+fn config_len(path:[]u8) -> !i64 !io {
+  data := tryreadfile(path)?
+  ret ok(len(data))
+}
+fn main() !io {
+  print(match config_len("definitely-missing.cfg") {
+    Ok(n) => n, Err(e) => e
+  })
+  print("\n")
+}
+```
+</response>
+
+<instruction>Compute a Euclidean distance in Tok with a Newton-iteration square root.</instruction>
+<response>
+```tok
+// Euclidean distance via Newton square root.
+fn sqrt(x:f64) -> f64 {
+  guess := x / 2.0
+  for i in 0..40 { guess = (guess + x / guess) / 2.0 }
+  ret guess
+}
+fn main() !io {
+  dx := 3.0
+  dy := 4.0
+  print(sqrt(dx * dx + dy * dy)); print("\n")
+}
+```
+</response>
+
+<instruction>Write clamp and lerp for f64 in Tok.</instruction>
+<response>
+```tok
+// Linear interpolation and clamping.
+fn clamp(x:f64, lo:f64, hi:f64) -> f64 {
+  if x < lo { ret lo }
+  if x > hi { ret hi }
+  ret x
+}
+fn lerp(a:f64, b:f64, t:f64) -> f64 { ret a + (b - a) * clamp(t, 0.0, 1.0) }
+fn main() !io {
+  print(lerp(10.0, 20.0, 0.25)); print(" ")
+  print(lerp(10.0, 20.0, 2.0)); print("\n")
+}
+```
+</response>
+
+<instruction>Show float equality pitfalls in Tok and write an epsilon comparison.</instruction>
+<response>
+```tok
+// Epsilon comparison for float equality.
+fn near(a:f64, b:f64) -> bool {
+  diff := a - b
+  if diff < 0.0 { diff = 0.0 - diff }
+  ret diff < 0.000001
+}
+fn main() !io {
+  print(0.1 + 0.2 == 0.3); print(" ")
+  print(near(0.1 + 0.2, 0.3)); print("\n")
+}
+```
+</response>
+
+<instruction>Pack and unpack an RGB colour in one i64 using Tok bitwise operators.</instruction>
+<response>
+```tok
+// Pack and unpack an RGB colour in one i64.
+fn pack(r:i64, g:i64, b:i64) -> i64 { ret (r << 16) | (g << 8) | b }
+fn channel(colour:i64, shift:i64) -> i64 { ret (colour >> shift) & 255 }
+fn main() !io {
+  c := pack(62, 136, 255)
+  print(c); print(" ")
+  print(channel(c, 16)); print(",")
+  print(channel(c, 8)); print(",")
+  print(channel(c, 0)); print("\n")
+}
+```
+</response>
+
+<instruction>Count set bits in Tok by clearing the lowest set bit.</instruction>
+<response>
+```tok
+// Count set bits by clearing the lowest one.
+fn popcount(x:i64) -> i64 {
+  n := 0
+  v := x
+  for v != 0 { v &= v - 1; n += 1 }
+  ret n
+}
+fn main() !io {
+  print(popcount(255)); print(" ")
+  print(popcount(1024)); print(" ")
+  print(popcount(0xF0F0)); print("\n")
+}
+```
+</response>
+
+<instruction>Decode bit fields from a hardware status register in Tok.</instruction>
+<response>
+```tok
+// Decode fields from a hardware status register.
+fn field(reg:i64, shift:i64, mask:i64) -> i64 {
+  ret (reg >> shift) & mask
+}
+fn main() !io {
+  status := (1 << 31) | (5 << 8) | 42
+  print("ready="); print(field(status, 31, 1))
+  print(" mode="); print(field(status, 8, 15))
+  print(" count="); print(field(status, 0, 255))
+  print("\n")
+}
+```
+</response>
+
+<instruction>Use arena_mark and arena_reset in Tok for per-round scratch memory.</instruction>
+<response>
+```tok
+// Arena mark/reset for per-round scratch space.
+fn round_work(seed:i64) -> i64 {
+  mark := arena_mark()
+  buf := alloc(i64, 128)
+  total := 0
+  for i in 0..len(buf) { buf[i] = seed + i; total += buf[i] }
+  arena_reset(mark)
+  ret total
+}
+fn main() !io {
+  total := 0
+  for r in 0..1000 { total += round_work(r) }
+  print(total); print("\n")
+}
+```
+</response>
+
+<instruction>Write a Tok CLI that sums integer arguments and exits 2 on usage error.</instruction>
+<response>
+```tok
+// Sum integer command-line arguments.
+fn parse(s:[]u8) -> i64 {
+  value := 0
+  sign := 1
+  start := 0
+  if len(s) > 0 && s[0] == '-' { sign = -1; start = 1 }
+  for i in start..len(s) { value = value * 10 + i64(s[i]) - 48 }
+  ret sign * value
+}
+fn main() -> i64 !io {
+  if nargs() < 2 { eprint("usage: sum N...\n"); ret 2 }
+  total := 0
+  for i in 1..nargs() { total += parse(arg(i)) }
+  print(total); print("\n")
+  ret 0
+}
+```
+</response>
+
+<instruction>Write a Tok grep that prints lines containing a needle word.</instruction>
+<response>
+```tok
+// Print lines containing a needle word.
+fn contains(line:[]u8, needle:[]u8) -> bool {
+  if len(needle) > len(line) { ret false }
+  for i in 0..len(line) - len(needle) + 1 {
+    hit := true
+    for j in 0..len(needle) { if line[i + j] != needle[j] { hit = false } }
+    if hit { ret true }
+  }
+  ret false
+}
+fn main() -> i64 !io {
+  if nargs() < 3 { eprint("usage: grep WORD FILE\n"); ret 2 }
+  data := readfile(arg(2))
+  start := 0
+  for i in 0..len(data) + 1 {
+    if i == len(data) || data[i] == '\n' {
+      line := sub(data, start, i)
+      if contains(line, arg(1)) { print(line); print("\n") }
+      start = i + 1
+    }
+  }
+  ret 0
+}
+```
+</response>
+
+<instruction>Parse --verbose and --count flags in a Tok CLI.</instruction>
+<response>
+```tok
+// Parse --verbose and --count N style flags.
+fn eq(a:[]u8, b:[]u8) -> bool {
+  if len(a) != len(b) { ret false }
+  for i in 0..len(a) { if a[i] != b[i] { ret false } }
+  ret true
+}
+fn main() !io {
+  verbose := false
+  count := 1
+  i := 1
+  for i < nargs() {
+    if eq(arg(i), "--verbose") { verbose = true; i += 1 }
+    else if eq(arg(i), "--count") && i + 1 < nargs() {
+      count = i64(arg(i + 1)[0]) - 48
+      i += 2
+    } else { i += 1 }
+  }
+  print("verbose="); print(verbose)
+  print(" count="); print(count); print("\n")
+}
+```
+</response>
+
+<instruction>Call C puts from Tok with an extern fn declaration.</instruction>
+<response>
+```tok
+// Call C puts through an extern declaration.
+extern fn puts(s:[]u8) -> i32 !io
+fn main() !io {
+  print(puts("hello from libc"))
+  print("\n")
+}
+```
+</response>
+
+<instruction>Write a Tok library counter a C host can bump; note it compiles with --lib.</instruction>
+<response>
+```tok
+// Library: a counter a C host can bump. Compile with --lib.
+counter := 0
+export fn bump(by:i64) -> i64 {
+  counter += by
+  ret counter
+}
+export fn current() -> i64 { ret counter }
+export fn reset() { counter = 0 }
+```
+</response>
+
+<instruction>Use a Tok module with a deterministic RNG and print five numbers under 100.</instruction>
+<response>
+```tok
+use "rng_lib.tok"
+// Module: a tiny deterministic RNG.
+fn main() !io {
+  seed_rng(12345)
+  for i in 0..5 { print(next_below(100)); print(" ") }
+  print("\n")
+}
+```
+</response>
+
+<instruction>Convert minutes since midnight to a 12-hour clock label in Tok.</instruction>
+<response>
+```tok
+// Minutes since midnight to a 12-hour clock label.
+fn show(minutes:i64) !io {
+  h24 := (minutes / 60) % 24
+  m := minutes % 60
+  h := h24 % 12
+  if h == 0 { h = 12 }
+  print(h); print(":")
+  if m < 10 { print("0") }
+  print(m)
+  if h24 < 12 { print(" AM\n") } else { print(" PM\n") }
+}
+fn main() !io { show(0); show(545); show(720); show(1439) }
+```
+</response>

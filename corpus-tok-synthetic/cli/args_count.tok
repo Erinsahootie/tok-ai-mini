@@ -1,0 +1,5 @@
+fn main() !io {
+  print("args=")
+  print(nargs() - 1)
+  print("\n")
+}

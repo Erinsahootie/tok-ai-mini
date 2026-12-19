@@ -1,0 +1,13 @@
+// Dates compared field by field.
+struct Date { year:i64, month:i64, day:i64 }
+fn before(a:Date, b:Date) -> bool {
+  if a.year != b.year { ret a.year < b.year }
+  if a.month != b.month { ret a.month < b.month }
+  ret a.day < b.day
+}
+fn main() !io {
+  launch := Date{year:2026, month:12, day:18}
+  party := Date{year:2027, month:1, day:1}
+  print(before(launch, party)); print(" ")
+  print(before(party, launch)); print("\n")
+}

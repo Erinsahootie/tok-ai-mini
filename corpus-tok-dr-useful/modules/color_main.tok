@@ -1,0 +1,6 @@
+use "color_lib.tok"
+// Module: colour packing.
+fn main() !io {
+  c := pack(62, 136, 255)
+  print(red(c)); print(","); print(green(c)); print(","); print(blue(c)); print("\n")
+}

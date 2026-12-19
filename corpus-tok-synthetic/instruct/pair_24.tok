@@ -1,0 +1,4 @@
+fn pack(r:i64, g:i64, b:i64) -> i64 {
+  ret (r << 16) | (g << 8) | b
+}
+fn main() !io { print(pack(0x40, 0xe0, 0xd0)); print("\n") }

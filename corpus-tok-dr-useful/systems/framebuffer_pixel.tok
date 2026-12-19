@@ -1,0 +1,7 @@
+// Framebuffer index math for a 1024x768 display.
+fn pixel_index(x:i64, y:i64, width:i64) -> i64 { ret y * width + x }
+fn main() !io {
+  fb := alloc(i64, 1024 * 768)
+  fb[pixel_index(512, 384, 1024)] = 0x3E88FF
+  print(fb[pixel_index(512, 384, 1024)]); print("\n")
+}

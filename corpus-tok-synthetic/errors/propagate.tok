@@ -1,0 +1,13 @@
+fn parse_digit(c:u8) -> !i64 {
+  if c < '0' || c > '9' { ret err(2) }
+  ret ok(i64(c - '0'))
+}
+fn two_digits(a:u8, b:u8) -> !i64 {
+  x := parse_digit(a)?
+  y := parse_digit(b)?
+  ret ok(x * 10 + y)
+}
+fn main() !io {
+  print(match two_digits('4', '2') { Ok(n) => n, Err(e) => 0 - e })
+  print("\n")
+}

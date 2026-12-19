@@ -1,0 +1,11 @@
+// tok-ui .tui snippet (not tokc-compiled)
+window "confirm" {
+  dialog {
+    heading "Delete file?"
+    label "This cannot be undone."
+    row {
+      button "Cancel" ghost
+      button "Delete" primary
+    }
+  }
+}

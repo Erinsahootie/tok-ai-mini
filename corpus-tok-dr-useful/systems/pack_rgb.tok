@@ -1,0 +1,10 @@
+// Pack and unpack an RGB colour in one i64.
+fn pack(r:i64, g:i64, b:i64) -> i64 { ret (r << 16) | (g << 8) | b }
+fn channel(colour:i64, shift:i64) -> i64 { ret (colour >> shift) & 255 }
+fn main() !io {
+  c := pack(62, 136, 255)
+  print(c); print(" ")
+  print(channel(c, 16)); print(",")
+  print(channel(c, 8)); print(",")
+  print(channel(c, 0)); print("\n")
+}

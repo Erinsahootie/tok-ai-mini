@@ -1,0 +1,15 @@
+// A tiny stack machine over a struct-held slice.
+struct Stack { data:[]i64, top:i64 }
+fn push(s:Stack, v:i64) -> Stack {
+  s.data[s.top] = v
+  ret Stack{data:s.data, top:s.top + 1}
+}
+fn pop(s:Stack) -> i64 { ret s.data[s.top - 1] }
+fn main() !io {
+  st := Stack{data:alloc(i64, 8), top:0}
+  st = push(st, 10)
+  st = push(st, 32)
+  a := pop(st)
+  st = Stack{data:st.data, top:st.top - 1}
+  print(pop(st) + a); print("\n")
+}

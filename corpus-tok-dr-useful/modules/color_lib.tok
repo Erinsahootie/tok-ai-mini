@@ -1,0 +1,5 @@
+// RGB packing helpers.
+fn pack(r:i64, g:i64, b:i64) -> i64 { ret (r << 16) | (g << 8) | b }
+fn red(c:i64) -> i64 { ret (c >> 16) & 255 }
+fn green(c:i64) -> i64 { ret (c >> 8) & 255 }
+fn blue(c:i64) -> i64 { ret c & 255 }

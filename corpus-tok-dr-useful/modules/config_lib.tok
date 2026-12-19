@@ -1,0 +1,5 @@
+// Configuration record and defaults.
+struct Config { port:i64, verbose:bool, retries:i64 }
+fn defaults() -> Config {
+  ret Config{port:8080, verbose:false, retries:3}
+}

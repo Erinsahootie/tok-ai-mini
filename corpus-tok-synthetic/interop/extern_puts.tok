@@ -1,0 +1,5 @@
+extern fn puts(s:i64) -> i64
+fn main() !io {
+  msg := "hello from C\0"
+  puts(addr(msg))
+}

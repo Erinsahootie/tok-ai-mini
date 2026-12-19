@@ -1,0 +1,11 @@
+fn main() !io {
+  xs := [2, 7, 11, 15]
+  target := 18
+  for i in 0..len(xs) {
+    for j in i + 1..len(xs) {
+      if xs[i] + xs[j] == target {
+        print(i); print(" "); print(j); print("\n")
+      }
+    }
+  }
+}

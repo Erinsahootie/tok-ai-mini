@@ -1,0 +1,10 @@
+fn words(s:[]u8) -> i64 {
+  n := 0
+  inside := false
+  for c in s {
+    if c == ' ' { inside = false }
+    else if !inside { inside = true; n += 1 }
+  }
+  ret n
+}
+fn main() !io { print(words("light and beautiful")); print("\n") }

@@ -1,0 +1,10 @@
+// Checked addition near the i64 ceiling.
+fn checked_add(a:i64, b:i64) -> !i64 {
+  if b > 0 && a > 9223372036854775807 - b { ret err(9) }
+  ret ok(a + b)
+}
+fn main() !io {
+  print(match checked_add(40, 2) { Ok(v) => v, Err(e) => e }); print(" ")
+  print(match checked_add(9223372036854775807, 1) { Ok(v) => v, Err(e) => e })
+  print("\n")
+}

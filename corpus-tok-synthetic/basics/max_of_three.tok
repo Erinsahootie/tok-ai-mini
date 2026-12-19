@@ -1,0 +1,7 @@
+fn max3(a:i64, b:i64, c:i64) -> i64 {
+  m := a
+  if b > m { m = b }
+  if c > m { m = c }
+  ret m
+}
+fn main() !io { print(max3(7, 42, 13)); print("\n") }

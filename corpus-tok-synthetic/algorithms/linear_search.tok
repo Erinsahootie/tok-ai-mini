@@ -1,0 +1,7 @@
+fn index_of(xs:[]i64, want:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == want { ret i }
+  }
+  ret 0 - 1
+}
+fn main() !io { print(index_of([9, 4, 7, 4], 7)); print("\n") }

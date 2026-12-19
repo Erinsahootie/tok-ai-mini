@@ -1,0 +1,6 @@
+extern fn strlen(s:i64) -> i64
+fn main() !io {
+  word := "assembly\0"
+  print(strlen(addr(word)))
+  print("\n")
+}

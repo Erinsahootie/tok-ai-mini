@@ -1,0 +1,9 @@
+// tok-ui .tui snippet (not tokc-compiled)
+window "article" {
+  col {
+    heading "The Gist"
+    label "Compression is combat." dim
+    label "Summarize well and the territory is yours."
+    button "Read more" ghost
+  }
+}

@@ -1,0 +1,11 @@
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 6))
+  print("\n")
+}

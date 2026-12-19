@@ -1,0 +1,8 @@
+fn replace(s:[]u8, from:u8, to:u8) -> []u8 {
+  out := alloc(u8, len(s))
+  for i in 0..len(s) {
+    if s[i] == from { out[i] = to } else { out[i] = s[i] }
+  }
+  ret out
+}
+fn main() !io { print(replace("tok-ui", '-', '_')); print("\n") }

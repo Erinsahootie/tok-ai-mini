@@ -1,0 +1,11 @@
+fn copy(dst:[]u8, src:[]u8) -> i64 {
+  n := len(src)
+  if len(dst) < n { n = len(dst) }
+  for i in 0..n { dst[i] = src[i] }
+  ret n
+}
+fn main() !io {
+  buf := alloc(u8, 8)
+  print(copy(buf, "pluto")); print(" ")
+  print(sub(buf, 0, 5)); print("\n")
+}

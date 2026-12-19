@@ -1,0 +1,6 @@
+use "geometry_lib.tok"
+// Module: geometry over a shared struct.
+fn main() !io {
+  r := Rect{w:6, h:7}
+  print(area(r)); print(" "); print(perimeter(r)); print("\n")
+}

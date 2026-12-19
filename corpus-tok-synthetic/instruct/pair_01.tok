@@ -1,0 +1,10 @@
+fn is_prime(n:i64) -> bool {
+  if n < 2 { ret false }
+  d := 2
+  for d * d <= n {
+    if n % d == 0 { ret false }
+    d += 1
+  }
+  ret true
+}
+fn main() !io { print(is_prime(97)); print("\n") }

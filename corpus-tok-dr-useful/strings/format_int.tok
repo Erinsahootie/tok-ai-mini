@@ -1,0 +1,18 @@
+// Format an integer into a fresh byte buffer.
+fn format_int(n:i64) -> []u8 {
+  if n == 0 { ret "0" }
+  neg := n < 0
+  x := n
+  if neg { x = 0 - x }
+  digits := alloc(u8, 20)
+  count := 0
+  for x > 0 { digits[count] = u8(48 + x % 10); count += 1; x = x / 10 }
+  out := alloc(u8, count + 1)
+  pos := 0
+  if neg { out[0] = '-'; pos = 1 }
+  for i in 0..count { out[pos + i] = digits[count - 1 - i] }
+  ret sub(out, 0, pos + count)
+}
+fn main() !io {
+  print(format_int(0)); print(" "); print(format_int(-407)); print("\n")
+}

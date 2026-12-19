@@ -1,0 +1,13 @@
+// An account mutated through a slice of accounts.
+struct Account { owner:[]u8, cents:i64 }
+fn deposit(accts:[]Account, idx:i64, amount:i64) {
+  accts[idx].cents += amount
+}
+fn main() !io {
+  accts := alloc(Account, 2)
+  accts[0] = Account{owner:"joel", cents:1000}
+  accts[1] = Account{owner:"erin", cents:2500}
+  deposit(accts, 0, 750)
+  for a in accts { print(a.owner); print(":"); print(a.cents); print(" ") }
+  print("\n")
+}

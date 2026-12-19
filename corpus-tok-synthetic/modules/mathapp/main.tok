@@ -1,0 +1,6 @@
+use "math.tok"
+use "text.tok"
+fn main() !io {
+  banner(6)
+  print(clamp(150, 0, 100)); print("\n")
+}

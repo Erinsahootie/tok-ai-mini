@@ -1,0 +1,9 @@
+struct Point { x:i64, y:i64 }
+fn dist2(a:Point, b:Point) -> i64 {
+  dx := a.x - b.x
+  dy := a.y - b.y
+  ret dx * dx + dy * dy
+}
+fn main() !io {
+  print(dist2(Point{x:0, y:0}, Point{x:3, y:4})); print("\n")
+}

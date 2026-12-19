@@ -1,0 +1,11 @@
+// Euclid's algorithm, then least common multiple.
+fn gcd(a:i64, b:i64) -> i64 {
+  x := a
+  y := b
+  for y != 0 { t := x % y; x = y; y = t }
+  ret x
+}
+fn lcm(a:i64, b:i64) -> i64 { ret a / gcd(a, b) * b }
+fn main() !io {
+  print(gcd(48, 36)); print(" "); print(lcm(6, 8)); print("\n")
+}

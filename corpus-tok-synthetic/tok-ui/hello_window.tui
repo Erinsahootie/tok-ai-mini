@@ -1,0 +1,8 @@
+// tok-ui .tui snippet (not tokc-compiled)
+window "hello" {
+  col {
+    heading "Hello from tok-ui"
+    label "As light as possible" dim
+    button "Go" primary
+  }
+}

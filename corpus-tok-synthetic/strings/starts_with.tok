@@ -1,0 +1,11 @@
+fn starts(s:[]u8, prefix:[]u8) -> bool {
+  if len(prefix) > len(s) { ret false }
+  for i in 0..len(prefix) {
+    if s[i] != prefix[i] { ret false }
+  }
+  ret true
+}
+fn main() !io {
+  print(starts("tok-ui", "tok")); print(" ")
+  print(starts("pluto", "tok")); print("\n")
+}

@@ -1,0 +1,9 @@
+fn is_pow2(x:i64) -> bool {
+  if x <= 0 { ret false }
+  ret x & (x - 1) == 0
+}
+fn main() !io {
+  for x in [1, 2, 3, 64, 100] {
+    print(x); print(" "); print(is_pow2(x)); print("\n")
+  }
+}

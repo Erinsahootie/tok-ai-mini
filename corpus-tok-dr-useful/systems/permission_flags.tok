@@ -1,0 +1,12 @@
+// Unix-style permission bits with bitwise ops.
+fn main() !io {
+  read_bit := 4
+  write_bit := 2
+  exec_bit := 1
+  mode := read_bit | write_bit
+  print(mode); print(" ")
+  print(mode & exec_bit); print(" ")
+  mode |= exec_bit
+  mode &= ~write_bit
+  print(mode); print("\n")
+}

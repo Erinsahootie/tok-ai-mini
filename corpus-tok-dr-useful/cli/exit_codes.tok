@@ -1,0 +1,8 @@
+// Exit status as a tiny protocol.
+fn main() -> i64 !io {
+  if nargs() < 2 { print("no command\n"); ret 2 }
+  cmd := arg(1)
+  if len(cmd) > 0 && cmd[0] == 'o' { print("ok\n"); ret 0 }
+  print("unknown\n")
+  ret 1
+}

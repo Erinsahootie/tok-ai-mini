@@ -1,0 +1,15 @@
+// Count non-overlapping occurrences of a needle.
+fn count_sub(s:[]u8, needle:[]u8) -> i64 {
+  n := 0
+  i := 0
+  for i + len(needle) <= len(s) {
+    hit := true
+    for j in 0..len(needle) { if s[i + j] != needle[j] { hit = false } }
+    if hit { n += 1; i += len(needle) } else { i += 1 }
+  }
+  ret n
+}
+fn main() !io {
+  print(count_sub("banana", "ana")); print(" ")
+  print(count_sub("tok tok tok", "tok")); print("\n")
+}

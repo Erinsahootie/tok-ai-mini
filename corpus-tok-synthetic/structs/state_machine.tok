@@ -1,0 +1,20 @@
+enum State { Idle, Running, Paused, Done }
+fn next(s:State) -> State {
+  ret match s {
+    Idle => State.Running,
+    Running => State.Paused,
+    Paused => State.Running,
+    Done => State.Done
+  }
+}
+fn label(s:State) -> []u8 {
+  ret match s {
+    Idle => "idle", Running => "running",
+    Paused => "paused", Done => "done"
+  }
+}
+fn main() !io {
+  s := State.Idle
+  for i in 0..3 { s = next(s); print(label(s)); print(" ") }
+  print("\n")
+}

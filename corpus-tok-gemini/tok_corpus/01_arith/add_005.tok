@@ -1,0 +1,5 @@
+fn main() !io {
+  x := 86 + 13
+  print(x)
+  print("\n")
+}

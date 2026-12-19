@@ -1,0 +1,15 @@
+// Parallel-slice lookup that can miss.
+fn price_of(names:[]u8, prices:[]i64, want:u8) -> !i64 {
+  for i in 0..len(names) {
+    if names[i] == want { ret ok(prices[i]) }
+  }
+  ret err(7)
+}
+fn main() !io {
+  codes := "abc"
+  prices := [100, 250, 999]
+  print(match price_of(codes, prices, 'b') { Ok(v) => v, Err(e) => e })
+  print(" ")
+  print(match price_of(codes, prices, 'z') { Ok(v) => v, Err(e) => e })
+  print("\n")
+}

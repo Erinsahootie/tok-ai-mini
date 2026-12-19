@@ -1,0 +1,3920 @@
+<tok>
+// gemini/01_arith/add_000.tok
+fn main() !io {
+  x := 1 + 1
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_001.tok
+fn main() !io {
+  x := 18 + 14
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_002.tok
+fn main() !io {
+  x := 35 + 27
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_003.tok
+fn main() !io {
+  x := 52 + 40
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_004.tok
+fn main() !io {
+  x := 69 + 53
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_005.tok
+fn main() !io {
+  x := 86 + 13
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_006.tok
+fn main() !io {
+  x := 6 + 26
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_007.tok
+fn main() !io {
+  x := 23 + 39
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_008.tok
+fn main() !io {
+  x := 40 + 52
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_009.tok
+fn main() !io {
+  x := 57 + 12
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_010.tok
+fn main() !io {
+  x := 74 + 25
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_011.tok
+fn main() !io {
+  x := 91 + 38
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_012.tok
+fn main() !io {
+  x := 11 + 51
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_013.tok
+fn main() !io {
+  x := 28 + 11
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_014.tok
+fn main() !io {
+  x := 45 + 24
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_015.tok
+fn main() !io {
+  x := 62 + 37
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_016.tok
+fn main() !io {
+  x := 79 + 50
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_017.tok
+fn main() !io {
+  x := 96 + 10
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_018.tok
+fn main() !io {
+  x := 16 + 23
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_019.tok
+fn main() !io {
+  x := 33 + 36
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_020.tok
+fn main() !io {
+  x := 50 + 49
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_021.tok
+fn main() !io {
+  x := 67 + 9
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_022.tok
+fn main() !io {
+  x := 84 + 22
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_023.tok
+fn main() !io {
+  x := 4 + 35
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_024.tok
+fn main() !io {
+  x := 21 + 48
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_025.tok
+fn main() !io {
+  x := 38 + 8
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_026.tok
+fn main() !io {
+  x := 55 + 21
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_027.tok
+fn main() !io {
+  x := 72 + 34
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_028.tok
+fn main() !io {
+  x := 89 + 47
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_029.tok
+fn main() !io {
+  x := 9 + 7
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_030.tok
+fn main() !io {
+  x := 26 + 20
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_031.tok
+fn main() !io {
+  x := 43 + 33
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_032.tok
+fn main() !io {
+  x := 60 + 46
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_033.tok
+fn main() !io {
+  x := 77 + 6
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_034.tok
+fn main() !io {
+  x := 94 + 19
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_035.tok
+fn main() !io {
+  x := 14 + 32
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_036.tok
+fn main() !io {
+  x := 31 + 45
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_037.tok
+fn main() !io {
+  x := 48 + 5
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_038.tok
+fn main() !io {
+  x := 65 + 18
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_039.tok
+fn main() !io {
+  x := 82 + 31
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_040.tok
+fn main() !io {
+  x := 2 + 44
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_041.tok
+fn main() !io {
+  x := 19 + 4
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_042.tok
+fn main() !io {
+  x := 36 + 17
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_043.tok
+fn main() !io {
+  x := 53 + 30
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_044.tok
+fn main() !io {
+  x := 70 + 43
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_045.tok
+fn main() !io {
+  x := 87 + 3
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_046.tok
+fn main() !io {
+  x := 7 + 16
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_047.tok
+fn main() !io {
+  x := 24 + 29
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_048.tok
+fn main() !io {
+  x := 41 + 42
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_049.tok
+fn main() !io {
+  x := 58 + 2
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_050.tok
+fn main() !io {
+  x := 75 + 15
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_051.tok
+fn main() !io {
+  x := 92 + 28
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_052.tok
+fn main() !io {
+  x := 12 + 41
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_053.tok
+fn main() !io {
+  x := 29 + 1
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_054.tok
+fn main() !io {
+  x := 46 + 14
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_055.tok
+fn main() !io {
+  x := 63 + 27
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_056.tok
+fn main() !io {
+  x := 80 + 40
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_057.tok
+fn main() !io {
+  x := 97 + 53
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_058.tok
+fn main() !io {
+  x := 17 + 13
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_059.tok
+fn main() !io {
+  x := 34 + 26
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_060.tok
+fn main() !io {
+  x := 51 + 39
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_061.tok
+fn main() !io {
+  x := 68 + 52
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_062.tok
+fn main() !io {
+  x := 85 + 12
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_063.tok
+fn main() !io {
+  x := 5 + 25
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_064.tok
+fn main() !io {
+  x := 22 + 38
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_065.tok
+fn main() !io {
+  x := 39 + 51
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_066.tok
+fn main() !io {
+  x := 56 + 11
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_067.tok
+fn main() !io {
+  x := 73 + 24
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_068.tok
+fn main() !io {
+  x := 90 + 37
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_069.tok
+fn main() !io {
+  x := 10 + 50
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_070.tok
+fn main() !io {
+  x := 27 + 10
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_071.tok
+fn main() !io {
+  x := 44 + 23
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_072.tok
+fn main() !io {
+  x := 61 + 36
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_073.tok
+fn main() !io {
+  x := 78 + 49
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_074.tok
+fn main() !io {
+  x := 95 + 9
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_075.tok
+fn main() !io {
+  x := 15 + 22
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_076.tok
+fn main() !io {
+  x := 32 + 35
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_077.tok
+fn main() !io {
+  x := 49 + 48
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_078.tok
+fn main() !io {
+  x := 66 + 8
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_079.tok
+fn main() !io {
+  x := 83 + 21
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_080.tok
+fn main() !io {
+  x := 3 + 34
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_081.tok
+fn main() !io {
+  x := 20 + 47
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_082.tok
+fn main() !io {
+  x := 37 + 7
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_083.tok
+fn main() !io {
+  x := 54 + 20
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_084.tok
+fn main() !io {
+  x := 71 + 33
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_085.tok
+fn main() !io {
+  x := 88 + 46
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_086.tok
+fn main() !io {
+  x := 8 + 6
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_087.tok
+fn main() !io {
+  x := 25 + 19
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_088.tok
+fn main() !io {
+  x := 42 + 32
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_089.tok
+fn main() !io {
+  x := 59 + 45
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_090.tok
+fn main() !io {
+  x := 76 + 5
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_091.tok
+fn main() !io {
+  x := 93 + 18
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_092.tok
+fn main() !io {
+  x := 13 + 31
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_093.tok
+fn main() !io {
+  x := 30 + 44
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_094.tok
+fn main() !io {
+  x := 47 + 4
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_095.tok
+fn main() !io {
+  x := 64 + 17
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_096.tok
+fn main() !io {
+  x := 81 + 30
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_097.tok
+fn main() !io {
+  x := 1 + 43
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_098.tok
+fn main() !io {
+  x := 18 + 3
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/01_arith/add_099.tok
+fn main() !io {
+  x := 35 + 16
+  print(x)
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_000.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(0)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_001.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(19)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_002.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(38)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_003.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(57)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_004.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(76)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_005.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(95)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_006.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(114)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_007.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(133)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_008.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(152)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_009.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(171)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_010.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(190)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_011.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(209)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_012.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(228)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_013.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(247)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_014.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(10)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_015.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(29)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_016.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(48)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_017.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(67)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_018.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(86)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_019.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(105)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_020.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(124)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_021.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(143)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_022.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(162)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_023.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(181)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_024.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(200)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_025.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(219)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_026.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(238)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_027.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(1)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_028.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(20)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_029.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(39)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_030.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(58)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_031.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(77)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_032.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(96)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_033.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(115)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_034.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(134)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_035.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(153)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_036.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(172)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_037.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(191)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_038.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(210)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_039.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(229)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_040.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(248)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_041.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(11)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_042.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(30)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_043.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(49)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_044.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(68)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_045.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(87)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_046.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(106)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_047.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(125)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_048.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(144)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_049.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(163)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_050.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(182)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_051.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(201)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_052.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(220)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_053.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(239)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_054.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(2)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_055.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(21)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_056.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(40)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_057.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(59)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_058.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(78)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/02_narrow/u8_wrap_059.tok
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(97)
+  print(bump_u8(x))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_000.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:1, y:2 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_001.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:2, y:3 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_002.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:3, y:4 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_003.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:4, y:5 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_004.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:5, y:6 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_005.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:6, y:7 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_006.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:7, y:8 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_007.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:8, y:2 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_008.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:9, y:3 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_009.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:10, y:4 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_010.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:11, y:5 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_011.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:1, y:6 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_012.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:2, y:7 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_013.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:3, y:8 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_014.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:4, y:2 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_015.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:5, y:3 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_016.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:6, y:4 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_017.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:7, y:5 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_018.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:8, y:6 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_019.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:9, y:7 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_020.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:10, y:8 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_021.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:11, y:2 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_022.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:1, y:3 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_023.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:2, y:4 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_024.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:3, y:5 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_025.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:4, y:6 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_026.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:5, y:7 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_027.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:6, y:8 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_028.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:7, y:2 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_029.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:8, y:3 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_030.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:9, y:4 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_031.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:10, y:5 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_032.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:11, y:6 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_033.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:1, y:7 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_034.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:2, y:8 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_035.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:3, y:2 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_036.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:4, y:3 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_037.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:5, y:4 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_038.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:6, y:5 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_039.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:7, y:6 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_040.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:8, y:7 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_041.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:9, y:8 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_042.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:10, y:2 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_043.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:11, y:3 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_044.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:1, y:4 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_045.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:2, y:5 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_046.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:3, y:6 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_047.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:4, y:7 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_048.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:5, y:8 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_049.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:6, y:2 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_050.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:7, y:3 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_051.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:8, y:4 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_052.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:9, y:5 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_053.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:10, y:6 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_054.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:11, y:7 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_055.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:1, y:8 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_056.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:2, y:2 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_057.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:3, y:3 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_058.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:4, y:4 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_059.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:5, y:5 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_060.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:6, y:6 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_061.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:7, y:7 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_062.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:8, y:8 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_063.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:9, y:2 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_064.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:10, y:3 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_065.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:11, y:4 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_066.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:1, y:5 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_067.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:2, y:6 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_068.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:3, y:7 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_069.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:4, y:8 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_070.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:5, y:2 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_071.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:6, y:3 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_072.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:7, y:4 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_073.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:8, y:5 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_074.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:9, y:6 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_075.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:10, y:7 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_076.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:11, y:8 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_077.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:1, y:2 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_078.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:2, y:3 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/03_adt/shape_079.tok
+struct Vec2 { x:i64, y:i64 }
+enum Kind { Line(Vec2), Zero }
+fn area_proxy(k:Kind) -> i64 {
+  ret match k {
+    Line(v) => v.x * v.y,
+    Zero => 0,
+  }
+}
+fn main() !io {
+  p := Vec2{ x:3, y:4 }
+  print(area_proxy(Kind.Line(p)))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_000.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 0))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_001.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 7))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_002.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 14))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_003.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 21))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_004.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 28))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_005.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 3))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_006.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 10))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_007.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 17))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_008.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 24))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_009.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 31))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_010.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 6))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_011.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 13))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_012.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 20))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_013.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 27))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_014.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 2))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_015.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 9))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_016.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 16))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_017.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 23))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_018.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 30))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_019.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 5))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_020.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 12))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_021.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 19))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_022.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 26))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_023.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 1))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_024.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 8))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_025.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 15))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_026.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 22))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_027.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 29))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_028.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 4))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_029.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 11))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_030.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 18))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_031.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 25))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_032.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 0))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_033.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 7))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_034.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 14))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_035.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 21))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_036.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 28))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_037.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 3))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_038.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 10))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_039.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 17))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_040.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 24))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_041.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 31))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_042.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 6))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_043.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 13))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_044.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 20))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_045.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 27))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_046.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 2))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_047.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 9))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_048.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 16))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_049.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 23))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_050.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 30))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_051.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 5))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_052.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 12))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_053.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 19))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_054.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 26))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_055.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 1))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_056.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 8))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_057.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 15))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_058.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 22))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_059.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 29))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_060.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 4))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_061.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 11))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_062.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 18))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_063.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 25))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_064.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 0))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_065.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 7))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_066.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 14))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_067.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 21))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_068.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 28))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_069.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 3))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_070.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 10))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_071.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 17))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_072.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 24))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_073.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 31))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_074.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 6))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_075.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 13))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_076.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 20))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_077.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 27))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_078.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 2))
+  print("\n")
+}
+
+<tok>
+// gemini/04_slices/find_079.tok
+fn find_idx(xs:[]i64, target:i64) -> i64 {
+  for i in 0..len(xs) {
+    if xs[i] == target { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  xs := [0, 3, 7, 11, 14, 19, 23, 28, 31]
+  print(find_idx(xs, 9))
+  print("\n")
+}
+

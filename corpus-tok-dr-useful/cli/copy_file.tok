@@ -1,0 +1,9 @@
+// Copy one file to another.
+fn main() -> i64 !io {
+  if nargs() < 3 { eprint("usage: cp SRC DST\n"); ret 2 }
+  data := readfile(arg(1))
+  if len(data) == 0 { eprint("empty or missing source\n"); ret 1 }
+  if !writefile(arg(2), data) { eprint("write failed\n"); ret 1 }
+  print(len(data)); print(" bytes copied\n")
+  ret 0
+}

@@ -1,0 +1,15 @@
+// Parse a decimal integer, sign included.
+fn parse_int(s:[]u8) -> i64 {
+  i := 0
+  sign := 1
+  if len(s) > 0 && s[0] == '-' { sign = -1; i = 1 }
+  value := 0
+  for i < len(s) {
+    value = value * 10 + i64(s[i]) - 48
+    i += 1
+  }
+  ret sign * value
+}
+fn main() !io {
+  print(parse_int("1234") + parse_int("-34")); print("\n")
+}

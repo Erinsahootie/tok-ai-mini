@@ -1,0 +1,5 @@
+fn main() !io {
+  x := 45 + 24
+  print(x)
+  print("\n")
+}

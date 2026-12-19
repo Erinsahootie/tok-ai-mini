@@ -1,0 +1,19 @@
+// Palindrome check ignoring case.
+fn lower(c:u8) -> u8 {
+  if c >= 'A' && c <= 'Z' { ret c + 32 }
+  ret c
+}
+fn is_palindrome(s:[]u8) -> bool {
+  i := 0
+  j := len(s) - 1
+  for i < j {
+    if lower(s[i]) != lower(s[j]) { ret false }
+    i += 1
+    j -= 1
+  }
+  ret true
+}
+fn main() !io {
+  print(is_palindrome("Racecar")); print(" ")
+  print(is_palindrome("tok")); print("\n")
+}

@@ -1,0 +1,6 @@
+fn area(r:f64) -> f64 { ret 3.141592653589793 * r * r }
+fn circumference(r:f64) -> f64 { ret 2.0 * 3.141592653589793 * r }
+fn main() !io {
+  print(area(2.0)); print(" ")
+  print(circumference(2.0)); print("\n")
+}

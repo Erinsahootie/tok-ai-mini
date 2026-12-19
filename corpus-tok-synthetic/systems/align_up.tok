@@ -1,0 +1,8 @@
+fn align_up(x:i64, align:i64) -> i64 {
+  ret (x + align - 1) & ~(align - 1)
+}
+fn main() !io {
+  print(align_up(13, 8)); print(" ")
+  print(align_up(16, 8)); print(" ")
+  print(align_up(100, 64)); print("\n")
+}

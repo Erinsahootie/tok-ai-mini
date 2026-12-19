@@ -1,0 +1,15 @@
+fn exp(x:f64) -> f64 {
+  sum := 1.0
+  term := 1.0
+  for i in 1..20 {
+    term = term * x / f64(i)
+    sum += term
+  }
+  ret sum
+}
+fn main() !io {
+  a := exp(1.0)
+  b := exp(2.0)
+  print(a / (a + b)); print(" ")
+  print(b / (a + b)); print("\n")
+}

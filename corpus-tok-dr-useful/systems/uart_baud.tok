@@ -1,0 +1,9 @@
+// UART baud-rate divisor from a clock frequency.
+fn divisor(clock_hz:i64, baud:i64) -> i64 {
+  ret (clock_hz + baud / 2) / baud
+}
+fn main() !io {
+  for baud in [9600, 57600, 115200] {
+    print(baud); print(" -> "); print(divisor(48000000, baud)); print("\n")
+  }
+}

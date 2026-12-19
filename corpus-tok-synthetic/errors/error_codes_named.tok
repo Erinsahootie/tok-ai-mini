@@ -1,0 +1,7 @@
+fn fail(code:i64) -> []u8 {
+  if code == 1 { ret "divide by zero" }
+  if code == 2 { ret "bad digit" }
+  if code == 3 { ret "out of range" }
+  ret "unknown"
+}
+fn main() !io { print(fail(2)); print("\n") }

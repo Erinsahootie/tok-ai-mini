@@ -1,0 +1,13 @@
+fn prefix(xs:[]i64) -> []i64 {
+  out := alloc(i64, len(xs))
+  s := 0
+  for i in 0..len(xs) {
+    s += xs[i]
+    out[i] = s
+  }
+  ret out
+}
+fn main() !io {
+  for x in prefix([3, 1, 4, 1, 5]) { print(x); print(" ") }
+  print("\n")
+}

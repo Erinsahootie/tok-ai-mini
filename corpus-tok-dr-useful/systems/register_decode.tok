@@ -1,0 +1,11 @@
+// Decode fields from a hardware status register.
+fn field(reg:i64, shift:i64, mask:i64) -> i64 {
+  ret (reg >> shift) & mask
+}
+fn main() !io {
+  status := (1 << 31) | (5 << 8) | 42
+  print("ready="); print(field(status, 31, 1))
+  print(" mode="); print(field(status, 8, 15))
+  print(" count="); print(field(status, 0, 255))
+  print("\n")
+}

@@ -1,0 +1,8 @@
+fn main() !io {
+  n := 5
+  for n > 0 {
+    print(n); print("\n")
+    n -= 1
+  }
+  print("liftoff\n")
+}

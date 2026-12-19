@@ -1,0 +1,9 @@
+// Initials from a full name.
+fn main() !io {
+  name := "ada lovelace byron"
+  print(sub(name, 0, 1))
+  for i in 0..len(name) - 1 {
+    if name[i] == ' ' { print(sub(name, i + 1, i + 2)) }
+  }
+  print("\n")
+}

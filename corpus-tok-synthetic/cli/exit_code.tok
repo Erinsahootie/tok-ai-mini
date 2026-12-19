@@ -1,0 +1,4 @@
+fn main() !io {
+  print("checking\n")
+  exit(0)
+}

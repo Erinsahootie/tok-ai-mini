@@ -1,0 +1,7 @@
+struct Vec { x:f64, y:f64 }
+fn add(a:Vec, b:Vec) -> Vec { ret Vec{x:a.x + b.x, y:a.y + b.y} }
+fn dot(a:Vec, b:Vec) -> f64 { ret a.x * b.x + a.y * b.y }
+fn main() !io {
+  v := add(Vec{x:1.5, y:2.0}, Vec{x:0.5, y:3.0})
+  print(v.x); print(" "); print(dot(v, v)); print("\n")
+}

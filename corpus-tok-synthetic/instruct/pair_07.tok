@@ -1,0 +1,8 @@
+fn vowels(s:[]u8) -> i64 {
+  n := 0
+  for c in s {
+    if c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u' { n += 1 }
+  }
+  ret n
+}
+fn main() !io { print(vowels("browser")); print("\n") }

@@ -1,0 +1,11 @@
+struct Point { x:i64, y:i64 }
+fn manhattan(a:Point, b:Point) -> i64 {
+  dx := a.x - b.x
+  if dx < 0 { dx = 0 - dx }
+  dy := a.y - b.y
+  if dy < 0 { dy = 0 - dy }
+  ret dx + dy
+}
+fn main() !io {
+  print(manhattan(Point{x:0, y:0}, Point{x:3, y:4})); print("\n")
+}

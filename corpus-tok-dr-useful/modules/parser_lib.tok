@@ -1,0 +1,10 @@
+// Number parsing that can fail.
+fn parse_number(s:[]u8) -> !i64 {
+  if len(s) == 0 { ret err(1) }
+  value := 0
+  for c in s {
+    if c < '0' || c > '9' { ret err(2) }
+    value = value * 10 + i64(c) - 48
+  }
+  ret ok(value)
+}

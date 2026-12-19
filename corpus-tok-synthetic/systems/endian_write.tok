@@ -1,0 +1,15 @@
+fn put_u32(buf:[]u8, at:i64, v:i64) {
+  buf[at] = u8(v & 0xff)
+  buf[at + 1] = u8((v >> 8) & 0xff)
+  buf[at + 2] = u8((v >> 16) & 0xff)
+  buf[at + 3] = u8((v >> 24) & 0xff)
+}
+fn get_u32(buf:[]u8, at:i64) -> i64 {
+  ret i64(buf[at]) | (i64(buf[at + 1]) << 8) |
+      (i64(buf[at + 2]) << 16) | (i64(buf[at + 3]) << 24)
+}
+fn main() !io {
+  buf := alloc(u8, 4)
+  put_u32(buf, 0, 0xdeadbeef)
+  print(get_u32(buf, 0) == 0xdeadbeef); print("\n")
+}

@@ -1,0 +1,4 @@
+// Geometry types and measures.
+struct Rect { w:i64, h:i64 }
+fn area(r:Rect) -> i64 { ret r.w * r.h }
+fn perimeter(r:Rect) -> i64 { ret 2 * (r.w + r.h) }

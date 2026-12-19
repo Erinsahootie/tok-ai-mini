@@ -1,0 +1,10 @@
+fn file_len(path:[]u8) -> !i64 !io {
+  data := tryreadfile(path)?
+  ret ok(len(data))
+}
+fn main() !io {
+  print(match file_len("nope-xyz.txt") {
+    Ok(n) => n, Err(e) => 0 - e
+  })
+  print("\n")
+}

@@ -1,0 +1,16 @@
+// Linked list as indices into a node slice.
+struct Node { value:i64, next:i64 }
+fn list_sum(nodes:[]Node, head:i64) -> i64 {
+  total := 0
+  cur := head
+  for cur >= 0 { total += nodes[cur].value; cur = nodes[cur].next }
+  ret total
+}
+fn main() !io {
+  nodes := alloc(Node, 4)
+  nodes[0] = Node{value:5, next:1}
+  nodes[1] = Node{value:8, next:2}
+  nodes[2] = Node{value:13, next:3}
+  nodes[3] = Node{value:21, next:-1}
+  print(list_sum(nodes, 0)); print("\n")
+}

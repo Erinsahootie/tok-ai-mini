@@ -1,0 +1,6 @@
+fn to_f(c:i64) -> i64 { ret c * 9 / 5 + 32 }
+fn main() !io {
+  for c in [0, 20, 37, 100] {
+    print(c); print("C = "); print(to_f(c)); print("F\n")
+  }
+}

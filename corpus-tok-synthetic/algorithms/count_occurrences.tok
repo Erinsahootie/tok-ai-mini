@@ -1,0 +1,8 @@
+fn count(xs:[]i64, want:i64) -> i64 {
+  n := 0
+  for x in xs {
+    if x == want { n += 1 }
+  }
+  ret n
+}
+fn main() !io { print(count([4, 4, 1, 4, 2], 4)); print("\n") }

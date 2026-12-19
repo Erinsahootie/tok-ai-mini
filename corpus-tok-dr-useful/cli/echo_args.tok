@@ -1,0 +1,8 @@
+// Echo every argument after the program name.
+fn main() !io {
+  for i in 1..nargs() {
+    if i > 1 { print(" ") }
+    print(arg(i))
+  }
+  print("\n")
+}

@@ -1,0 +1,11 @@
+// Euclidean distance via Newton square root.
+fn sqrt(x:f64) -> f64 {
+  guess := x / 2.0
+  for i in 0..40 { guess = (guess + x / guess) / 2.0 }
+  ret guess
+}
+fn main() !io {
+  dx := 3.0
+  dy := 4.0
+  print(sqrt(dx * dx + dy * dy)); print("\n")
+}

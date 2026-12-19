@@ -1,0 +1,10 @@
+fn powi(base:i64, exp:i64) -> i64 {
+  r := 1
+  for exp > 0 {
+    if exp % 2 == 1 { r *= base }
+    base *= base
+    exp = exp / 2
+  }
+  ret r
+}
+fn main() !io { print(powi(2, 20)); print("\n") }

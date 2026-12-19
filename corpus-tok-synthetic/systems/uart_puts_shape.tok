@@ -1,0 +1,10 @@
+// bare-metal shape: write bytes one at a time
+fn puts(s:[]u8) !io {
+  for c in s {
+    print(sub(s, 0, 0))
+    print(i64(c))
+    print(" ")
+  }
+  print("\n")
+}
+fn main() !io { puts("hi") }

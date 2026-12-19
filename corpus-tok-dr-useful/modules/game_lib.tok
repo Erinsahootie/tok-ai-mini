@@ -1,0 +1,6 @@
+// Scoring: pages owned, gist quality, centre bonus.
+fn score(owned:i64, avg_quality:i64, holds_centre:bool) -> i64 {
+  total := owned * avg_quality / 10
+  if holds_centre { total += 25 }
+  ret total
+}

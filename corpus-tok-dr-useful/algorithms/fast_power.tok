@@ -1,0 +1,15 @@
+// Exponentiation by squaring.
+fn power(base:i64, exp:i64) -> i64 {
+  result := 1
+  b := base
+  e := exp
+  for e > 0 {
+    if e % 2 == 1 { result *= b }
+    b *= b
+    e = e / 2
+  }
+  ret result
+}
+fn main() !io {
+  print(power(2, 10)); print(" "); print(power(3, 5)); print("\n")
+}

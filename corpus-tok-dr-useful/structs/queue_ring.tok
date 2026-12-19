@@ -1,0 +1,18 @@
+// Ring-buffer queue of job ids.
+struct Queue { buf:[]i64, head:i64, tail:i64, count:i64 }
+fn enqueue(q:Queue, v:i64) -> Queue {
+  q.buf[q.tail] = v
+  ret Queue{buf:q.buf, head:q.head, tail:(q.tail + 1) % len(q.buf), count:q.count + 1}
+}
+fn dequeue(q:Queue) -> Queue {
+  ret Queue{buf:q.buf, head:(q.head + 1) % len(q.buf), tail:q.tail, count:q.count - 1}
+}
+fn main() !io {
+  q := Queue{buf:alloc(i64, 4), head:0, tail:0, count:0}
+  q = enqueue(q, 11)
+  q = enqueue(q, 22)
+  q = enqueue(q, 33)
+  print(q.buf[q.head]); print(" ")
+  q = dequeue(q)
+  print(q.buf[q.head]); print(" count="); print(q.count); print("\n")
+}

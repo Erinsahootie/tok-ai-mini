@@ -1,0 +1,16 @@
+// Count bytes, lines and words in a file.
+fn main() -> i64 !io {
+  if nargs() < 2 { eprint("usage: wc FILE\n"); ret 2 }
+  data := readfile(arg(1))
+  lines := 0
+  words := 0
+  inside := false
+  for c in data {
+    if c == '\n' { lines += 1 }
+    if c == ' ' || c == '\n' || c == '\t' { inside = false }
+    else if !inside { inside = true; words += 1 }
+  }
+  print(lines); print(" "); print(words); print(" ")
+  print(len(data)); print("\n")
+  ret 0
+}

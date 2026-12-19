@@ -1,0 +1,4 @@
+use "shapes.tok"
+fn main() !io {
+  print(area(Shape.Square(9))); print("\n")
+}

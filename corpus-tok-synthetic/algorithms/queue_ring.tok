@@ -1,0 +1,19 @@
+struct Queue { buf:[]i64, head:i64, tail:i64 }
+fn enqueue(q:Queue, x:i64) -> Queue {
+  q.buf[q.tail % len(q.buf)] = x
+  q.tail += 1
+  ret q
+}
+fn dequeue(q:Queue) -> i64 {
+  x := q.buf[q.head % len(q.buf)]
+  q.head += 1
+  ret x
+}
+fn main() !io {
+  q := Queue{buf:alloc(i64, 4), head:0, tail:0}
+  q = enqueue(q, 1)
+  q = enqueue(q, 2)
+  q = enqueue(q, 3)
+  print(dequeue(q)); print(" ")
+  print(dequeue(q)); print("\n")
+}

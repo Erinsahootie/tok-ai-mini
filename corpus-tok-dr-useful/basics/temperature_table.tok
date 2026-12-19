@@ -1,0 +1,9 @@
+// Celsius to Fahrenheit table, integer arithmetic.
+fn to_f(c:i64) -> i64 { ret c * 9 / 5 + 32 }
+fn main() !io {
+  c := -10
+  for c <= 40 {
+    print(c); print("C = "); print(to_f(c)); print("F\n")
+    c += 10
+  }
+}

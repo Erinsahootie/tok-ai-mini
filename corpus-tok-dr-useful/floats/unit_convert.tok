@@ -1,0 +1,7 @@
+// Miles, kilometres and a round trip.
+fn miles_to_km(mi:f64) -> f64 { ret mi * 1.609344 }
+fn km_to_miles(km:f64) -> f64 { ret km / 1.609344 }
+fn main() !io {
+  print(miles_to_km(26.2)); print(" ")
+  print(km_to_miles(miles_to_km(26.2))); print("\n")
+}

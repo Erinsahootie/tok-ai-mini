@@ -1,0 +1,8 @@
+fn main() !io {
+  if writefile("/tmp/note.txt", "written by tok\n") {
+    print("saved\n")
+  } else {
+    eprint("save failed\n")
+    exit(1)
+  }
+}

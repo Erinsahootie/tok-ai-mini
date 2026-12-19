@@ -1,0 +1,9 @@
+fn label(n:i64) -> []u8 {
+  if n % 2 == 0 { ret "even" }
+  ret "odd"
+}
+fn main() !io {
+  for i in 0..6 {
+    print(i); print(" is "); print(label(i)); print("\n")
+  }
+}

@@ -1,0 +1,8 @@
+fn grade(score:i64) -> []u8 {
+  if score >= 90 { ret "A" }
+  if score >= 80 { ret "B" }
+  if score >= 70 { ret "C" }
+  if score >= 60 { ret "D" }
+  ret "F"
+}
+fn main() !io { print(grade(87)); print("\n") }

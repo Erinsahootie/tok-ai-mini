@@ -1,0 +1,5 @@
+use "game_lib.tok"
+// Module: game scoring.
+fn main() !io {
+  print(score(4, 67, true)); print("\n")
+}

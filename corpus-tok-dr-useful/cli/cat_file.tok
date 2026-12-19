@@ -1,0 +1,8 @@
+// Print a file, or complain on stderr.
+fn main() -> i64 !io {
+  if nargs() < 2 { eprint("usage: cat FILE\n"); ret 2 }
+  data := readfile(arg(1))
+  if len(data) == 0 { eprint("empty or missing\n"); ret 1 }
+  print(data)
+  ret 0
+}

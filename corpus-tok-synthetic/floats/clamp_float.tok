@@ -1,0 +1,9 @@
+fn clamp(x:f64, lo:f64, hi:f64) -> f64 {
+  if x < lo { ret lo }
+  if x > hi { ret hi }
+  ret x
+}
+fn main() !io {
+  print(clamp(1.7, 0.0, 1.0)); print(" ")
+  print(clamp(0.25, 0.0, 1.0)); print("\n")
+}

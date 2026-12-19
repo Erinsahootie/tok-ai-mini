@@ -1,0 +1,10 @@
+fn leap(y:i64) -> bool {
+  if y % 400 == 0 { ret true }
+  if y % 100 == 0 { ret false }
+  ret y % 4 == 0
+}
+fn main() !io {
+  for y in [1900, 2000, 2024, 2026] {
+    print(y); print(" "); print(leap(y)); print("\n")
+  }
+}

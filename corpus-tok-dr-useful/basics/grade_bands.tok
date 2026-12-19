@@ -1,0 +1,13 @@
+// Letter grade for a percentage score.
+fn grade(score:i64) -> []u8 {
+  if score >= 90 { ret "A" }
+  if score >= 80 { ret "B" }
+  if score >= 70 { ret "C" }
+  if score >= 60 { ret "D" }
+  ret "F"
+}
+fn main() !io {
+  scores := [95, 83, 71, 64, 42]
+  for s in scores { print(s); print("="); print(grade(s)); print(" ") }
+  print("\n")
+}

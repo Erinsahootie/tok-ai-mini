@@ -1,0 +1,7 @@
+fn distance(t:f64) -> f64 { ret 0.5 * 9.8 * t * t }
+fn main() !io {
+  for i in 0..4 {
+    print(distance(f64(i))); print(" ")
+  }
+  print("\n")
+}

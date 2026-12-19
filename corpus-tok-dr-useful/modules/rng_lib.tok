@@ -1,0 +1,8 @@
+// Deterministic RNG with global state.
+rng_state := 1
+fn seed_rng(seed:i64) { rng_state = seed }
+fn next_raw() -> i64 {
+  rng_state = rng_state * 6364136223846793005 + 1442695040888963407
+  ret (rng_state >> 33) & 2147483647
+}
+fn next_below(n:i64) -> i64 { ret next_raw() % n }

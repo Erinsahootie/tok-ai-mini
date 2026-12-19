@@ -1,0 +1,9 @@
+fn fnv(s:[]u8) -> i64 {
+  h := 0xcbf29ce484222325
+  for c in s {
+    h ^= i64(c)
+    h *= 0x100000001b3
+  }
+  ret h
+}
+fn main() !io { print(fnv("tok")); print("\n") }

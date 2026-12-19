@@ -1,0 +1,9 @@
+fn bump_u8(x:u8) -> u8 {
+  y := x + 100
+  ret y
+}
+fn main() !io {
+  x := u8(87)
+  print(bump_u8(x))
+  print("\n")
+}

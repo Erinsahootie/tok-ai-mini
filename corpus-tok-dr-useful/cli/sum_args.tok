@@ -1,0 +1,16 @@
+// Sum integer command-line arguments.
+fn parse(s:[]u8) -> i64 {
+  value := 0
+  sign := 1
+  start := 0
+  if len(s) > 0 && s[0] == '-' { sign = -1; start = 1 }
+  for i in start..len(s) { value = value * 10 + i64(s[i]) - 48 }
+  ret sign * value
+}
+fn main() -> i64 !io {
+  if nargs() < 2 { eprint("usage: sum N...\n"); ret 2 }
+  total := 0
+  for i in 1..nargs() { total += parse(arg(i)) }
+  print(total); print("\n")
+  ret 0
+}

@@ -1,0 +1,13 @@
+// Cinema ticket pricing by age band.
+fn price_cents(age:i64) -> i64 {
+  if age < 5 { ret 0 }
+  if age < 13 { ret 700 }
+  if age >= 65 { ret 900 }
+  ret 1400
+}
+fn main() !io {
+  ages := [3, 9, 30, 70]
+  total := 0
+  for a in ages { total += price_cents(a) }
+  print("family total cents="); print(total); print("\n")
+}

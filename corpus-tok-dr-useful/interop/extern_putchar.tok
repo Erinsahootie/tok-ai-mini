@@ -1,0 +1,6 @@
+// Print a banner one C putchar at a time.
+extern fn putchar(c:i32) -> i32 !io
+fn main() !io {
+  for c in "tok!" { putchar(i32(c)) }
+  putchar(10)
+}

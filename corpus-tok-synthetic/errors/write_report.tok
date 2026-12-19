@@ -1,0 +1,10 @@
+fn save(path:[]u8, text:[]u8) -> !bool !io {
+  okk := trywritefile(path, text)?
+  ret ok(okk)
+}
+fn main() !io {
+  print(match save("/tmp/tok-note.txt", "gist\n") {
+    Ok(v) => v, Err(e) => false
+  })
+  print("\n")
+}

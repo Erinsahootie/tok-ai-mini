@@ -1,0 +1,2 @@
+fn area(r:f64) -> f64 { ret 3.141592653589793 * r * r }
+fn main() !io { print(area(1.0)); print("\n") }

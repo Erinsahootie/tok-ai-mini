@@ -1,0 +1,6 @@
+fn gcd(a:i64, b:i64) -> i64 {
+  for b != 0 { t := b; b = a % b; a = t }
+  ret a
+}
+fn lcm(a:i64, b:i64) -> i64 { ret a / gcd(a, b) * b }
+fn main() !io { print(lcm(12, 18)); print("\n") }

@@ -1,0 +1,10 @@
+// XOR checksum over a byte string.
+fn checksum(data:[]u8) -> i64 {
+  acc := 0
+  for b in data { acc ^= i64(b) }
+  ret acc
+}
+fn main() !io {
+  print(checksum("gistfall")); print(" ")
+  print(checksum("gistfall!")); print("\n")
+}

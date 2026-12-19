@@ -1,0 +1,12 @@
+// Largest of three, plus a tiny self-check.
+fn max3(a:i64, b:i64, c:i64) -> i64 {
+  m := a
+  if b > m { m = b }
+  if c > m { m = c }
+  ret m
+}
+fn main() !io {
+  print(max3(3, 9, 4)); print(" ")
+  print(max3(-1, -5, -2)); print(" ")
+  print(max3(7, 7, 7)); print("\n")
+}

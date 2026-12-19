@@ -1,0 +1,7 @@
+// greet by name
+fn greet(name:[]u8) !io {
+  print("hello, ")
+  print(name)
+  print("!\n")
+}
+fn main() !io { greet("erin") }

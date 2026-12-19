@@ -1,0 +1,11 @@
+fn div(a:i64, b:i64) -> !i64 {
+  if b == 0 { ret err(1) }
+  ret ok(a / b)
+}
+fn or_default(r:!i64, fallback:i64) -> i64 {
+  ret match r { Ok(v) => v, Err(e) => fallback }
+}
+fn main() !io {
+  print(or_default(div(9, 3), 0)); print(" ")
+  print(or_default(div(9, 0), 42)); print("\n")
+}

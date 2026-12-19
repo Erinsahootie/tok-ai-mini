@@ -1,0 +1,290 @@
+// tok-ai-mini: tiny char-level GPT inference, written in Tok.
+// Transformer: token+pos embedding, pre-LN, multi-head causal
+// attention, ReLU MLP, temperature/top-k sampling. Weights are
+// float32 in weights.bin (trained in Python/numpy, see train.py);
+// all inference math here is f64. Tok has no math builtins, so
+// exp/sqrt are implemented below.
+V := 0
+D := 0
+NL := 0
+NH := 0
+CTX := 0
+MLP := 0
+W := alloc(f64, 1)
+VOC := alloc(u8, 1)
+X := alloc(f64, 1)
+H := alloc(f64, 1)
+QKV := alloc(f64, 1)
+AO := alloc(f64, 1)
+PRE := alloc(f64, 1)
+TMP := alloc(f64, 1)
+LOGITS := alloc(f64, 1)
+SC := alloc(f64, 1)
+KC := alloc(f64, 1)
+VC := alloc(f64, 1)
+CUR := 0
+RNG := 88172645463325252
+
+fn sq(x: f64) -> f64 {
+  if x <= 0.0 { ret 0.0 }
+  y := 1.0
+  if x > 1.0 { y = x }
+  for i in 0..60 { y = (y + x / y) / 2.0 }
+  ret y
+}
+fn ex(x: f64) -> f64 {
+  if x < -30.0 { x = -30.0 }
+  if x > 30.0 { x = 30.0 }
+  k := i64(x / 0.6931471805599453 + 0.5)
+  if x < 0.0 { k = i64(x / 0.6931471805599453 - 0.5) }
+  r := x - f64(k) * 0.6931471805599453
+  s := 1.0
+  term := 1.0
+  for i in 1..12 { term = term * r / f64(i); s += term }
+  for i in 0..k { s = s * 2.0 }
+  for i in 0..(0 - k) { s = s / 2.0 }
+  ret s
+}
+fn u32le(b: []u8, o: i64) -> i64 {
+  ret i64(b[o]) | (i64(b[o + 1]) << 8) | (i64(b[o + 2]) << 16) | (i64(b[o + 3]) << 24)
+}
+fn f32at(b: []u8, o: i64) -> f64 {
+  bits := u32le(b, o)
+  sign := 1.0
+  if (bits >> 31) & 1 == 1 { sign = -1.0 }
+  e := (bits >> 23) & 255
+  m := bits & 8388607
+  if e == 0 { ret 0.0 }
+  v := 1.0 + f64(m) / 8388608.0
+  p := e - 127
+  for i in 0..p { v = v * 2.0 }
+  for i in 0..(0 - p) { v = v / 2.0 }
+  ret sign * v
+}
+fn layer_off(i: i64) -> i64 {
+  base := V * D + CTX * D
+  sz := 2 * D + D * 3 * D + 3 * D + D * D + D + 2 * D + D * MLP + MLP + MLP * D + D
+  ret base + i * sz
+}
+fn final_off() -> i64 { ret layer_off(NL) }
+// layernorm single row X -> H
+fn ln(go: i64, bo: i64) {
+  mu := 0.0
+  for j in 0..D { mu += X[j] }
+  mu = mu / f64(D)
+  va := 0.0
+  for j in 0..D { c := X[j] - mu; va += c * c }
+  inv := 1.0 / sq(va / f64(D) + 0.00001)
+  for j in 0..D { H[j] = (X[j] - mu) * inv * W[go + j] + W[bo + j] }
+}
+// fused matmul+bias, single row, axpy order (contiguous W rows,
+// dst accumulation) so Tok vectorisation proofs can fire.
+// mode: 0:H->QKV 1:AO->TMP 2:H->PRE 3:PRE->TMP(relu-sparse) 4:H->LOGITS
+fn mm(mode: i64, wo: i64, bo: i64, ind: i64, outd: i64) {
+  src := H
+  dst := QKV
+  if mode == 1 { src = AO; dst = TMP }
+  if mode == 2 { src = H; dst = PRE }
+  if mode == 3 { src = PRE; dst = TMP }
+  if mode == 4 { src = H; dst = LOGITS }
+  for o in 0..outd { dst[o] = W[bo + o] }
+  for j in 0..ind {
+    a := src[j]
+    if a != 0.0 {
+      base := wo + j * outd
+      for o in 0..outd { dst[o] += a * W[base + o] }
+    }
+  }
+}
+fn add_tmp() { for i in 0..D { X[i] += TMP[i] } }
+// One token through the transformer with KV cache: O(ctx*d) attention,
+// no recompute of earlier positions. head=true also fills LOGITS.
+fn step_token(id: i64, head: bool) {
+  pos := CUR
+  for j in 0..D { X[j] = W[id * D + j] + W[V * D + pos * D + j] }
+  hd := D / NH
+  for li in 0..NL {
+    o := layer_off(li)
+    ln(o, o + D)
+    o += 2 * D
+    mm(0, o, o + D * 3 * D, D, 3 * D)
+    o += D * 3 * D + 3 * D
+    koff := li * CTX * D + pos * D
+    for j in 0..D { KC[koff + j] = QKV[D + j]; VC[koff + j] = QKV[2 * D + j] }
+    for h in 0..NH {
+      mx := -1000000000.0
+      for s in 0..(pos + 1) {
+        dot := 0.0
+        for j in 0..hd { dot += QKV[h * hd + j] * KC[li * CTX * D + s * D + h * hd + j] }
+        SC[s] = dot * 0.25
+        if SC[s] > mx { mx = SC[s] }
+      }
+      sum := 0.0
+      for s in 0..(pos + 1) { SC[s] = ex(SC[s] - mx); sum += SC[s] }
+      for j in 0..hd {
+        acc := 0.0
+        for s in 0..(pos + 1) { acc += SC[s] / sum * VC[li * CTX * D + s * D + h * hd + j] }
+        AO[h * hd + j] = acc
+      }
+    }
+    mm(1, o, o + D * D, D, D)
+    o += D * D + D
+    add_tmp()
+    ln(o, o + D)
+    o += 2 * D
+    mm(2, o, o + D * MLP, D, MLP)
+    o += D * MLP + MLP
+    for i in 0..MLP { if PRE[i] < 0.0 { PRE[i] = 0.0 } }
+    mm(3, o, o + MLP * D, MLP, D)
+    add_tmp()
+  }
+  CUR += 1
+  if head {
+    fo := final_off()
+    ln(fo, fo + D)
+    mm(4, fo + 2 * D, fo + 2 * D + D * V, D, V)
+  }
+}
+fn forward(ids: []i64, t: i64) {
+  CUR = 0
+  start := 0
+  if t > CTX { start = t - CTX }
+  for r in start..t { step_token(ids[r], r == t - 1) }
+}
+fn rnd() -> f64 {
+  RNG = RNG ^ (RNG << 13)
+  RNG = RNG ^ (RNG >> 7)
+  RNG = RNG ^ (RNG << 17)
+  ret f64((RNG >> 11) & 9007199254740991) / 9007199254740992.0
+}
+fn parse_int(s: []u8) -> i64 {
+  v := 0
+  for i in 0..len(s) { if s[i] >= 48 { if s[i] <= 57 { v = v * 10 + i64(s[i]) - 48 } } }
+  ret v
+}
+fn parse_f64(s: []u8) -> f64 {
+  v := 0.0
+  frac := 0.1
+  dot := false
+  for i in 0..len(s) {
+    if s[i] == 46 { dot = true }
+    if s[i] >= 48 { if s[i] <= 57 {
+      if dot { v += f64(i64(s[i]) - 48) * frac; frac = frac / 10.0 }
+      if dot == false { v = v * 10.0 + f64(i64(s[i]) - 48) }
+    } }
+  }
+  ret v
+}
+fn char_id(c: u8) -> i64 {
+  for i in 0..V { if VOC[i] == c { ret i } }
+  for i in 0..V { if VOC[i] == 32 { ret i } }
+  ret 0
+}
+fn load(path: []u8) -> !i64 !io {
+  raw := tryreadfile(path)?
+  V = u32le(raw, 8); D = u32le(raw, 12); NL = u32le(raw, 16)
+  NH = u32le(raw, 20); CTX = u32le(raw, 24); MLP = u32le(raw, 28)
+  VOC = alloc(u8, V)
+  for i in 0..V { VOC[i] = raw[32 + i] }
+  n := 0
+  if raw[6] == 81 {
+    // int8 quantized: per-tensor scales (f32) then int8 data
+    sizes := alloc(i64, 64)
+    nt := 0
+    sizes[nt] = V * D; nt += 1
+    sizes[nt] = CTX * D; nt += 1
+    for li in 0..NL {
+      sizes[nt] = D; nt += 1; sizes[nt] = D; nt += 1
+      sizes[nt] = D * 3 * D; nt += 1; sizes[nt] = 3 * D; nt += 1
+      sizes[nt] = D * D; nt += 1; sizes[nt] = D; nt += 1
+      sizes[nt] = D; nt += 1; sizes[nt] = D; nt += 1
+      sizes[nt] = D * MLP; nt += 1; sizes[nt] = MLP; nt += 1
+      sizes[nt] = MLP * D; nt += 1; sizes[nt] = D; nt += 1
+    }
+    sizes[nt] = D; nt += 1; sizes[nt] = D; nt += 1
+    sizes[nt] = D * V; nt += 1; sizes[nt] = V; nt += 1
+    for i in 0..nt { n += sizes[i] }
+    W = alloc(f64, n)
+    off := 0
+    for ti in 0..nt {
+      scale := f32at(raw, 32 + V + ti * 4)
+      for i in 0..sizes[ti] {
+        q := i64(raw[32 + V + nt * 4 + off + i])
+        if q > 127 { q -= 256 }
+        W[off + i] = f64(q) * scale
+      }
+      off += sizes[ti]
+    }
+  }
+  if raw[6] != 81 {
+    n = (len(raw) - 32 - V) / 4
+    W = alloc(f64, n)
+    for i in 0..n { W[i] = f32at(raw, 32 + V + i * 4) }
+  }
+  X = alloc(f64, D); H = alloc(f64, D)
+  QKV = alloc(f64, 3 * D); AO = alloc(f64, D)
+  PRE = alloc(f64, MLP); TMP = alloc(f64, D)
+  KC = alloc(f64, NL * CTX * D); VC = alloc(f64, NL * CTX * D)
+  LOGITS = alloc(f64, V); SC = alloc(f64, CTX + V)
+  ret ok(n)
+}
+fn main() !io {
+  // usage: tok_ai_mini weights.bin "prompt" [n] [temp] [seed]
+  //        tok_ai_mini --logits weights.bin "prompt"
+  logits_mode := false
+  ai := 1
+  if nargs() > 1 { if arg(1)[0] == 45 { logits_mode = true; ai = 2 } }
+  loaded := match load(arg(ai)) { Ok(v) => v, Err(e) => 0 - e }
+  prompt := arg(ai + 1)
+  ids := alloc(i64, CTX + 4096)
+  t := 0
+  for i in 0..len(prompt) { ids[t] = char_id(prompt[i]); t += 1 }
+  if t == 0 { ids[0] = char_id(32); t = 1 }
+  if logits_mode {
+    forward(ids, t)
+    for i in 0..V { print(LOGITS[i]); print(" ") }
+    print("\n")
+    exit(0)
+  }
+  n := 160
+  temp := 0.8
+  if nargs() > ai + 2 { n = parse_int(arg(ai + 2)) }
+  if nargs() > ai + 3 { temp = parse_f64(arg(ai + 3)) }
+  if nargs() > ai + 4 { RNG = parse_int(arg(ai + 4)) * 2654435761 + 97 }
+  one := alloc(u8, 1)
+  for i in 0..len(prompt) { one[0] = prompt[i]; print(one) }
+  forward(ids, t)
+  for step in 0..n {
+    // top-k (k=10) temperature sampling
+    kth := -1000000000.0
+    for kk in 0..10 {
+      best := -1000000000.0
+      for i in 0..V { if LOGITS[i] / temp > best { if LOGITS[i] / temp < kth || kk == 0 { best = LOGITS[i] / temp } } }
+      kth = best
+    }
+    mx := -1000000000.0
+    for i in 0..V { if LOGITS[i] / temp >= kth { if LOGITS[i] / temp > mx { mx = LOGITS[i] / temp } } }
+    sum := 0.0
+    for i in 0..V {
+      if LOGITS[i] / temp >= kth { SC[i] = ex(LOGITS[i] / temp - mx) }
+      if LOGITS[i] / temp < kth { SC[i] = 0.0 }
+      sum += SC[i]
+    }
+    pick := rnd() * sum
+    chosen := 0
+    acc := 0.0
+    for i in 0..V { acc += SC[i]; if pick <= acc { chosen = i; break } }
+    ids[t] = chosen
+    t += 1
+    one[0] = VOC[chosen]
+    print(one)
+    if CUR >= CTX {
+      // context full: drop oldest half, rebuild KV cache (amortised)
+      keep := CTX / 2
+      CUR = 0
+      for i in 0..keep { step_token(ids[t - keep + i], i == keep - 1) }
+    }
+    if CUR < CTX { step_token(chosen, true) }
+  }
+  print("\n")
+}
