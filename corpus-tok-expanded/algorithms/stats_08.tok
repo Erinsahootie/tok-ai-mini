@@ -1,0 +1,7 @@
+// range and spread
+fn main() !io {
+  data := [4, 76, 9, 29, 76, 81, 38, 55]
+  lo := data[0]; hi := data[0]
+  for x in data { if x < lo { lo = x }; if x > hi { hi = x } }
+  print(hi - lo); print("\n")
+}

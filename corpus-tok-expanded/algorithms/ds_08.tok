@@ -1,0 +1,11 @@
+// ring log, newest 5 kept
+fn main() !io {
+  log := alloc(i64, 5)
+  at := 0
+  for i in 1..14 {
+    log[at % 5] = i * 5
+    at += 1
+  }
+  for i in 0..5 { print(log[(at + i) % 5]); print("\n") }
+  print("\n")
+}

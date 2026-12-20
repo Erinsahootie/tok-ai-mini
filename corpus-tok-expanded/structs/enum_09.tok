@@ -1,0 +1,10 @@
+// priority weight
+enum Prio { Low, Normal, High, Urgent }
+fn weight(p:Prio) -> i64 {
+  ret match p { Low => 1, Normal => 2, High => 4, Urgent => 8 }
+}
+fn main() !io {
+  acc := 0
+  for p in [Prio.Low, Prio.High, Prio.Urgent] { acc += weight(p) }
+  print(acc); print("\n")
+}

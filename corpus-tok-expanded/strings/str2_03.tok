@@ -1,0 +1,12 @@
+// anagram check
+fn counts(s:[]u8) -> []i64 {
+  c := alloc(i64, 26)
+  for ch in s { c[i64(ch - 'a')] += 1 }
+  ret c
+}
+fn main() !io {
+  a := counts("tok"); b := counts("kot")
+  same := true
+  for i in 0..26 { if a[i] != b[i] { same = false } }
+  print(same); print("\n")
+}

@@ -1,0 +1,12 @@
+// stack on a slice
+struct Stack { vals:[]i64, n:i64 }
+fn push(s:Stack, x:i64) -> Stack { s.vals[s.n] = x; s.n += 1; ret s }
+fn main() !io {
+  s := Stack{vals:alloc(i64, 16), n:0}
+  s = push(s, 23)
+  s = push(s, 37)
+  s = push(s, 23)
+  s = push(s, 18)
+  for s.n > 0 { s.n -= 1; print(s.vals[s.n]); print(" ") }
+  print("\n")
+}

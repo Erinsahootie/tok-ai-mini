@@ -9,6 +9,20 @@ PRESETS = {
     "tiny": dict(d=64, layers=2, heads=4, ctx=128, mlp=192),
     "base": dict(d=96, layers=3, heads=4, ctx=192, mlp=256),
     "big":  dict(d=128, layers=4, heads=4, ctx=256, mlp=384),
+    # Legacy scaled experiments (2026-12-19, superseded by ladder):
+    "mini157k": dict(d=64,  layers=2, heads=4, ctx=128, mlp=192),
+    "plus1m": dict(d=128, layers=5, heads=4, ctx=256, mlp=384),
+    "mid5m":  dict(d=256, layers=7, heads=8, ctx=256, mlp=768),
+    "big20m": dict(d=448, layers=8, heads=7, ctx=384, mlp=1792),
+    # Erin exact ladder (2026-12-19), vocab=512, flags=0 shipped arch.
+    # mlp width is the tuning knob that lands each count exactly:
+    #   micro 128,000 | mini 256,000 | small 512,000
+    #   medium 1,024,000 | large 10,240,000
+    "micro":  dict(d=40,  layers=4, heads=2, ctx=416, mlp=132),
+    "mini":   dict(d=56,  layers=5, heads=2, ctx=192, mlp=216),
+    "small":  dict(d=84,  layers=6, heads=4, ctx=96,  mlp=240),
+    "medium": dict(d=168, layers=4, heads=4, ctx=256, mlp=260),
+    "large":  dict(d=352, layers=8, heads=8, ctx=192, mlp=1032),
 }
 
 def make_cfg(preset="base", vocab=512, rope=1, tied=1, act="swiglu", rms=1):

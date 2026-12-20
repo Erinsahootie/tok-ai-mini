@@ -1,0 +1,14 @@
+// desc sort in place
+fn sort(xs:[]i64) {
+  for i in 0..len(xs) {
+    for j in 0..len(xs) - 1 - i {
+      if xs[j] < xs[j + 1] { t := xs[j]; xs[j] = xs[j + 1]; xs[j + 1] = t }
+    }
+  }
+}
+fn main() !io {
+  xs := [24, 57, 31, 84, 55, 10, 78]
+  sort(xs)
+  for x in xs { print(x); print("\n") }
+  print("\n")
+}

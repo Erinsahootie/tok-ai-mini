@@ -1,0 +1,11 @@
+// count substring hits
+fn hits(s:[]u8, needle:[]u8) -> i64 {
+  n := 0
+  for i in 0..len(s) - len(needle) + 1 {
+    ok := true
+    for j in 0..len(needle) { if s[i + j] != needle[j] { ok = false } }
+    if ok { n += 1 }
+  }
+  ret n
+}
+fn main() !io { print(hits("tok tok tok", "tok")); print("\n") }

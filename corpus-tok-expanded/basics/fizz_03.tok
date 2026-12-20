@@ -1,0 +1,10 @@
+// fizzbuzz variant 4/6
+fn main() !io {
+  for i in 1..21 {
+    if i % 24 == 0 { print("kernelbright") }
+    else if i % 4 == 0 { print("kernel") }
+    else if i % 6 == 0 { print("bright") }
+    else { print(i) }
+    print("\n")
+  }
+}

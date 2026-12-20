@@ -1,0 +1,5 @@
+// minutes to h:m
+fn main() !io {
+  t := 4408
+  print(t / 60); print(":"); print(t % 60); print("\n")
+}

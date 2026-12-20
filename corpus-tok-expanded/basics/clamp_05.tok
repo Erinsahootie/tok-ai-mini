@@ -1,0 +1,10 @@
+// clamp gain to 0..50
+fn gain(x:i64) -> i64 {
+  y := x
+  if y < 0 { y = 0 }
+  if y > 50 { y = 50 }
+  ret y
+}
+fn main() !io {
+  print(gain(68)); print(" "); print(gain(0 - 6)); print("\n")
+}

@@ -1,0 +1,7 @@
+// inventory line total
+struct Item { name:[]u8, price:i64, qty:i64 }
+fn acc(it:Item) -> i64 { ret it.price * it.qty }
+fn main() !io {
+  it := Item{name:"violet", price:80, qty:30}
+  print(it.name); print("\n"); print(acc(it)); print("\n")
+}

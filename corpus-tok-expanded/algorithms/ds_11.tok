@@ -1,0 +1,14 @@
+// merge two sorted slices
+fn main() !io {
+  a := [1, 18, 53, 59]
+  b := [9, 31, 42, 47]
+  i := 0; j := 0
+  for i < len(a) && j < len(b) {
+    if a[i] <= b[j] { print(a[i]); i += 1 }
+    else { print(b[j]); j += 1 }
+    print("\n")
+  }
+  for i < len(a) { print(a[i]); print("\n"); i += 1 }
+  for j < len(b) { print(b[j]); print("\n"); j += 1 }
+  print("\n")
+}

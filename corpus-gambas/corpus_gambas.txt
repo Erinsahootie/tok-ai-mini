@@ -1,0 +1,3500 @@
+<gambas>
+' synthetic/0_alpha
+' Alpha form
+Public Sub Form_Open()
+  Me.Title = "Alpha"
+  Label1.Text = "Ready"
+  TextBox1.Text = ""
+End
+
+Public Sub Button1_Click()
+  Dim s As String
+  s = Trim(TextBox1.Text)
+  If s = "" Then
+    Message.Info("Type something first")
+  Else
+    Label1.Text = "Hello " & s
+  Endif
+End
+<gambas>
+' synthetic/0_beta
+' Beta form
+Public Sub Form_Open()
+  Me.Title = "Beta"
+  Label1.Text = "Ready"
+  TextBox1.Text = ""
+End
+
+Public Sub Button1_Click()
+  Dim s As String
+  s = Trim(TextBox1.Text)
+  If s = "" Then
+    Message.Info("Type something first")
+  Else
+    Label1.Text = "Hello " & s
+  Endif
+End
+<gambas>
+' synthetic/0_gamma
+' Gamma form
+Public Sub Form_Open()
+  Me.Title = "Gamma"
+  Label1.Text = "Ready"
+  TextBox1.Text = ""
+End
+
+Public Sub Button1_Click()
+  Dim s As String
+  s = Trim(TextBox1.Text)
+  If s = "" Then
+    Message.Info("Type something first")
+  Else
+    Label1.Text = "Hello " & s
+  Endif
+End
+<gambas>
+' synthetic/0_delta
+' Delta form
+Public Sub Form_Open()
+  Me.Title = "Delta"
+  Label1.Text = "Ready"
+  TextBox1.Text = ""
+End
+
+Public Sub Button1_Click()
+  Dim s As String
+  s = Trim(TextBox1.Text)
+  If s = "" Then
+    Message.Info("Type something first")
+  Else
+    Label1.Text = "Hello " & s
+  Endif
+End
+<gambas>
+' synthetic/0_omega
+' Omega form
+Public Sub Form_Open()
+  Me.Title = "Omega"
+  Label1.Text = "Ready"
+  TextBox1.Text = ""
+End
+
+Public Sub Button1_Click()
+  Dim s As String
+  s = Trim(TextBox1.Text)
+  If s = "" Then
+    Message.Info("Type something first")
+  Else
+    Label1.Text = "Hello " & s
+  Endif
+End
+<gambas>
+' synthetic/0_nova
+' Nova form
+Public Sub Form_Open()
+  Me.Title = "Nova"
+  Label1.Text = "Ready"
+  TextBox1.Text = ""
+End
+
+Public Sub Button1_Click()
+  Dim s As String
+  s = Trim(TextBox1.Text)
+  If s = "" Then
+    Message.Info("Type something first")
+  Else
+    Label1.Text = "Hello " & s
+  Endif
+End
+<gambas>
+' synthetic/0_echo
+' Echo form
+Public Sub Form_Open()
+  Me.Title = "Echo"
+  Label1.Text = "Ready"
+  TextBox1.Text = ""
+End
+
+Public Sub Button1_Click()
+  Dim s As String
+  s = Trim(TextBox1.Text)
+  If s = "" Then
+    Message.Info("Type something first")
+  Else
+    Label1.Text = "Hello " & s
+  Endif
+End
+<gambas>
+' synthetic/0_flux
+' Flux form
+Public Sub Form_Open()
+  Me.Title = "Flux"
+  Label1.Text = "Ready"
+  TextBox1.Text = ""
+End
+
+Public Sub Button1_Click()
+  Dim s As String
+  s = Trim(TextBox1.Text)
+  If s = "" Then
+    Message.Info("Type something first")
+  Else
+    Label1.Text = "Hello " & s
+  Endif
+End
+<gambas>
+' synthetic/0_orbit
+' Orbit form
+Public Sub Form_Open()
+  Me.Title = "Orbit"
+  Label1.Text = "Ready"
+  TextBox1.Text = ""
+End
+
+Public Sub Button1_Click()
+  Dim s As String
+  s = Trim(TextBox1.Text)
+  If s = "" Then
+    Message.Info("Type something first")
+  Else
+    Label1.Text = "Hello " & s
+  Endif
+End
+<gambas>
+' synthetic/0_pixel
+' Pixel form
+Public Sub Form_Open()
+  Me.Title = "Pixel"
+  Label1.Text = "Ready"
+  TextBox1.Text = ""
+End
+
+Public Sub Button1_Click()
+  Dim s As String
+  s = Trim(TextBox1.Text)
+  If s = "" Then
+    Message.Info("Type something first")
+  Else
+    Label1.Text = "Hello " & s
+  Endif
+End
+<gambas>
+' synthetic/0_quartz
+' Quartz form
+Public Sub Form_Open()
+  Me.Title = "Quartz"
+  Label1.Text = "Ready"
+  TextBox1.Text = ""
+End
+
+Public Sub Button1_Click()
+  Dim s As String
+  s = Trim(TextBox1.Text)
+  If s = "" Then
+    Message.Info("Type something first")
+  Else
+    Label1.Text = "Hello " & s
+  Endif
+End
+<gambas>
+' synthetic/0_raven
+' Raven form
+Public Sub Form_Open()
+  Me.Title = "Raven"
+  Label1.Text = "Ready"
+  TextBox1.Text = ""
+End
+
+Public Sub Button1_Click()
+  Dim s As String
+  s = Trim(TextBox1.Text)
+  If s = "" Then
+    Message.Info("Type something first")
+  Else
+    Label1.Text = "Hello " & s
+  Endif
+End
+<gambas>
+' synthetic/0_solar
+' Solar form
+Public Sub Form_Open()
+  Me.Title = "Solar"
+  Label1.Text = "Ready"
+  TextBox1.Text = ""
+End
+
+Public Sub Button1_Click()
+  Dim s As String
+  s = Trim(TextBox1.Text)
+  If s = "" Then
+    Message.Info("Type something first")
+  Else
+    Label1.Text = "Hello " & s
+  Endif
+End
+<gambas>
+' synthetic/0_tango
+' Tango form
+Public Sub Form_Open()
+  Me.Title = "Tango"
+  Label1.Text = "Ready"
+  TextBox1.Text = ""
+End
+
+Public Sub Button1_Click()
+  Dim s As String
+  s = Trim(TextBox1.Text)
+  If s = "" Then
+    Message.Info("Type something first")
+  Else
+    Label1.Text = "Hello " & s
+  Endif
+End
+<gambas>
+' synthetic/0_umbra
+' Umbra form
+Public Sub Form_Open()
+  Me.Title = "Umbra"
+  Label1.Text = "Ready"
+  TextBox1.Text = ""
+End
+
+Public Sub Button1_Click()
+  Dim s As String
+  s = Trim(TextBox1.Text)
+  If s = "" Then
+    Message.Info("Type something first")
+  Else
+    Label1.Text = "Hello " & s
+  Endif
+End
+<gambas>
+' synthetic/0_velvet
+' Velvet form
+Public Sub Form_Open()
+  Me.Title = "Velvet"
+  Label1.Text = "Ready"
+  TextBox1.Text = ""
+End
+
+Public Sub Button1_Click()
+  Dim s As String
+  s = Trim(TextBox1.Text)
+  If s = "" Then
+    Message.Info("Type something first")
+  Else
+    Label1.Text = "Hello " & s
+  Endif
+End
+<gambas>
+' synthetic/0_willow
+' Willow form
+Public Sub Form_Open()
+  Me.Title = "Willow"
+  Label1.Text = "Ready"
+  TextBox1.Text = ""
+End
+
+Public Sub Button1_Click()
+  Dim s As String
+  s = Trim(TextBox1.Text)
+  If s = "" Then
+    Message.Info("Type something first")
+  Else
+    Label1.Text = "Hello " & s
+  Endif
+End
+<gambas>
+' synthetic/0_xenon
+' Xenon form
+Public Sub Form_Open()
+  Me.Title = "Xenon"
+  Label1.Text = "Ready"
+  TextBox1.Text = ""
+End
+
+Public Sub Button1_Click()
+  Dim s As String
+  s = Trim(TextBox1.Text)
+  If s = "" Then
+    Message.Info("Type something first")
+  Else
+    Label1.Text = "Hello " & s
+  Endif
+End
+<gambas>
+' synthetic/0_yonder
+' Yonder form
+Public Sub Form_Open()
+  Me.Title = "Yonder"
+  Label1.Text = "Ready"
+  TextBox1.Text = ""
+End
+
+Public Sub Button1_Click()
+  Dim s As String
+  s = Trim(TextBox1.Text)
+  If s = "" Then
+    Message.Info("Type something first")
+  Else
+    Label1.Text = "Hello " & s
+  Endif
+End
+<gambas>
+' synthetic/0_zephyr
+' Zephyr form
+Public Sub Form_Open()
+  Me.Title = "Zephyr"
+  Label1.Text = "Ready"
+  TextBox1.Text = ""
+End
+
+Public Sub Button1_Click()
+  Dim s As String
+  s = Trim(TextBox1.Text)
+  If s = "" Then
+    Message.Info("Type something first")
+  Else
+    Label1.Text = "Hello " & s
+  Endif
+End
+<gambas>
+' synthetic/1_alpha
+Public Function TotalAlpha(Limit As Integer) As Integer
+  Dim i, Sum As Integer
+  For i = 1 To Limit
+    Sum += i
+  Next
+  Return Sum
+End
+
+Public Sub Form_Open()
+  Print TotalAlpha(11)
+End
+<gambas>
+' synthetic/1_beta
+Public Function TotalBeta(Limit As Integer) As Integer
+  Dim i, Sum As Integer
+  For i = 1 To Limit
+    Sum += i
+  Next
+  Return Sum
+End
+
+Public Sub Form_Open()
+  Print TotalBeta(43)
+End
+<gambas>
+' synthetic/1_gamma
+Public Function TotalGamma(Limit As Integer) As Integer
+  Dim i, Sum As Integer
+  For i = 1 To Limit
+    Sum += i
+  Next
+  Return Sum
+End
+
+Public Sub Form_Open()
+  Print TotalGamma(51)
+End
+<gambas>
+' synthetic/1_delta
+Public Function TotalDelta(Limit As Integer) As Integer
+  Dim i, Sum As Integer
+  For i = 1 To Limit
+    Sum += i
+  Next
+  Return Sum
+End
+
+Public Sub Form_Open()
+  Print TotalDelta(25)
+End
+<gambas>
+' synthetic/1_omega
+Public Function TotalOmega(Limit As Integer) As Integer
+  Dim i, Sum As Integer
+  For i = 1 To Limit
+    Sum += i
+  Next
+  Return Sum
+End
+
+Public Sub Form_Open()
+  Print TotalOmega(21)
+End
+<gambas>
+' synthetic/1_nova
+Public Function TotalNova(Limit As Integer) As Integer
+  Dim i, Sum As Integer
+  For i = 1 To Limit
+    Sum += i
+  Next
+  Return Sum
+End
+
+Public Sub Form_Open()
+  Print TotalNova(50)
+End
+<gambas>
+' synthetic/1_echo
+Public Function TotalEcho(Limit As Integer) As Integer
+  Dim i, Sum As Integer
+  For i = 1 To Limit
+    Sum += i
+  Next
+  Return Sum
+End
+
+Public Sub Form_Open()
+  Print TotalEcho(71)
+End
+<gambas>
+' synthetic/1_flux
+Public Function TotalFlux(Limit As Integer) As Integer
+  Dim i, Sum As Integer
+  For i = 1 To Limit
+    Sum += i
+  Next
+  Return Sum
+End
+
+Public Sub Form_Open()
+  Print TotalFlux(23)
+End
+<gambas>
+' synthetic/1_orbit
+Public Function TotalOrbit(Limit As Integer) As Integer
+  Dim i, Sum As Integer
+  For i = 1 To Limit
+    Sum += i
+  Next
+  Return Sum
+End
+
+Public Sub Form_Open()
+  Print TotalOrbit(43)
+End
+<gambas>
+' synthetic/1_pixel
+Public Function TotalPixel(Limit As Integer) As Integer
+  Dim i, Sum As Integer
+  For i = 1 To Limit
+    Sum += i
+  Next
+  Return Sum
+End
+
+Public Sub Form_Open()
+  Print TotalPixel(71)
+End
+<gambas>
+' synthetic/1_quartz
+Public Function TotalQuartz(Limit As Integer) As Integer
+  Dim i, Sum As Integer
+  For i = 1 To Limit
+    Sum += i
+  Next
+  Return Sum
+End
+
+Public Sub Form_Open()
+  Print TotalQuartz(4)
+End
+<gambas>
+' synthetic/1_raven
+Public Function TotalRaven(Limit As Integer) As Integer
+  Dim i, Sum As Integer
+  For i = 1 To Limit
+    Sum += i
+  Next
+  Return Sum
+End
+
+Public Sub Form_Open()
+  Print TotalRaven(43)
+End
+<gambas>
+' synthetic/1_solar
+Public Function TotalSolar(Limit As Integer) As Integer
+  Dim i, Sum As Integer
+  For i = 1 To Limit
+    Sum += i
+  Next
+  Return Sum
+End
+
+Public Sub Form_Open()
+  Print TotalSolar(21)
+End
+<gambas>
+' synthetic/1_tango
+Public Function TotalTango(Limit As Integer) As Integer
+  Dim i, Sum As Integer
+  For i = 1 To Limit
+    Sum += i
+  Next
+  Return Sum
+End
+
+Public Sub Form_Open()
+  Print TotalTango(21)
+End
+<gambas>
+' synthetic/1_umbra
+Public Function TotalUmbra(Limit As Integer) As Integer
+  Dim i, Sum As Integer
+  For i = 1 To Limit
+    Sum += i
+  Next
+  Return Sum
+End
+
+Public Sub Form_Open()
+  Print TotalUmbra(59)
+End
+<gambas>
+' synthetic/1_velvet
+Public Function TotalVelvet(Limit As Integer) As Integer
+  Dim i, Sum As Integer
+  For i = 1 To Limit
+    Sum += i
+  Next
+  Return Sum
+End
+
+Public Sub Form_Open()
+  Print TotalVelvet(29)
+End
+<gambas>
+' synthetic/1_willow
+Public Function TotalWillow(Limit As Integer) As Integer
+  Dim i, Sum As Integer
+  For i = 1 To Limit
+    Sum += i
+  Next
+  Return Sum
+End
+
+Public Sub Form_Open()
+  Print TotalWillow(34)
+End
+<gambas>
+' synthetic/1_xenon
+Public Function TotalXenon(Limit As Integer) As Integer
+  Dim i, Sum As Integer
+  For i = 1 To Limit
+    Sum += i
+  Next
+  Return Sum
+End
+
+Public Sub Form_Open()
+  Print TotalXenon(24)
+End
+<gambas>
+' synthetic/1_yonder
+Public Function TotalYonder(Limit As Integer) As Integer
+  Dim i, Sum As Integer
+  For i = 1 To Limit
+    Sum += i
+  Next
+  Return Sum
+End
+
+Public Sub Form_Open()
+  Print TotalYonder(77)
+End
+<gambas>
+' synthetic/1_zephyr
+Public Function TotalZephyr(Limit As Integer) As Integer
+  Dim i, Sum As Integer
+  For i = 1 To Limit
+    Sum += i
+  Next
+  Return Sum
+End
+
+Public Sub Form_Open()
+  Print TotalZephyr(20)
+End
+<gambas>
+' synthetic/2_alpha
+Public Sub Form_Open()
+  Dim Names As New String[]
+  Dim i As Integer
+  Names.Add("alpha")
+  Names.Add("beta")
+  Names.Add("alpha")
+  Names.Sort()
+  For i = 0 To Names.Max
+    ListBox1.Add(Names[i])
+  Next
+End
+
+Public Sub ListBox1_Click()
+  Label1.Text = ListBox1.Text
+End
+<gambas>
+' synthetic/2_beta
+Public Sub Form_Open()
+  Dim Names As New String[]
+  Dim i As Integer
+  Names.Add("alpha")
+  Names.Add("beta")
+  Names.Add("beta")
+  Names.Sort()
+  For i = 0 To Names.Max
+    ListBox1.Add(Names[i])
+  Next
+End
+
+Public Sub ListBox1_Click()
+  Label1.Text = ListBox1.Text
+End
+<gambas>
+' synthetic/2_gamma
+Public Sub Form_Open()
+  Dim Names As New String[]
+  Dim i As Integer
+  Names.Add("alpha")
+  Names.Add("beta")
+  Names.Add("gamma")
+  Names.Sort()
+  For i = 0 To Names.Max
+    ListBox1.Add(Names[i])
+  Next
+End
+
+Public Sub ListBox1_Click()
+  Label1.Text = ListBox1.Text
+End
+<gambas>
+' synthetic/2_delta
+Public Sub Form_Open()
+  Dim Names As New String[]
+  Dim i As Integer
+  Names.Add("alpha")
+  Names.Add("beta")
+  Names.Add("delta")
+  Names.Sort()
+  For i = 0 To Names.Max
+    ListBox1.Add(Names[i])
+  Next
+End
+
+Public Sub ListBox1_Click()
+  Label1.Text = ListBox1.Text
+End
+<gambas>
+' synthetic/2_omega
+Public Sub Form_Open()
+  Dim Names As New String[]
+  Dim i As Integer
+  Names.Add("alpha")
+  Names.Add("beta")
+  Names.Add("omega")
+  Names.Sort()
+  For i = 0 To Names.Max
+    ListBox1.Add(Names[i])
+  Next
+End
+
+Public Sub ListBox1_Click()
+  Label1.Text = ListBox1.Text
+End
+<gambas>
+' synthetic/2_nova
+Public Sub Form_Open()
+  Dim Names As New String[]
+  Dim i As Integer
+  Names.Add("alpha")
+  Names.Add("beta")
+  Names.Add("nova")
+  Names.Sort()
+  For i = 0 To Names.Max
+    ListBox1.Add(Names[i])
+  Next
+End
+
+Public Sub ListBox1_Click()
+  Label1.Text = ListBox1.Text
+End
+<gambas>
+' synthetic/2_echo
+Public Sub Form_Open()
+  Dim Names As New String[]
+  Dim i As Integer
+  Names.Add("alpha")
+  Names.Add("beta")
+  Names.Add("echo")
+  Names.Sort()
+  For i = 0 To Names.Max
+    ListBox1.Add(Names[i])
+  Next
+End
+
+Public Sub ListBox1_Click()
+  Label1.Text = ListBox1.Text
+End
+<gambas>
+' synthetic/2_flux
+Public Sub Form_Open()
+  Dim Names As New String[]
+  Dim i As Integer
+  Names.Add("alpha")
+  Names.Add("beta")
+  Names.Add("flux")
+  Names.Sort()
+  For i = 0 To Names.Max
+    ListBox1.Add(Names[i])
+  Next
+End
+
+Public Sub ListBox1_Click()
+  Label1.Text = ListBox1.Text
+End
+<gambas>
+' synthetic/2_orbit
+Public Sub Form_Open()
+  Dim Names As New String[]
+  Dim i As Integer
+  Names.Add("alpha")
+  Names.Add("beta")
+  Names.Add("orbit")
+  Names.Sort()
+  For i = 0 To Names.Max
+    ListBox1.Add(Names[i])
+  Next
+End
+
+Public Sub ListBox1_Click()
+  Label1.Text = ListBox1.Text
+End
+<gambas>
+' synthetic/2_pixel
+Public Sub Form_Open()
+  Dim Names As New String[]
+  Dim i As Integer
+  Names.Add("alpha")
+  Names.Add("beta")
+  Names.Add("pixel")
+  Names.Sort()
+  For i = 0 To Names.Max
+    ListBox1.Add(Names[i])
+  Next
+End
+
+Public Sub ListBox1_Click()
+  Label1.Text = ListBox1.Text
+End
+<gambas>
+' synthetic/2_quartz
+Public Sub Form_Open()
+  Dim Names As New String[]
+  Dim i As Integer
+  Names.Add("alpha")
+  Names.Add("beta")
+  Names.Add("quartz")
+  Names.Sort()
+  For i = 0 To Names.Max
+    ListBox1.Add(Names[i])
+  Next
+End
+
+Public Sub ListBox1_Click()
+  Label1.Text = ListBox1.Text
+End
+<gambas>
+' synthetic/2_raven
+Public Sub Form_Open()
+  Dim Names As New String[]
+  Dim i As Integer
+  Names.Add("alpha")
+  Names.Add("beta")
+  Names.Add("raven")
+  Names.Sort()
+  For i = 0 To Names.Max
+    ListBox1.Add(Names[i])
+  Next
+End
+
+Public Sub ListBox1_Click()
+  Label1.Text = ListBox1.Text
+End
+<gambas>
+' synthetic/2_solar
+Public Sub Form_Open()
+  Dim Names As New String[]
+  Dim i As Integer
+  Names.Add("alpha")
+  Names.Add("beta")
+  Names.Add("solar")
+  Names.Sort()
+  For i = 0 To Names.Max
+    ListBox1.Add(Names[i])
+  Next
+End
+
+Public Sub ListBox1_Click()
+  Label1.Text = ListBox1.Text
+End
+<gambas>
+' synthetic/2_tango
+Public Sub Form_Open()
+  Dim Names As New String[]
+  Dim i As Integer
+  Names.Add("alpha")
+  Names.Add("beta")
+  Names.Add("tango")
+  Names.Sort()
+  For i = 0 To Names.Max
+    ListBox1.Add(Names[i])
+  Next
+End
+
+Public Sub ListBox1_Click()
+  Label1.Text = ListBox1.Text
+End
+<gambas>
+' synthetic/2_umbra
+Public Sub Form_Open()
+  Dim Names As New String[]
+  Dim i As Integer
+  Names.Add("alpha")
+  Names.Add("beta")
+  Names.Add("umbra")
+  Names.Sort()
+  For i = 0 To Names.Max
+    ListBox1.Add(Names[i])
+  Next
+End
+
+Public Sub ListBox1_Click()
+  Label1.Text = ListBox1.Text
+End
+<gambas>
+' synthetic/2_velvet
+Public Sub Form_Open()
+  Dim Names As New String[]
+  Dim i As Integer
+  Names.Add("alpha")
+  Names.Add("beta")
+  Names.Add("velvet")
+  Names.Sort()
+  For i = 0 To Names.Max
+    ListBox1.Add(Names[i])
+  Next
+End
+
+Public Sub ListBox1_Click()
+  Label1.Text = ListBox1.Text
+End
+<gambas>
+' synthetic/2_willow
+Public Sub Form_Open()
+  Dim Names As New String[]
+  Dim i As Integer
+  Names.Add("alpha")
+  Names.Add("beta")
+  Names.Add("willow")
+  Names.Sort()
+  For i = 0 To Names.Max
+    ListBox1.Add(Names[i])
+  Next
+End
+
+Public Sub ListBox1_Click()
+  Label1.Text = ListBox1.Text
+End
+<gambas>
+' synthetic/2_xenon
+Public Sub Form_Open()
+  Dim Names As New String[]
+  Dim i As Integer
+  Names.Add("alpha")
+  Names.Add("beta")
+  Names.Add("xenon")
+  Names.Sort()
+  For i = 0 To Names.Max
+    ListBox1.Add(Names[i])
+  Next
+End
+
+Public Sub ListBox1_Click()
+  Label1.Text = ListBox1.Text
+End
+<gambas>
+' synthetic/2_yonder
+Public Sub Form_Open()
+  Dim Names As New String[]
+  Dim i As Integer
+  Names.Add("alpha")
+  Names.Add("beta")
+  Names.Add("yonder")
+  Names.Sort()
+  For i = 0 To Names.Max
+    ListBox1.Add(Names[i])
+  Next
+End
+
+Public Sub ListBox1_Click()
+  Label1.Text = ListBox1.Text
+End
+<gambas>
+' synthetic/2_zephyr
+Public Sub Form_Open()
+  Dim Names As New String[]
+  Dim i As Integer
+  Names.Add("alpha")
+  Names.Add("beta")
+  Names.Add("zephyr")
+  Names.Sort()
+  For i = 0 To Names.Max
+    ListBox1.Add(Names[i])
+  Next
+End
+
+Public Sub ListBox1_Click()
+  Label1.Text = ListBox1.Text
+End
+<gambas>
+' synthetic/3_alpha
+Public Sub Button1_Click()
+  Dim x As Integer
+  x = Val(TextBox1.Text)
+  Select Case x
+    Case 0
+      Label1.Text = "zero"
+    Case 1 To 6
+      Label1.Text = "small"
+    Case Else
+      Label1.Text = "big"
+  End Select
+End
+<gambas>
+' synthetic/3_beta
+Public Sub Button1_Click()
+  Dim x As Integer
+  x = Val(TextBox1.Text)
+  Select Case x
+    Case 0
+      Label1.Text = "zero"
+    Case 1 To 3
+      Label1.Text = "small"
+    Case Else
+      Label1.Text = "big"
+  End Select
+End
+<gambas>
+' synthetic/3_gamma
+Public Sub Button1_Click()
+  Dim x As Integer
+  x = Val(TextBox1.Text)
+  Select Case x
+    Case 0
+      Label1.Text = "zero"
+    Case 1 To 6
+      Label1.Text = "small"
+    Case Else
+      Label1.Text = "big"
+  End Select
+End
+<gambas>
+' synthetic/3_delta
+Public Sub Button1_Click()
+  Dim x As Integer
+  x = Val(TextBox1.Text)
+  Select Case x
+    Case 0
+      Label1.Text = "zero"
+    Case 1 To 19
+      Label1.Text = "small"
+    Case Else
+      Label1.Text = "big"
+  End Select
+End
+<gambas>
+' synthetic/3_omega
+Public Sub Button1_Click()
+  Dim x As Integer
+  x = Val(TextBox1.Text)
+  Select Case x
+    Case 0
+      Label1.Text = "zero"
+    Case 1 To 14
+      Label1.Text = "small"
+    Case Else
+      Label1.Text = "big"
+  End Select
+End
+<gambas>
+' synthetic/3_nova
+Public Sub Button1_Click()
+  Dim x As Integer
+  x = Val(TextBox1.Text)
+  Select Case x
+    Case 0
+      Label1.Text = "zero"
+    Case 1 To 4
+      Label1.Text = "small"
+    Case Else
+      Label1.Text = "big"
+  End Select
+End
+<gambas>
+' synthetic/3_echo
+Public Sub Button1_Click()
+  Dim x As Integer
+  x = Val(TextBox1.Text)
+  Select Case x
+    Case 0
+      Label1.Text = "zero"
+    Case 1 To 12
+      Label1.Text = "small"
+    Case Else
+      Label1.Text = "big"
+  End Select
+End
+<gambas>
+' synthetic/3_flux
+Public Sub Button1_Click()
+  Dim x As Integer
+  x = Val(TextBox1.Text)
+  Select Case x
+    Case 0
+      Label1.Text = "zero"
+    Case 1 To 6
+      Label1.Text = "small"
+    Case Else
+      Label1.Text = "big"
+  End Select
+End
+<gambas>
+' synthetic/3_orbit
+Public Sub Button1_Click()
+  Dim x As Integer
+  x = Val(TextBox1.Text)
+  Select Case x
+    Case 0
+      Label1.Text = "zero"
+    Case 1 To 12
+      Label1.Text = "small"
+    Case Else
+      Label1.Text = "big"
+  End Select
+End
+<gambas>
+' synthetic/3_pixel
+Public Sub Button1_Click()
+  Dim x As Integer
+  x = Val(TextBox1.Text)
+  Select Case x
+    Case 0
+      Label1.Text = "zero"
+    Case 1 To 4
+      Label1.Text = "small"
+    Case Else
+      Label1.Text = "big"
+  End Select
+End
+<gambas>
+' synthetic/3_quartz
+Public Sub Button1_Click()
+  Dim x As Integer
+  x = Val(TextBox1.Text)
+  Select Case x
+    Case 0
+      Label1.Text = "zero"
+    Case 1 To 15
+      Label1.Text = "small"
+    Case Else
+      Label1.Text = "big"
+  End Select
+End
+<gambas>
+' synthetic/3_raven
+Public Sub Button1_Click()
+  Dim x As Integer
+  x = Val(TextBox1.Text)
+  Select Case x
+    Case 0
+      Label1.Text = "zero"
+    Case 1 To 10
+      Label1.Text = "small"
+    Case Else
+      Label1.Text = "big"
+  End Select
+End
+<gambas>
+' synthetic/3_solar
+Public Sub Button1_Click()
+  Dim x As Integer
+  x = Val(TextBox1.Text)
+  Select Case x
+    Case 0
+      Label1.Text = "zero"
+    Case 1 To 5
+      Label1.Text = "small"
+    Case Else
+      Label1.Text = "big"
+  End Select
+End
+<gambas>
+' synthetic/3_tango
+Public Sub Button1_Click()
+  Dim x As Integer
+  x = Val(TextBox1.Text)
+  Select Case x
+    Case 0
+      Label1.Text = "zero"
+    Case 1 To 18
+      Label1.Text = "small"
+    Case Else
+      Label1.Text = "big"
+  End Select
+End
+<gambas>
+' synthetic/3_umbra
+Public Sub Button1_Click()
+  Dim x As Integer
+  x = Val(TextBox1.Text)
+  Select Case x
+    Case 0
+      Label1.Text = "zero"
+    Case 1 To 13
+      Label1.Text = "small"
+    Case Else
+      Label1.Text = "big"
+  End Select
+End
+<gambas>
+' synthetic/3_velvet
+Public Sub Button1_Click()
+  Dim x As Integer
+  x = Val(TextBox1.Text)
+  Select Case x
+    Case 0
+      Label1.Text = "zero"
+    Case 1 To 18
+      Label1.Text = "small"
+    Case Else
+      Label1.Text = "big"
+  End Select
+End
+<gambas>
+' synthetic/3_willow
+Public Sub Button1_Click()
+  Dim x As Integer
+  x = Val(TextBox1.Text)
+  Select Case x
+    Case 0
+      Label1.Text = "zero"
+    Case 1 To 4
+      Label1.Text = "small"
+    Case Else
+      Label1.Text = "big"
+  End Select
+End
+<gambas>
+' synthetic/3_xenon
+Public Sub Button1_Click()
+  Dim x As Integer
+  x = Val(TextBox1.Text)
+  Select Case x
+    Case 0
+      Label1.Text = "zero"
+    Case 1 To 5
+      Label1.Text = "small"
+    Case Else
+      Label1.Text = "big"
+  End Select
+End
+<gambas>
+' synthetic/3_yonder
+Public Sub Button1_Click()
+  Dim x As Integer
+  x = Val(TextBox1.Text)
+  Select Case x
+    Case 0
+      Label1.Text = "zero"
+    Case 1 To 17
+      Label1.Text = "small"
+    Case Else
+      Label1.Text = "big"
+  End Select
+End
+<gambas>
+' synthetic/3_zephyr
+Public Sub Button1_Click()
+  Dim x As Integer
+  x = Val(TextBox1.Text)
+  Select Case x
+    Case 0
+      Label1.Text = "zero"
+    Case 1 To 3
+      Label1.Text = "small"
+    Case Else
+      Label1.Text = "big"
+  End Select
+End
+<gambas>
+' synthetic/4_alpha
+Public Sub Form_Open()
+  Dim i, j As Integer
+  GridView1.Rows.Count = 13
+  GridView1.Columns.Count = 3
+  For i = 0 To GridView1.Rows.Max
+    For j = 0 To GridView1.Columns.Max
+      GridView1[i, j].Text = Str(i * 3 + j)
+    Next
+  Next
+End
+
+Public Sub GridView1_Click()
+  Label1.Text = GridView1.Current.Text
+End
+<gambas>
+' synthetic/4_beta
+Public Sub Form_Open()
+  Dim i, j As Integer
+  GridView1.Rows.Count = 19
+  GridView1.Columns.Count = 3
+  For i = 0 To GridView1.Rows.Max
+    For j = 0 To GridView1.Columns.Max
+      GridView1[i, j].Text = Str(i * 3 + j)
+    Next
+  Next
+End
+
+Public Sub GridView1_Click()
+  Label1.Text = GridView1.Current.Text
+End
+<gambas>
+' synthetic/4_gamma
+Public Sub Form_Open()
+  Dim i, j As Integer
+  GridView1.Rows.Count = 7
+  GridView1.Columns.Count = 3
+  For i = 0 To GridView1.Rows.Max
+    For j = 0 To GridView1.Columns.Max
+      GridView1[i, j].Text = Str(i * 3 + j)
+    Next
+  Next
+End
+
+Public Sub GridView1_Click()
+  Label1.Text = GridView1.Current.Text
+End
+<gambas>
+' synthetic/4_delta
+Public Sub Form_Open()
+  Dim i, j As Integer
+  GridView1.Rows.Count = 16
+  GridView1.Columns.Count = 3
+  For i = 0 To GridView1.Rows.Max
+    For j = 0 To GridView1.Columns.Max
+      GridView1[i, j].Text = Str(i * 3 + j)
+    Next
+  Next
+End
+
+Public Sub GridView1_Click()
+  Label1.Text = GridView1.Current.Text
+End
+<gambas>
+' synthetic/4_omega
+Public Sub Form_Open()
+  Dim i, j As Integer
+  GridView1.Rows.Count = 20
+  GridView1.Columns.Count = 3
+  For i = 0 To GridView1.Rows.Max
+    For j = 0 To GridView1.Columns.Max
+      GridView1[i, j].Text = Str(i * 3 + j)
+    Next
+  Next
+End
+
+Public Sub GridView1_Click()
+  Label1.Text = GridView1.Current.Text
+End
+<gambas>
+' synthetic/4_nova
+Public Sub Form_Open()
+  Dim i, j As Integer
+  GridView1.Rows.Count = 10
+  GridView1.Columns.Count = 3
+  For i = 0 To GridView1.Rows.Max
+    For j = 0 To GridView1.Columns.Max
+      GridView1[i, j].Text = Str(i * 3 + j)
+    Next
+  Next
+End
+
+Public Sub GridView1_Click()
+  Label1.Text = GridView1.Current.Text
+End
+<gambas>
+' synthetic/4_echo
+Public Sub Form_Open()
+  Dim i, j As Integer
+  GridView1.Rows.Count = 4
+  GridView1.Columns.Count = 3
+  For i = 0 To GridView1.Rows.Max
+    For j = 0 To GridView1.Columns.Max
+      GridView1[i, j].Text = Str(i * 3 + j)
+    Next
+  Next
+End
+
+Public Sub GridView1_Click()
+  Label1.Text = GridView1.Current.Text
+End
+<gambas>
+' synthetic/4_flux
+Public Sub Form_Open()
+  Dim i, j As Integer
+  GridView1.Rows.Count = 15
+  GridView1.Columns.Count = 3
+  For i = 0 To GridView1.Rows.Max
+    For j = 0 To GridView1.Columns.Max
+      GridView1[i, j].Text = Str(i * 3 + j)
+    Next
+  Next
+End
+
+Public Sub GridView1_Click()
+  Label1.Text = GridView1.Current.Text
+End
+<gambas>
+' synthetic/4_orbit
+Public Sub Form_Open()
+  Dim i, j As Integer
+  GridView1.Rows.Count = 9
+  GridView1.Columns.Count = 3
+  For i = 0 To GridView1.Rows.Max
+    For j = 0 To GridView1.Columns.Max
+      GridView1[i, j].Text = Str(i * 3 + j)
+    Next
+  Next
+End
+
+Public Sub GridView1_Click()
+  Label1.Text = GridView1.Current.Text
+End
+<gambas>
+' synthetic/4_pixel
+Public Sub Form_Open()
+  Dim i, j As Integer
+  GridView1.Rows.Count = 2
+  GridView1.Columns.Count = 3
+  For i = 0 To GridView1.Rows.Max
+    For j = 0 To GridView1.Columns.Max
+      GridView1[i, j].Text = Str(i * 3 + j)
+    Next
+  Next
+End
+
+Public Sub GridView1_Click()
+  Label1.Text = GridView1.Current.Text
+End
+<gambas>
+' synthetic/4_quartz
+Public Sub Form_Open()
+  Dim i, j As Integer
+  GridView1.Rows.Count = 12
+  GridView1.Columns.Count = 3
+  For i = 0 To GridView1.Rows.Max
+    For j = 0 To GridView1.Columns.Max
+      GridView1[i, j].Text = Str(i * 3 + j)
+    Next
+  Next
+End
+
+Public Sub GridView1_Click()
+  Label1.Text = GridView1.Current.Text
+End
+<gambas>
+' synthetic/4_raven
+Public Sub Form_Open()
+  Dim i, j As Integer
+  GridView1.Rows.Count = 20
+  GridView1.Columns.Count = 3
+  For i = 0 To GridView1.Rows.Max
+    For j = 0 To GridView1.Columns.Max
+      GridView1[i, j].Text = Str(i * 3 + j)
+    Next
+  Next
+End
+
+Public Sub GridView1_Click()
+  Label1.Text = GridView1.Current.Text
+End
+<gambas>
+' synthetic/4_solar
+Public Sub Form_Open()
+  Dim i, j As Integer
+  GridView1.Rows.Count = 20
+  GridView1.Columns.Count = 3
+  For i = 0 To GridView1.Rows.Max
+    For j = 0 To GridView1.Columns.Max
+      GridView1[i, j].Text = Str(i * 3 + j)
+    Next
+  Next
+End
+
+Public Sub GridView1_Click()
+  Label1.Text = GridView1.Current.Text
+End
+<gambas>
+' synthetic/4_tango
+Public Sub Form_Open()
+  Dim i, j As Integer
+  GridView1.Rows.Count = 14
+  GridView1.Columns.Count = 3
+  For i = 0 To GridView1.Rows.Max
+    For j = 0 To GridView1.Columns.Max
+      GridView1[i, j].Text = Str(i * 3 + j)
+    Next
+  Next
+End
+
+Public Sub GridView1_Click()
+  Label1.Text = GridView1.Current.Text
+End
+<gambas>
+' synthetic/4_umbra
+Public Sub Form_Open()
+  Dim i, j As Integer
+  GridView1.Rows.Count = 17
+  GridView1.Columns.Count = 3
+  For i = 0 To GridView1.Rows.Max
+    For j = 0 To GridView1.Columns.Max
+      GridView1[i, j].Text = Str(i * 3 + j)
+    Next
+  Next
+End
+
+Public Sub GridView1_Click()
+  Label1.Text = GridView1.Current.Text
+End
+<gambas>
+' synthetic/4_velvet
+Public Sub Form_Open()
+  Dim i, j As Integer
+  GridView1.Rows.Count = 10
+  GridView1.Columns.Count = 3
+  For i = 0 To GridView1.Rows.Max
+    For j = 0 To GridView1.Columns.Max
+      GridView1[i, j].Text = Str(i * 3 + j)
+    Next
+  Next
+End
+
+Public Sub GridView1_Click()
+  Label1.Text = GridView1.Current.Text
+End
+<gambas>
+' synthetic/4_willow
+Public Sub Form_Open()
+  Dim i, j As Integer
+  GridView1.Rows.Count = 7
+  GridView1.Columns.Count = 3
+  For i = 0 To GridView1.Rows.Max
+    For j = 0 To GridView1.Columns.Max
+      GridView1[i, j].Text = Str(i * 3 + j)
+    Next
+  Next
+End
+
+Public Sub GridView1_Click()
+  Label1.Text = GridView1.Current.Text
+End
+<gambas>
+' synthetic/4_xenon
+Public Sub Form_Open()
+  Dim i, j As Integer
+  GridView1.Rows.Count = 19
+  GridView1.Columns.Count = 3
+  For i = 0 To GridView1.Rows.Max
+    For j = 0 To GridView1.Columns.Max
+      GridView1[i, j].Text = Str(i * 3 + j)
+    Next
+  Next
+End
+
+Public Sub GridView1_Click()
+  Label1.Text = GridView1.Current.Text
+End
+<gambas>
+' synthetic/4_yonder
+Public Sub Form_Open()
+  Dim i, j As Integer
+  GridView1.Rows.Count = 9
+  GridView1.Columns.Count = 3
+  For i = 0 To GridView1.Rows.Max
+    For j = 0 To GridView1.Columns.Max
+      GridView1[i, j].Text = Str(i * 3 + j)
+    Next
+  Next
+End
+
+Public Sub GridView1_Click()
+  Label1.Text = GridView1.Current.Text
+End
+<gambas>
+' synthetic/4_zephyr
+Public Sub Form_Open()
+  Dim i, j As Integer
+  GridView1.Rows.Count = 15
+  GridView1.Columns.Count = 3
+  For i = 0 To GridView1.Rows.Max
+    For j = 0 To GridView1.Columns.Max
+      GridView1[i, j].Text = Str(i * 3 + j)
+    Next
+  Next
+End
+
+Public Sub GridView1_Click()
+  Label1.Text = GridView1.Current.Text
+End
+<gambas>
+' synthetic/5_alpha
+Private Count As Integer
+
+Public Sub Form_Open()
+  Count = 0
+  Timer1.Delay = 1000
+  Timer1.Start
+End
+
+Public Sub Timer1_Timer()
+  Count += 1
+  Label1.Text = Str(Count)
+  If Count >= 20 Then Timer1.Stop
+End
+<gambas>
+' synthetic/5_beta
+Private Count As Integer
+
+Public Sub Form_Open()
+  Count = 0
+  Timer1.Delay = 1000
+  Timer1.Start
+End
+
+Public Sub Timer1_Timer()
+  Count += 1
+  Label1.Text = Str(Count)
+  If Count >= 12 Then Timer1.Stop
+End
+<gambas>
+' synthetic/5_gamma
+Private Count As Integer
+
+Public Sub Form_Open()
+  Count = 0
+  Timer1.Delay = 1000
+  Timer1.Start
+End
+
+Public Sub Timer1_Timer()
+  Count += 1
+  Label1.Text = Str(Count)
+  If Count >= 12 Then Timer1.Stop
+End
+<gambas>
+' synthetic/5_delta
+Private Count As Integer
+
+Public Sub Form_Open()
+  Count = 0
+  Timer1.Delay = 1000
+  Timer1.Start
+End
+
+Public Sub Timer1_Timer()
+  Count += 1
+  Label1.Text = Str(Count)
+  If Count >= 14 Then Timer1.Stop
+End
+<gambas>
+' synthetic/5_omega
+Private Count As Integer
+
+Public Sub Form_Open()
+  Count = 0
+  Timer1.Delay = 1000
+  Timer1.Start
+End
+
+Public Sub Timer1_Timer()
+  Count += 1
+  Label1.Text = Str(Count)
+  If Count >= 9 Then Timer1.Stop
+End
+<gambas>
+' synthetic/5_nova
+Private Count As Integer
+
+Public Sub Form_Open()
+  Count = 0
+  Timer1.Delay = 1000
+  Timer1.Start
+End
+
+Public Sub Timer1_Timer()
+  Count += 1
+  Label1.Text = Str(Count)
+  If Count >= 14 Then Timer1.Stop
+End
+<gambas>
+' synthetic/5_echo
+Private Count As Integer
+
+Public Sub Form_Open()
+  Count = 0
+  Timer1.Delay = 1000
+  Timer1.Start
+End
+
+Public Sub Timer1_Timer()
+  Count += 1
+  Label1.Text = Str(Count)
+  If Count >= 8 Then Timer1.Stop
+End
+<gambas>
+' synthetic/5_flux
+Private Count As Integer
+
+Public Sub Form_Open()
+  Count = 0
+  Timer1.Delay = 1000
+  Timer1.Start
+End
+
+Public Sub Timer1_Timer()
+  Count += 1
+  Label1.Text = Str(Count)
+  If Count >= 3 Then Timer1.Stop
+End
+<gambas>
+' synthetic/5_orbit
+Private Count As Integer
+
+Public Sub Form_Open()
+  Count = 0
+  Timer1.Delay = 1000
+  Timer1.Start
+End
+
+Public Sub Timer1_Timer()
+  Count += 1
+  Label1.Text = Str(Count)
+  If Count >= 20 Then Timer1.Stop
+End
+<gambas>
+' synthetic/5_pixel
+Private Count As Integer
+
+Public Sub Form_Open()
+  Count = 0
+  Timer1.Delay = 1000
+  Timer1.Start
+End
+
+Public Sub Timer1_Timer()
+  Count += 1
+  Label1.Text = Str(Count)
+  If Count >= 8 Then Timer1.Stop
+End
+<gambas>
+' synthetic/5_quartz
+Private Count As Integer
+
+Public Sub Form_Open()
+  Count = 0
+  Timer1.Delay = 1000
+  Timer1.Start
+End
+
+Public Sub Timer1_Timer()
+  Count += 1
+  Label1.Text = Str(Count)
+  If Count >= 5 Then Timer1.Stop
+End
+<gambas>
+' synthetic/5_raven
+Private Count As Integer
+
+Public Sub Form_Open()
+  Count = 0
+  Timer1.Delay = 1000
+  Timer1.Start
+End
+
+Public Sub Timer1_Timer()
+  Count += 1
+  Label1.Text = Str(Count)
+  If Count >= 11 Then Timer1.Stop
+End
+<gambas>
+' synthetic/5_solar
+Private Count As Integer
+
+Public Sub Form_Open()
+  Count = 0
+  Timer1.Delay = 1000
+  Timer1.Start
+End
+
+Public Sub Timer1_Timer()
+  Count += 1
+  Label1.Text = Str(Count)
+  If Count >= 13 Then Timer1.Stop
+End
+<gambas>
+' synthetic/5_tango
+Private Count As Integer
+
+Public Sub Form_Open()
+  Count = 0
+  Timer1.Delay = 1000
+  Timer1.Start
+End
+
+Public Sub Timer1_Timer()
+  Count += 1
+  Label1.Text = Str(Count)
+  If Count >= 19 Then Timer1.Stop
+End
+<gambas>
+' synthetic/5_umbra
+Private Count As Integer
+
+Public Sub Form_Open()
+  Count = 0
+  Timer1.Delay = 1000
+  Timer1.Start
+End
+
+Public Sub Timer1_Timer()
+  Count += 1
+  Label1.Text = Str(Count)
+  If Count >= 4 Then Timer1.Stop
+End
+<gambas>
+' synthetic/5_velvet
+Private Count As Integer
+
+Public Sub Form_Open()
+  Count = 0
+  Timer1.Delay = 1000
+  Timer1.Start
+End
+
+Public Sub Timer1_Timer()
+  Count += 1
+  Label1.Text = Str(Count)
+  If Count >= 12 Then Timer1.Stop
+End
+<gambas>
+' synthetic/5_willow
+Private Count As Integer
+
+Public Sub Form_Open()
+  Count = 0
+  Timer1.Delay = 1000
+  Timer1.Start
+End
+
+Public Sub Timer1_Timer()
+  Count += 1
+  Label1.Text = Str(Count)
+  If Count >= 14 Then Timer1.Stop
+End
+<gambas>
+' synthetic/5_xenon
+Private Count As Integer
+
+Public Sub Form_Open()
+  Count = 0
+  Timer1.Delay = 1000
+  Timer1.Start
+End
+
+Public Sub Timer1_Timer()
+  Count += 1
+  Label1.Text = Str(Count)
+  If Count >= 7 Then Timer1.Stop
+End
+<gambas>
+' synthetic/5_yonder
+Private Count As Integer
+
+Public Sub Form_Open()
+  Count = 0
+  Timer1.Delay = 1000
+  Timer1.Start
+End
+
+Public Sub Timer1_Timer()
+  Count += 1
+  Label1.Text = Str(Count)
+  If Count >= 13 Then Timer1.Stop
+End
+<gambas>
+' synthetic/5_zephyr
+Private Count As Integer
+
+Public Sub Form_Open()
+  Count = 0
+  Timer1.Delay = 1000
+  Timer1.Start
+End
+
+Public Sub Timer1_Timer()
+  Count += 1
+  Label1.Text = Str(Count)
+  If Count >= 8 Then Timer1.Stop
+End
+<gambas>
+' synthetic/6_alpha
+Public Function AreaAlpha(W As Float, H As Float) As Float
+  Return W * H
+End
+
+Public Sub Button1_Click()
+  Dim w, h As Float
+  w = Val(TextBox1.Text)
+  h = Val(TextBox2.Text)
+  Label1.Text = Format(AreaAlpha(w, h), "0.00")
+End
+<gambas>
+' synthetic/6_beta
+Public Function AreaBeta(W As Float, H As Float) As Float
+  Return W * H
+End
+
+Public Sub Button1_Click()
+  Dim w, h As Float
+  w = Val(TextBox1.Text)
+  h = Val(TextBox2.Text)
+  Label1.Text = Format(AreaBeta(w, h), "0.00")
+End
+<gambas>
+' synthetic/6_gamma
+Public Function AreaGamma(W As Float, H As Float) As Float
+  Return W * H
+End
+
+Public Sub Button1_Click()
+  Dim w, h As Float
+  w = Val(TextBox1.Text)
+  h = Val(TextBox2.Text)
+  Label1.Text = Format(AreaGamma(w, h), "0.00")
+End
+<gambas>
+' synthetic/6_delta
+Public Function AreaDelta(W As Float, H As Float) As Float
+  Return W * H
+End
+
+Public Sub Button1_Click()
+  Dim w, h As Float
+  w = Val(TextBox1.Text)
+  h = Val(TextBox2.Text)
+  Label1.Text = Format(AreaDelta(w, h), "0.00")
+End
+<gambas>
+' synthetic/6_omega
+Public Function AreaOmega(W As Float, H As Float) As Float
+  Return W * H
+End
+
+Public Sub Button1_Click()
+  Dim w, h As Float
+  w = Val(TextBox1.Text)
+  h = Val(TextBox2.Text)
+  Label1.Text = Format(AreaOmega(w, h), "0.00")
+End
+<gambas>
+' synthetic/6_nova
+Public Function AreaNova(W As Float, H As Float) As Float
+  Return W * H
+End
+
+Public Sub Button1_Click()
+  Dim w, h As Float
+  w = Val(TextBox1.Text)
+  h = Val(TextBox2.Text)
+  Label1.Text = Format(AreaNova(w, h), "0.00")
+End
+<gambas>
+' synthetic/6_echo
+Public Function AreaEcho(W As Float, H As Float) As Float
+  Return W * H
+End
+
+Public Sub Button1_Click()
+  Dim w, h As Float
+  w = Val(TextBox1.Text)
+  h = Val(TextBox2.Text)
+  Label1.Text = Format(AreaEcho(w, h), "0.00")
+End
+<gambas>
+' synthetic/6_flux
+Public Function AreaFlux(W As Float, H As Float) As Float
+  Return W * H
+End
+
+Public Sub Button1_Click()
+  Dim w, h As Float
+  w = Val(TextBox1.Text)
+  h = Val(TextBox2.Text)
+  Label1.Text = Format(AreaFlux(w, h), "0.00")
+End
+<gambas>
+' synthetic/6_orbit
+Public Function AreaOrbit(W As Float, H As Float) As Float
+  Return W * H
+End
+
+Public Sub Button1_Click()
+  Dim w, h As Float
+  w = Val(TextBox1.Text)
+  h = Val(TextBox2.Text)
+  Label1.Text = Format(AreaOrbit(w, h), "0.00")
+End
+<gambas>
+' synthetic/6_pixel
+Public Function AreaPixel(W As Float, H As Float) As Float
+  Return W * H
+End
+
+Public Sub Button1_Click()
+  Dim w, h As Float
+  w = Val(TextBox1.Text)
+  h = Val(TextBox2.Text)
+  Label1.Text = Format(AreaPixel(w, h), "0.00")
+End
+<gambas>
+' synthetic/6_quartz
+Public Function AreaQuartz(W As Float, H As Float) As Float
+  Return W * H
+End
+
+Public Sub Button1_Click()
+  Dim w, h As Float
+  w = Val(TextBox1.Text)
+  h = Val(TextBox2.Text)
+  Label1.Text = Format(AreaQuartz(w, h), "0.00")
+End
+<gambas>
+' synthetic/6_raven
+Public Function AreaRaven(W As Float, H As Float) As Float
+  Return W * H
+End
+
+Public Sub Button1_Click()
+  Dim w, h As Float
+  w = Val(TextBox1.Text)
+  h = Val(TextBox2.Text)
+  Label1.Text = Format(AreaRaven(w, h), "0.00")
+End
+<gambas>
+' synthetic/6_solar
+Public Function AreaSolar(W As Float, H As Float) As Float
+  Return W * H
+End
+
+Public Sub Button1_Click()
+  Dim w, h As Float
+  w = Val(TextBox1.Text)
+  h = Val(TextBox2.Text)
+  Label1.Text = Format(AreaSolar(w, h), "0.00")
+End
+<gambas>
+' synthetic/6_tango
+Public Function AreaTango(W As Float, H As Float) As Float
+  Return W * H
+End
+
+Public Sub Button1_Click()
+  Dim w, h As Float
+  w = Val(TextBox1.Text)
+  h = Val(TextBox2.Text)
+  Label1.Text = Format(AreaTango(w, h), "0.00")
+End
+<gambas>
+' synthetic/6_umbra
+Public Function AreaUmbra(W As Float, H As Float) As Float
+  Return W * H
+End
+
+Public Sub Button1_Click()
+  Dim w, h As Float
+  w = Val(TextBox1.Text)
+  h = Val(TextBox2.Text)
+  Label1.Text = Format(AreaUmbra(w, h), "0.00")
+End
+<gambas>
+' synthetic/6_velvet
+Public Function AreaVelvet(W As Float, H As Float) As Float
+  Return W * H
+End
+
+Public Sub Button1_Click()
+  Dim w, h As Float
+  w = Val(TextBox1.Text)
+  h = Val(TextBox2.Text)
+  Label1.Text = Format(AreaVelvet(w, h), "0.00")
+End
+<gambas>
+' synthetic/6_willow
+Public Function AreaWillow(W As Float, H As Float) As Float
+  Return W * H
+End
+
+Public Sub Button1_Click()
+  Dim w, h As Float
+  w = Val(TextBox1.Text)
+  h = Val(TextBox2.Text)
+  Label1.Text = Format(AreaWillow(w, h), "0.00")
+End
+<gambas>
+' synthetic/6_xenon
+Public Function AreaXenon(W As Float, H As Float) As Float
+  Return W * H
+End
+
+Public Sub Button1_Click()
+  Dim w, h As Float
+  w = Val(TextBox1.Text)
+  h = Val(TextBox2.Text)
+  Label1.Text = Format(AreaXenon(w, h), "0.00")
+End
+<gambas>
+' synthetic/6_yonder
+Public Function AreaYonder(W As Float, H As Float) As Float
+  Return W * H
+End
+
+Public Sub Button1_Click()
+  Dim w, h As Float
+  w = Val(TextBox1.Text)
+  h = Val(TextBox2.Text)
+  Label1.Text = Format(AreaYonder(w, h), "0.00")
+End
+<gambas>
+' synthetic/6_zephyr
+Public Function AreaZephyr(W As Float, H As Float) As Float
+  Return W * H
+End
+
+Public Sub Button1_Click()
+  Dim w, h As Float
+  w = Val(TextBox1.Text)
+  h = Val(TextBox2.Text)
+  Label1.Text = Format(AreaZephyr(w, h), "0.00")
+End
+<gambas>
+' synthetic/7_alpha
+Public Sub Form_Open()
+  Dim Lines As New String[]
+  Dim s As String
+  If Exist(User.Home & "/notes.txt") Then
+    s = File.Load(User.Home & "/notes.txt")
+    Lines = Split(s, "\n")
+    Label1.Text = Str(Lines.Count) & " lines"
+  Else
+    Label1.Text = "no notes yet"
+  Endif
+End
+<gambas>
+' synthetic/7_beta
+Public Sub Form_Open()
+  Dim Lines As New String[]
+  Dim s As String
+  If Exist(User.Home & "/notes.txt") Then
+    s = File.Load(User.Home & "/notes.txt")
+    Lines = Split(s, "\n")
+    Label1.Text = Str(Lines.Count) & " lines"
+  Else
+    Label1.Text = "no notes yet"
+  Endif
+End
+<gambas>
+' synthetic/7_gamma
+Public Sub Form_Open()
+  Dim Lines As New String[]
+  Dim s As String
+  If Exist(User.Home & "/notes.txt") Then
+    s = File.Load(User.Home & "/notes.txt")
+    Lines = Split(s, "\n")
+    Label1.Text = Str(Lines.Count) & " lines"
+  Else
+    Label1.Text = "no notes yet"
+  Endif
+End
+<gambas>
+' synthetic/7_delta
+Public Sub Form_Open()
+  Dim Lines As New String[]
+  Dim s As String
+  If Exist(User.Home & "/notes.txt") Then
+    s = File.Load(User.Home & "/notes.txt")
+    Lines = Split(s, "\n")
+    Label1.Text = Str(Lines.Count) & " lines"
+  Else
+    Label1.Text = "no notes yet"
+  Endif
+End
+<gambas>
+' synthetic/7_omega
+Public Sub Form_Open()
+  Dim Lines As New String[]
+  Dim s As String
+  If Exist(User.Home & "/notes.txt") Then
+    s = File.Load(User.Home & "/notes.txt")
+    Lines = Split(s, "\n")
+    Label1.Text = Str(Lines.Count) & " lines"
+  Else
+    Label1.Text = "no notes yet"
+  Endif
+End
+<gambas>
+' synthetic/7_nova
+Public Sub Form_Open()
+  Dim Lines As New String[]
+  Dim s As String
+  If Exist(User.Home & "/notes.txt") Then
+    s = File.Load(User.Home & "/notes.txt")
+    Lines = Split(s, "\n")
+    Label1.Text = Str(Lines.Count) & " lines"
+  Else
+    Label1.Text = "no notes yet"
+  Endif
+End
+<gambas>
+' synthetic/7_echo
+Public Sub Form_Open()
+  Dim Lines As New String[]
+  Dim s As String
+  If Exist(User.Home & "/notes.txt") Then
+    s = File.Load(User.Home & "/notes.txt")
+    Lines = Split(s, "\n")
+    Label1.Text = Str(Lines.Count) & " lines"
+  Else
+    Label1.Text = "no notes yet"
+  Endif
+End
+<gambas>
+' synthetic/7_flux
+Public Sub Form_Open()
+  Dim Lines As New String[]
+  Dim s As String
+  If Exist(User.Home & "/notes.txt") Then
+    s = File.Load(User.Home & "/notes.txt")
+    Lines = Split(s, "\n")
+    Label1.Text = Str(Lines.Count) & " lines"
+  Else
+    Label1.Text = "no notes yet"
+  Endif
+End
+<gambas>
+' synthetic/7_orbit
+Public Sub Form_Open()
+  Dim Lines As New String[]
+  Dim s As String
+  If Exist(User.Home & "/notes.txt") Then
+    s = File.Load(User.Home & "/notes.txt")
+    Lines = Split(s, "\n")
+    Label1.Text = Str(Lines.Count) & " lines"
+  Else
+    Label1.Text = "no notes yet"
+  Endif
+End
+<gambas>
+' synthetic/7_pixel
+Public Sub Form_Open()
+  Dim Lines As New String[]
+  Dim s As String
+  If Exist(User.Home & "/notes.txt") Then
+    s = File.Load(User.Home & "/notes.txt")
+    Lines = Split(s, "\n")
+    Label1.Text = Str(Lines.Count) & " lines"
+  Else
+    Label1.Text = "no notes yet"
+  Endif
+End
+<gambas>
+' synthetic/7_quartz
+Public Sub Form_Open()
+  Dim Lines As New String[]
+  Dim s As String
+  If Exist(User.Home & "/notes.txt") Then
+    s = File.Load(User.Home & "/notes.txt")
+    Lines = Split(s, "\n")
+    Label1.Text = Str(Lines.Count) & " lines"
+  Else
+    Label1.Text = "no notes yet"
+  Endif
+End
+<gambas>
+' synthetic/7_raven
+Public Sub Form_Open()
+  Dim Lines As New String[]
+  Dim s As String
+  If Exist(User.Home & "/notes.txt") Then
+    s = File.Load(User.Home & "/notes.txt")
+    Lines = Split(s, "\n")
+    Label1.Text = Str(Lines.Count) & " lines"
+  Else
+    Label1.Text = "no notes yet"
+  Endif
+End
+<gambas>
+' synthetic/7_solar
+Public Sub Form_Open()
+  Dim Lines As New String[]
+  Dim s As String
+  If Exist(User.Home & "/notes.txt") Then
+    s = File.Load(User.Home & "/notes.txt")
+    Lines = Split(s, "\n")
+    Label1.Text = Str(Lines.Count) & " lines"
+  Else
+    Label1.Text = "no notes yet"
+  Endif
+End
+<gambas>
+' synthetic/7_tango
+Public Sub Form_Open()
+  Dim Lines As New String[]
+  Dim s As String
+  If Exist(User.Home & "/notes.txt") Then
+    s = File.Load(User.Home & "/notes.txt")
+    Lines = Split(s, "\n")
+    Label1.Text = Str(Lines.Count) & " lines"
+  Else
+    Label1.Text = "no notes yet"
+  Endif
+End
+<gambas>
+' synthetic/7_umbra
+Public Sub Form_Open()
+  Dim Lines As New String[]
+  Dim s As String
+  If Exist(User.Home & "/notes.txt") Then
+    s = File.Load(User.Home & "/notes.txt")
+    Lines = Split(s, "\n")
+    Label1.Text = Str(Lines.Count) & " lines"
+  Else
+    Label1.Text = "no notes yet"
+  Endif
+End
+<gambas>
+' synthetic/7_velvet
+Public Sub Form_Open()
+  Dim Lines As New String[]
+  Dim s As String
+  If Exist(User.Home & "/notes.txt") Then
+    s = File.Load(User.Home & "/notes.txt")
+    Lines = Split(s, "\n")
+    Label1.Text = Str(Lines.Count) & " lines"
+  Else
+    Label1.Text = "no notes yet"
+  Endif
+End
+<gambas>
+' synthetic/7_willow
+Public Sub Form_Open()
+  Dim Lines As New String[]
+  Dim s As String
+  If Exist(User.Home & "/notes.txt") Then
+    s = File.Load(User.Home & "/notes.txt")
+    Lines = Split(s, "\n")
+    Label1.Text = Str(Lines.Count) & " lines"
+  Else
+    Label1.Text = "no notes yet"
+  Endif
+End
+<gambas>
+' synthetic/7_xenon
+Public Sub Form_Open()
+  Dim Lines As New String[]
+  Dim s As String
+  If Exist(User.Home & "/notes.txt") Then
+    s = File.Load(User.Home & "/notes.txt")
+    Lines = Split(s, "\n")
+    Label1.Text = Str(Lines.Count) & " lines"
+  Else
+    Label1.Text = "no notes yet"
+  Endif
+End
+<gambas>
+' synthetic/7_yonder
+Public Sub Form_Open()
+  Dim Lines As New String[]
+  Dim s As String
+  If Exist(User.Home & "/notes.txt") Then
+    s = File.Load(User.Home & "/notes.txt")
+    Lines = Split(s, "\n")
+    Label1.Text = Str(Lines.Count) & " lines"
+  Else
+    Label1.Text = "no notes yet"
+  Endif
+End
+<gambas>
+' synthetic/7_zephyr
+Public Sub Form_Open()
+  Dim Lines As New String[]
+  Dim s As String
+  If Exist(User.Home & "/notes.txt") Then
+    s = File.Load(User.Home & "/notes.txt")
+    Lines = Split(s, "\n")
+    Label1.Text = Str(Lines.Count) & " lines"
+  Else
+    Label1.Text = "no notes yet"
+  Endif
+End
+<gambas>
+' synthetic/8_alpha
+Public Sub Button1_Click()
+  Dim i, Total As Integer
+  Dim Values As New Integer[]
+  For i = 1 To 89
+    Values.Add(i * i)
+  Next
+  For Each i In Values
+    Total += i
+  Next
+  Message.Info("Total is " & Str(Total))
+End
+<gambas>
+' synthetic/8_beta
+Public Sub Button1_Click()
+  Dim i, Total As Integer
+  Dim Values As New Integer[]
+  For i = 1 To 57
+    Values.Add(i * i)
+  Next
+  For Each i In Values
+    Total += i
+  Next
+  Message.Info("Total is " & Str(Total))
+End
+<gambas>
+' synthetic/8_gamma
+Public Sub Button1_Click()
+  Dim i, Total As Integer
+  Dim Values As New Integer[]
+  For i = 1 To 58
+    Values.Add(i * i)
+  Next
+  For Each i In Values
+    Total += i
+  Next
+  Message.Info("Total is " & Str(Total))
+End
+<gambas>
+' synthetic/8_delta
+Public Sub Button1_Click()
+  Dim i, Total As Integer
+  Dim Values As New Integer[]
+  For i = 1 To 80
+    Values.Add(i * i)
+  Next
+  For Each i In Values
+    Total += i
+  Next
+  Message.Info("Total is " & Str(Total))
+End
+<gambas>
+' synthetic/8_omega
+Public Sub Button1_Click()
+  Dim i, Total As Integer
+  Dim Values As New Integer[]
+  For i = 1 To 27
+    Values.Add(i * i)
+  Next
+  For Each i In Values
+    Total += i
+  Next
+  Message.Info("Total is " & Str(Total))
+End
+<gambas>
+' synthetic/8_nova
+Public Sub Button1_Click()
+  Dim i, Total As Integer
+  Dim Values As New Integer[]
+  For i = 1 To 5
+    Values.Add(i * i)
+  Next
+  For Each i In Values
+    Total += i
+  Next
+  Message.Info("Total is " & Str(Total))
+End
+<gambas>
+' synthetic/8_echo
+Public Sub Button1_Click()
+  Dim i, Total As Integer
+  Dim Values As New Integer[]
+  For i = 1 To 29
+    Values.Add(i * i)
+  Next
+  For Each i In Values
+    Total += i
+  Next
+  Message.Info("Total is " & Str(Total))
+End
+<gambas>
+' synthetic/8_flux
+Public Sub Button1_Click()
+  Dim i, Total As Integer
+  Dim Values As New Integer[]
+  For i = 1 To 35
+    Values.Add(i * i)
+  Next
+  For Each i In Values
+    Total += i
+  Next
+  Message.Info("Total is " & Str(Total))
+End
+<gambas>
+' synthetic/8_orbit
+Public Sub Button1_Click()
+  Dim i, Total As Integer
+  Dim Values As New Integer[]
+  For i = 1 To 2
+    Values.Add(i * i)
+  Next
+  For Each i In Values
+    Total += i
+  Next
+  Message.Info("Total is " & Str(Total))
+End
+<gambas>
+' synthetic/8_pixel
+Public Sub Button1_Click()
+  Dim i, Total As Integer
+  Dim Values As New Integer[]
+  For i = 1 To 82
+    Values.Add(i * i)
+  Next
+  For Each i In Values
+    Total += i
+  Next
+  Message.Info("Total is " & Str(Total))
+End
+<gambas>
+' synthetic/8_quartz
+Public Sub Button1_Click()
+  Dim i, Total As Integer
+  Dim Values As New Integer[]
+  For i = 1 To 75
+    Values.Add(i * i)
+  Next
+  For Each i In Values
+    Total += i
+  Next
+  Message.Info("Total is " & Str(Total))
+End
+<gambas>
+' synthetic/8_raven
+Public Sub Button1_Click()
+  Dim i, Total As Integer
+  Dim Values As New Integer[]
+  For i = 1 To 27
+    Values.Add(i * i)
+  Next
+  For Each i In Values
+    Total += i
+  Next
+  Message.Info("Total is " & Str(Total))
+End
+<gambas>
+' synthetic/8_solar
+Public Sub Button1_Click()
+  Dim i, Total As Integer
+  Dim Values As New Integer[]
+  For i = 1 To 48
+    Values.Add(i * i)
+  Next
+  For Each i In Values
+    Total += i
+  Next
+  Message.Info("Total is " & Str(Total))
+End
+<gambas>
+' synthetic/8_tango
+Public Sub Button1_Click()
+  Dim i, Total As Integer
+  Dim Values As New Integer[]
+  For i = 1 To 68
+    Values.Add(i * i)
+  Next
+  For Each i In Values
+    Total += i
+  Next
+  Message.Info("Total is " & Str(Total))
+End
+<gambas>
+' synthetic/8_umbra
+Public Sub Button1_Click()
+  Dim i, Total As Integer
+  Dim Values As New Integer[]
+  For i = 1 To 64
+    Values.Add(i * i)
+  Next
+  For Each i In Values
+    Total += i
+  Next
+  Message.Info("Total is " & Str(Total))
+End
+<gambas>
+' synthetic/8_velvet
+Public Sub Button1_Click()
+  Dim i, Total As Integer
+  Dim Values As New Integer[]
+  For i = 1 To 61
+    Values.Add(i * i)
+  Next
+  For Each i In Values
+    Total += i
+  Next
+  Message.Info("Total is " & Str(Total))
+End
+<gambas>
+' synthetic/8_willow
+Public Sub Button1_Click()
+  Dim i, Total As Integer
+  Dim Values As New Integer[]
+  For i = 1 To 70
+    Values.Add(i * i)
+  Next
+  For Each i In Values
+    Total += i
+  Next
+  Message.Info("Total is " & Str(Total))
+End
+<gambas>
+' synthetic/8_xenon
+Public Sub Button1_Click()
+  Dim i, Total As Integer
+  Dim Values As New Integer[]
+  For i = 1 To 16
+    Values.Add(i * i)
+  Next
+  For Each i In Values
+    Total += i
+  Next
+  Message.Info("Total is " & Str(Total))
+End
+<gambas>
+' synthetic/8_yonder
+Public Sub Button1_Click()
+  Dim i, Total As Integer
+  Dim Values As New Integer[]
+  For i = 1 To 20
+    Values.Add(i * i)
+  Next
+  For Each i In Values
+    Total += i
+  Next
+  Message.Info("Total is " & Str(Total))
+End
+<gambas>
+' synthetic/8_zephyr
+Public Sub Button1_Click()
+  Dim i, Total As Integer
+  Dim Values As New Integer[]
+  For i = 1 To 81
+    Values.Add(i * i)
+  Next
+  For Each i In Values
+    Total += i
+  Next
+  Message.Info("Total is " & Str(Total))
+End
+<gambas>
+' synthetic/9_alpha
+' Alpha designer-style form code
+Public Sub Form_Open()
+  With Button1
+    .Text = "Run alpha"
+    .X = 16
+    .Y = 16
+    .Width = 120
+    .Height = 32
+  End With
+  With Label1
+    .Text = "waiting"
+    .X = 16
+    .Y = 64
+  End With
+End
+
+Public Sub Button1_Click()
+  Label1.Text = "running alpha"
+End
+<gambas>
+' synthetic/9_beta
+' Beta designer-style form code
+Public Sub Form_Open()
+  With Button1
+    .Text = "Run beta"
+    .X = 16
+    .Y = 16
+    .Width = 120
+    .Height = 32
+  End With
+  With Label1
+    .Text = "waiting"
+    .X = 16
+    .Y = 64
+  End With
+End
+
+Public Sub Button1_Click()
+  Label1.Text = "running beta"
+End
+<gambas>
+' synthetic/9_gamma
+' Gamma designer-style form code
+Public Sub Form_Open()
+  With Button1
+    .Text = "Run gamma"
+    .X = 16
+    .Y = 16
+    .Width = 120
+    .Height = 32
+  End With
+  With Label1
+    .Text = "waiting"
+    .X = 16
+    .Y = 64
+  End With
+End
+
+Public Sub Button1_Click()
+  Label1.Text = "running gamma"
+End
+<gambas>
+' synthetic/9_delta
+' Delta designer-style form code
+Public Sub Form_Open()
+  With Button1
+    .Text = "Run delta"
+    .X = 16
+    .Y = 16
+    .Width = 120
+    .Height = 32
+  End With
+  With Label1
+    .Text = "waiting"
+    .X = 16
+    .Y = 64
+  End With
+End
+
+Public Sub Button1_Click()
+  Label1.Text = "running delta"
+End
+<gambas>
+' synthetic/9_omega
+' Omega designer-style form code
+Public Sub Form_Open()
+  With Button1
+    .Text = "Run omega"
+    .X = 16
+    .Y = 16
+    .Width = 120
+    .Height = 32
+  End With
+  With Label1
+    .Text = "waiting"
+    .X = 16
+    .Y = 64
+  End With
+End
+
+Public Sub Button1_Click()
+  Label1.Text = "running omega"
+End
+<gambas>
+' synthetic/9_nova
+' Nova designer-style form code
+Public Sub Form_Open()
+  With Button1
+    .Text = "Run nova"
+    .X = 16
+    .Y = 16
+    .Width = 120
+    .Height = 32
+  End With
+  With Label1
+    .Text = "waiting"
+    .X = 16
+    .Y = 64
+  End With
+End
+
+Public Sub Button1_Click()
+  Label1.Text = "running nova"
+End
+<gambas>
+' synthetic/9_echo
+' Echo designer-style form code
+Public Sub Form_Open()
+  With Button1
+    .Text = "Run echo"
+    .X = 16
+    .Y = 16
+    .Width = 120
+    .Height = 32
+  End With
+  With Label1
+    .Text = "waiting"
+    .X = 16
+    .Y = 64
+  End With
+End
+
+Public Sub Button1_Click()
+  Label1.Text = "running echo"
+End
+<gambas>
+' synthetic/9_flux
+' Flux designer-style form code
+Public Sub Form_Open()
+  With Button1
+    .Text = "Run flux"
+    .X = 16
+    .Y = 16
+    .Width = 120
+    .Height = 32
+  End With
+  With Label1
+    .Text = "waiting"
+    .X = 16
+    .Y = 64
+  End With
+End
+
+Public Sub Button1_Click()
+  Label1.Text = "running flux"
+End
+<gambas>
+' synthetic/9_orbit
+' Orbit designer-style form code
+Public Sub Form_Open()
+  With Button1
+    .Text = "Run orbit"
+    .X = 16
+    .Y = 16
+    .Width = 120
+    .Height = 32
+  End With
+  With Label1
+    .Text = "waiting"
+    .X = 16
+    .Y = 64
+  End With
+End
+
+Public Sub Button1_Click()
+  Label1.Text = "running orbit"
+End
+<gambas>
+' synthetic/9_pixel
+' Pixel designer-style form code
+Public Sub Form_Open()
+  With Button1
+    .Text = "Run pixel"
+    .X = 16
+    .Y = 16
+    .Width = 120
+    .Height = 32
+  End With
+  With Label1
+    .Text = "waiting"
+    .X = 16
+    .Y = 64
+  End With
+End
+
+Public Sub Button1_Click()
+  Label1.Text = "running pixel"
+End
+<gambas>
+' synthetic/9_quartz
+' Quartz designer-style form code
+Public Sub Form_Open()
+  With Button1
+    .Text = "Run quartz"
+    .X = 16
+    .Y = 16
+    .Width = 120
+    .Height = 32
+  End With
+  With Label1
+    .Text = "waiting"
+    .X = 16
+    .Y = 64
+  End With
+End
+
+Public Sub Button1_Click()
+  Label1.Text = "running quartz"
+End
+<gambas>
+' synthetic/9_raven
+' Raven designer-style form code
+Public Sub Form_Open()
+  With Button1
+    .Text = "Run raven"
+    .X = 16
+    .Y = 16
+    .Width = 120
+    .Height = 32
+  End With
+  With Label1
+    .Text = "waiting"
+    .X = 16
+    .Y = 64
+  End With
+End
+
+Public Sub Button1_Click()
+  Label1.Text = "running raven"
+End
+<gambas>
+' synthetic/9_solar
+' Solar designer-style form code
+Public Sub Form_Open()
+  With Button1
+    .Text = "Run solar"
+    .X = 16
+    .Y = 16
+    .Width = 120
+    .Height = 32
+  End With
+  With Label1
+    .Text = "waiting"
+    .X = 16
+    .Y = 64
+  End With
+End
+
+Public Sub Button1_Click()
+  Label1.Text = "running solar"
+End
+<gambas>
+' synthetic/9_tango
+' Tango designer-style form code
+Public Sub Form_Open()
+  With Button1
+    .Text = "Run tango"
+    .X = 16
+    .Y = 16
+    .Width = 120
+    .Height = 32
+  End With
+  With Label1
+    .Text = "waiting"
+    .X = 16
+    .Y = 64
+  End With
+End
+
+Public Sub Button1_Click()
+  Label1.Text = "running tango"
+End
+<gambas>
+' synthetic/9_umbra
+' Umbra designer-style form code
+Public Sub Form_Open()
+  With Button1
+    .Text = "Run umbra"
+    .X = 16
+    .Y = 16
+    .Width = 120
+    .Height = 32
+  End With
+  With Label1
+    .Text = "waiting"
+    .X = 16
+    .Y = 64
+  End With
+End
+
+Public Sub Button1_Click()
+  Label1.Text = "running umbra"
+End
+<gambas>
+' synthetic/9_velvet
+' Velvet designer-style form code
+Public Sub Form_Open()
+  With Button1
+    .Text = "Run velvet"
+    .X = 16
+    .Y = 16
+    .Width = 120
+    .Height = 32
+  End With
+  With Label1
+    .Text = "waiting"
+    .X = 16
+    .Y = 64
+  End With
+End
+
+Public Sub Button1_Click()
+  Label1.Text = "running velvet"
+End
+<gambas>
+' synthetic/9_willow
+' Willow designer-style form code
+Public Sub Form_Open()
+  With Button1
+    .Text = "Run willow"
+    .X = 16
+    .Y = 16
+    .Width = 120
+    .Height = 32
+  End With
+  With Label1
+    .Text = "waiting"
+    .X = 16
+    .Y = 64
+  End With
+End
+
+Public Sub Button1_Click()
+  Label1.Text = "running willow"
+End
+<gambas>
+' synthetic/9_xenon
+' Xenon designer-style form code
+Public Sub Form_Open()
+  With Button1
+    .Text = "Run xenon"
+    .X = 16
+    .Y = 16
+    .Width = 120
+    .Height = 32
+  End With
+  With Label1
+    .Text = "waiting"
+    .X = 16
+    .Y = 64
+  End With
+End
+
+Public Sub Button1_Click()
+  Label1.Text = "running xenon"
+End
+<gambas>
+' synthetic/9_yonder
+' Yonder designer-style form code
+Public Sub Form_Open()
+  With Button1
+    .Text = "Run yonder"
+    .X = 16
+    .Y = 16
+    .Width = 120
+    .Height = 32
+  End With
+  With Label1
+    .Text = "waiting"
+    .X = 16
+    .Y = 64
+  End With
+End
+
+Public Sub Button1_Click()
+  Label1.Text = "running yonder"
+End
+<gambas>
+' synthetic/9_zephyr
+' Zephyr designer-style form code
+Public Sub Form_Open()
+  With Button1
+    .Text = "Run zephyr"
+    .X = 16
+    .Y = 16
+    .Width = 120
+    .Height = 32
+  End With
+  With Label1
+    .Text = "waiting"
+    .X = 16
+    .Y = 64
+  End With
+End
+
+Public Sub Button1_Click()
+  Label1.Text = "running zephyr"
+End
+<gambas>
+' synthetic/10_alpha
+Public Function GradeAlpha(Score As Integer) As String
+  If Score >= 90 Then Return "A"
+  If Score >= 80 Then Return "B"
+  If Score >= 70 Then Return "C"
+  If Score >= 60 Then Return "D"
+  Return "F"
+End
+
+Public Sub Form_Open()
+  Print GradeAlpha(40)
+End
+<gambas>
+' synthetic/10_beta
+Public Function GradeBeta(Score As Integer) As String
+  If Score >= 90 Then Return "A"
+  If Score >= 80 Then Return "B"
+  If Score >= 70 Then Return "C"
+  If Score >= 60 Then Return "D"
+  Return "F"
+End
+
+Public Sub Form_Open()
+  Print GradeBeta(80)
+End
+<gambas>
+' synthetic/10_gamma
+Public Function GradeGamma(Score As Integer) As String
+  If Score >= 90 Then Return "A"
+  If Score >= 80 Then Return "B"
+  If Score >= 70 Then Return "C"
+  If Score >= 60 Then Return "D"
+  Return "F"
+End
+
+Public Sub Form_Open()
+  Print GradeGamma(58)
+End
+<gambas>
+' synthetic/10_delta
+Public Function GradeDelta(Score As Integer) As String
+  If Score >= 90 Then Return "A"
+  If Score >= 80 Then Return "B"
+  If Score >= 70 Then Return "C"
+  If Score >= 60 Then Return "D"
+  Return "F"
+End
+
+Public Sub Form_Open()
+  Print GradeDelta(34)
+End
+<gambas>
+' synthetic/10_omega
+Public Function GradeOmega(Score As Integer) As String
+  If Score >= 90 Then Return "A"
+  If Score >= 80 Then Return "B"
+  If Score >= 70 Then Return "C"
+  If Score >= 60 Then Return "D"
+  Return "F"
+End
+
+Public Sub Form_Open()
+  Print GradeOmega(37)
+End
+<gambas>
+' synthetic/10_nova
+Public Function GradeNova(Score As Integer) As String
+  If Score >= 90 Then Return "A"
+  If Score >= 80 Then Return "B"
+  If Score >= 70 Then Return "C"
+  If Score >= 60 Then Return "D"
+  Return "F"
+End
+
+Public Sub Form_Open()
+  Print GradeNova(50)
+End
+<gambas>
+' synthetic/10_echo
+Public Function GradeEcho(Score As Integer) As String
+  If Score >= 90 Then Return "A"
+  If Score >= 80 Then Return "B"
+  If Score >= 70 Then Return "C"
+  If Score >= 60 Then Return "D"
+  Return "F"
+End
+
+Public Sub Form_Open()
+  Print GradeEcho(73)
+End
+<gambas>
+' synthetic/10_flux
+Public Function GradeFlux(Score As Integer) As String
+  If Score >= 90 Then Return "A"
+  If Score >= 80 Then Return "B"
+  If Score >= 70 Then Return "C"
+  If Score >= 60 Then Return "D"
+  Return "F"
+End
+
+Public Sub Form_Open()
+  Print GradeFlux(42)
+End
+<gambas>
+' synthetic/10_orbit
+Public Function GradeOrbit(Score As Integer) As String
+  If Score >= 90 Then Return "A"
+  If Score >= 80 Then Return "B"
+  If Score >= 70 Then Return "C"
+  If Score >= 60 Then Return "D"
+  Return "F"
+End
+
+Public Sub Form_Open()
+  Print GradeOrbit(65)
+End
+<gambas>
+' synthetic/10_pixel
+Public Function GradePixel(Score As Integer) As String
+  If Score >= 90 Then Return "A"
+  If Score >= 80 Then Return "B"
+  If Score >= 70 Then Return "C"
+  If Score >= 60 Then Return "D"
+  Return "F"
+End
+
+Public Sub Form_Open()
+  Print GradePixel(9)
+End
+<gambas>
+' synthetic/10_quartz
+Public Function GradeQuartz(Score As Integer) As String
+  If Score >= 90 Then Return "A"
+  If Score >= 80 Then Return "B"
+  If Score >= 70 Then Return "C"
+  If Score >= 60 Then Return "D"
+  Return "F"
+End
+
+Public Sub Form_Open()
+  Print GradeQuartz(75)
+End
+<gambas>
+' synthetic/10_raven
+Public Function GradeRaven(Score As Integer) As String
+  If Score >= 90 Then Return "A"
+  If Score >= 80 Then Return "B"
+  If Score >= 70 Then Return "C"
+  If Score >= 60 Then Return "D"
+  Return "F"
+End
+
+Public Sub Form_Open()
+  Print GradeRaven(20)
+End
+<gambas>
+' synthetic/10_solar
+Public Function GradeSolar(Score As Integer) As String
+  If Score >= 90 Then Return "A"
+  If Score >= 80 Then Return "B"
+  If Score >= 70 Then Return "C"
+  If Score >= 60 Then Return "D"
+  Return "F"
+End
+
+Public Sub Form_Open()
+  Print GradeSolar(59)
+End
+<gambas>
+' synthetic/10_tango
+Public Function GradeTango(Score As Integer) As String
+  If Score >= 90 Then Return "A"
+  If Score >= 80 Then Return "B"
+  If Score >= 70 Then Return "C"
+  If Score >= 60 Then Return "D"
+  Return "F"
+End
+
+Public Sub Form_Open()
+  Print GradeTango(49)
+End
+<gambas>
+' synthetic/10_umbra
+Public Function GradeUmbra(Score As Integer) As String
+  If Score >= 90 Then Return "A"
+  If Score >= 80 Then Return "B"
+  If Score >= 70 Then Return "C"
+  If Score >= 60 Then Return "D"
+  Return "F"
+End
+
+Public Sub Form_Open()
+  Print GradeUmbra(46)
+End
+<gambas>
+' synthetic/10_velvet
+Public Function GradeVelvet(Score As Integer) As String
+  If Score >= 90 Then Return "A"
+  If Score >= 80 Then Return "B"
+  If Score >= 70 Then Return "C"
+  If Score >= 60 Then Return "D"
+  Return "F"
+End
+
+Public Sub Form_Open()
+  Print GradeVelvet(54)
+End
+<gambas>
+' synthetic/10_willow
+Public Function GradeWillow(Score As Integer) As String
+  If Score >= 90 Then Return "A"
+  If Score >= 80 Then Return "B"
+  If Score >= 70 Then Return "C"
+  If Score >= 60 Then Return "D"
+  Return "F"
+End
+
+Public Sub Form_Open()
+  Print GradeWillow(40)
+End
+<gambas>
+' synthetic/10_xenon
+Public Function GradeXenon(Score As Integer) As String
+  If Score >= 90 Then Return "A"
+  If Score >= 80 Then Return "B"
+  If Score >= 70 Then Return "C"
+  If Score >= 60 Then Return "D"
+  Return "F"
+End
+
+Public Sub Form_Open()
+  Print GradeXenon(73)
+End
+<gambas>
+' synthetic/10_yonder
+Public Function GradeYonder(Score As Integer) As String
+  If Score >= 90 Then Return "A"
+  If Score >= 80 Then Return "B"
+  If Score >= 70 Then Return "C"
+  If Score >= 60 Then Return "D"
+  Return "F"
+End
+
+Public Sub Form_Open()
+  Print GradeYonder(12)
+End
+<gambas>
+' synthetic/10_zephyr
+Public Function GradeZephyr(Score As Integer) As String
+  If Score >= 90 Then Return "A"
+  If Score >= 80 Then Return "B"
+  If Score >= 70 Then Return "C"
+  If Score >= 60 Then Return "D"
+  Return "F"
+End
+
+Public Sub Form_Open()
+  Print GradeZephyr(44)
+End
+<gambas>
+' synthetic/11_alpha
+Public Sub Form_Open()
+  Dim s As String
+  s = "alpha gambas basic"
+  Print Upper(s)
+  Print Len(s)
+  Print Left(s, 13)
+  Print Replace(s, "basic", "BASIC")
+End
+<gambas>
+' synthetic/11_beta
+Public Sub Form_Open()
+  Dim s As String
+  s = "beta gambas basic"
+  Print Upper(s)
+  Print Len(s)
+  Print Left(s, 12)
+  Print Replace(s, "basic", "BASIC")
+End
+<gambas>
+' synthetic/11_gamma
+Public Sub Form_Open()
+  Dim s As String
+  s = "gamma gambas basic"
+  Print Upper(s)
+  Print Len(s)
+  Print Left(s, 10)
+  Print Replace(s, "basic", "BASIC")
+End
+<gambas>
+' synthetic/11_delta
+Public Sub Form_Open()
+  Dim s As String
+  s = "delta gambas basic"
+  Print Upper(s)
+  Print Len(s)
+  Print Left(s, 5)
+  Print Replace(s, "basic", "BASIC")
+End
+<gambas>
+' synthetic/11_omega
+Public Sub Form_Open()
+  Dim s As String
+  s = "omega gambas basic"
+  Print Upper(s)
+  Print Len(s)
+  Print Left(s, 6)
+  Print Replace(s, "basic", "BASIC")
+End
+<gambas>
+' synthetic/11_nova
+Public Sub Form_Open()
+  Dim s As String
+  s = "nova gambas basic"
+  Print Upper(s)
+  Print Len(s)
+  Print Left(s, 4)
+  Print Replace(s, "basic", "BASIC")
+End
+<gambas>
+' synthetic/11_echo
+Public Sub Form_Open()
+  Dim s As String
+  s = "echo gambas basic"
+  Print Upper(s)
+  Print Len(s)
+  Print Left(s, 13)
+  Print Replace(s, "basic", "BASIC")
+End
+<gambas>
+' synthetic/11_flux
+Public Sub Form_Open()
+  Dim s As String
+  s = "flux gambas basic"
+  Print Upper(s)
+  Print Len(s)
+  Print Left(s, 17)
+  Print Replace(s, "basic", "BASIC")
+End
+<gambas>
+' synthetic/11_orbit
+Public Sub Form_Open()
+  Dim s As String
+  s = "orbit gambas basic"
+  Print Upper(s)
+  Print Len(s)
+  Print Left(s, 12)
+  Print Replace(s, "basic", "BASIC")
+End
+<gambas>
+' synthetic/11_pixel
+Public Sub Form_Open()
+  Dim s As String
+  s = "pixel gambas basic"
+  Print Upper(s)
+  Print Len(s)
+  Print Left(s, 5)
+  Print Replace(s, "basic", "BASIC")
+End
+<gambas>
+' synthetic/11_quartz
+Public Sub Form_Open()
+  Dim s As String
+  s = "quartz gambas basic"
+  Print Upper(s)
+  Print Len(s)
+  Print Left(s, 3)
+  Print Replace(s, "basic", "BASIC")
+End
+<gambas>
+' synthetic/11_raven
+Public Sub Form_Open()
+  Dim s As String
+  s = "raven gambas basic"
+  Print Upper(s)
+  Print Len(s)
+  Print Left(s, 11)
+  Print Replace(s, "basic", "BASIC")
+End
+<gambas>
+' synthetic/11_solar
+Public Sub Form_Open()
+  Dim s As String
+  s = "solar gambas basic"
+  Print Upper(s)
+  Print Len(s)
+  Print Left(s, 6)
+  Print Replace(s, "basic", "BASIC")
+End
+<gambas>
+' synthetic/11_tango
+Public Sub Form_Open()
+  Dim s As String
+  s = "tango gambas basic"
+  Print Upper(s)
+  Print Len(s)
+  Print Left(s, 16)
+  Print Replace(s, "basic", "BASIC")
+End
+<gambas>
+' synthetic/11_umbra
+Public Sub Form_Open()
+  Dim s As String
+  s = "umbra gambas basic"
+  Print Upper(s)
+  Print Len(s)
+  Print Left(s, 18)
+  Print Replace(s, "basic", "BASIC")
+End
+<gambas>
+' synthetic/11_velvet
+Public Sub Form_Open()
+  Dim s As String
+  s = "velvet gambas basic"
+  Print Upper(s)
+  Print Len(s)
+  Print Left(s, 3)
+  Print Replace(s, "basic", "BASIC")
+End
+<gambas>
+' synthetic/11_willow
+Public Sub Form_Open()
+  Dim s As String
+  s = "willow gambas basic"
+  Print Upper(s)
+  Print Len(s)
+  Print Left(s, 5)
+  Print Replace(s, "basic", "BASIC")
+End
+<gambas>
+' synthetic/11_xenon
+Public Sub Form_Open()
+  Dim s As String
+  s = "xenon gambas basic"
+  Print Upper(s)
+  Print Len(s)
+  Print Left(s, 2)
+  Print Replace(s, "basic", "BASIC")
+End
+<gambas>
+' synthetic/11_yonder
+Public Sub Form_Open()
+  Dim s As String
+  s = "yonder gambas basic"
+  Print Upper(s)
+  Print Len(s)
+  Print Left(s, 5)
+  Print Replace(s, "basic", "BASIC")
+End
+<gambas>
+' synthetic/11_zephyr
+Public Sub Form_Open()
+  Dim s As String
+  s = "zephyr gambas basic"
+  Print Upper(s)
+  Print Len(s)
+  Print Left(s, 7)
+  Print Replace(s, "basic", "BASIC")
+End

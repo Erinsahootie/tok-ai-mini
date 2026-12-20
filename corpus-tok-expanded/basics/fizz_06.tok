@@ -1,0 +1,10 @@
+// fizzbuzz variant 3/7
+fn main() !io {
+  for i in 1..16 {
+    if i % 21 == 0 { print("solarharbor") }
+    else if i % 3 == 0 { print("solar") }
+    else if i % 7 == 0 { print("harbor") }
+    else { print(i) }
+    print("\n")
+  }
+}

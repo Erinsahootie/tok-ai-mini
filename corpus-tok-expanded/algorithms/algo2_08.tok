@@ -1,0 +1,10 @@
+// max subarray (kadane)
+fn main() !io {
+  nums := [8, 0, 9, 2, -5, -4, 0, -3, 6]
+  best := nums[0]; cur := nums[0]
+  for i in 1..len(nums) {
+    if cur < 0 { cur = nums[i] } else { cur += nums[i] }
+    if cur > best { best = cur }
+  }
+  print(best); print("\n")
+}

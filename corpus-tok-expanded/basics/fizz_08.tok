@@ -1,0 +1,10 @@
+// fizzbuzz variant 3/7
+fn main() !io {
+  for i in 1..31 {
+    if i % 21 == 0 { print("tokenquartz") }
+    else if i % 3 == 0 { print("token") }
+    else if i % 7 == 0 { print("quartz") }
+    else { print(i) }
+    print("\n")
+  }
+}

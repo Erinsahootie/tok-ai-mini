@@ -1,0 +1,18 @@
+// timer app, Bright & Cool (tok-ui identity)
+window "Timer" {
+  col gap=3 pad=4 grow=1 {
+    tabs {
+      tab "Timer" sel
+      tab "More"
+      tab "About"
+    }
+    heading "00:00" id=clock
+    row gap=2 {
+      button "Start" primary id=start
+      button "Pause" ghost id=pause
+      button "Lap" ghost id=lap
+    }
+    toggle "Bluetooth" on
+    slider 51
+  }
+}

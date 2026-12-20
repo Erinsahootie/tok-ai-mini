@@ -1,0 +1,3 @@
+// circle area
+fn area(r:f64) -> f64 { ret 3.14159 * r * r }
+fn main() !io { print(area(8.0)); print("\n") }

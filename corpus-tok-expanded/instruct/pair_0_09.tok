@@ -1,0 +1,12 @@
+// squeeze spaces
+fn squeeze(s:[]u8) -> []u8 {
+  res := alloc(u8, len(s))
+  n := 0
+  prev := 'x'
+  for c in s {
+    if c != ' ' || prev != ' ' { res[n] = c; n += 1 }
+    prev = c
+  }
+  ret sub(res, 0, n)
+}
+fn main() !io { print(squeeze("small  model  big  dreams")); print("\n") }

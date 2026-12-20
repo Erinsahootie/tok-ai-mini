@@ -1,0 +1,9 @@
+// validate age
+fn check_age(x:i64) -> !i64 {
+  if x < 0 || x > 150 { ret err(3) }
+  ret ok(x)
+}
+fn main() !io {
+  print(match check_age(200) { Ok(v) => v, Err(e) => 0 - e })
+  print("\n")
+}

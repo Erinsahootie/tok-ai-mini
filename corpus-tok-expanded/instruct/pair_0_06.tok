@@ -1,0 +1,8 @@
+// frequency table (small values)
+fn main() !io {
+  data := [3, 0, 0, 4, 5, 5, 1, 5, 3, 2, 4, 4]
+  freq := alloc(i64, 6)
+  for x in data { freq[x] += 1 }
+  for i in 0..6 { print(i); print(":"); print(freq[i]); print("\n") }
+  print("\n")
+}

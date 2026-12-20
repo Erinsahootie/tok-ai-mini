@@ -1,0 +1,10 @@
+// checked index
+fn get(xs:[]i64, i:i64) -> !i64 {
+  if i < 0 || i >= len(xs) { ret err(2) }
+  ret ok(xs[i])
+}
+fn main() !io {
+  xs := [86, 78, 11, 95, 22]
+  print(match get(xs, 9) { Ok(v) => v, Err(e) => 0 - e })
+  print("\n")
+}

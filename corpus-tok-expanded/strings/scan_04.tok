@@ -1,0 +1,12 @@
+// squeeze spaces
+fn squeeze(s:[]u8) -> []u8 {
+  dst := alloc(u8, len(s))
+  n := 0
+  prev := 'x'
+  for c in s {
+    if c != ' ' || prev != ' ' { dst[n] = c; n += 1 }
+    prev = c
+  }
+  ret sub(dst, 0, n)
+}
+fn main() !io { print(squeeze("the  quick  brown  fox")); print("\n") }

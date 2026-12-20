@@ -1,0 +1,9 @@
+// replace char
+fn swap(s:[]u8, from:u8, to:u8) -> []u8 {
+  res := alloc(u8, len(s))
+  for i in 0..len(s) {
+    if s[i] == from { res[i] = to } else { res[i] = s[i] }
+  }
+  ret res
+}
+fn main() !io { print(swap("turquoise-turquoise", '-', '_')); print("\n") }

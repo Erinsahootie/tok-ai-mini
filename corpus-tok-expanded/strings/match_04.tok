@@ -1,0 +1,8 @@
+// ends with prefix/suffix
+fn ends(s:[]u8, p:[]u8) -> bool {
+  if len(p) > len(s) { ret false }
+  off := len(s) - len(p)
+  for i in 0..len(p) { if s[off + i] != p[i] { ret false } }
+  ret true
+}
+fn main() !io { print(ends("level", "lev")); print("\n") }

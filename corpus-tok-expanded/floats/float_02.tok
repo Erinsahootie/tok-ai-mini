@@ -1,0 +1,6 @@
+// compound interest
+fn grow(p:f64, rate:f64, years:i64) -> f64 {
+  for i in 0..years { p *= 1.0 + rate }
+  ret p
+}
+fn main() !io { print(grow(100.0, 0.05, 2)); print("\n") }

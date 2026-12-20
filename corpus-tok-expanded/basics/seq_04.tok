@@ -1,0 +1,8 @@
+// sequence sum
+fn pow2_sum(n:i64) -> i64 {
+  s := 0
+  p := 1
+  for i in 0..n { s += p; p *= 2 }
+  ret s
+}
+fn main() !io { print(pow2_sum(26)); print("\n") }

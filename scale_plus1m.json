@@ -1,0 +1,31 @@
+{
+ "preset": "plus1m",
+ "params": 991488,
+ "cfg": {
+  "d": 128,
+  "layers": 5,
+  "heads": 4,
+  "ctx": 256,
+  "mlp": 384,
+  "vocab": 512,
+  "rope": 0,
+  "tied": 0,
+  "act": "relu",
+  "rms": 0
+ },
+ "steps": 120,
+ "batch": 8,
+ "seq": 256,
+ "token_positions": 245760,
+ "train_seconds": 475.1,
+ "loss_first10": 5.5132,
+ "loss_last10": 4.5161,
+ "weights": "weights_plus1m.bin",
+ "weights_bytes": 3971287,
+ "eval": {
+  "original_bpc": 3.7696,
+  "tok_synthetic_bpc": 3.7143,
+  "hf_heldout_bpc": 3.2875,
+  "hf_heldout_nll": 4.2543
+ }
+}

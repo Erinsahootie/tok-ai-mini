@@ -1,0 +1,21 @@
+// settings app, Bright & Cool (tok-ui identity)
+window "Settings" {
+  row gap=3 pad=4 grow=1 {
+    panel w=180 {
+      label "Places" dim bold
+      list {
+        item "Home" icon=home sel
+        item "Docs" icon=folder
+      }
+    }
+    col grow=1 gap=3 {
+    heading "Bright & Cool" id=theme
+    label "tok-ui" dim
+    row gap=2 {
+      button "Apply" primary id=apply
+      button "Cancel" ghost id=cancel
+    }
+    label "willow" dim wrap
+    }
+  }
+}

@@ -1,0 +1,7 @@
+// integer average
+fn avg(nums:[]i64) -> i64 {
+  s := 0
+  for x in nums { s += x }
+  ret s / len(nums)
+}
+fn main() !io { print(avg([70, 49, 40, 82, 44, 85, 20, 57])); print("\n") }

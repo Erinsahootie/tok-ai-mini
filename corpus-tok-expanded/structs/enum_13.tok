@@ -1,0 +1,23 @@
+// state machine
+enum State { Idle, Loading, Ready, Failed }
+fn next(s:State) -> State {
+  ret match s {
+    Idle => State.Loading,
+    Loading => State.Ready,
+    Ready => State.Failed,
+    Failed => State.Idle
+  }
+}
+fn label(s:State) -> []u8 {
+  ret match s {
+    Idle => "idle",
+    Loading => "loading",
+    Ready => "ready",
+    Failed => "failed"
+  }
+}
+fn main() !io {
+  s := State.Idle
+  for i in 0..3 { s = next(s); print(label(s)); print("\n") }
+  print("\n")
+}

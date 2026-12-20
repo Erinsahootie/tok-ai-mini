@@ -1,0 +1,10 @@
+// count matches
+fn count(vals:[]i64, want:i64) -> i64 {
+  n := 0
+  for x in vals { if x == want { n += 1 } }
+  ret n
+}
+fn main() !io {
+  vals := [4, 3, 1, 2, 3, 4, 2, 1, 4]
+  print(count(vals, 3)); print("\n")
+}

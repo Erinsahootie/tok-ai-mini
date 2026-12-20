@@ -1,0 +1,11 @@
+// to lower
+fn lower(s:[]u8) -> []u8 {
+  out := alloc(u8, len(s))
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 'A' && c <= 'Z' { c += 32 }
+    out[i] = c
+  }
+  ret out
+}
+fn main() !io { print(lower("TOK UI")); print("\n") }

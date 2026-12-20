@@ -1,0 +1,6 @@
+// low bits mask
+fn main() !io {
+  n := 573
+  print(n & 255); print("\n")
+  print(n >> 8); print("\n")
+}

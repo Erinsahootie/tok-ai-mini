@@ -1,0 +1,10 @@
+// last index of value
+fn last(xs:[]i64, want:i64) -> i64 {
+  at := 0 - 1
+  for i in 0..len(xs) { if xs[i] == want { at = i } }
+  ret at
+}
+fn main() !io {
+  xs := [6, 3, 3, 1, 2, 2, 4, 4, 4]
+  print(last(xs, 6)); print("\n")
+}

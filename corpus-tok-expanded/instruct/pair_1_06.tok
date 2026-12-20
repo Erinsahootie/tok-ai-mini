@@ -1,0 +1,7 @@
+// rotate left by 4
+fn main() !io {
+  items := [1, 21, 1, 18, 29, 21, 17, 22]
+  n := len(items)
+  for i in 0..n { print(items[(i + 4) % n]); print(" ") }
+  print("\n")
+}

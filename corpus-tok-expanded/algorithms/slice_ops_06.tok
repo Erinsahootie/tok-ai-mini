@@ -1,0 +1,7 @@
+// rotate left by 5
+fn main() !io {
+  nums := [6, 6, 19, 3, 13, 10, 27, 5]
+  n := len(nums)
+  for i in 0..n { print(nums[(i + 5) % n]); print("\n") }
+  print("\n")
+}

@@ -1,0 +1,7 @@
+// sum digits in a string
+fn main() !io {
+  s := "4718918"
+  sum := 0
+  for c in s { sum += i64(c - '0') }
+  print(sum); print("\n")
+}

@@ -1,0 +1,7 @@
+// leap year
+fn leap(y:i64) -> bool {
+  ret y % 4 == 0 && (y % 100 != 0 || y % 400 == 0)
+}
+fn main() !io {
+  for y in [2151, 2213, 1995, 2311] { print(y); print("\n"); print(leap(y)); print("\n") }
+}

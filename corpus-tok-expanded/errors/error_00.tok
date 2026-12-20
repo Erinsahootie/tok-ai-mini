@@ -1,0 +1,11 @@
+// checked sqrt
+fn sqrt(n:i64) -> !i64 {
+  if n < 0 { ret err(5) }
+  x := 0
+  for x * x <= n { x += 1 }
+  ret ok(x - 1)
+}
+fn main() !io {
+  print(match sqrt(16) { Ok(v) => v, Err(e) => 0 - e })
+  print("\n")
+}

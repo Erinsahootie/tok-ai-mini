@@ -1,0 +1,9 @@
+// clamp speed to 0..1000
+fn speed(x:i64) -> i64 {
+  if x < 0 { ret 0 }
+  if x > 1000 { ret 1000 }
+  ret x
+}
+fn main() !io {
+  print(speed(1004)); print(" "); print(speed(-3)); print("\n")
+}

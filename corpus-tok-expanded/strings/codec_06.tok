@@ -1,0 +1,12 @@
+// caesar shift 16
+fn shift(s:[]u8, k:i64) -> []u8 {
+  dst := alloc(u8, len(s))
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 'a' && c <= 'z' {
+      dst[i] = u8(i64('a') + (i64(c - 'a') + k) % 26)
+    } else { dst[i] = c }
+  }
+  ret dst
+}
+fn main() !io { print(shift("solar", 16)); print("\n") }

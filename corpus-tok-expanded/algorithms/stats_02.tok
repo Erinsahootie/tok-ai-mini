@@ -1,0 +1,10 @@
+// count above average
+fn main() !io {
+  vals := [53, 40, 72, 34, 76, 61, 45, 4]
+  s := 0
+  for x in vals { s += x }
+  avg := s / len(vals)
+  n := 0
+  for x in vals { if x > avg { n += 1 } }
+  print(n); print("\n")
+}

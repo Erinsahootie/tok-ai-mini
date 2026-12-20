@@ -1,0 +1,16 @@
+// linked list in an arena
+struct Node { value:i64, next:i64 }
+fn main() !io {
+  nodes := alloc(Node, 5)
+  for i in 0..5 {
+    nodes[i].value = (i + 1) * 4
+    nodes[i].next = i + 1
+  }
+  nodes[4].next = -1
+  at := 0
+  for at >= 0 {
+    print(nodes[at].value); print("\n")
+    at = nodes[at].next
+  }
+  print("\n")
+}

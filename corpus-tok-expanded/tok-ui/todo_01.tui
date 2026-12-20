@@ -1,0 +1,21 @@
+// todo app, Bright & Cool (tok-ui identity)
+window "Tasks" {
+  row gap=3 pad=4 grow=1 {
+    panel w=180 {
+      label "Places" dim bold
+      list {
+        item "Home" icon=home sel
+        item "Docs" icon=folder
+      }
+    }
+    col grow=1 gap=3 {
+    heading "3 left" id=left
+    label "as light as possible" dim
+    row gap=2 {
+      button "Add" primary id=add
+      button "Clear done" ghost id=clear
+    }
+    badge "beta"
+    }
+  }
+}

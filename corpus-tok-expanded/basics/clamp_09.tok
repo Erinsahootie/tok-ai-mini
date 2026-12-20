@@ -1,0 +1,9 @@
+// clamp brightness to 0..50
+fn bright(x:i64) -> i64 {
+  if x < 0 { ret 0 }
+  if x > 50 { ret 50 }
+  ret x
+}
+fn main() !io {
+  print(bright(63)); print("\n"); print(bright(-33)); print("\n")
+}

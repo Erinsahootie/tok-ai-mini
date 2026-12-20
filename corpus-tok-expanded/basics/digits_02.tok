@@ -1,0 +1,7 @@
+// digit max
+fn dmax(n:i64) -> i64 {
+  m := 0
+  for n > 0 { if n % 10 > m { m = n % 10 }; n = n / 10 }
+  ret m
+}
+fn main() !io { print(dmax(599637)); print("\n") }

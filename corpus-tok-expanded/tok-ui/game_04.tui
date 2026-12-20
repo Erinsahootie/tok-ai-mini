@@ -1,0 +1,19 @@
+// game app, Bright & Cool (tok-ui identity)
+window "Gistfall" {
+  col gap=3 pad=4 grow=1 {
+    heading "1200" id=tokens
+    label "local only" dim
+    input "Filter" id=search
+    spacer
+    row gap=2 {
+      button "Read" primary id=read
+      button "Challenge" ghost id=challenge
+    }
+  }
+  dock {
+    button "Files" icon=folder primary
+    button "Term" icon=term ghost
+    spacer
+    label "21:59" dim
+  }
+}

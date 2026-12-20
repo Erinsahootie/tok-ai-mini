@@ -1,0 +1,8 @@
+// trim spaces
+fn trim(s:[]u8) -> []u8 {
+  lo := 0; hi := len(s)
+  for lo < hi && s[lo] == ' ' { lo += 1 }
+  for hi > lo && s[hi - 1] == ' ' { hi -= 1 }
+  ret sub(s, lo, hi)
+}
+fn main() !io { print("["); print(trim("  velvet  ")); print("]\n") }

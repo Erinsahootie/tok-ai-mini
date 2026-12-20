@@ -1,0 +1,10 @@
+// wave pattern
+fn main() !io {
+  n := 8
+  for y in 0..n {
+    for x in 0..n {
+      if y == (x * x) % n { print("~") } else { print("\n") }
+    }
+    print("\n")
+  }
+}

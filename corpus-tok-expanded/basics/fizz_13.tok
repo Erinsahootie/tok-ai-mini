@@ -1,0 +1,10 @@
+// fizzbuzz variant 2/7
+fn main() !io {
+  for i in 1..16 {
+    if i % 14 == 0 { print("pixelbrowser") }
+    else if i % 2 == 0 { print("pixel") }
+    else if i % 7 == 0 { print("browser") }
+    else { print(i) }
+    print("\n")
+  }
+}

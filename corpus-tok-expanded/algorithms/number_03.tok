@@ -1,0 +1,13 @@
+// sieve of eratosthenes
+fn main() !io {
+  n := 100
+  bad := alloc(i64, n + 1)
+  for i in 2..n + 1 {
+    if bad[i] == 0 {
+      print(i); print(" ")
+      j := i * i
+      for j <= n { bad[j] = 1; j += i }
+    }
+  }
+  print("\n")
+}

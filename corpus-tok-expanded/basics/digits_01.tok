@@ -1,0 +1,7 @@
+// digit count
+fn dcount(n:i64) -> i64 {
+  c := 0
+  for n > 0 { c += 1; n = n / 10 }
+  ret c
+}
+fn main() !io { print(dcount(268152)); print("\n") }

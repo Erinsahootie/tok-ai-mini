@@ -1,0 +1,7 @@
+// sequence sum
+fn tri(n:i64) -> i64 {
+  s := 0
+  for i in 1..n + 1 { s += i }
+  ret s
+}
+fn main() !io { print(tri(22)); print("\n") }

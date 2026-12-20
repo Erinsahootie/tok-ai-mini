@@ -1,0 +1,16 @@
+// chat app, Bright & Cool (tok-ui identity)
+window "Chat" {
+  col gap=3 pad=4 grow=1 {
+    heading "general" id=room
+    grid cols=2 gap=3 {
+      card { label "One" bold
+        progress 59 }
+      card { label "Two" bold
+        progress 41 }
+    }
+    row gap=2 {
+      button "Send" primary id=send
+      button "Attach" ghost id=attach
+    }
+  }
+}

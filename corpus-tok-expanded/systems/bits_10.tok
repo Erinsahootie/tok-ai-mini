@@ -1,0 +1,6 @@
+// gray code
+fn gray(n:i64) -> i64 { ret n ^ (n >> 1) }
+fn main() !io {
+  for i in 0..13 { print(gray(i)); print(" ") }
+  print("\n")
+}

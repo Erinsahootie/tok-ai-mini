@@ -1,0 +1,23 @@
+// state machine
+enum State { Open, Reading, Writing, Closed }
+fn next(s:State) -> State {
+  ret match s {
+    Open => State.Reading,
+    Reading => State.Writing,
+    Writing => State.Closed,
+    Closed => State.Open
+  }
+}
+fn label(s:State) -> []u8 {
+  ret match s {
+    Open => "open",
+    Reading => "reading",
+    Writing => "writing",
+    Closed => "closed"
+  }
+}
+fn main() !io {
+  s := State.Open
+  for i in 0..3 { s = next(s); print(label(s)); print(" ") }
+  print("\n")
+}

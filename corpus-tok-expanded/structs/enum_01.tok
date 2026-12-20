@@ -1,0 +1,14 @@
+// token kinds
+enum Kind { Ident, Number, Plus, Eof }
+fn describe(k:Kind) -> []u8 {
+  ret match k {
+    Ident => "identifier", Number => "number",
+    Plus => "plus", Eof => "end"
+  }
+}
+fn main() !io {
+  for k in [Kind.Ident, Kind.Plus, Kind.Number, Kind.Eof] {
+    print(describe(k)); print("\n")
+  }
+  print("\n")
+}

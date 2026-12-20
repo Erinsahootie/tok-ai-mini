@@ -1,0 +1,4 @@
+// temperature struct
+struct Temp { c:i64 }
+fn to_f(t:Temp) -> i64 { ret t.c * 9 / 5 + 32 }
+fn main() !io { print(to_f(Temp{c:3})); print("\n") }

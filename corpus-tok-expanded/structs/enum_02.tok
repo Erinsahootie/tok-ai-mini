@@ -1,0 +1,15 @@
+// compass direction
+enum Dir { North, South, East, West }
+fn opp(d:Dir) -> Dir {
+  ret match d {
+    North => Dir.South, South => Dir.North,
+    East => Dir.West, West => Dir.East
+  }
+}
+fn name(d:Dir) -> []u8 {
+  ret match d {
+    North => "north", South => "south",
+    East => "east", West => "west"
+  }
+}
+fn main() !io { print(name(opp(Dir.South))); print("\n") }

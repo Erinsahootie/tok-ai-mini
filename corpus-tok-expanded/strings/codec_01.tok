@@ -1,0 +1,8 @@
+// concat
+fn cat(a:[]u8, b:[]u8) -> []u8 {
+  dst := alloc(u8, len(a) + len(b))
+  for i in 0..len(a) { dst[i] = a[i] }
+  for i in 0..len(b) { dst[len(a) + i] = b[i] }
+  ret dst
+}
+fn main() !io { print(cat("bright", "-harbor")); print("\n") }

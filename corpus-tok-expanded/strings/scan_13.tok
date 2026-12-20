@@ -1,0 +1,10 @@
+// longest word length
+fn longest(s:[]u8) -> i64 {
+  best := 0; cur := 0
+  for c in s {
+    if c == ' ' { cur = 0 } else { cur += 1 }
+    if cur > best { best = cur }
+  }
+  ret best
+}
+fn main() !io { print(longest("measure twice cut once")); print("\n") }

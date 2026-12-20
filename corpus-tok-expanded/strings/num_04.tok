@@ -1,0 +1,13 @@
+// int to string
+fn fmt(n:i64) -> []u8 {
+  if n == 0 { ret "0" }
+  tmp := alloc(u8, 20)
+  i := 20
+  for n > 0 {
+    i -= 1
+    tmp[i] = u8(i64('0') + n % 10)
+    n = n / 10
+  }
+  ret sub(tmp, i, 20)
+}
+fn main() !io { print(fmt(834352)); print("\n") }

@@ -1,0 +1,13 @@
+// weather app, Bright & Cool (tok-ui identity)
+window "Weather" {
+  col gap=3 pad=4 grow=1 {
+    heading "21C" id=temp
+    heading "clear" id=cond
+    label "tok-ui" dim
+    row gap=2 {
+      button "Refresh" primary id=refresh
+    }
+    toggle "Bluetooth" on
+    slider 54
+  }
+}

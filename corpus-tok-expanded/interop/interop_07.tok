@@ -1,0 +1,4 @@
+// exported counter
+hits := 0
+export fn tok_bump() -> i64 { hits += 1; ret hits }
+export fn tok_count() -> i64 { ret hits }

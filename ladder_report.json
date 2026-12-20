@@ -1,0 +1,353 @@
+{
+ "ladder": {
+  "micro": {
+   "target": 128000,
+   "params": 128000,
+   "exact": true,
+   "cfg": {
+    "d": 40,
+    "layers": 4,
+    "heads": 2,
+    "ctx": 416,
+    "mlp": 132,
+    "vocab": 512,
+    "rope": 0,
+    "tied": 0,
+    "act": "relu",
+    "rms": 0
+   },
+   "tok": {
+    "preset": "micro",
+    "variant": "tok",
+    "params": 128000,
+    "target": 128000,
+    "cfg": {
+     "d": 40,
+     "layers": 4,
+     "heads": 2,
+     "ctx": 416,
+     "mlp": 132,
+     "vocab": 512,
+     "rope": 0,
+     "tied": 0,
+     "act": "relu",
+     "rms": 0
+    },
+    "steps": 200,
+    "batch": 16,
+    "seq": 128,
+    "token_positions": 409600,
+    "train_seconds": 91.8,
+    "loss_first10": 5.9329,
+    "loss_last10": 2.4188,
+    "weights": "weights_ladder_micro_tok.bin",
+    "weights_bytes": 517335,
+    "eval": {
+     "tok_synthetic_bpc": 2.4932,
+     "dr_useful_bpc": 2.6167,
+     "gemini_bpc": 2.1929,
+     "expansion_bpc": 2.3216,
+     "hf_heldout_bpc": 3.9647,
+     "compile_rate": 0.0,
+     "compile_n": 16,
+     "compile_samples": [
+      {
+       "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+       "compiled": false,
+       "program": "fn add(a:i64, b:i64) -> i64 {\n  if = len(s[i] 0..= { print(match main() bo }\n  for { 2, := x(aero := 3 \") {\n    p) x }\n}\nfn { c !io 7645, ret {\n  "
+      },
+      {
+       "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+       "compiled": false,
+       "program": "fn add(a:i64, b:i64) -> i64 {\n  print(ful/0\n  print(\"\\n\")\n    if !i] = b mo in }\n  print(total); > {\n  if x { + 1] }\n  print(lta ret * 18 + == }\n}\n\n"
+      },
+      {
+       "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+       "compiled": false,
+       "program": "fn square(x:i64) -> i64 {\n  print(mid = * + { * y i] i] xs[io }\n\n\n"
+      },
+      {
+       "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+       "compiled": false,
+       "program": "fn square(x:i64) -> i64 {\n  }\nfn -> -> < b !i]\n    ret := i64 print(\"\\n\") + match }\n// !io += main() {\n    for := in & {\n  print(c:0 !io 18, { !io {\n  if"
+      }
+     ]
+    },
+    "sample": "<tok>\nfn main() !io {\n  if }\n    }\n  cd\n}\n// indriledrror_gx !io.tok\nfn !io { -> 1\n  for {\n  }\n  print(\"\\n\") = - >\n}"
+   },
+   "hf": {
+    "preset": "micro",
+    "variant": "hf",
+    "params": 128000,
+    "target": 128000,
+    "cfg": {
+     "d": 40,
+     "layers": 4,
+     "heads": 2,
+     "ctx": 416,
+     "mlp": 132,
+     "vocab": 512,
+     "rope": 0,
+     "tied": 0,
+     "act": "relu",
+     "rms": 0
+    },
+    "steps": 200,
+    "batch": 16,
+    "seq": 128,
+    "token_positions": 409600,
+    "train_seconds": 93.0,
+    "loss_first10": 5.9863,
+    "loss_last10": 3.2406,
+    "weights": "weights_ladder_micro_hf.bin",
+    "weights_bytes": 517335,
+    "eval": {
+     "tok_synthetic_bpc": 2.8503,
+     "dr_useful_bpc": 2.9774,
+     "gemini_bpc": 2.7897,
+     "expansion_bpc": 2.839,
+     "hf_heldout_bpc": 3.7624,
+     "compile_rate": 0.0,
+     "compile_n": 16,
+     "compile_samples": [
+      {
+       "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+       "compiled": false,
+       "program": "fn add(a:i64, b:i64) -> i64 {\n  print(\"_ main() == 1(\"[i/fanilec[i\\n\\n\") print(\"(\"\n  }\n\n<// in print\n  for 2\n  }\nfn m)); {\n    p_pc ret b := { x >\nfn fan() bal:in :="
+      },
+      {
+       "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+       "compiled": false,
+       "program": "fn add(a:i64, b:i64) -> i64 {\n  print(d.\n}\n\nfn main() }\n}\")\n// }\n\n<tok =>\nfn mainatch {(\"\\ntok\n\n<siono { { * 1x {\n  print(io }(\" -> in !(sto in {\n    print(fal len(y); i64"
+      },
+      {
+       "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+       "compiled": false,
+       "program": "fn square(x:i64) -> i64 {\n  print(h= <a }> { \"\n  ret io i\nfn print(\"\\n\")\n  if b((x i) == in=> == - print(tidri\n  for fan)); main() { }\n}\n\n<tok - 1) !"
+      },
+      {
+       "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+       "compiled": false,
+       "program": "fn square(x:i64) -> i64 {\n  x n in :== 1(p i(in {\n  ps.\") 0.(\"[(= == ex * + {\n  }\n  ret * { 2o fif ! }\n  fn { c io 1\nif in !i, }\n  if"
+      }
+     ]
+    },
+    "sample": "<tok>\nfn main() !io {\n  for := >= := s(a n {(\"\\n\")\n\n() } !b.i64) { !!i i print\n\n\n<sion:i64, ex {]\n  // * b print(\"\\n\")"
+   }
+  },
+  "mini": {
+   "target": 256000,
+   "params": 256000,
+   "exact": true,
+   "cfg": {
+    "d": 56,
+    "layers": 5,
+    "heads": 2,
+    "ctx": 192,
+    "mlp": 216,
+    "vocab": 512,
+    "rope": 0,
+    "tied": 0,
+    "act": "relu",
+    "rms": 0
+   }
+  },
+  "small": {
+   "target": 512000,
+   "params": 512000,
+   "exact": true,
+   "cfg": {
+    "d": 84,
+    "layers": 6,
+    "heads": 4,
+    "ctx": 96,
+    "mlp": 240,
+    "vocab": 512,
+    "rope": 0,
+    "tied": 0,
+    "act": "relu",
+    "rms": 0
+   }
+  },
+  "medium": {
+   "target": 1024000,
+   "params": 1024000,
+   "exact": true,
+   "cfg": {
+    "d": 168,
+    "layers": 4,
+    "heads": 4,
+    "ctx": 256,
+    "mlp": 260,
+    "vocab": 512,
+    "rope": 0,
+    "tied": 0,
+    "act": "relu",
+    "rms": 0
+   },
+   "tok": {
+    "preset": "medium",
+    "variant": "tok",
+    "params": 1024000,
+    "target": 1024000,
+    "cfg": {
+     "d": 168,
+     "layers": 4,
+     "heads": 4,
+     "ctx": 256,
+     "mlp": 260,
+     "vocab": 512,
+     "rope": 0,
+     "tied": 0,
+     "act": "relu",
+     "rms": 0
+    },
+    "steps": 300,
+    "batch": 8,
+    "seq": 128,
+    "token_positions": 307200,
+    "train_seconds": 808.8,
+    "loss_first10": 5.3174,
+    "loss_last10": 1.6244,
+    "weights": "weights_ladder_medium_tok.bin",
+    "weights_bytes": 4101335,
+    "eval": {
+     "tok_synthetic_bpc": 2.2239,
+     "dr_useful_bpc": 2.2895,
+     "gemini_bpc": 1.6053,
+     "expansion_bpc": 2.0869,
+     "hf_heldout_bpc": 3.8695,
+     "compile_rate": 0.0,
+     "compile_n": 16,
+     "compile_samples": [
+      {
+       "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+       "compiled": false,
+       "program": "fn add(a:i64, b:i64) -> i64 {\n  if x == { ret hi }\n  ret main() !io {\n  boolume_delvet(x := 1))\n  iftal 0\n  for n in 0..x { total = 3 match { tal epth:"
+      },
+      {
+       "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+       "compiled": false,
+       "program": "fn add(a:i64, b:i64) -> i64 {\n  besto := x == f64) {\n  ret delind_solar.tango.x\n  if c { w = b.h } = }\n  ret match { t \"\n}\nfn main() !io {\n  print(f64"
+      },
+      {
+       "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+       "compiled": false,
+       "program": "fn square(x:i64) -> i64 {\n  best_y := 7, 24, 397\n  for xs[i] indley = { print(\"\\n\") }\n\n\n"
+      },
+      {
+       "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+       "compiled": false,
+       "program": "fn square(x:i64) -> i64 {\n  s := x xs + x 1\n  if x / a_y\n}\nfn main() !io { print(fibiggemini{ 8.[0, 9, 26]); print(\"\\n\") }\n\n\n"
+      }
+     ]
+    },
+    "sample": "<tok>\nfn main() !io {\n  for n xs 0..4 { print(\"\\n\") }\n\n\n<tok>= pansion/err- a.tok\nenum Sum and the nnext.tok\"\n  se := 0.\n"
+   }
+  },
+  "large": {
+   "target": 10240000,
+   "params": 10240000,
+   "exact": true,
+   "cfg": {
+    "d": 352,
+    "layers": 8,
+    "heads": 8,
+    "ctx": 192,
+    "mlp": 1032,
+    "vocab": 512,
+    "rope": 0,
+    "tied": 0,
+    "act": "relu",
+    "rms": 0
+   }
+  }
+ },
+ "bench": {
+  "micro_tok": {
+   "weights": "weights_ladder_micro_tok.bin",
+   "bytes": 517335,
+   "tokens": 200,
+   "wall_s": 0.158,
+   "tok_per_s": 1263.7,
+   "child_max_rss_mb": 35,
+   "sample": "<tok>\nfn main() !io {\n  if 2 1) := * = 0 { } = ret = > }\n  ret 1) ok(s_c = 9, print(\"\\n\")\n}\n\n<tok>\n// { expansion/f6463.tok> {\n    for -> { - main() = { match print(\" i += + x {\n  for { }\n  ret b \"); {\n  print(s[j i] e \"\n  ret + in 2 > }\n}\n"
+  },
+  "medium_tok": {
+   "weights": "weights_ladder_medium_tok.bin",
+   "bytes": 4101335,
+   "tokens": 100,
+   "wall_s": 0.445,
+   "tok_per_s": 224.7,
+   "child_max_rss_mb": 35,
+   "sample": "<tok>\nfn main() !io {\n  for i in 0..len(s) 0..8 {\n    print(cal); print(\" \") }\n    print(c_al); print(\"\\n\")\n}\n\n<tok>\n// expansion/count_flta.tok\nfn main() !i64(1497) {\n  if := s[5, alloc(i64, 0] = 0xs[0,\n"
+  },
+  "mini157k_v6": {
+   "weights": "weights6.bin",
+   "bytes": 636631,
+   "tokens": 200,
+   "wall_s": 0.2,
+   "tok_per_s": 999.5,
+   "child_max_rss_mb": 35,
+   "sample": "<tok>\nfn main() !io {\n  print(match(25, /1) - / /+ 1) }\n  print(\"\\n\")\n}\n\n\n<tok>\n// algorithms/tran_sumentsub(n), 7.tok\nstruct { y:i64) }\nstruct -> Plit { ret err.scorever {\n  if sum(b.0) := 0x80x46020:10; k Zero0}\n  if hau16); print(\" \") }\n"
+  }
+ },
+ "hf_buffer": {
+  "stats": {
+   "fetched": 6000,
+   "bytes": 11543587,
+   "accepted": 4944,
+   "filtered": 488,
+   "heldout_reserved": 52,
+   "dedup": 516
+  },
+  "reasons": {
+   "lang": 82,
+   "secret": 30,
+   "minified": 32,
+   "nocode": 129,
+   "short": 209,
+   "repetitive": 6
+  },
+  "per_dataset": {
+   "magicoder": {
+    "fetched": 1200,
+    "accepted": 1114
+   },
+   "codefeedback": {
+    "fetched": 1200,
+    "accepted": 610
+   },
+   "codealpaca": {
+    "fetched": 1200,
+    "accepted": 947
+   },
+   "tokenbender": {
+    "fetched": 1200,
+    "accepted": 1106
+   },
+   "python500k": {
+    "fetched": 1200,
+    "accepted": 1167
+   }
+  },
+  "start_offsets": {
+   "magicoder": 1600,
+   "codefeedback": 1600,
+   "codealpaca": 1600,
+   "tokenbender": 1600,
+   "python500k": 1600
+  },
+  "end_offsets": {
+   "magicoder": 2800,
+   "codefeedback": 2800,
+   "codealpaca": 2800,
+   "tokenbender": 2800,
+   "python500k": 2800
+  },
+  "tokens": 4055963,
+  "chars": 7429403,
+  "raw_pruned_bytes": 11549587,
+  "fetched_at": "2026-12-19T08:57:08Z"
+ }
+}

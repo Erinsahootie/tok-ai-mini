@@ -1,0 +1,6 @@
+// recursive sum
+fn sum(n:i64) -> i64 {
+  if n == 0 { ret 0 }
+  ret n + sum(n - 1)
+}
+fn main() !io { print(sum(120)); print("\n") }

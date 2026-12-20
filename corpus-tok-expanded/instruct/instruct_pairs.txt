@@ -1,0 +1,563 @@
+<instruction>Write Tok to clamp a value to 0..100.<response>
+```tok
+// clamp zoom to 0..100
+fn zoom(x:i64) -> i64 {
+  y := x
+  if y < 0 { y = 0 }
+  if y > 100 { y = 100 }
+  ret y
+}
+fn main() !io {
+  print(zoom(128)); print("\n"); print(zoom(-11)); print("\n")
+}
+```
+
+<instruction>Write Tok to binary search a slice.<response>
+```tok
+// count matches
+fn count(xs:[]i64, want:i64) -> i64 {
+  n := 0
+  for x in xs { if x == want { n += 1 } }
+  ret n
+}
+fn main() !io {
+  xs := [2, 4, 3, 3, 1, 1, 4, 4, 1]
+  print(count(xs, 2)); print("\n")
+}
+```
+
+<instruction>Write Tok to sort a slice in place.<response>
+```tok
+// insert sort in place
+fn sort(data:[]i64) {
+  for i in 1..len(data) {
+    key := data[i]
+    j := i - 1
+    for j >= 0 && data[j] > key { data[j + 1] = data[j]; j -= 1 }
+    data[j + 1] = key
+  }
+}
+fn main() !io {
+  data := [66, 48, 5, 44, 34, 86, 98]
+  sort(data)
+  for x in data { print(x); print(" ") }
+  print("\n")
+}
+```
+
+<instruction>Write Tok to reverse a slice.<response>
+```tok
+// frequency table (small values)
+fn main() !io {
+  data := [3, 0, 0, 4, 5, 5, 1, 5, 3, 2, 4, 4]
+  freq := alloc(i64, 6)
+  for x in data { freq[x] += 1 }
+  for i in 0..6 { print(i); print(":"); print(freq[i]); print("\n") }
+  print("\n")
+}
+```
+
+<instruction>Write Tok to uppercase a string.<response>
+```tok
+// to lower
+fn lower(s:[]u8) -> []u8 {
+  res := alloc(u8, len(s))
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 'A' && c <= 'Z' { c += 32 }
+    res[i] = c
+  }
+  ret res
+}
+fn main() !io { print(lower("BRIGHT COOL")); print("\n") }
+```
+
+<instruction>Write Tok to count words in a string.<response>
+```tok
+// squeeze spaces
+fn squeeze(s:[]u8) -> []u8 {
+  res := alloc(u8, len(s))
+  n := 0
+  prev := 'x'
+  for c in s {
+    if c != ' ' || prev != ' ' { res[n] = c; n += 1 }
+    prev = c
+  }
+  ret sub(res, 0, n)
+}
+fn main() !io { print(squeeze("small  model  big  dreams")); print("\n") }
+```
+
+<instruction>Write Tok to check a palindrome.<response>
+```tok
+// starts with prefix/suffix
+fn starts(s:[]u8, p:[]u8) -> bool {
+  if len(p) > len(s) { ret false }
+  off := 0
+  for i in 0..len(p) { if s[off + i] != p[i] { ret false } }
+  ret true
+}
+fn main() !io { print(starts("browser", "row")); print("\n") }
+```
+
+<instruction>Write Tok to caesar-shift a string.<response>
+```tok
+// replace char
+fn swap(s:[]u8, from:u8, to:u8) -> []u8 {
+  dst := alloc(u8, len(s))
+  for i in 0..len(s) {
+    if s[i] == from { dst[i] = to } else { dst[i] = s[i] }
+  }
+  ret dst
+}
+fn main() !io { print(swap("orbit-orbit", '-', '_')); print("\n") }
+```
+
+<instruction>Write Tok to parse an int with errors.<response>
+```tok
+// sum digits in a string
+fn main() !io {
+  s := "4718918"
+  sum := 0
+  for c in s { sum += i64(c - '0') }
+  print(sum); print("\n")
+}
+```
+
+<instruction>Write Tok with a struct and area fn.<response>
+```tok
+// nested struct window
+struct Size { w:i64, h:i64 }
+struct Win { title:[]u8, size:Size, open:bool }
+fn pixels(w:Win) -> i64 { ret w.size.w * w.size.h }
+fn main() !io {
+  win := Win{title:"violet", size:Size{w:1024, h:600}, open:true}
+  print(win.title); print(" "); print(pixels(win)); print("\n")
+}
+```
+
+<instruction>Write Tok with an enum state machine.<response>
+```tok
+// shape area, payload enum
+enum Shape { Circle(i64), Square(i64), Empty }
+fn area(s:Shape) -> i64 {
+  ret match s {
+    Circle(r) => 3 * r * r,
+    Square(side) => side * side,
+    Empty => 0
+  }
+}
+fn main() !io {
+  sum := 0
+  for s in [Shape.Circle(11), Shape.Square(8), Shape.Empty] {
+    sum += area(s)
+  }
+  print(sum); print("\n")
+}
+```
+
+<instruction>Write Tok with checked division.<response>
+```tok
+// unwrap or default
+fn find(vals:[]i64, want:i64) -> !i64 {
+  for i in 0..len(vals) { if vals[i] == want { ret ok(i) } }
+  ret err(4)
+}
+fn main() !io {
+  vals := [3, 7, 11, 18]
+  at := match find(vals, 99) { Ok(i) => i, Err(e) => 0 - 1 }
+  print(at); print("\n")
+}
+```
+
+<instruction>Write Tok xorshift prng.<response>
+```tok
+// simple checksum
+fn sum(s:[]u8) -> i64 {
+  h := 0
+  for c in s { h = (h * 31 + i64(c)) & 0xffff }
+  ret h
+}
+fn main() !io { print(sum("pluto")); print("\n") }
+```
+
+<instruction>Write Tok to clamp a value to 0..100.<response>
+```tok
+// clamp temperature to 0..50
+fn temp(x:i64) -> i64 {
+  y := x
+  if y < 0 { y = 0 }
+  if y > 50 { y = 50 }
+  ret y
+}
+fn main() !io {
+  print(temp(103)); print(" "); print(temp(-6)); print("\n")
+}
+```
+
+<instruction>Write Tok to binary search a slice.<response>
+```tok
+// last index of value
+fn last(vals:[]i64, want:i64) -> i64 {
+  at := -1
+  for i in 0..len(vals) { if vals[i] == want { at = i } }
+  ret at
+}
+fn main() !io {
+  vals := [2, 5, 1, 6, 3, 4, 4, 1, 1]
+  print(last(vals, 3)); print("\n")
+}
+```
+
+<instruction>Write Tok to sort a slice in place.<response>
+```tok
+// bubble sort in place
+fn sort(nums:[]i64) {
+  for i in 0..len(nums) {
+    for j in 0..len(nums) - 1 - i {
+      if nums[j] > nums[j + 1] { t := nums[j]; nums[j] = nums[j + 1]; nums[j + 1] = t }
+    }
+  }
+}
+fn main() !io {
+  nums := [92, 18, 16, 9, 58, 78, 21]
+  sort(nums)
+  for x in nums { print(x); print("\n") }
+  print("\n")
+}
+```
+
+<instruction>Write Tok to reverse a slice.<response>
+```tok
+// rotate left by 4
+fn main() !io {
+  items := [1, 21, 1, 18, 29, 21, 17, 22]
+  n := len(items)
+  for i in 0..n { print(items[(i + 4) % n]); print(" ") }
+  print("\n")
+}
+```
+
+<instruction>Write Tok to uppercase a string.<response>
+```tok
+// to lower
+fn lower(s:[]u8) -> []u8 {
+  out := alloc(u8, len(s))
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 'A' && c <= 'Z' { c += 32 }
+    out[i] = c
+  }
+  ret out
+}
+fn main() !io { print(lower("TOK UI")); print("\n") }
+```
+
+<instruction>Write Tok to count words in a string.<response>
+```tok
+// count words
+fn words(s:[]u8) -> i64 {
+  n := 0
+  inside := false
+  for c in s {
+    if c == ' ' { inside = false }
+    else if !inside { inside = true; n += 1 }
+  }
+  ret n
+}
+fn main() !io { print(words("tok saves tokens")); print("\n") }
+```
+
+<instruction>Write Tok to check a palindrome.<response>
+```tok
+// palindrome check
+fn pal(s:[]u8) -> bool {
+  i := 0; j := len(s) - 1
+  for i < j {
+    if s[i] != s[j] { ret false }
+    i += 1; j -= 1
+  }
+  ret true
+}
+fn main() !io { print(pal("pluto")); print("\n") }
+```
+
+<instruction>Write Tok to caesar-shift a string.<response>
+```tok
+// reverse string
+fn rev(s:[]u8) -> []u8 {
+  dst := alloc(u8, len(s))
+  for i in 0..len(s) { dst[i] = s[len(s) - 1 - i] }
+  ret dst
+}
+fn main() !io { print(rev("solar")); print("\n") }
+```
+
+<instruction>Write Tok to parse an int with errors.<response>
+```tok
+// parse hex
+fn hexval(c:u8) -> i64 {
+  if c >= '0' && c <= '9' { ret i64(c - '0') }
+  ret i64(c - 'a') + 10
+}
+fn parse(s:[]u8) -> i64 {
+  n := 0
+  for c in s { n = n * 16 + hexval(c) }
+  ret n
+}
+fn main() !io { print(parse("b0e4")); print("\n") }
+```
+
+<instruction>Write Tok with a struct and area fn.<response>
+```tok
+// nested struct window
+struct Size { w:i64, h:i64 }
+struct Win { title:[]u8, size:Size, open:bool }
+fn pixels(w:Win) -> i64 { ret w.size.w * w.size.h }
+fn main() !io {
+  win := Win{title:"tok", size:Size{w:640, h:480}, open:true}
+  print(win.title); print(" "); print(pixels(win)); print("\n")
+}
+```
+
+<instruction>Write Tok with an enum state machine.<response>
+```tok
+// state machine
+enum State { Off, Booting, Running, Sleep }
+fn next(s:State) -> State {
+  ret match s {
+    Off => State.Booting,
+    Booting => State.Running,
+    Running => State.Sleep,
+    Sleep => State.Off
+  }
+}
+fn label(s:State) -> []u8 {
+  ret match s {
+    Off => "off",
+    Booting => "booting",
+    Running => "running",
+    Sleep => "sleep"
+  }
+}
+fn main() !io {
+  s := State.Off
+  for i in 0..3 { s = next(s); print(label(s)); print("\n") }
+  print("\n")
+}
+```
+
+<instruction>Write Tok with checked division.<response>
+```tok
+// checked index
+fn get(xs:[]i64, i:i64) -> !i64 {
+  if i < 0 || i >= len(xs) { ret err(2) }
+  ret ok(xs[i])
+}
+fn main() !io {
+  xs := [86, 78, 11, 95, 22]
+  print(match get(xs, 9) { Ok(v) => v, Err(e) => 0 - e })
+  print("\n")
+}
+```
+
+<instruction>Write Tok xorshift prng.<response>
+```tok
+// byte buffer builder
+struct Buf { data:[]u8, n:i64 }
+fn put(b:Buf, c:u8) -> Buf { b.data[b.n] = c; b.n += 1; ret b }
+fn main() !io {
+  b := Buf{data:alloc(u8, 32), n:0}
+  for c in "gist" { b = put(b, c) }
+  print(sub(b.data, 0, b.n)); print("\n")
+}
+```
+
+<instruction>Write Tok to clamp a value to 0..100.<response>
+```tok
+// clamp speed to 0..255
+fn speed(x:i64) -> i64 {
+  y := x
+  if y < 0 { y = 0 }
+  if y > 255 { y = 255 }
+  ret y
+}
+fn main() !io {
+  print(speed(341)); print(" "); print(speed(-20)); print("\n")
+}
+```
+
+<instruction>Write Tok to binary search a slice.<response>
+```tok
+// linear search
+fn find(vals:[]i64, want:i64) -> i64 {
+  for i in 0..len(vals) { if vals[i] == want { ret i } }
+  ret 0 - 1
+}
+fn main() !io {
+  vals := [33, 54, 61, 108, 111, 125, 150, 157]
+  print(find(vals, 150)); print("\n")
+}
+```
+
+<instruction>Write Tok to sort a slice in place.<response>
+```tok
+// insert sort in place
+fn sort(nums:[]i64) {
+  for i in 1..len(nums) {
+    key := nums[i]
+    j := i - 1
+    for j >= 0 && nums[j] > key { nums[j + 1] = nums[j]; j -= 1 }
+    nums[j + 1] = key
+  }
+}
+fn main() !io {
+  nums := [90, 14, 33, 24, 78, 74, 46]
+  sort(nums)
+  for x in nums { print(x); print(" ") }
+  print("\n")
+}
+```
+
+<instruction>Write Tok to reverse a slice.<response>
+```tok
+// sliding window sums, width 4
+fn main() !io {
+  xs := [14, 21, 26, 10, 25, 29, 15, 29]
+  for i in 0..len(xs) - 3 {
+    s := 0
+    for j in 0..4 { s += xs[i + j] }
+    print(s); print("\n")
+  }
+  print("\n")
+}
+```
+
+<instruction>Write Tok to uppercase a string.<response>
+```tok
+// title case
+fn title(s:[]u8) -> []u8 {
+  out := alloc(u8, len(s))
+  up := true
+  for i in 0..len(s) {
+    c := s[i]
+    if up && c >= 'a' && c <= 'z' { c -= 32 }
+    up = c == ' '
+    out[i] = c
+  }
+  ret out
+}
+fn main() !io { print(title("quiet orbit")); print("\n") }
+```
+
+<instruction>Write Tok to count words in a string.<response>
+```tok
+// count vowels
+fn vowels(s:[]u8) -> i64 {
+  n := 0
+  for c in s {
+    if c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u' { n += 1 }
+  }
+  ret n
+}
+fn main() !io { print(vowels("tok saves tokens")); print("\n") }
+```
+
+<instruction>Write Tok to check a palindrome.<response>
+```tok
+// starts with prefix/suffix
+fn starts(s:[]u8, p:[]u8) -> bool {
+  if len(p) > len(s) { ret false }
+  off := 0
+  for i in 0..len(p) { if s[off + i] != p[i] { ret false } }
+  ret true
+}
+fn main() !io { print(starts("kernel", "nel")); print("\n") }
+```
+
+<instruction>Write Tok to caesar-shift a string.<response>
+```tok
+// caesar shift 16
+fn shift(s:[]u8, k:i64) -> []u8 {
+  dst := alloc(u8, len(s))
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 'a' && c <= 'z' {
+      dst[i] = u8(i64('a') + (i64(c - 'a') + k) % 26)
+    } else { dst[i] = c }
+  }
+  ret dst
+}
+fn main() !io { print(shift("raven", 16)); print("\n") }
+```
+
+<instruction>Write Tok to parse an int with errors.<response>
+```tok
+// parse hex
+fn hexval(c:u8) -> i64 {
+  if c >= '0' && c <= '9' { ret i64(c - '0') }
+  ret i64(c - 'a') + 10
+}
+fn parse(s:[]u8) -> i64 {
+  n := 0
+  for c in s { n = n * 16 + hexval(c) }
+  ret n
+}
+fn main() !io { print(parse("8a97")); print("\n") }
+```
+
+<instruction>Write Tok with a struct and area fn.<response>
+```tok
+// rect area/perimeter
+struct Rect { w:i64, h:i64 }
+fn area(r:Rect) -> i64 { ret r.w * r.h }
+fn perim(r:Rect) -> i64 { ret 2 * (r.w + r.h) }
+fn main() !io {
+  r := Rect{w:740, h:520}
+  print(area(r)); print("\n"); print(perim(r)); print("\n")
+}
+```
+
+<instruction>Write Tok with an enum state machine.<response>
+```tok
+// compass direction
+enum Dir { North, South, East, West }
+fn opp(d:Dir) -> Dir {
+  ret match d {
+    North => Dir.South, South => Dir.North,
+    East => Dir.West, West => Dir.East
+  }
+}
+fn name(d:Dir) -> []u8 {
+  ret match d {
+    North => "north", South => "south",
+    East => "east", West => "west"
+  }
+}
+fn main() !io { print(name(opp(Dir.West))); print("\n") }
+```
+
+<instruction>Write Tok with checked division.<response>
+```tok
+// validate percent
+fn check_percent(x:i64) -> !i64 {
+  if x < 0 || x > 100 { ret err(3) }
+  ret ok(x)
+}
+fn main() !io {
+  print(match check_percent(50) { Ok(v) => v, Err(e) => -e })
+  print("\n")
+}
+```
+
+<instruction>Write Tok xorshift prng.<response>
+```tok
+// simple checksum
+fn sum(s:[]u8) -> i64 {
+  h := 0
+  for c in s { h = (h * 31 + i64(c)) & 0xffff }
+  ret h
+}
+fn main() !io { print(sum("raven")); print("\n") }
+```
+

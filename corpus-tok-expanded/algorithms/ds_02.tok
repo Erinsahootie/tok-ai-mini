@@ -1,0 +1,11 @@
+// ring log, newest 4 kept
+fn main() !io {
+  log := alloc(i64, 4)
+  at := 0
+  for i in 1..7 {
+    log[at % 4] = i * 3
+    at += 1
+  }
+  for i in 0..4 { print(log[(at + i) % 4]); print(" ") }
+  print("\n")
+}

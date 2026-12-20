@@ -1,0 +1,7 @@
+// rent cost
+fn rent(n:i64) -> i64 {
+  c := 5 + n * 5
+  if c > 37 { ret 37 }
+  ret c
+}
+fn main() !io { print(rent(56)); print("\n") }

@@ -1,0 +1,9 @@
+// linear search
+fn find(xs:[]i64, want:i64) -> i64 {
+  for i in 0..len(xs) { if xs[i] == want { ret i } }
+  ret -1
+}
+fn main() !io {
+  xs := [15, 27, 40, 61, 85, 102, 148, 195]
+  print(find(xs, 102)); print("\n")
+}

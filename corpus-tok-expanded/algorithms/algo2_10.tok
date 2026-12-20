@@ -1,0 +1,12 @@
+// two sum, brute force
+fn main() !io {
+  vals := [23, 17, 8, 14, 37, 3, 33, 15]
+  want := 44
+  for i in 0..len(vals) {
+    for j in i + 1..len(vals) {
+      if vals[i] + vals[j] == want {
+        print(vals[i]); print("+"); print(vals[j]); print("\n")
+      }
+    }
+  }
+}

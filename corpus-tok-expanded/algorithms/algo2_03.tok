@@ -1,0 +1,6 @@
+// is sorted
+fn sorted(items:[]i64) -> bool {
+  for i in 1..len(items) { if items[i] < items[i - 1] { ret false } }
+  ret true
+}
+fn main() !io { print(sorted([10, 12, 17, 37, 22, 65, 69])); print("\n") }

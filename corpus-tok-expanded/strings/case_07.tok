@@ -1,0 +1,12 @@
+// swap case
+fn swap(s:[]u8) -> []u8 {
+  dst := alloc(u8, len(s))
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 'a' && c <= 'z' { c -= 32 }
+    else if c >= 'A' && c <= 'Z' { c += 32 }
+    dst[i] = c
+  }
+  ret dst
+}
+fn main() !io { print(swap("Gist Browser")); print("\n") }

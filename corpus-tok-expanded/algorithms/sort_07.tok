@@ -1,0 +1,15 @@
+// insert sort in place
+fn sort(items:[]i64) {
+  for i in 1..len(items) {
+    key := items[i]
+    j := i - 1
+    for j >= 0 && items[j] > key { items[j + 1] = items[j]; j -= 1 }
+    items[j + 1] = key
+  }
+}
+fn main() !io {
+  items := [61, 61, 17, 83, 46, 28, 18]
+  sort(items)
+  for x in items { print(x); print("\n") }
+  print("\n")
+}

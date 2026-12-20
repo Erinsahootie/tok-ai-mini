@@ -1,0 +1,10 @@
+// diag pattern
+fn main() !io {
+  n := 6
+  for y in 0..n {
+    for x in 0..n {
+      if x == y || x + y == n - 1 { print("#") } else { print(".") }
+    }
+    print("\n")
+  }
+}

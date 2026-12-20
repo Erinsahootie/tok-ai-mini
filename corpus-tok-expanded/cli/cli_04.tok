@@ -1,0 +1,11 @@
+// sum numeric args
+fn parse(s:[]u8) -> i64 {
+  n := 0
+  for c in s { if c >= '0' && c <= '9' { n = n * 10 + i64(c - '0') } }
+  ret n
+}
+fn main() !io {
+  sum := 0
+  for i in 1..nargs() { sum += parse(arg(i)) }
+  print(sum); print("\n")
+}

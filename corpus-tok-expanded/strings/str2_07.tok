@@ -1,0 +1,7 @@
+// last word
+fn main() !io {
+  s := "measure twice cut once"
+  at := 0
+  for i in 0..len(s) { if s[i] == ' ' { at = i + 1 } }
+  print(sub(s, at, len(s))); print("\n")
+}

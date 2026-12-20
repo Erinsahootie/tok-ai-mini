@@ -1,0 +1,58 @@
+{
+ "stats": {
+  "fetched": 6000,
+  "bytes": 11543587,
+  "accepted": 4944,
+  "filtered": 488,
+  "heldout_reserved": 52,
+  "dedup": 516
+ },
+ "reasons": {
+  "lang": 82,
+  "secret": 30,
+  "minified": 32,
+  "nocode": 129,
+  "short": 209,
+  "repetitive": 6
+ },
+ "per_dataset": {
+  "magicoder": {
+   "fetched": 1200,
+   "accepted": 1114
+  },
+  "codefeedback": {
+   "fetched": 1200,
+   "accepted": 610
+  },
+  "codealpaca": {
+   "fetched": 1200,
+   "accepted": 947
+  },
+  "tokenbender": {
+   "fetched": 1200,
+   "accepted": 1106
+  },
+  "python500k": {
+   "fetched": 1200,
+   "accepted": 1167
+  }
+ },
+ "start_offsets": {
+  "magicoder": 1600,
+  "codefeedback": 1600,
+  "codealpaca": 1600,
+  "tokenbender": 1600,
+  "python500k": 1600
+ },
+ "end_offsets": {
+  "magicoder": 2800,
+  "codefeedback": 2800,
+  "codealpaca": 2800,
+  "tokenbender": 2800,
+  "python500k": 2800
+ },
+ "tokens": 4055963,
+ "chars": 7429403,
+ "raw_pruned_bytes": 11549587,
+ "fetched_at": "2026-12-19T08:57:08Z"
+}

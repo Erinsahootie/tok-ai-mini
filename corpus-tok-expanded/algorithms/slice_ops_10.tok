@@ -1,0 +1,7 @@
+// rotate left by 4
+fn main() !io {
+  nums := [13, 6, 18, 28, 25, 24, 12, 24]
+  n := len(nums)
+  for i in 0..n { print(nums[(i + 4) % n]); print(" ") }
+  print("\n")
+}

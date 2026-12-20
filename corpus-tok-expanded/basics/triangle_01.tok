@@ -1,0 +1,7 @@
+// triangle kind
+fn kind(a:i64, b:i64, c:i64) -> []u8 {
+  if a == b && b == c { ret "equilateral" }
+  if a == b || b == c || a == c { ret "isosceles" }
+  ret "scalene"
+}
+fn main() !io { print(kind(7, 10, 9)); print("\n") }

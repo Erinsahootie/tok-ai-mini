@@ -1,0 +1,14 @@
+// parse int, error on junk
+fn parse(s:[]u8) -> !i64 {
+  if len(s) == 0 { ret err(1) }
+  n := 0
+  for c in s {
+    if c < '0' || c > '9' { ret err(2) }
+    n = n * 10 + i64(c - '0')
+  }
+  ret ok(n)
+}
+fn main() !io {
+  print(match parse("69674") { Ok(n) => n, Err(e) => -e })
+  print("\n")
+}

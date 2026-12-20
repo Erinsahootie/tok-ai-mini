@@ -1,0 +1,4 @@
+// echo args
+fn main() !io {
+  for i in 1..nargs() { print(arg(i)); print("\n") }
+}

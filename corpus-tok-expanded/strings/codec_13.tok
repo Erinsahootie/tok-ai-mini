@@ -1,0 +1,11 @@
+// hex encode
+fn hex(s:[]u8) -> []u8 {
+  digits := "0123456789abcdef"
+  res := alloc(u8, len(s) * 2)
+  for i in 0..len(s) {
+    res[i * 2] = digits[i64(s[i]) >> 4]
+    res[i * 2 + 1] = digits[i64(s[i]) & 15]
+  }
+  ret res
+}
+fn main() !io { print(hex("velvet")); print("\n") }

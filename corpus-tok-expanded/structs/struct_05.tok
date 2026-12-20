@@ -1,0 +1,8 @@
+// rgb luminance
+struct Color { r:u8, g:u8, b:u8 }
+fn lum(c:Color) -> i64 {
+  ret (i64(c.r) * 3 + i64(c.g) * 6 + i64(c.b)) / 10
+}
+fn main() !io {
+  print(lum(Color{r:176, g:99, b:30})); print("\n")
+}

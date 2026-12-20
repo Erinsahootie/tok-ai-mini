@@ -1,0 +1,9 @@
+// repeat string
+fn rep(s:[]u8, n:i64) -> []u8 {
+  res := alloc(u8, len(s) * n)
+  for i in 0..n {
+    for j in 0..len(s) { res[i * len(s) + j] = s[j] }
+  }
+  ret res
+}
+fn main() !io { print(rep("token", 5)); print("\n") }

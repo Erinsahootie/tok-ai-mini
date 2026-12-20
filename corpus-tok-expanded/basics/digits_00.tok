@@ -1,0 +1,7 @@
+// digit rev
+fn drev(n:i64) -> i64 {
+  s := 0
+  for n > 0 { s = s * 10 + n % 10; n = n / 10 }
+  ret s
+}
+fn main() !io { print(drev(419734)); print("\n") }

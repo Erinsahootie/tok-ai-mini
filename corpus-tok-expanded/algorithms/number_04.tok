@@ -1,0 +1,11 @@
+// integer sqrt
+fn isqrt(n:i64) -> i64 {
+  x := n
+  y := (x + 1) / 2
+  for y < x {
+    x = y
+    y = (x + n / x) / 2
+  }
+  ret x
+}
+fn main() !io { print(isqrt(7309)); print("\n") }

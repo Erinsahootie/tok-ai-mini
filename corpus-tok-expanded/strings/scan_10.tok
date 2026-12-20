@@ -1,0 +1,12 @@
+// squeeze spaces
+fn squeeze(s:[]u8) -> []u8 {
+  out := alloc(u8, len(s))
+  n := 0
+  prev := 'x'
+  for c in s {
+    if c != ' ' || prev != ' ' { out[n] = c; n += 1 }
+    prev = c
+  }
+  ret sub(out, 0, n)
+}
+fn main() !io { print(squeeze("tok  saves  tokens")); print("\n") }

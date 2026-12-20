@@ -1,0 +1,5 @@
+// ticket cost
+fn ticket(n:i64) -> i64 {
+  ret 19 + n * 5
+}
+fn main() !io { print(ticket(40)); print("\n") }

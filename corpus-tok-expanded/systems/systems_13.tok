@@ -1,0 +1,8 @@
+// slice copy
+fn main() !io {
+  src := [66, 50, 63, 46, 6, 29]
+  dst := alloc(i64, len(src))
+  for i in 0..len(src) { dst[i] = src[i] }
+  for x in dst { print(x); print("\n") }
+  print("\n")
+}

@@ -1,0 +1,11 @@
+// to lower
+fn lower(s:[]u8) -> []u8 {
+  res := alloc(u8, len(s))
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 'A' && c <= 'Z' { c += 32 }
+    res[i] = c
+  }
+  ret res
+}
+fn main() !io { print(lower("GIST BROWSER")); print("\n") }

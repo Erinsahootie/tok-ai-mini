@@ -1,0 +1,13 @@
+// arena scratch, reset after
+fn scratch(n:i64) -> i64 {
+  mark := arena_mark()
+  nums := alloc(i64, n)
+  for i in 0..n { nums[i] = i * i }
+  s := 0
+  for x in nums { s += x }
+  arena_reset(mark)
+  ret s
+}
+fn main() !io {
+  print(scratch(8)); print("\n"); print(scratch(8)); print("\n")
+}

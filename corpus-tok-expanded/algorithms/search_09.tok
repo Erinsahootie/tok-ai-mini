@@ -1,0 +1,10 @@
+// count matches
+fn hits(data:[]i64, want:i64) -> i64 {
+  n := 0
+  for x in data { if x == want { n += 1 } }
+  ret n
+}
+fn main() !io {
+  data := [3, 3, 5, 4, 5, 1, 4, 5, 4]
+  print(hits(data, 1)); print("\n")
+}

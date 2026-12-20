@@ -1,0 +1,11 @@
+// parse hex
+fn hexval(c:u8) -> i64 {
+  if c >= '0' && c <= '9' { ret i64(c - '0') }
+  ret i64(c - 'a') + 10
+}
+fn parse(s:[]u8) -> i64 {
+  n := 0
+  for c in s { n = n * 16 + hexval(c) }
+  ret n
+}
+fn main() !io { print(parse("6345")); print("\n") }

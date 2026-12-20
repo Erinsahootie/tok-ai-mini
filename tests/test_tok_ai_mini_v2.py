@@ -77,6 +77,18 @@ def test_logits_match_v5():
     assert a == b and a.startswith('<tok>\nfn ')
     print('v5 logits match + deterministic PASS maxdiff', np.abs(tok - ref).max())
 
+def test_logits_match_v6():
+    # v6 = weights5 + HF streaming increment (stream_train.py)
+    p, cfg, bpe = load2('weights6.bin')
+    prompt = '<python>\ndef add(a, b):\n    return '
+    ids = np.array([bpe.encode(prompt)])
+    ref = forward(p, cfg, ids)[0][0, -1]
+    out = subprocess.check_output(['./tok_ai_mini_v2.elf', '--logits', 'weights6.bin', prompt], text=True)
+    tok = np.array([float(x) for x in out.split()])
+    assert len(tok) == len(ref) and np.abs(tok - ref).max() < 1e-3
+    assert tok.argmax() == ref.argmax()
+    print('v6 logits match PASS maxdiff', np.abs(tok - ref).max())
+
 def test_v1_still_loads():
     out = subprocess.check_output(['./tok_ai_mini_v2.elf', 'weights.bin', 'Tok is ', '30', '0.8', '7'], text=True)
     assert out.startswith('Tok is ')
@@ -84,4 +96,4 @@ def test_v1_still_loads():
 
 if __name__ == '__main__':
     test_bpe_roundtrip(); test_logits_match_v2()
-    test_generation_deterministic_v2(); test_logits_match_v3(); test_logits_match_v4(); test_logits_match_v5(); test_v1_still_loads()
+    test_generation_deterministic_v2(); test_logits_match_v3(); test_logits_match_v4(); test_logits_match_v5(); test_logits_match_v6(); test_v1_still_loads()

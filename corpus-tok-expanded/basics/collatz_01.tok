@@ -1,0 +1,10 @@
+// collatz peak
+fn peak(n:i64) -> i64 {
+  top := n
+  for n != 1 {
+    if n % 2 == 0 { n = n / 2 } else { n = 3 * n + 1 }
+    if n > top { top = n }
+  }
+  ret top
+}
+fn main() !io { print(peak(27)); print("\n") }

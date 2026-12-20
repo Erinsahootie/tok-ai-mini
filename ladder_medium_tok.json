@@ -1,0 +1,59 @@
+{
+ "preset": "medium",
+ "variant": "tok",
+ "params": 1024000,
+ "target": 1024000,
+ "cfg": {
+  "d": 168,
+  "layers": 4,
+  "heads": 4,
+  "ctx": 256,
+  "mlp": 260,
+  "vocab": 512,
+  "rope": 0,
+  "tied": 0,
+  "act": "relu",
+  "rms": 0
+ },
+ "steps": 300,
+ "batch": 8,
+ "seq": 128,
+ "token_positions": 307200,
+ "train_seconds": 808.8,
+ "loss_first10": 5.3174,
+ "loss_last10": 1.6244,
+ "weights": "weights_ladder_medium_tok.bin",
+ "weights_bytes": 4101335,
+ "eval": {
+  "tok_synthetic_bpc": 2.2239,
+  "dr_useful_bpc": 2.2895,
+  "gemini_bpc": 1.6053,
+  "expansion_bpc": 2.0869,
+  "hf_heldout_bpc": 3.8695,
+  "compile_rate": 0.0,
+  "compile_n": 16,
+  "compile_samples": [
+   {
+    "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+    "compiled": false,
+    "program": "fn add(a:i64, b:i64) -> i64 {\n  if x == { ret hi }\n  ret main() !io {\n  boolume_delvet(x := 1))\n  iftal 0\n  for n in 0..x { total = 3 match { tal epth:"
+   },
+   {
+    "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+    "compiled": false,
+    "program": "fn add(a:i64, b:i64) -> i64 {\n  besto := x == f64) {\n  ret delind_solar.tango.x\n  if c { w = b.h } = }\n  ret match { t \"\n}\nfn main() !io {\n  print(f64"
+   },
+   {
+    "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+    "compiled": false,
+    "program": "fn square(x:i64) -> i64 {\n  best_y := 7, 24, 397\n  for xs[i] indley = { print(\"\\n\") }\n\n\n"
+   },
+   {
+    "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+    "compiled": false,
+    "program": "fn square(x:i64) -> i64 {\n  s := x xs + x 1\n  if x / a_y\n}\nfn main() !io { print(fibiggemini{ 8.[0, 9, 26]); print(\"\\n\") }\n\n\n"
+   }
+  ]
+ },
+ "sample": "<tok>\nfn main() !io {\n  for n xs 0..4 { print(\"\\n\") }\n\n\n<tok>= pansion/err- a.tok\nenum Sum and the nnext.tok\"\n  se := 0.\n"
+}

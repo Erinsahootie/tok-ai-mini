@@ -1,0 +1,8 @@
+// fib table
+fn main() !io {
+  n := 19
+  f := alloc(i64, n + 1)
+  f[1] = 1
+  for i in 2..n + 1 { f[i] = f[i - 1] + f[i - 2] }
+  print(f[n]); print("\n")
+}

@@ -1,0 +1,10 @@
+// count distinct (small values)
+fn main() !io {
+  xs := [0, 2, 3, 8, 9, 4, 6, 6, 6, 8]
+  seen := alloc(i64, 10)
+  n := 0
+  for x in xs {
+    if seen[x] == 0 { seen[x] = 1; n += 1 }
+  }
+  print(n); print("\n")
+}

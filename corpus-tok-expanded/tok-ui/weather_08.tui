@@ -1,0 +1,21 @@
+// weather app, Bright & Cool (tok-ui identity)
+window "Weather" {
+  col gap=3 pad=4 grow=1 {
+    heading "21C" id=temp
+    heading "clear" id=cond
+    list {
+      item "Home" icon=home sel
+      item "Docs" icon=folder
+    }
+    spacer
+    row gap=2 {
+      button "Refresh" primary id=refresh
+    }
+  }
+  dock {
+    button "Files" icon=folder primary
+    button "Term" icon=term ghost
+    spacer
+    label "21:59" dim
+  }
+}

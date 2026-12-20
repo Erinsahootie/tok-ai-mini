@@ -1,0 +1,10 @@
+// fizzbuzz variant 5/9
+fn main() !io {
+  for i in 1..21 {
+    if i % 45 == 0 { print("gistquartz") }
+    else if i % 5 == 0 { print("gist") }
+    else if i % 9 == 0 { print("quartz") }
+    else { print(i) }
+    print("\n")
+  }
+}

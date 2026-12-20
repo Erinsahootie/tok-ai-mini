@@ -1,0 +1,12 @@
+// reverse in place
+fn rev(vals:[]i64) {
+  i := 0
+  j := len(vals) - 1
+  for i < j { t := vals[i]; vals[i] = vals[j]; vals[j] = t; i += 1; j -= 1 }
+}
+fn main() !io {
+  vals := [7, 27, 18, 18, 9, 29, 23, 2]
+  rev(vals)
+  for x in vals { print(x); print(" ") }
+  print("\n")
+}

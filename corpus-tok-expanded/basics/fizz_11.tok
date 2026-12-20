@@ -1,0 +1,10 @@
+// fizzbuzz variant 3/7
+fn main() !io {
+  for i in 1..31 {
+    if i % 21 == 0 { print("browserviolet") }
+    else if i % 3 == 0 { print("browser") }
+    else if i % 7 == 0 { print("violet") }
+    else { print(i) }
+    print("\n")
+  }
+}

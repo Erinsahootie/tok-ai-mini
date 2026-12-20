@@ -1,0 +1,5 @@
+// fee cost
+fn fee(n:i64) -> i64 {
+  ret 4 + n * 7
+}
+fn main() !io { print(fee(11)); print("\n") }

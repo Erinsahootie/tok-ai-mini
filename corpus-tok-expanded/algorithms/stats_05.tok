@@ -1,0 +1,10 @@
+// min and max
+fn main() !io {
+  items := [8, 77, 13, 3, 35, 32, 27, 47]
+  lo := items[0]; hi := items[0]
+  for x in items {
+    if x < lo { lo = x }
+    if x > hi { hi = x }
+  }
+  print(lo); print(" "); print(hi); print("\n")
+}

@@ -1,0 +1,13 @@
+// title case
+fn title(s:[]u8) -> []u8 {
+  dst := alloc(u8, len(s))
+  up := true
+  for i in 0..len(s) {
+    c := s[i]
+    if up && c >= 'a' && c <= 'z' { c -= 32 }
+    up = c == ' '
+    dst[i] = c
+  }
+  ret dst
+}
+fn main() !io { print(title("kernel panic")); print("\n") }

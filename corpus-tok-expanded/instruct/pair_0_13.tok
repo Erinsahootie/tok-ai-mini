@@ -1,0 +1,8 @@
+// nested struct window
+struct Size { w:i64, h:i64 }
+struct Win { title:[]u8, size:Size, open:bool }
+fn pixels(w:Win) -> i64 { ret w.size.w * w.size.h }
+fn main() !io {
+  win := Win{title:"violet", size:Size{w:1024, h:600}, open:true}
+  print(win.title); print(" "); print(pixels(win)); print("\n")
+}

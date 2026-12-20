@@ -1,0 +1,9 @@
+// tier band from a score
+fn tier(x:i64) -> []u8 {
+  if x >= 92 { ret "gold" }
+  if x >= 58 { ret "silver" }
+  if x >= 50 { ret "bronze" }
+  if x >= 42 { ret "basic" }
+  ret "none"
+}
+fn main() !io { print(tier(52)); print("\n") }

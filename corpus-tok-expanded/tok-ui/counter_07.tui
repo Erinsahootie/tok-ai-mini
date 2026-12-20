@@ -1,0 +1,18 @@
+// counter app, Bright & Cool (tok-ui identity)
+window "Counter" {
+  col gap=3 pad=4 grow=1 {
+    tabs {
+      tab "Counter" sel
+      tab "More"
+      tab "About"
+    }
+    heading "0" id=count
+    label "tok-ui" dim
+    row gap=2 {
+      button "-1" ghost id=dec
+      button "+1" primary id=inc
+      button "Reset" ghost id=reset
+    }
+    label "velvet" dim wrap
+  }
+}

@@ -1,0 +1,8 @@
+// partition around pivot
+fn main() !io {
+  xs := [18, 16, 36, 33, 36, 33, 22, 37]
+  for x in xs { if x < 50 { print(x); print("\n") } }
+  print("| ")
+  for x in xs { if x >= 50 { print(x); print("\n") } }
+  print("\n")
+}

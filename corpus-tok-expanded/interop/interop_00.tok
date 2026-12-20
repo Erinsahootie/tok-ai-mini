@@ -1,0 +1,4 @@
+// exported counter
+n_seen := 0
+export fn tok_bump() -> i64 { n_seen += 1; ret n_seen }
+export fn tok_count() -> i64 { ret n_seen }

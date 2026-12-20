@@ -1,0 +1,9 @@
+// clamp gain to 0..255
+fn gain(x:i64) -> i64 {
+  if x < 0 { ret 0 }
+  if x > 255 { ret 255 }
+  ret x
+}
+fn main() !io {
+  print(gain(293)); print("\n"); print(gain(-10)); print("\n")
+}

@@ -1,0 +1,14 @@
+// select sort in place
+fn sort(nums:[]i64) {
+  for i in 0..len(nums) {
+    m := i
+    for j in i + 1..len(nums) { if nums[j] < nums[m] { m = j } }
+    t := nums[i]; nums[i] = nums[m]; nums[m] = t
+  }
+}
+fn main() !io {
+  nums := [43, 63, 63, 32, 8, 70, 90]
+  sort(nums)
+  for x in nums { print(x); print("\n") }
+  print("\n")
+}

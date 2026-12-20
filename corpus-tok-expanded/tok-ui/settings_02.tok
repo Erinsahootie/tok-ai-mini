@@ -1,0 +1,11 @@
+// settings logic: state + click dispatch for settings.tui
+state := 21
+fn click(id:i64) -> i64 {
+  if id == 0 { state += 7 }
+  if id == 1 { state += 9 }
+  ret state
+}
+fn main() !io {
+  for i in 0..2 { print(click(i)); print(" ") }
+  print("\n")
+}

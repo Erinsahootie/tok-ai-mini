@@ -1,0 +1,9 @@
+// linear search
+fn find(vals:[]i64, want:i64) -> i64 {
+  for i in 0..len(vals) { if vals[i] == want { ret i } }
+  ret 0 - 1
+}
+fn main() !io {
+  vals := [33, 54, 61, 108, 111, 125, 150, 157]
+  print(find(vals, 150)); print("\n")
+}

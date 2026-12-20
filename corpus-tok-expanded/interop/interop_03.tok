@@ -1,0 +1,6 @@
+// exported clamp
+export fn tok_clamp(x:i64) -> i64 {
+  if x < 0 { ret 0 }
+  if x > 255 { ret 255 }
+  ret x
+}

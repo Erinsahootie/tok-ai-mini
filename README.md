@@ -4,8 +4,11 @@ Renamed from **tok-gpt** on 2026-12-18; weights and training history unchanged.
 
 A tiny char-level GPT (transformer) whose **inference engine is
 written in Tok**: token+position embeddings, pre-LN, multi-head
-causal attention, ReLU MLP, temperature/top-k sampling. Tok has
-no math builtins, so `exp`/`sqrt` are implemented in Tok too.
+causal attention, ReLU MLP, temperature/top-k sampling. When
+this engine was written Tok had no math builtins, so `exp`/`sqrt`
+are implemented in Tok too; Tok gained math builtins on
+2026-12-19 (tok-lang `39758c2`) — see the 2026-12-20 update at
+the end of this file.
 
 Honest scope: this is a 114k-parameter toy trained on code from our own repos. It generates code-flavoured text, not answers. **Training
 happened in Python/numpy** (`train.py`, hand-written backprop,
@@ -367,3 +370,85 @@ python3 train5.py --eval weights5.bin
 fn main() !io {
   " 60 0.8 7
 ```
+
+## v6: HF streaming in 1.5 GB slices (measured increment)
+
+Erin: keep streaming programming data from Hugging Face in ~1.5 GB
+slices, train/checkpoint/eval per slice, resumable, prune raw slice.
+`stream_train.py` + [STREAMING.md](STREAMING.md) is that trainer:
+sequential rows-API streaming from five ungated datasets (Magicoder
+MIT, CodeFeedback Apache-2.0, CodeAlpaca CC-BY-4.0, TokenBender
+Apache-2.0, python-code-dataset-500k MIT; gated Stack refused),
+chunk transactions with filter/dedup, checkpoint (params+Adam+RNG+
+offsets) then raw-spool prune, held-out every 100th row, 35% replay
+against forgetting. A 1.5 GB slice is the ingestion/checkpoint unit;
+training samples a fixed compute budget per slice (honest CPU limit).
+
+First bounded increment from weights5 (240 steps, 8,000 rows fetched,
+6,525 accepted, 66 held-out, 713 dedup, 696 filtered, 15.1 MB of
+slice 1 = 1.0%, raw pruned): HF held-out **2.404 -> 2.101 bpc**,
+original **2.780 -> 2.710**, Tok synthetic **1.489 -> 1.538**
+(forgetting cost, honest). `weights6.bin` is the streaming
+checkpoint; slice 1 resumes from `stream_state/` (local, gitignored).
+Report: `stream_report.json`.
+
+```sh
+python3 stream_train.py --max-examples 8000 --steps-per-chunk 30
+python3 stream_train.py            # one full 1.5 GB slice
+python3 stream_train.py --forever  # slice after slice
+```
+
+## Exact ladder + Tok 1M focus (in progress)
+
+Erin exact ladder, vocab 512, shipped arch, mlp-tuned to the count:
+micro **128,000** (d40 L4 ctx416 mlp132), mini **256,000**
+(d56 L5 ctx192 mlp216), small **512,000** (d84 L6 ctx96 mlp240),
+medium **1,024,000** (d168 L4 ctx256 mlp260), large **10,240,000**
+(d352 L8 ctx192 mlp1032). Verified by `ladder_train.py --verify`.
+Tok expansion corpus: 240/240 compile-verified synthetic programs
+(`gen_tok_expansion.py`, `corpus-tok-expansion/`).
+
+Per Erin, not all at once: micro shell / small Gambas / large are
+paused (corpora built: `corpus-shell/` 496 blocks bash -n verified,
+`corpus-gambas/` 240 pattern programs, no Gambas compiler in
+sandbox); focus is **medium Tok-only** first. Medium baseline
+(300 steps Tok-only from scratch): Tok synthetic held-out 2.224 bpc,
+Dr Useful 2.290, expansion 2.087, compile rate 0/16 -- worse than
+v5 mini157k (1.489) because 300 Tok-only steps from scratch is not
+800 mixed steps; that gap is what the optimization rounds attack.
+Rounds cycle train -> eval -> optimize arch/hyperparams/data/
+inference -> retrain, keep/revert logged in `OPTIMIZE_LOG.md` with
+seed-replay receipts in `optimize_rounds.json`
+(`optimize_medium.py`).
+
+## Update 2026-12-20: math builtins, expanded corpus, cycle 2
+
+- **Tok now has math builtins** (pushed 2026-12-19: tok-lang
+  `39758c2`, tok-js `0798d1e`): hardware sqrt/fabs/floor/ceil/
+  round/trunc/fmin/fmax in both compilers, libm
+  sin/cos/tan/asin/acos/atan/atan2/exp/log/log2/log10/pow/hypot
+  as auto-externs. The intro line "Tok has no math builtins, so
+  exp/sqrt are implemented in Tok too" describes the original
+  engine; it still runs as-is, and a future inference round can
+  swap the hand-rolled exp/sqrt for the builtins (parity re-proof
+  owed before claiming identical logits).
+- **Expanded corpus** (`90ea904`, local over pushed `8d85cd2`):
+  537 compile-verified Tok programs + 110 tok-ui apps + 39
+  instruct pairs, deduped against synthetic/Dr Useful/Gemini/
+  expansion corpora (4,072 candidates rejected).
+- **Streaming + exact ladder** (`65dd842`): see v6/ladder sections
+  above; ladder micro 128k / mini 256k / small 512k / medium
+  1,024k / large 10,240k exact, focus medium Tok-only.
+- **Cycle 2** (`05fb262`): expanded corpus x2 A/B on the winner
+  recipe (Muon + AdamW + WSD, wide arch, r2 mix), 300 steps:
+  primary held-out **2.076 -> 2.042 bpc KEEP**, synthetic
+  2.062 -> 1.891, Dr Useful held-out regressed 2.090 -> 2.193,
+  compile rate still **0/16** — idiom-shaped, not valid Tok yet.
+  Data, not params, is the binding constraint (~100k unique Tok
+  tokens).
+- **Status honest:** repo main `8d85cd2`; the 3 commits above
+  (expanded corpus, streaming/ladder, cycle 2) are local, push
+  awaiting Erin's word; binary weights do not ride snapshot
+  pushes. stack-smol/Stack-v2 still gated (Erin HF terms + token
+  via Secure Vault). Next options: Dr upweight to recover the
+  regression, tied-embeddings + RoPE reallocation A/B, or pause.

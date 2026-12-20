@@ -1,0 +1,8 @@
+// starts with prefix/suffix
+fn starts(s:[]u8, p:[]u8) -> bool {
+  if len(p) > len(s) { ret false }
+  off := 0
+  for i in 0..len(p) { if s[off + i] != p[i] { ret false } }
+  ret true
+}
+fn main() !io { print(starts("kernel", "nel")); print("\n") }

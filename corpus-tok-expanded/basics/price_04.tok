@@ -1,0 +1,5 @@
+// tax cost
+fn tax(n:i64) -> i64 {
+  ret 12 + n * 5
+}
+fn main() !io { print(tax(47)); print("\n") }

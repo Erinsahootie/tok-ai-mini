@@ -1,0 +1,9 @@
+// validate port
+fn check_port(x:i64) -> !i64 {
+  if x < 1 || x > 65535 { ret err(3) }
+  ret ok(x)
+}
+fn main() !io {
+  print(match check_port(65585) { Ok(v) => v, Err(e) => 0 - e })
+  print("\n")
+}

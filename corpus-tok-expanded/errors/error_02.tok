@@ -1,0 +1,10 @@
+// unwrap or default
+fn find(vals:[]i64, want:i64) -> !i64 {
+  for i in 0..len(vals) { if vals[i] == want { ret ok(i) } }
+  ret err(4)
+}
+fn main() !io {
+  vals := [3, 7, 11, 18]
+  at := match find(vals, 99) { Ok(i) => i, Err(e) => -1 }
+  print(at); print("\n")
+}

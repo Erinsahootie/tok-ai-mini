@@ -1,0 +1,6 @@
+// exported slice sum
+export fn tok_sum(items:[]i64) -> i64 {
+  s := 0
+  for x in items { s += x }
+  ret s
+}

@@ -1,0 +1,17 @@
+// counter app, Bright & Cool (tok-ui identity)
+window "Counter" {
+  col gap=3 pad=4 grow=1 {
+    heading "0" id=count
+    grid cols=2 gap=3 {
+      card { label "One" bold
+        progress 74 }
+      card { label "Two" bold
+        progress 75 }
+    }
+    row gap=2 {
+      button "-1" ghost id=dec
+      button "+1" primary id=inc
+      button "Reset" ghost id=reset
+    }
+  }
+}

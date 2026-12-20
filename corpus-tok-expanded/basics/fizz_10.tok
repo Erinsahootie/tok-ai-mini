@@ -1,0 +1,10 @@
+// fizzbuzz variant 2/7
+fn main() !io {
+  for i in 1..31 {
+    if i % 14 == 0 { print("tokenpluto") }
+    else if i % 2 == 0 { print("token") }
+    else if i % 7 == 0 { print("pluto") }
+    else { print(i) }
+    print("\n")
+  }
+}

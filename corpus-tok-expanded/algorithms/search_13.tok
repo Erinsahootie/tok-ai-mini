@@ -1,0 +1,15 @@
+// binary search
+fn find(vals:[]i64, want:i64) -> i64 {
+  lo := 0
+  hi := len(vals) - 1
+  for lo <= hi {
+    mid := (lo + hi) / 2
+    if vals[mid] == want { ret mid }
+    if vals[mid] < want { lo = mid + 1 } else { hi = mid - 1 }
+  }
+  ret -1
+}
+fn main() !io {
+  vals := [26, 73, 90, 137, 160, 171, 187, 192]
+  print(find(vals, 187)); print("\n")
+}

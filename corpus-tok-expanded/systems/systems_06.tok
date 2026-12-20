@@ -1,0 +1,13 @@
+// xorshift prng
+fn next(s:i64) -> i64 {
+  x := s
+  x ^= x << 13
+  x ^= x >> 7
+  x ^= x << 17
+  ret x
+}
+fn main() !io {
+  s := 16120
+  for i in 0..5 { s = next(s); print(s & 0xffff); print("\n") }
+  print("\n")
+}

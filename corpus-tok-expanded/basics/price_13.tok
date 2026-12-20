@@ -1,0 +1,7 @@
+// tax cost
+fn tax(n:i64) -> i64 {
+  c := 12 + n * 4
+  if c > 88 { ret 88 }
+  ret c
+}
+fn main() !io { print(tax(1)); print("\n") }

@@ -1,0 +1,23 @@
+// state machine
+enum State { Off, Booting, Running, Sleep }
+fn next(s:State) -> State {
+  ret match s {
+    Off => State.Booting,
+    Booting => State.Running,
+    Running => State.Sleep,
+    Sleep => State.Off
+  }
+}
+fn label(s:State) -> []u8 {
+  ret match s {
+    Off => "off",
+    Booting => "booting",
+    Running => "running",
+    Sleep => "sleep"
+  }
+}
+fn main() !io {
+  s := State.Off
+  for i in 0..3 { s = next(s); print(label(s)); print("\n") }
+  print("\n")
+}

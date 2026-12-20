@@ -1,0 +1,10 @@
+// fizzbuzz variant 4/6
+fn main() !io {
+  for i in 1..31 {
+    if i % 24 == 0 { print("tokkernel") }
+    else if i % 4 == 0 { print("tok") }
+    else if i % 6 == 0 { print("kernel") }
+    else { print(i) }
+    print("\n")
+  }
+}

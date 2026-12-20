@@ -1,0 +1,7 @@
+// running total global
+sum := 0
+fn add(x:i64) { sum += x }
+fn main() !io {
+  for x in [18, 96, 88, 69, 69] { add(x) }
+  print(sum); print("\n")
+}

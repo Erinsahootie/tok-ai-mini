@@ -1,0 +1,10 @@
+// pack rgb
+fn pack(r:i64, g:i64, b:i64) -> i64 {
+  ret (r << 16) | (g << 8) | b
+}
+fn main() !io {
+  c := pack(163, 74, 178)
+  print((c >> 16) & 255); print(" ")
+  print((c >> 8) & 255); print(" ")
+  print(c & 255); print("\n")
+}

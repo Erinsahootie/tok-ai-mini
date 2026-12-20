@@ -1,0 +1,59 @@
+{
+ "preset": "micro",
+ "variant": "tok",
+ "params": 128000,
+ "target": 128000,
+ "cfg": {
+  "d": 40,
+  "layers": 4,
+  "heads": 2,
+  "ctx": 416,
+  "mlp": 132,
+  "vocab": 512,
+  "rope": 0,
+  "tied": 0,
+  "act": "relu",
+  "rms": 0
+ },
+ "steps": 200,
+ "batch": 16,
+ "seq": 128,
+ "token_positions": 409600,
+ "train_seconds": 91.8,
+ "loss_first10": 5.9329,
+ "loss_last10": 2.4188,
+ "weights": "weights_ladder_micro_tok.bin",
+ "weights_bytes": 517335,
+ "eval": {
+  "tok_synthetic_bpc": 2.4932,
+  "dr_useful_bpc": 2.6167,
+  "gemini_bpc": 2.1929,
+  "expansion_bpc": 2.3216,
+  "hf_heldout_bpc": 3.9647,
+  "compile_rate": 0.0,
+  "compile_n": 16,
+  "compile_samples": [
+   {
+    "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+    "compiled": false,
+    "program": "fn add(a:i64, b:i64) -> i64 {\n  if = len(s[i] 0..= { print(match main() bo }\n  for { 2, := x(aero := 3 \") {\n    p) x }\n}\nfn { c !io 7645, ret {\n  "
+   },
+   {
+    "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+    "compiled": false,
+    "program": "fn add(a:i64, b:i64) -> i64 {\n  print(ful/0\n  print(\"\\n\")\n    if !i] = b mo in }\n  print(total); > {\n  if x { + 1] }\n  print(lta ret * 18 + == }\n}\n\n"
+   },
+   {
+    "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+    "compiled": false,
+    "program": "fn square(x:i64) -> i64 {\n  print(mid = * + { * y i] i] xs[io }\n\n\n"
+   },
+   {
+    "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+    "compiled": false,
+    "program": "fn square(x:i64) -> i64 {\n  }\nfn -> -> < b !i]\n    ret := i64 print(\"\\n\") + match }\n// !io += main() {\n    for := in & {\n  print(c:0 !io 18, { !io {\n  if"
+   }
+  ]
+ },
+ "sample": "<tok>\nfn main() !io {\n  if }\n    }\n  cd\n}\n// indriledrror_gx !io.tok\nfn !io { -> 1\n  for {\n  }\n  print(\"\\n\") = - >\n}"
+}

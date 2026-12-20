@@ -1,0 +1,8 @@
+// byte buffer builder
+struct Buf { data:[]u8, n:i64 }
+fn put(b:Buf, c:u8) -> Buf { b.data[b.n] = c; b.n += 1; ret b }
+fn main() !io {
+  b := Buf{data:alloc(u8, 32), n:0}
+  for c in "pluto" { b = put(b, c) }
+  print(sub(b.data, 0, b.n)); print("\n")
+}

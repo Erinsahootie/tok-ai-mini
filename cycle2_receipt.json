@@ -1,0 +1,141 @@
+{
+ "cycle": 2,
+ "question": "expanded corpus (537 Tok + 110 .tui) in pool?",
+ "seed": 20261219,
+ "params": 1024000,
+ "cfg": {
+  "vocab": 512,
+  "d": 204,
+  "layers": 2,
+  "heads": 6,
+  "ctx": 256,
+  "mlp": 520,
+  "rope": 0,
+  "tied": 0,
+  "act": "relu",
+  "rms": 0
+ },
+ "recipe": "muon-hidden lr0.02 + adamw beta2=0.95 wd=0.1 + wsd, no ema",
+ "mix_a": "syn5/dr5/exp_old1/gem0",
+ "mix_b": "syn5/dr5/exp_old1/gem0 + expanded x2",
+ "steps": 300,
+ "batch": 8,
+ "seq": 128,
+ "token_positions": 307200,
+ "data": {
+  "unique_tokens": {
+   "syn": 21875,
+   "dr": 30283,
+   "exp_old": 34862,
+   "gem": 16023,
+   "expanded": 107051
+  },
+  "pool_a_tokens": 295652,
+  "pool_b_tokens": 509754,
+  "pool_a_hash": "9f3a1685ddb9b061",
+  "pool_b_hash": "87fe01fbff2cc074",
+  "expanded": {
+   "blocks": 647,
+   "train_blocks": 583,
+   "held_blocks": 64,
+   "train_tok": 484,
+   "train_tui": 99,
+   "held_tok": 53,
+   "held_tui": 11
+  },
+  "expanded_weight": 2,
+  "expanded_share_b": 0.42
+ },
+ "arms": {
+  "A_r2_only": {
+   "pool_tokens": 295652,
+   "loss_first10": 5.333,
+   "loss_last10": 1.2803,
+   "train_seconds": 671.6,
+   "held_bpc": {
+    "tok_synthetic": 2.0618,
+    "dr_useful": 2.0897,
+    "gemini": 2.6831,
+    "expansion": 2.191,
+    "expanded": 2.822,
+    "primary": 2.0758,
+    "mean_incl_expanded": 2.3245,
+    "mean_all5": 2.3695
+   },
+   "compile_rate": 0.0,
+   "compile_n": 16,
+   "compile_samples": [
+    {
+     "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+     "compiled": false,
+     "program": "fn add(a:i64, b:i64) -> i64 {\n  if c == 0 | == 0 { ret err(c -= 6) }\n  ret ok(c >> 16)\n}\nfn main() !io {\n  print(cat := 9)); print(\"\\n\") }\n\n\n"
+    },
+    {
+     "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+     "compiled": false,
+     "program": "fn add(a:i64, b:i64) -> i64 {\n  if x <= b_estanh == 0 { ret \"Date.y.depth }\n  ret := da.Idps * Rearth }\nfn fit(n:Dir) -> i64 {\n  if state\n  y "
+    },
+    {
+     "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+     "compiled": false,
+     "program": "fn square(x:i64) -> i64 {\n  if xs == 0 { ret err(1) }\n  if x >= 12 & 0s[c - 1]) { ret false; if x xs } == else { if 2 x % > 0 &"
+    },
+    {
+     "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+     "compiled": false,
+     "program": "fn square(x:i64) -> i64 {\n  ret match na_r(r) =>> 0 & n) }\n\n\n"
+    }
+   ]
+  },
+  "B_r2_plus_expanded": {
+   "pool_tokens": 509754,
+   "loss_first10": 5.3113,
+   "loss_last10": 1.2413,
+   "train_seconds": 669.1,
+   "held_bpc": {
+    "tok_synthetic": 1.8907,
+    "dr_useful": 2.1929,
+    "gemini": 2.5829,
+    "expansion": 2.2726,
+    "expanded": 1.7756,
+    "primary": 2.0418,
+    "mean_incl_expanded": 1.9531,
+    "mean_all5": 2.1429
+   },
+   "compile_rate": 0.0,
+   "compile_n": 16,
+   "compile_samples": [
+    {
+     "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+     "compiled": false,
+     "program": "fn add(a:i64, b:i64) -> i64 {\n  if n == 0 { ret err(a:0 <}\n  ret ok, 7) }\n}\nfn main() !io {\n  for y in [6, 19, 2] { print(cents:4}\n  print(revlue(a));"
+    },
+    {
+     "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+     "compiled": false,
+     "program": "fn add(a:i64, b:i64) -> i64 {\n  if y == 0 | == 0 | { ret err(100, -= 1)\n    lo - }\n  }\n  ret match p\n}\nfn main() !io {\n  b := [93, 41, 9, 92, 8"
+    },
+    {
+     "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+     "compiled": false,
+     "program": "fn square(x:i64) -> i64 {\n  if y == 0 { ret (c }\n  if x == 8 { ret lo = n }\n  ret match chowserce.<= tate\n}\nfn main() !io {\n  for i in { print(a(4 "
+    },
+    {
+     "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+     "compiled": false,
+     "program": "fn square(x:i64) -> i64 {\n  ret n }\nfn main() !io {\n  for c in 0..5 { print(fibal(1)); print(\" \") }\n  print(match diviomega(xs, + 14)); print(\"\\n\")\n}\n\n\n"
+    }
+   ]
+  }
+ },
+ "winner": "B_r2_plus_expanded",
+ "verdict": "KEEP expanded corpus",
+ "delta_primary_bpc": -0.034,
+ "delta_mean_incl_expanded_bpc": -0.3714,
+ "weights": "weights_medium_cycle2.bin",
+ "weights_bytes": 4101335,
+ "weights_sha256": "61d98c9f5da83165da2fff1667f33121d799d2ac981fd43c8736339103cdbec8",
+ "command": "python3 cycle2.py --steps 300 --batch 8 --seq 128",
+ "total_seconds": 1440.6,
+ "at": "2026-12-19T10:33:11Z"
+}

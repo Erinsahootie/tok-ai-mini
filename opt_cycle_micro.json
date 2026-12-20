@@ -1,0 +1,50 @@
+{
+ "preset": "micro",
+ "steps": 150,
+ "seed": 20261219,
+ "round": 1,
+ "tricks": [
+  "muon-hidden",
+  "adamw-beta2-0.95-wd0.1",
+  "wsd-schedule",
+  "ema"
+ ],
+ "results": {
+  "baseline": {
+   "loss_first10": 5.9329,
+   "loss_last10": 2.7722,
+   "seconds": 179.5,
+   "held": {
+    "tok_synthetic": 2.5794,
+    "dr_useful": 2.6998,
+    "gemini": 2.3872,
+    "expansion": 2.4854,
+    "mean_tok_bpc": 2.5882
+   }
+  },
+  "optimized": {
+   "loss_first10": 5.9538,
+   "loss_last10": 2.1702,
+   "seconds": 82.5,
+   "held": {
+    "tok_synthetic": 2.4061,
+    "dr_useful": 2.5374,
+    "gemini": 1.9394,
+    "expansion": 2.1062,
+    "mean_tok_bpc": 2.3499
+   }
+  },
+  "optimized_ema": {
+   "held": {
+    "tok_synthetic": 2.7274,
+    "dr_useful": 2.788,
+    "gemini": 2.5596,
+    "expansion": 2.6717,
+    "mean_tok_bpc": 2.729
+   }
+  }
+ },
+ "best_arm": "optimized",
+ "delta_bpc": -0.2383,
+ "verdict": "KEEP"
+}

@@ -1,0 +1,10 @@
+// checker pattern
+fn main() !io {
+  n := 6
+  for y in 0..n {
+    for x in 0..n {
+      if (x + y) % 2 == 0 { print("#") } else { print(".") }
+    }
+    print("\n")
+  }
+}

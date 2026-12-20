@@ -1,0 +1,10 @@
+// clamp zoom to 0..255
+fn zoom(x:i64) -> i64 {
+  y := x
+  if y < 0 { y = 0 }
+  if y > 255 { y = 255 }
+  ret y
+}
+fn main() !io {
+  print(zoom(305)); print(" "); print(zoom(-27)); print("\n")
+}

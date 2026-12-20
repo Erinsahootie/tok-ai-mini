@@ -1,0 +1,7 @@
+// reverse string
+fn rev(s:[]u8) -> []u8 {
+  out := alloc(u8, len(s))
+  for i in 0..len(s) { out[i] = s[len(s) - 1 - i] }
+  ret out
+}
+fn main() !io { print(rev("bright")); print("\n") }

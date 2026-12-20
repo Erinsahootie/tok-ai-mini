@@ -1,0 +1,342 @@
+[
+ {
+  "round": "r0_base",
+  "seed": 20261219,
+  "params": 1024000,
+  "cfg": {
+   "vocab": 512,
+   "d": 168,
+   "layers": 4,
+   "heads": 4,
+   "ctx": 256,
+   "mlp": 260,
+   "rope": 0,
+   "tied": 0,
+   "act": "relu",
+   "rms": 0
+  },
+  "lr": 0.002,
+  "mix": [
+   3,
+   3,
+   3,
+   1
+  ],
+  "batch": 4,
+  "seq": 128,
+  "steps": 160,
+  "pool_tokens": 277083,
+  "pool_hash": "b86fc09763abceb9",
+  "command": "python3 optimize_medium.py --round r0_base --steps 160",
+  "loss_first10": 5.3586,
+  "loss_last10": 2.6756,
+  "train_seconds": 128.5,
+  "primary_bpc": 2.5856,
+  "eval": {
+   "tok_synthetic_bpc": 2.4432,
+   "dr_useful_bpc": 2.728,
+   "gemini_bpc": 2.242,
+   "expansion_bpc": 2.3357,
+   "hf_heldout_bpc": 3.9577,
+   "compile_rate": 0.0,
+   "compile_n": 16,
+   "compile_samples": [
+    {
+     "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+     "compiled": false,
+     "program": "fn add(a:i64, b:i64) -> i64 {\n  print(\"\\n\")\n  for i64 1\n  }\n  for match { main() 47 {\n    if { = !i xs[i64 i] = 0..8, xs[45 = }\n}\n\n"
+    },
+    {
+     "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+     "compiled": false,
+     "program": "fn add(a:i64, b:i64) -> i64 {\n  print(f64 3990); inc, print(\"\\n\")\n    if b 2]\n  for 0..3)\n  for i := = + 1 + }\n}\n  print(match {\n      cy }\n}\nfn == >\n// {\n  ret main() 0."
+    },
+    {
+     "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+     "compiled": false,
+     "program": "fn square(x:i64) -> i64 {\n  print(f64) \") { s[i {\n    if }\n  ret := := xs_al); 2 print(\"\\n\")\nfn := main() -> 170, := ret }\n\n\n"
+    },
+    {
+     "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+     "compiled": false,
+     "program": "fn square(x:i64) -> i64 {\n  ret io 0\n  print(fltal =>\n}\n\n\n<tok\n// inxen:9, main() !io {\n    if i64)); {\n  ret print(\"\\n\")\n}\nfn -> in s xs[873)\n}\nfn -> := "
+    }
+   ]
+  },
+  "weights": "weights_medium_r0_base.bin",
+  "at": "2026-12-19T09:29:08Z",
+  "decision": "keep"
+ },
+ {
+  "round": "r1_lr3",
+  "seed": 20261219,
+  "params": 1024000,
+  "cfg": {
+   "vocab": 512,
+   "d": 168,
+   "layers": 4,
+   "heads": 4,
+   "ctx": 256,
+   "mlp": 260,
+   "rope": 0,
+   "tied": 0,
+   "act": "relu",
+   "rms": 0
+  },
+  "lr": 0.003,
+  "mix": [
+   3,
+   3,
+   3,
+   1
+  ],
+  "batch": 4,
+  "seq": 128,
+  "steps": 160,
+  "pool_tokens": 277083,
+  "pool_hash": "b86fc09763abceb9",
+  "command": "python3 optimize_medium.py --round r1_lr3 --steps 160",
+  "loss_first10": 5.2221,
+  "loss_last10": 2.7689,
+  "train_seconds": 128.6,
+  "primary_bpc": 2.6319,
+  "eval": {
+   "tok_synthetic_bpc": 2.4899,
+   "dr_useful_bpc": 2.774,
+   "gemini_bpc": 2.3034,
+   "expansion_bpc": 2.4018,
+   "hf_heldout_bpc": 4.0599,
+   "compile_rate": 0.0,
+   "compile_n": 16,
+   "compile_samples": [
+    {
+     "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+     "compiled": false,
+     "program": "fn add(a:i64, b:i64) -> i64 {\n  print(v, == }\n\n\n<tok\")\n// expsion/se [][]i64, -> in i { 27 print(\"\\n\") main() print(\"usefu8)\n  for tal_lse 8 {\n    if a <=>> { }\nfn 0]\n  "
+    },
+    {
+     "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+     "compiled": false,
+     "program": "fn add(a:i64, b:i64) -> i64 {\n  print(ful/fvi() len(s_st_ear:=>> i] 1\n  print(\"\\n\")\n  }\n\n\n"
+    },
+    {
+     "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+     "compiled": false,
+     "program": "fn square(x:i64) -> i64 {\n  print(match 1\n  xs => +=> =>> }\n\n\n"
+    },
+    {
+     "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+     "compiled": false,
+     "program": "fn square(x:i64) -> i64 {\n  }\n// print(\"\\n\") 098 ioo {\n  toin := == 1) => }\n}\n}\n  for += -> {\n    }\nfn c_t(b:i64, 18 [, expth() !i !io {\n  print"
+    }
+   ]
+  },
+  "weights": "weights_medium_r1_lr3.bin",
+  "at": "2026-12-19T09:32:34Z",
+  "decision": "revert"
+ },
+ {
+  "round": "r2_mix",
+  "seed": 20261219,
+  "params": 1024000,
+  "cfg": {
+   "vocab": 512,
+   "d": 168,
+   "layers": 4,
+   "heads": 4,
+   "ctx": 256,
+   "mlp": 260,
+   "rope": 0,
+   "tied": 0,
+   "act": "relu",
+   "rms": 0
+  },
+  "lr": 0.002,
+  "mix": [
+   5,
+   5,
+   1,
+   0
+  ],
+  "batch": 4,
+  "seq": 128,
+  "steps": 160,
+  "pool_tokens": 295652,
+  "pool_hash": "9f3a1685ddb9b061",
+  "command": "python3 optimize_medium.py --round r2_mix --steps 160",
+  "loss_first10": 5.3509,
+  "loss_last10": 2.8624,
+  "train_seconds": 127.7,
+  "primary_bpc": 2.5392,
+  "eval": {
+   "tok_synthetic_bpc": 2.4073,
+   "dr_useful_bpc": 2.671,
+   "gemini_bpc": 2.7639,
+   "expansion_bpc": 2.6424,
+   "hf_heldout_bpc": 3.9385,
+   "compile_rate": 0.0,
+   "compile_n": 16,
+   "compile_samples": [
+    {
+     "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+     "compiled": false,
+     "program": "fn add(a:i64, b:i64) -> i64 {\n  print(\"s main() -> 0); }\n  if main() n\nfn = := dgc !io i64 {\n    ret a(st_r(len(s[i(i] 1\n    i] ret x n > in(8, in -> 0\n  print"
+    },
+    {
+     "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+     "compiled": false,
+     "program": "fn add(a:i64, b:i64) -> i64 {\n  print(mid.5\n    if print(e[i] \") c }\n    for ' := { print(de xs[i] == = + 1 + }\nfn main() !io -> }\n}\nfn }\n  ret {\n  for cletile>\n"
+    },
+    {
+     "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+     "compiled": false,
+     "program": "fn square(x:i64) -> i64 {\n  print(r:i64, \") }\n// Ta.}\n\n\n<tok\n// -> -> {\n  if main() !i i= == ret -> b); 0\n    print(xs); 0..len(mar(data)); {\n  for d- in * := 2 !"
+    },
+    {
+     "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+     "compiled": false,
+     "program": "fn square(x:i64) -> i64 {\n  ret s[i := 1 a.0\n    ret a)); \")\nfn 0.n * n_ep(1) dro print(\"\\n\")\n// 27[io !io i64 { d ful/ \")\n}\n\n\n"
+    }
+   ]
+  },
+  "weights": "weights_medium_r2_mix.bin",
+  "at": "2026-12-19T09:35:59Z",
+  "decision": "keep"
+ },
+ {
+  "round": "r3_wide",
+  "seed": 20261219,
+  "params": 1024000,
+  "cfg": {
+   "vocab": 512,
+   "d": 204,
+   "layers": 2,
+   "heads": 6,
+   "ctx": 256,
+   "mlp": 520,
+   "rope": 0,
+   "tied": 0,
+   "act": "relu",
+   "rms": 0
+  },
+  "lr": 0.002,
+  "mix": [
+   3,
+   3,
+   3,
+   1
+  ],
+  "batch": 4,
+  "seq": 128,
+  "steps": 160,
+  "pool_tokens": 277083,
+  "pool_hash": "b86fc09763abceb9",
+  "command": "python3 optimize_medium.py --round r3_wide --steps 160",
+  "loss_first10": 5.1841,
+  "loss_last10": 2.4462,
+  "train_seconds": 119.1,
+  "primary_bpc": 2.5356,
+  "eval": {
+   "tok_synthetic_bpc": 2.3097,
+   "dr_useful_bpc": 2.7615,
+   "gemini_bpc": 2.0337,
+   "expansion_bpc": 2.1778,
+   "hf_heldout_bpc": 3.9078,
+   "compile_rate": 0.0,
+   "compile_n": 16,
+   "compile_samples": [
+    {
+     "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+     "compiled": false,
+     "program": "fn add(a:i64, b:i64) -> i64 {\n  if = len(xsum 0\n  ret {\n    if tal print(best := { i }\n}\n  der(i] 0..i { += xs) y 0 + += > i 2 }\n  for n 1\n  if {\n    "
+    },
+    {
+     "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+     "compiled": false,
+     "program": "fn add(a:i64, b:i64) -> i64 {\n  print(f64 = := len(s[i] i64 = {\n    if & ret { hi = print(\" }\n  hi) b i + 1\n  }\n  for i !io == { + print(\"\\n\") { print(match \")\n  print(c_"
+    },
+    {
+     "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+     "compiled": false,
+     "program": "fn square(x:i64) -> i64 {\n  print(match 2\n  x_elde_f64)); print(\"\\n\")\n  for {\n  if ret tal print(\"\n    for print(\"\\n\")\n  }\n\n"
+    },
+    {
+     "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+     "compiled": false,
+     "program": "fn square(x:i64) -> i64 {\n  ret b_ma(xen 0) * b); in - }\n  if 0..1) == := * + s[i] := {\n    }\nfn io + in := mid(1) }\nfn !i !i in {\n  "
+    }
+   ]
+  },
+  "weights": "weights_medium_r3_wide.bin",
+  "at": "2026-12-19T09:39:09Z",
+  "decision": "keep"
+ },
+ {
+  "round": "r4_deep",
+  "seed": 20261219,
+  "params": 1024000,
+  "cfg": {
+   "vocab": 512,
+   "d": 80,
+   "layers": 16,
+   "heads": 4,
+   "ctx": 128,
+   "mlp": 198,
+   "rope": 0,
+   "tied": 0,
+   "act": "relu",
+   "rms": 0
+  },
+  "lr": 0.002,
+  "mix": [
+   3,
+   3,
+   3,
+   1
+  ],
+  "batch": 4,
+  "seq": 128,
+  "steps": 160,
+  "pool_tokens": 277083,
+  "pool_hash": "b86fc09763abceb9",
+  "command": "python3 optimize_medium.py --round r4_deep --steps 160",
+  "loss_first10": 5.7359,
+  "loss_last10": 3.1889,
+  "train_seconds": 157.6,
+  "primary_bpc": 2.8632,
+  "eval": {
+   "tok_synthetic_bpc": 2.7074,
+   "dr_useful_bpc": 3.0189,
+   "gemini_bpc": 2.6657,
+   "expansion_bpc": 2.782,
+   "hf_heldout_bpc": 4.013,
+   "compile_rate": 0.0,
+   "compile_n": 16,
+   "compile_samples": [
+    {
+     "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+     "compiled": false,
+     "program": "fn add(a:i64, b:i64) -> i64 {\n  print(v, main() i64 1\\nif {\n  for xc maini64 === i[io = !} {\n    ret c print(\") 0.p.tok> {\n    }\n}\n}\n  for * 13.tok\n// {\n  for in }\n  "
+    },
+    {
+     "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+     "compiled": false,
+     "program": "fn add(a:i64, b:i64) -> i64 {\n  print(e_s(() ct.if x i64 > { { !io {\n    print(y {); c {\n  print(\"7 { - 1\n  }\nfn {\n  ios -> in * == }\n  ret {\n  for bansionsion/x"
+    },
+    {
+     "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+     "compiled": false,
+     "program": "fn square(x:i64) -> i64 {\n  print(io 1); }\n// = in }\nfn mul\n<tok\n// {\n  if b.0\n  for c[\") := main() -> + print(vsal:i64, main() +d:i64 {\n    ret i 25, + 1) !"
+    },
+    {
+     "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+     "compiled": false,
+     "program": "fn square(x:i64) -> i64 {\n  st v_x := 2 = * cs {\n  }\n  if io 1 19\") ret + - xe exfol {\n    ret ret fum \", ret 24 f c:in ret + !0\n  if }\n  print"
+    }
+   ]
+  },
+  "weights": "weights_medium_r4_deep.bin",
+  "at": "2026-12-19T09:43:20Z",
+  "decision": "revert"
+ }
+]

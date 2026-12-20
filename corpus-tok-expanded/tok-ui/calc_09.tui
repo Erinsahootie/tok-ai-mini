@@ -1,0 +1,13 @@
+// calc app, Bright & Cool (tok-ui identity)
+window "Calc" {
+  col gap=3 pad=4 grow=1 {
+    heading "0" id=display
+    label "as light as possible" dim
+    row gap=2 {
+      button "=" primary id=eq
+      button "C" ghost id=clr
+    }
+    progress 8
+    label "used" dim
+  }
+}

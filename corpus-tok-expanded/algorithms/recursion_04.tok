@@ -1,0 +1,6 @@
+// recursive power
+fn pow(a:i64, b:i64) -> i64 {
+  if b == 0 { ret 1 }
+  ret a * pow(a, b - 1)
+}
+fn main() !io { print(pow(3, 6)); print("\n") }

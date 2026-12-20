@@ -1,0 +1,12 @@
+// music logic: state + click dispatch for music.tui
+state := 30
+fn click(id:i64) -> i64 {
+  if id == 0 { state += 1 }
+  if id == 1 { state += 5 }
+  if id == 2 { state += 5 }
+  ret state
+}
+fn main() !io {
+  for i in 0..3 { print(click(i)); print(" ") }
+  print("\n")
+}

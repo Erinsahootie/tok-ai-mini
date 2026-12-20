@@ -1,0 +1,10 @@
+// fizzbuzz variant 3/5
+fn main() !io {
+  for i in 1..21 {
+    if i % 15 == 0 { print("pixeltok") }
+    else if i % 3 == 0 { print("pixel") }
+    else if i % 5 == 0 { print("tok") }
+    else { print(i) }
+    print("\n")
+  }
+}

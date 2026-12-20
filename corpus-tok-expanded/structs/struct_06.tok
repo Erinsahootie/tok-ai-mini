@@ -1,0 +1,11 @@
+// higher score wins
+struct Player { name:[]u8, score:i64 }
+fn winner(a:Player, b:Player) -> []u8 {
+  if a.score >= b.score { ret a.name }
+  ret b.name
+}
+fn main() !io {
+  print(winner(Player{name:"cleo", score:73},
+               Player{name:"erin", score:37}))
+  print("\n")
+}

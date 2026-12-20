@@ -1,0 +1,82 @@
+{
+ "weights_ladder_medium_tok.bin temp0.2 rep1.15": {
+  "compile_rate": 0.0,
+  "n": 16,
+  "samples": [
+   "fn add(a:i64, b:i64) -> i64 {\n  if x { ret b }\n  ret / b.y\n}\nfn main() !io {\n  print(find_delta(25, 0)); print(\"\\n\")\n}\n\n\n",
+   "fn add(a:i64, b:i64) -> i64 {\n  if x x { ret }\n  ret ok(x / b)\n}\nfn main() !io {\n  print(match { := 0xs_delta(25)); print(\"\\n\") }\n\n"
+  ]
+ },
+ "weights_ladder_medium_tok.bin temp0.5 rep1.15": {
+  "compile_rate": 0.0,
+  "n": 16,
+  "samples": [
+   "fn add(a:i64, b:i64) -> i64 {\n  if x == { ret ret x }\n  if x lo < { y } ret / / a\n}\nfn main() !io {\n  for i in 0..1 { print(cal_alpth:53.hase_tango",
+   "fn add(a:i64, b:i64) -> i64 {\n  if x <= 0 1\n  ret / b.y\n}\nfn main() !io {\n  print(total_beta(2)); print(\"\\n\")\n}\n\n\n"
+  ]
+ },
+ "weights_ladder_medium_tok.bin temp0.8 rep1.15": {
+  "compile_rate": 0.0,
+  "n": 16,
+  "samples": [
+   "fn add(a:i64, b:i64) -> i64 {\n  if x == { ret hi }\n  ret main() !io {\n  boolume_delvet(x := 1))\n  iftal 0\n  for n in 0..x { total = 3 match { tal epth:",
+   "fn add(a:i64, b:i64) -> i64 {\n  besto := x == f64) {\n  ret delind_solar.tango.x\n  if c { w = b.h } = }\n  ret match { t \"\n}\nfn main() !io {\n  print(f64"
+  ]
+ },
+ "weights_ladder_medium_tok.bin temp0.5 rep1.0": {
+  "compile_rate": 0.0,
+  "n": 16,
+  "samples": [
+   "fn add(a:i64, b:i64) -> i64 {\n  if x { ret b ret }\n  ret ok(x\n}\nfn main() !io {\n  print(biggest_ome_alpha(box)); print(\"\\n\")\n}\n\n",
+   "fn add(a:i64, b:i64) -> i64 {\n  if x < { ret x }\n  ret / b\n}\nfn main() !io {\n  print(find_delta(x)); print(\" \")\n  print(match f64(a(a(2)); print(\" \")\n  print(fits)); print(\""
+  ]
+ },
+ "weights_ladder_medium_tok.bin temp0.8 rep1.3": {
+  "compile_rate": 0.0,
+  "n": 16,
+  "samples": [
+   "fn add(a:i64, b:i64) -> i64 {\n  if x besttarget 0= y }\n  hi := alloc(u8, len(xs[7, 1]\n  io := 21, 41, 3,\n    print(midtal); print(\"#\") }\n}\nfn main() !io { print(topthma",
+   "fn add(a:i64, b:i64) -> i64 {\n  bestany := 0\n  xs[9, 574]\n  for i in 0..len(data {\n    print(f64)); print(\" \") }\n}\n\n\n"
+  ]
+ },
+ "weights_medium_r3_wide.bin temp0.2 rep1.15": {
+  "compile_rate": 0.0,
+  "n": 16,
+  "samples": [
+   "fn add(a:i64, b:i64) -> i64 {\n  for { ret }\n  if { := = }\n  print(c := i { + - + 1 x 1\n  ret + print(\"\\n\")\n}\n  print(\"\\n\")\n}\n\n\n",
+   "fn add(a:i64, b:i64) -> i64 {\n  for { = }\n  if { ret := - x + 0 in i := 1\n  print(c i := 0 + + + = 1\n  print(mid 1\n  ret += + := 1\n  for i { + }\n  if "
+  ]
+ },
+ "weights_medium_r3_wide.bin temp0.5 rep1.15": {
+  "compile_rate": 0.0,
+  "n": 16,
+  "samples": [
+   "fn add(a:i64, b:i64) -> i64 {\n  if b == }\n  for == { { hi }\n    print(are = ret i + + } := { 0\n  ret := 1 print(\"\\n\") i xs[i += 8 = 1)); {\n  if xs[i print",
+   "fn add(a:i64, b:i64) -> i64 {\n  if }\n  ret := main() { !i c { = + ret i hi 1\n  print(total := 2] = + 0\n  ret {\n  for + 0..len(s[i += xs) match }\nfn main() "
+  ]
+ },
+ "weights_medium_r3_wide.bin temp0.8 rep1.15": {
+  "compile_rate": 0.0,
+  "n": 16,
+  "samples": [
+   "fn add(a:i64, b:i64) -> i64 {\n  if = len(xsum 0\n  ret {\n    if tal print(best := { i }\n}\n  der(i] 0..i { += xs) y 0 + += > i 2 }\n  for n 1\n  if {\n    ",
+   "fn add(a:i64, b:i64) -> i64 {\n  print(f64 = := len(s[i] i64 = {\n    if & ret { hi = print(\" }\n  hi) b i + 1\n  }\n  for i !io == { + print(\"\\n\") { print(match \")\n  print(c_"
+  ]
+ },
+ "weights_medium_r3_wide.bin temp0.5 rep1.0": {
+  "compile_rate": 0.0,
+  "n": 16,
+  "samples": [
+   "fn add(a:i64, b:i64) -> i64 {\n  if { := }\n  for == { x len(s[i == = }\n  ret 1 + { }\n    if <= match i := { + s[i + += = = 1 xs[i i }\n  ret {",
+   "fn add(a:i64, b:i64) -> i64 {\n  if { = }\n  print(c { + { = = i = }\n  ret := {\n  print(dr(xs[i = + 1) match = += += }\n    if print(\"\\n\") }\n  print(f64 print(\"\\n\")\n  "
+  ]
+ },
+ "weights_medium_r3_wide.bin temp0.8 rep1.3": {
+  "compile_rate": 0.0,
+  "n": 16,
+  "samples": [
+   "fn add(a:i64, b:i64) -> i64 {\n  if = len(xsum -= {\n    if 0..y hi[i ret }\n  for { 0 !i tal == >\nfn += { - xs) (a }\n  if i < := 48.len(i] 0]\n    ",
+   "fn add(a:i64, b:i64) -> i64 {\n  print(f64)\n  print(\"\\n\") := c == = {\n    if + ret }\n  print(int.y); n }\n\n\n"
+  ]
+ }
+}

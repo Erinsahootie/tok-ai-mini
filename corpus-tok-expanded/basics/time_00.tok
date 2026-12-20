@@ -1,0 +1,9 @@
+// add minutes, wrap at midnight
+fn add_min(h:i64, m:i64, add:i64) -> i64 {
+  t := (h * 60 + m + add) % 1440
+  ret t
+}
+fn main() !io {
+  t := add_min(2, 41, 94)
+  print(t / 60); print(":"); print(t % 60); print("\n")
+}

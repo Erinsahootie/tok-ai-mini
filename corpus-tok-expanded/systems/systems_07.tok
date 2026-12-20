@@ -1,0 +1,9 @@
+// little-endian pack/unpack
+fn main() !io {
+  n := 7343
+  buf := alloc(u8, 4)
+  for i in 0..4 { buf[i] = u8((n >> (i * 8)) & 255) }
+  back := 0
+  for i in 0..4 { back |= i64(buf[i]) << (i * 8) }
+  print(back); print("\n")
+}

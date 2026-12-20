@@ -1,0 +1,15 @@
+// insert sort in place
+fn sort(vals:[]i64) {
+  for i in 1..len(vals) {
+    key := vals[i]
+    j := i - 1
+    for j >= 0 && vals[j] > key { vals[j + 1] = vals[j]; j -= 1 }
+    vals[j + 1] = key
+  }
+}
+fn main() !io {
+  vals := [98, 30, 49, 95, 12, 99, 56]
+  sort(vals)
+  for x in vals { print(x); print(" ") }
+  print("\n")
+}

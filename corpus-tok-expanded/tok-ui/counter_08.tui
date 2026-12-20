@@ -1,0 +1,23 @@
+// counter app, Bright & Cool (tok-ui identity)
+window "Counter" {
+  row gap=3 pad=4 grow=1 {
+    panel w=180 {
+      label "Places" dim bold
+      list {
+        item "Home" icon=home sel
+        item "Docs" icon=folder
+      }
+    }
+    col grow=1 gap=3 {
+    heading "0" id=count
+    label "local only" dim
+    row gap=2 {
+      button "-1" ghost id=dec
+      button "+1" primary id=inc
+      button "Reset" ghost id=reset
+    }
+    progress 24
+    label "used" dim
+    }
+  }
+}

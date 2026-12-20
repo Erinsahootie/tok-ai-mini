@@ -1,0 +1,9 @@
+// validate percent
+fn check_percent(x:i64) -> !i64 {
+  if x < 0 || x > 100 { ret err(3) }
+  ret ok(x)
+}
+fn main() !io {
+  print(match check_percent(50) { Ok(v) => v, Err(e) => -e })
+  print("\n")
+}

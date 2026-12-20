@@ -1,0 +1,7 @@
+// range and spread
+fn main() !io {
+  vals := [46, 8, 20, 86, 33, 44, 27, 49]
+  lo := vals[0]; hi := vals[0]
+  for x in vals { if x < lo { lo = x }; if x > hi { hi = x } }
+  print(hi - lo); print("\n")
+}

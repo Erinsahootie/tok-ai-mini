@@ -1,0 +1,9 @@
+// memo table in a global
+memo := alloc(i64, 64)
+fn fib(n:i64) -> i64 {
+  if n < 2 { ret n }
+  if memo[n] != 0 { ret memo[n] }
+  memo[n] = fib(n - 1) + fib(n - 2)
+  ret memo[n]
+}
+fn main() !io { print(fib(30)); print("\n") }

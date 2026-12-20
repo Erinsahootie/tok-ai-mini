@@ -1,0 +1,6 @@
+// toggle global
+on := false
+fn flip() -> bool { on = !on; ret on }
+fn main() !io {
+  print(flip()); print(" "); print(flip()); print("\n")
+}

@@ -1,0 +1,10 @@
+// border pattern
+fn main() !io {
+  n := 10
+  for y in 0..n {
+    for x in 0..n {
+      if x == 0 || y == 0 || x == n - 1 || y == n - 1 { print("*") } else { print("\n") }
+    }
+    print("\n")
+  }
+}

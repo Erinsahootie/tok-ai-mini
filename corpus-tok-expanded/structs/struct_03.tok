@@ -1,0 +1,11 @@
+// date compare
+struct Date { y:i64, m:i64, d:i64 }
+fn before(a:Date, b:Date) -> bool {
+  if a.y != b.y { ret a.y < b.y }
+  if a.m != b.m { ret a.m < b.m }
+  ret a.d < b.d
+}
+fn main() !io {
+  print(before(Date{y:2024, m:9, d:24}, Date{y:2024, m:9, d:25}))
+  print("\n")
+}

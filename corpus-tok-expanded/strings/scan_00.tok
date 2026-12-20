@@ -1,0 +1,7 @@
+// count digits
+fn digits(s:[]u8) -> i64 {
+  n := 0
+  for c in s { if c >= '0' && c <= '9' { n += 1 } }
+  ret n
+}
+fn main() !io { print(digits("room 345 floor 4")); print("\n") }

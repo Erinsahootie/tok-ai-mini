@@ -1,0 +1,7 @@
+// digit prod
+fn dprod(n:i64) -> i64 {
+  p := 1
+  for n > 0 { p *= n % 10; n = n / 10 }
+  ret p
+}
+fn main() !io { print(dprod(935364)); print("\n") }

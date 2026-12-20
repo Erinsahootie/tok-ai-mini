@@ -1,0 +1,3 @@
+// power of two check
+fn pow2(n:i64) -> bool { ret n > 0 && (n & (n - 1)) == 0 }
+fn main() !io { print(pow2(300)); print("\n") }

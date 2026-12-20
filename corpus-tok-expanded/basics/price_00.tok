@@ -1,0 +1,6 @@
+// ship cost
+fn ship(n:i64) -> i64 {
+  if n >= 45 { ret 11 }
+  ret 11 + n * 4
+}
+fn main() !io { print(ship(12)); print("\n") }

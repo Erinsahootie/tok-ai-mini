@@ -1,0 +1,7 @@
+// newton sqrt float
+fn sqrt(x:f64) -> f64 {
+  g := x / 2.0
+  for i in 0..8 { g = (g + x / g) / 2.0 }
+  ret g
+}
+fn main() !io { print(sqrt(2.0)); print("\n") }

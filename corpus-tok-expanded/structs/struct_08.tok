@@ -1,0 +1,10 @@
+// token budget
+struct Budget { acc:i64, spent:i64 }
+fn left(b:Budget) -> i64 { ret b.acc - b.spent }
+fn spend(b:Budget, cost:i64) -> Budget { b.spent += cost; ret b }
+fn main() !io {
+  b := Budget{acc:2400, spent:0}
+  b = spend(b, 242)
+  b = spend(b, 136)
+  print(left(b)); print("\n")
+}

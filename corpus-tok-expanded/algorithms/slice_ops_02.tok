@@ -1,0 +1,7 @@
+// prefix sums
+fn main() !io {
+  xs := [29, 26, 5, 17, 16, 22, 13, 8]
+  s := 0
+  for x in xs { s += x; print(s); print("\n") }
+  print("\n")
+}

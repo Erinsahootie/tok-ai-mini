@@ -1,0 +1,9 @@
+// linear search
+fn find(items:[]i64, want:i64) -> i64 {
+  for i in 0..len(items) { if items[i] == want { ret i } }
+  ret -1
+}
+fn main() !io {
+  items := [34, 56, 80, 121, 142, 155, 159, 170]
+  print(find(items, 155)); print("\n")
+}

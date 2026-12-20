@@ -1,0 +1,11 @@
+// game logic: state + click dispatch for game.tui
+state := 10
+fn click(id:i64) -> i64 {
+  if id == 0 { state += 6 }
+  if id == 1 { state += 4 }
+  ret state
+}
+fn main() !io {
+  for i in 0..2 { print(click(i)); print(" ") }
+  print("\n")
+}

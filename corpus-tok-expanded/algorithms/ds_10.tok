@@ -1,0 +1,10 @@
+// run-length encode counts
+fn main() !io {
+  items := [2, 2, 2, 5, 5, 9, 9, 9, 9]
+  run := 1
+  for i in 1..len(items) {
+    if items[i] == items[i - 1] { run += 1 }
+    else { print(items[i - 1]); print("x"); print(run); print(" "); run = 1 }
+  }
+  print(items[len(items) - 1]); print("x"); print(run); print("\n")
+}

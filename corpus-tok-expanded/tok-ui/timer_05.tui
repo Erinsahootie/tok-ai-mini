@@ -1,0 +1,17 @@
+// timer app, Bright & Cool (tok-ui identity)
+window "Timer" {
+  col gap=3 pad=4 grow=1 {
+    heading "00:00" id=clock
+    grid cols=2 gap=3 {
+      card { label "One" bold
+        progress 60 }
+      card { label "Two" bold
+        progress 60 }
+    }
+    row gap=2 {
+      button "Start" primary id=start
+      button "Pause" ghost id=pause
+      button "Lap" ghost id=lap
+    }
+  }
+}

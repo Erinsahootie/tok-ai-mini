@@ -1,0 +1,8 @@
+// tower of hanoi moves
+fn hanoi(n:i64, from:u8, to:u8, via:u8) !io {
+  if n == 0 { ret }
+  hanoi(n - 1, from, via, to)
+  print(from); print("->"); print(to); print("\n")
+  hanoi(n - 1, via, to, from)
+}
+fn main() !io { hanoi(3, 'A', 'C', 'B') }

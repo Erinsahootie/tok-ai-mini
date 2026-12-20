@@ -1,0 +1,2720 @@
+<tok>
+// expansion/arith_alpha.tok
+fn calc_alpha(x:i64) -> i64 {
+  y := x * 77
+  if y > 24 { y = y - 11 }
+  ret y * 11 + 77
+}
+fn main() !io {
+  for i in 0..5 { print(calc_alpha(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/arith_beta.tok
+fn calc_beta(x:i64) -> i64 {
+  y := x + 79
+  if y > 7 { y = y - 10 }
+  ret y * 10 + 79
+}
+fn main() !io {
+  for i in 0..5 { print(calc_beta(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/arith_gamma.tok
+fn calc_gamma(x:i64) -> i64 {
+  y := x - 8
+  if y > 6 { y = y - 12 }
+  ret y * 12 + 8
+}
+fn main() !io {
+  for i in 0..5 { print(calc_gamma(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/arith_delta.tok
+fn calc_delta(x:i64) -> i64 {
+  y := x * 65
+  if y > 14 { y = y - 3 }
+  ret y * 3 + 65
+}
+fn main() !io {
+  for i in 0..5 { print(calc_delta(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/arith_omega.tok
+fn calc_omega(x:i64) -> i64 {
+  y := x * 87
+  if y > 37 { y = y - 10 }
+  ret y * 10 + 87
+}
+fn main() !io {
+  for i in 0..5 { print(calc_omega(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/arith_nova.tok
+fn calc_nova(x:i64) -> i64 {
+  y := x * 16
+  if y > 27 { y = y - 9 }
+  ret y * 9 + 16
+}
+fn main() !io {
+  for i in 0..5 { print(calc_nova(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/arith_echo.tok
+fn calc_echo(x:i64) -> i64 {
+  y := x + 52
+  if y > 7 { y = y - 6 }
+  ret y * 6 + 52
+}
+fn main() !io {
+  for i in 0..5 { print(calc_echo(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/arith_flux.tok
+fn calc_flux(x:i64) -> i64 {
+  y := x - 22
+  if y > 9 { y = y - 8 }
+  ret y * 8 + 22
+}
+fn main() !io {
+  for i in 0..5 { print(calc_flux(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/arith_orbit.tok
+fn calc_orbit(x:i64) -> i64 {
+  y := x - 17
+  if y > 6 { y = y - 11 }
+  ret y * 11 + 17
+}
+fn main() !io {
+  for i in 0..5 { print(calc_orbit(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/arith_pixel.tok
+fn calc_pixel(x:i64) -> i64 {
+  y := x * 54
+  if y > 26 { y = y - 10 }
+  ret y * 10 + 54
+}
+fn main() !io {
+  for i in 0..5 { print(calc_pixel(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/arith_quartz.tok
+fn calc_quartz(x:i64) -> i64 {
+  y := x + 89
+  if y > 16 { y = y - 7 }
+  ret y * 7 + 89
+}
+fn main() !io {
+  for i in 0..5 { print(calc_quartz(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/arith_raven.tok
+fn calc_raven(x:i64) -> i64 {
+  y := x * 26
+  if y > 38 { y = y - 10 }
+  ret y * 10 + 26
+}
+fn main() !io {
+  for i in 0..5 { print(calc_raven(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/arith_solar.tok
+fn calc_solar(x:i64) -> i64 {
+  y := x + 36
+  if y > 19 { y = y - 12 }
+  ret y * 12 + 36
+}
+fn main() !io {
+  for i in 0..5 { print(calc_solar(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/arith_tango.tok
+fn calc_tango(x:i64) -> i64 {
+  y := x * 66
+  if y > 33 { y = y - 8 }
+  ret y * 8 + 66
+}
+fn main() !io {
+  for i in 0..5 { print(calc_tango(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/arith_umbra.tok
+fn calc_umbra(x:i64) -> i64 {
+  y := x * 7
+  if y > 2 { y = y - 12 }
+  ret y * 12 + 7
+}
+fn main() !io {
+  for i in 0..5 { print(calc_umbra(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/arith_velvet.tok
+fn calc_velvet(x:i64) -> i64 {
+  y := x + 59
+  if y > 39 { y = y - 12 }
+  ret y * 12 + 59
+}
+fn main() !io {
+  for i in 0..5 { print(calc_velvet(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/arith_willow.tok
+fn calc_willow(x:i64) -> i64 {
+  y := x - 76
+  if y > 25 { y = y - 6 }
+  ret y * 6 + 76
+}
+fn main() !io {
+  for i in 0..5 { print(calc_willow(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/arith_xenon.tok
+fn calc_xenon(x:i64) -> i64 {
+  y := x + 22
+  if y > 7 { y = y - 9 }
+  ret y * 9 + 22
+}
+fn main() !io {
+  for i in 0..5 { print(calc_xenon(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/arith_yonder.tok
+fn calc_yonder(x:i64) -> i64 {
+  y := x * 79
+  if y > 32 { y = y - 6 }
+  ret y * 6 + 79
+}
+fn main() !io {
+  for i in 0..5 { print(calc_yonder(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/arith_zephyr.tok
+fn calc_zephyr(x:i64) -> i64 {
+  y := x - 48
+  if y > 32 { y = y - 8 }
+  ret y * 8 + 48
+}
+fn main() !io {
+  for i in 0..5 { print(calc_zephyr(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/loop_alpha.tok
+fn total_alpha(limit:i64) -> i64 {
+  sum := 0
+  i := 0
+  for i < limit {
+    if i % 7 == 0 { sum += i }
+    i += 1
+  }
+  ret sum
+}
+fn main() !io { print(total_alpha(5)); print("\n") }
+<tok>
+// expansion/loop_beta.tok
+fn total_beta(limit:i64) -> i64 {
+  sum := 0
+  i := 0
+  for i < limit {
+    if i % 4 == 0 { sum += i }
+    i += 1
+  }
+  ret sum
+}
+fn main() !io { print(total_beta(24)); print("\n") }
+<tok>
+// expansion/loop_gamma.tok
+fn total_gamma(limit:i64) -> i64 {
+  sum := 0
+  i := 0
+  for i < limit {
+    if i % 4 == 0 { sum += i }
+    i += 1
+  }
+  ret sum
+}
+fn main() !io { print(total_gamma(16)); print("\n") }
+<tok>
+// expansion/loop_delta.tok
+fn total_delta(limit:i64) -> i64 {
+  sum := 0
+  i := 0
+  for i < limit {
+    if i % 2 == 0 { sum += i }
+    i += 1
+  }
+  ret sum
+}
+fn main() !io { print(total_delta(17)); print("\n") }
+<tok>
+// expansion/loop_omega.tok
+fn total_omega(limit:i64) -> i64 {
+  sum := 0
+  i := 0
+  for i < limit {
+    if i % 3 == 0 { sum += i }
+    i += 1
+  }
+  ret sum
+}
+fn main() !io { print(total_omega(22)); print("\n") }
+<tok>
+// expansion/loop_nova.tok
+fn total_nova(limit:i64) -> i64 {
+  sum := 0
+  i := 0
+  for i < limit {
+    if i % 3 == 0 { sum += i }
+    i += 1
+  }
+  ret sum
+}
+fn main() !io { print(total_nova(12)); print("\n") }
+<tok>
+// expansion/loop_echo.tok
+fn total_echo(limit:i64) -> i64 {
+  sum := 0
+  i := 0
+  for i < limit {
+    if i % 3 == 0 { sum += i }
+    i += 1
+  }
+  ret sum
+}
+fn main() !io { print(total_echo(24)); print("\n") }
+<tok>
+// expansion/loop_flux.tok
+fn total_flux(limit:i64) -> i64 {
+  sum := 0
+  i := 0
+  for i < limit {
+    if i % 5 == 0 { sum += i }
+    i += 1
+  }
+  ret sum
+}
+fn main() !io { print(total_flux(27)); print("\n") }
+<tok>
+// expansion/loop_orbit.tok
+fn total_orbit(limit:i64) -> i64 {
+  sum := 0
+  i := 0
+  for i < limit {
+    if i % 7 == 0 { sum += i }
+    i += 1
+  }
+  ret sum
+}
+fn main() !io { print(total_orbit(23)); print("\n") }
+<tok>
+// expansion/loop_pixel.tok
+fn total_pixel(limit:i64) -> i64 {
+  sum := 0
+  i := 0
+  for i < limit {
+    if i % 6 == 0 { sum += i }
+    i += 1
+  }
+  ret sum
+}
+fn main() !io { print(total_pixel(22)); print("\n") }
+<tok>
+// expansion/loop_quartz.tok
+fn total_quartz(limit:i64) -> i64 {
+  sum := 0
+  i := 0
+  for i < limit {
+    if i % 7 == 0 { sum += i }
+    i += 1
+  }
+  ret sum
+}
+fn main() !io { print(total_quartz(29)); print("\n") }
+<tok>
+// expansion/loop_raven.tok
+fn total_raven(limit:i64) -> i64 {
+  sum := 0
+  i := 0
+  for i < limit {
+    if i % 2 == 0 { sum += i }
+    i += 1
+  }
+  ret sum
+}
+fn main() !io { print(total_raven(5)); print("\n") }
+<tok>
+// expansion/loop_solar.tok
+fn total_solar(limit:i64) -> i64 {
+  sum := 0
+  i := 0
+  for i < limit {
+    if i % 2 == 0 { sum += i }
+    i += 1
+  }
+  ret sum
+}
+fn main() !io { print(total_solar(8)); print("\n") }
+<tok>
+// expansion/loop_tango.tok
+fn total_tango(limit:i64) -> i64 {
+  sum := 0
+  i := 0
+  for i < limit {
+    if i % 5 == 0 { sum += i }
+    i += 1
+  }
+  ret sum
+}
+fn main() !io { print(total_tango(14)); print("\n") }
+<tok>
+// expansion/loop_umbra.tok
+fn total_umbra(limit:i64) -> i64 {
+  sum := 0
+  i := 0
+  for i < limit {
+    if i % 7 == 0 { sum += i }
+    i += 1
+  }
+  ret sum
+}
+fn main() !io { print(total_umbra(30)); print("\n") }
+<tok>
+// expansion/loop_velvet.tok
+fn total_velvet(limit:i64) -> i64 {
+  sum := 0
+  i := 0
+  for i < limit {
+    if i % 2 == 0 { sum += i }
+    i += 1
+  }
+  ret sum
+}
+fn main() !io { print(total_velvet(9)); print("\n") }
+<tok>
+// expansion/loop_willow.tok
+fn total_willow(limit:i64) -> i64 {
+  sum := 0
+  i := 0
+  for i < limit {
+    if i % 5 == 0 { sum += i }
+    i += 1
+  }
+  ret sum
+}
+fn main() !io { print(total_willow(28)); print("\n") }
+<tok>
+// expansion/loop_xenon.tok
+fn total_xenon(limit:i64) -> i64 {
+  sum := 0
+  i := 0
+  for i < limit {
+    if i % 7 == 0 { sum += i }
+    i += 1
+  }
+  ret sum
+}
+fn main() !io { print(total_xenon(24)); print("\n") }
+<tok>
+// expansion/loop_yonder.tok
+fn total_yonder(limit:i64) -> i64 {
+  sum := 0
+  i := 0
+  for i < limit {
+    if i % 7 == 0 { sum += i }
+    i += 1
+  }
+  ret sum
+}
+fn main() !io { print(total_yonder(20)); print("\n") }
+<tok>
+// expansion/loop_zephyr.tok
+fn total_zephyr(limit:i64) -> i64 {
+  sum := 0
+  i := 0
+  for i < limit {
+    if i % 4 == 0 { sum += i }
+    i += 1
+  }
+  ret sum
+}
+fn main() !io { print(total_zephyr(19)); print("\n") }
+<tok>
+// expansion/slice_alpha.tok
+fn biggest_alpha(xs:[]i64) -> i64 {
+  best := xs[0]
+  for x in xs { if x > best { best = x } }
+  ret best
+}
+fn main() !io {
+  data := [40, 19, 19, 6, 58, 71]
+  print(biggest_alpha(data)); print(" ")
+  print(len(data)); print("\n")
+}
+<tok>
+// expansion/slice_beta.tok
+fn biggest_beta(xs:[]i64) -> i64 {
+  best := xs[0]
+  for x in xs { if x > best { best = x } }
+  ret best
+}
+fn main() !io {
+  data := [88, 98, 85, 48, 13, 60]
+  print(biggest_beta(data)); print(" ")
+  print(len(data)); print("\n")
+}
+<tok>
+// expansion/slice_gamma.tok
+fn biggest_gamma(xs:[]i64) -> i64 {
+  best := xs[0]
+  for x in xs { if x > best { best = x } }
+  ret best
+}
+fn main() !io {
+  data := [6, 80, 89, 93, 61, 90]
+  print(biggest_gamma(data)); print(" ")
+  print(len(data)); print("\n")
+}
+<tok>
+// expansion/slice_delta.tok
+fn biggest_delta(xs:[]i64) -> i64 {
+  best := xs[0]
+  for x in xs { if x > best { best = x } }
+  ret best
+}
+fn main() !io {
+  data := [1, 2, 78, 89, 96, 67]
+  print(biggest_delta(data)); print(" ")
+  print(len(data)); print("\n")
+}
+<tok>
+// expansion/slice_omega.tok
+fn biggest_omega(xs:[]i64) -> i64 {
+  best := xs[0]
+  for x in xs { if x > best { best = x } }
+  ret best
+}
+fn main() !io {
+  data := [8, 59, 72, 76, 49, 16]
+  print(biggest_omega(data)); print(" ")
+  print(len(data)); print("\n")
+}
+<tok>
+// expansion/slice_nova.tok
+fn biggest_nova(xs:[]i64) -> i64 {
+  best := xs[0]
+  for x in xs { if x > best { best = x } }
+  ret best
+}
+fn main() !io {
+  data := [92, 50, 96, 81, 73, 44]
+  print(biggest_nova(data)); print(" ")
+  print(len(data)); print("\n")
+}
+<tok>
+// expansion/slice_echo.tok
+fn biggest_echo(xs:[]i64) -> i64 {
+  best := xs[0]
+  for x in xs { if x > best { best = x } }
+  ret best
+}
+fn main() !io {
+  data := [82, 54, 66, 20, 1, 61]
+  print(biggest_echo(data)); print(" ")
+  print(len(data)); print("\n")
+}
+<tok>
+// expansion/slice_flux.tok
+fn biggest_flux(xs:[]i64) -> i64 {
+  best := xs[0]
+  for x in xs { if x > best { best = x } }
+  ret best
+}
+fn main() !io {
+  data := [42, 56, 85, 92, 84, 55]
+  print(biggest_flux(data)); print(" ")
+  print(len(data)); print("\n")
+}
+<tok>
+// expansion/slice_orbit.tok
+fn biggest_orbit(xs:[]i64) -> i64 {
+  best := xs[0]
+  for x in xs { if x > best { best = x } }
+  ret best
+}
+fn main() !io {
+  data := [94, 78, 24, 72, 45, 81]
+  print(biggest_orbit(data)); print(" ")
+  print(len(data)); print("\n")
+}
+<tok>
+// expansion/slice_pixel.tok
+fn biggest_pixel(xs:[]i64) -> i64 {
+  best := xs[0]
+  for x in xs { if x > best { best = x } }
+  ret best
+}
+fn main() !io {
+  data := [74, 1, 84, 20, 25, 94]
+  print(biggest_pixel(data)); print(" ")
+  print(len(data)); print("\n")
+}
+<tok>
+// expansion/slice_quartz.tok
+fn biggest_quartz(xs:[]i64) -> i64 {
+  best := xs[0]
+  for x in xs { if x > best { best = x } }
+  ret best
+}
+fn main() !io {
+  data := [66, 60, 15, 11, 30, 98]
+  print(biggest_quartz(data)); print(" ")
+  print(len(data)); print("\n")
+}
+<tok>
+// expansion/slice_raven.tok
+fn biggest_raven(xs:[]i64) -> i64 {
+  best := xs[0]
+  for x in xs { if x > best { best = x } }
+  ret best
+}
+fn main() !io {
+  data := [81, 76, 2, 57, 23, 7]
+  print(biggest_raven(data)); print(" ")
+  print(len(data)); print("\n")
+}
+<tok>
+// expansion/slice_solar.tok
+fn biggest_solar(xs:[]i64) -> i64 {
+  best := xs[0]
+  for x in xs { if x > best { best = x } }
+  ret best
+}
+fn main() !io {
+  data := [4, 14, 71, 91, 20, 82]
+  print(biggest_solar(data)); print(" ")
+  print(len(data)); print("\n")
+}
+<tok>
+// expansion/slice_tango.tok
+fn biggest_tango(xs:[]i64) -> i64 {
+  best := xs[0]
+  for x in xs { if x > best { best = x } }
+  ret best
+}
+fn main() !io {
+  data := [82, 73, 59, 65, 8, 16]
+  print(biggest_tango(data)); print(" ")
+  print(len(data)); print("\n")
+}
+<tok>
+// expansion/slice_umbra.tok
+fn biggest_umbra(xs:[]i64) -> i64 {
+  best := xs[0]
+  for x in xs { if x > best { best = x } }
+  ret best
+}
+fn main() !io {
+  data := [31, 38, 41, 23, 8, 13]
+  print(biggest_umbra(data)); print(" ")
+  print(len(data)); print("\n")
+}
+<tok>
+// expansion/slice_velvet.tok
+fn biggest_velvet(xs:[]i64) -> i64 {
+  best := xs[0]
+  for x in xs { if x > best { best = x } }
+  ret best
+}
+fn main() !io {
+  data := [3, 81, 60, 1, 93, 70]
+  print(biggest_velvet(data)); print(" ")
+  print(len(data)); print("\n")
+}
+<tok>
+// expansion/slice_willow.tok
+fn biggest_willow(xs:[]i64) -> i64 {
+  best := xs[0]
+  for x in xs { if x > best { best = x } }
+  ret best
+}
+fn main() !io {
+  data := [90, 42, 73, 17, 62, 78]
+  print(biggest_willow(data)); print(" ")
+  print(len(data)); print("\n")
+}
+<tok>
+// expansion/slice_xenon.tok
+fn biggest_xenon(xs:[]i64) -> i64 {
+  best := xs[0]
+  for x in xs { if x > best { best = x } }
+  ret best
+}
+fn main() !io {
+  data := [8, 28, 86, 42, 57, 19]
+  print(biggest_xenon(data)); print(" ")
+  print(len(data)); print("\n")
+}
+<tok>
+// expansion/slice_yonder.tok
+fn biggest_yonder(xs:[]i64) -> i64 {
+  best := xs[0]
+  for x in xs { if x > best { best = x } }
+  ret best
+}
+fn main() !io {
+  data := [58, 94, 59, 98, 92, 75]
+  print(biggest_yonder(data)); print(" ")
+  print(len(data)); print("\n")
+}
+<tok>
+// expansion/slice_zephyr.tok
+fn biggest_zephyr(xs:[]i64) -> i64 {
+  best := xs[0]
+  for x in xs { if x > best { best = x } }
+  ret best
+}
+fn main() !io {
+  data := [39, 42, 57, 8, 60, 35]
+  print(biggest_zephyr(data)); print(" ")
+  print(len(data)); print("\n")
+}
+<tok>
+// expansion/string_alpha.tok
+fn shout_alpha(s:[]u8) !io {
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 97 && c <= 122 { c = c - 32 }
+    print(c)
+  }
+  print("\n")
+}
+fn main() !io { shout_alpha("token") }
+<tok>
+// expansion/string_beta.tok
+fn shout_beta(s:[]u8) !io {
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 97 && c <= 122 { c = c - 32 }
+    print(c)
+  }
+  print("\n")
+}
+fn main() !io { shout_beta("kernel") }
+<tok>
+// expansion/string_gamma.tok
+fn shout_gamma(s:[]u8) !io {
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 97 && c <= 122 { c = c - 32 }
+    print(c)
+  }
+  print("\n")
+}
+fn main() !io { shout_gamma("browser") }
+<tok>
+// expansion/string_delta.tok
+fn shout_delta(s:[]u8) !io {
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 97 && c <= 122 { c = c - 32 }
+    print(c)
+  }
+  print("\n")
+}
+fn main() !io { shout_delta("bright") }
+<tok>
+// expansion/string_omega.tok
+fn shout_omega(s:[]u8) !io {
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 97 && c <= 122 { c = c - 32 }
+    print(c)
+  }
+  print("\n")
+}
+fn main() !io { shout_omega("gist") }
+<tok>
+// expansion/string_nova.tok
+fn shout_nova(s:[]u8) !io {
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 97 && c <= 122 { c = c - 32 }
+    print(c)
+  }
+  print("\n")
+}
+fn main() !io { shout_nova("browser") }
+<tok>
+// expansion/string_echo.tok
+fn shout_echo(s:[]u8) !io {
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 97 && c <= 122 { c = c - 32 }
+    print(c)
+  }
+  print("\n")
+}
+fn main() !io { shout_echo("token") }
+<tok>
+// expansion/string_flux.tok
+fn shout_flux(s:[]u8) !io {
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 97 && c <= 122 { c = c - 32 }
+    print(c)
+  }
+  print("\n")
+}
+fn main() !io { shout_flux("violet") }
+<tok>
+// expansion/string_orbit.tok
+fn shout_orbit(s:[]u8) !io {
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 97 && c <= 122 { c = c - 32 }
+    print(c)
+  }
+  print("\n")
+}
+fn main() !io { shout_orbit("violet") }
+<tok>
+// expansion/string_pixel.tok
+fn shout_pixel(s:[]u8) !io {
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 97 && c <= 122 { c = c - 32 }
+    print(c)
+  }
+  print("\n")
+}
+fn main() !io { shout_pixel("turquoise") }
+<tok>
+// expansion/string_quartz.tok
+fn shout_quartz(s:[]u8) !io {
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 97 && c <= 122 { c = c - 32 }
+    print(c)
+  }
+  print("\n")
+}
+fn main() !io { shout_quartz("kernel") }
+<tok>
+// expansion/string_raven.tok
+fn shout_raven(s:[]u8) !io {
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 97 && c <= 122 { c = c - 32 }
+    print(c)
+  }
+  print("\n")
+}
+fn main() !io { shout_raven("gist") }
+<tok>
+// expansion/string_solar.tok
+fn shout_solar(s:[]u8) !io {
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 97 && c <= 122 { c = c - 32 }
+    print(c)
+  }
+  print("\n")
+}
+fn main() !io { shout_solar("kernel") }
+<tok>
+// expansion/string_tango.tok
+fn shout_tango(s:[]u8) !io {
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 97 && c <= 122 { c = c - 32 }
+    print(c)
+  }
+  print("\n")
+}
+fn main() !io { shout_tango("turquoise") }
+<tok>
+// expansion/string_umbra.tok
+fn shout_umbra(s:[]u8) !io {
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 97 && c <= 122 { c = c - 32 }
+    print(c)
+  }
+  print("\n")
+}
+fn main() !io { shout_umbra("turquoise") }
+<tok>
+// expansion/string_velvet.tok
+fn shout_velvet(s:[]u8) !io {
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 97 && c <= 122 { c = c - 32 }
+    print(c)
+  }
+  print("\n")
+}
+fn main() !io { shout_velvet("tok") }
+<tok>
+// expansion/string_willow.tok
+fn shout_willow(s:[]u8) !io {
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 97 && c <= 122 { c = c - 32 }
+    print(c)
+  }
+  print("\n")
+}
+fn main() !io { shout_willow("token") }
+<tok>
+// expansion/string_xenon.tok
+fn shout_xenon(s:[]u8) !io {
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 97 && c <= 122 { c = c - 32 }
+    print(c)
+  }
+  print("\n")
+}
+fn main() !io { shout_xenon("pluto") }
+<tok>
+// expansion/string_yonder.tok
+fn shout_yonder(s:[]u8) !io {
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 97 && c <= 122 { c = c - 32 }
+    print(c)
+  }
+  print("\n")
+}
+fn main() !io { shout_yonder("browser") }
+<tok>
+// expansion/string_zephyr.tok
+fn shout_zephyr(s:[]u8) !io {
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 97 && c <= 122 { c = c - 32 }
+    print(c)
+  }
+  print("\n")
+}
+fn main() !io { shout_zephyr("cool") }
+<tok>
+// expansion/struct_alpha.tok
+struct Box_alpha { w:i64, h:i64, depth:i64 }
+fn volume_alpha(b:Box_alpha) -> i64 { ret b.w * b.h * b.depth }
+fn fits_alpha(b:Box_alpha, limit:i64) -> bool { ret volume_alpha(b) <= limit }
+fn main() !io {
+  box := Box_alpha{w:291, h:841, depth:3}
+  print(volume_alpha(box)); print(" ")
+  print(fits_alpha(box, 4894620)); print("\n")
+}
+<tok>
+// expansion/struct_beta.tok
+struct Box_beta { w:i64, h:i64, depth:i64 }
+fn volume_beta(b:Box_beta) -> i64 { ret b.w * b.h * b.depth }
+fn fits_beta(b:Box_beta, limit:i64) -> bool { ret volume_beta(b) <= limit }
+fn main() !io {
+  box := Box_beta{w:704, h:673, depth:9}
+  print(volume_beta(box)); print(" ")
+  print(fits_beta(box, 9475840)); print("\n")
+}
+<tok>
+// expansion/struct_gamma.tok
+struct Box_gamma { w:i64, h:i64, depth:i64 }
+fn volume_gamma(b:Box_gamma) -> i64 { ret b.w * b.h * b.depth }
+fn fits_gamma(b:Box_gamma, limit:i64) -> bool { ret volume_gamma(b) <= limit }
+fn main() !io {
+  box := Box_gamma{w:740, h:70, depth:9}
+  print(volume_gamma(box)); print(" ")
+  print(fits_gamma(box, 1036000)); print("\n")
+}
+<tok>
+// expansion/struct_delta.tok
+struct Box_delta { w:i64, h:i64, depth:i64 }
+fn volume_delta(b:Box_delta) -> i64 { ret b.w * b.h * b.depth }
+fn fits_delta(b:Box_delta, limit:i64) -> bool { ret volume_delta(b) <= limit }
+fn main() !io {
+  box := Box_delta{w:381, h:892, depth:9}
+  print(volume_delta(box)); print(" ")
+  print(fits_delta(box, 6797040)); print("\n")
+}
+<tok>
+// expansion/struct_omega.tok
+struct Box_omega { w:i64, h:i64, depth:i64 }
+fn volume_omega(b:Box_omega) -> i64 { ret b.w * b.h * b.depth }
+fn fits_omega(b:Box_omega, limit:i64) -> bool { ret volume_omega(b) <= limit }
+fn main() !io {
+  box := Box_omega{w:863, h:794, depth:9}
+  print(volume_omega(box)); print(" ")
+  print(fits_omega(box, 13704440)); print("\n")
+}
+<tok>
+// expansion/struct_nova.tok
+struct Box_nova { w:i64, h:i64, depth:i64 }
+fn volume_nova(b:Box_nova) -> i64 { ret b.w * b.h * b.depth }
+fn fits_nova(b:Box_nova, limit:i64) -> bool { ret volume_nova(b) <= limit }
+fn main() !io {
+  box := Box_nova{w:368, h:353, depth:2}
+  print(volume_nova(box)); print(" ")
+  print(fits_nova(box, 2598080)); print("\n")
+}
+<tok>
+// expansion/struct_echo.tok
+struct Box_echo { w:i64, h:i64, depth:i64 }
+fn volume_echo(b:Box_echo) -> i64 { ret b.w * b.h * b.depth }
+fn fits_echo(b:Box_echo, limit:i64) -> bool { ret volume_echo(b) <= limit }
+fn main() !io {
+  box := Box_echo{w:454, h:857, depth:6}
+  print(volume_echo(box)); print(" ")
+  print(fits_echo(box, 7781560)); print("\n")
+}
+<tok>
+// expansion/struct_flux.tok
+struct Box_flux { w:i64, h:i64, depth:i64 }
+fn volume_flux(b:Box_flux) -> i64 { ret b.w * b.h * b.depth }
+fn fits_flux(b:Box_flux, limit:i64) -> bool { ret volume_flux(b) <= limit }
+fn main() !io {
+  box := Box_flux{w:586, h:639, depth:8}
+  print(volume_flux(box)); print(" ")
+  print(fits_flux(box, 7489080)); print("\n")
+}
+<tok>
+// expansion/struct_orbit.tok
+struct Box_orbit { w:i64, h:i64, depth:i64 }
+fn volume_orbit(b:Box_orbit) -> i64 { ret b.w * b.h * b.depth }
+fn fits_orbit(b:Box_orbit, limit:i64) -> bool { ret volume_orbit(b) <= limit }
+fn main() !io {
+  box := Box_orbit{w:142, h:161, depth:7}
+  print(volume_orbit(box)); print(" ")
+  print(fits_orbit(box, 457240)); print("\n")
+}
+<tok>
+// expansion/struct_pixel.tok
+struct Box_pixel { w:i64, h:i64, depth:i64 }
+fn volume_pixel(b:Box_pixel) -> i64 { ret b.w * b.h * b.depth }
+fn fits_pixel(b:Box_pixel, limit:i64) -> bool { ret volume_pixel(b) <= limit }
+fn main() !io {
+  box := Box_pixel{w:464, h:721, depth:8}
+  print(volume_pixel(box)); print(" ")
+  print(fits_pixel(box, 6690880)); print("\n")
+}
+<tok>
+// expansion/struct_quartz.tok
+struct Box_quartz { w:i64, h:i64, depth:i64 }
+fn volume_quartz(b:Box_quartz) -> i64 { ret b.w * b.h * b.depth }
+fn fits_quartz(b:Box_quartz, limit:i64) -> bool { ret volume_quartz(b) <= limit }
+fn main() !io {
+  box := Box_quartz{w:775, h:197, depth:3}
+  print(volume_quartz(box)); print(" ")
+  print(fits_quartz(box, 3053500)); print("\n")
+}
+<tok>
+// expansion/struct_raven.tok
+struct Box_raven { w:i64, h:i64, depth:i64 }
+fn volume_raven(b:Box_raven) -> i64 { ret b.w * b.h * b.depth }
+fn fits_raven(b:Box_raven, limit:i64) -> bool { ret volume_raven(b) <= limit }
+fn main() !io {
+  box := Box_raven{w:527, h:497, depth:5}
+  print(volume_raven(box)); print(" ")
+  print(fits_raven(box, 5238380)); print("\n")
+}
+<tok>
+// expansion/struct_solar.tok
+struct Box_solar { w:i64, h:i64, depth:i64 }
+fn volume_solar(b:Box_solar) -> i64 { ret b.w * b.h * b.depth }
+fn fits_solar(b:Box_solar, limit:i64) -> bool { ret volume_solar(b) <= limit }
+fn main() !io {
+  box := Box_solar{w:193, h:323, depth:8}
+  print(volume_solar(box)); print(" ")
+  print(fits_solar(box, 1246780)); print("\n")
+}
+<tok>
+// expansion/struct_tango.tok
+struct Box_tango { w:i64, h:i64, depth:i64 }
+fn volume_tango(b:Box_tango) -> i64 { ret b.w * b.h * b.depth }
+fn fits_tango(b:Box_tango, limit:i64) -> bool { ret volume_tango(b) <= limit }
+fn main() !io {
+  box := Box_tango{w:673, h:508, depth:2}
+  print(volume_tango(box)); print(" ")
+  print(fits_tango(box, 6837680)); print("\n")
+}
+<tok>
+// expansion/struct_umbra.tok
+struct Box_umbra { w:i64, h:i64, depth:i64 }
+fn volume_umbra(b:Box_umbra) -> i64 { ret b.w * b.h * b.depth }
+fn fits_umbra(b:Box_umbra, limit:i64) -> bool { ret volume_umbra(b) <= limit }
+fn main() !io {
+  box := Box_umbra{w:851, h:857, depth:6}
+  print(volume_umbra(box)); print(" ")
+  print(fits_umbra(box, 14586140)); print("\n")
+}
+<tok>
+// expansion/struct_velvet.tok
+struct Box_velvet { w:i64, h:i64, depth:i64 }
+fn volume_velvet(b:Box_velvet) -> i64 { ret b.w * b.h * b.depth }
+fn fits_velvet(b:Box_velvet, limit:i64) -> bool { ret volume_velvet(b) <= limit }
+fn main() !io {
+  box := Box_velvet{w:113, h:147, depth:3}
+  print(volume_velvet(box)); print(" ")
+  print(fits_velvet(box, 332220)); print("\n")
+}
+<tok>
+// expansion/struct_willow.tok
+struct Box_willow { w:i64, h:i64, depth:i64 }
+fn volume_willow(b:Box_willow) -> i64 { ret b.w * b.h * b.depth }
+fn fits_willow(b:Box_willow, limit:i64) -> bool { ret volume_willow(b) <= limit }
+fn main() !io {
+  box := Box_willow{w:70, h:682, depth:8}
+  print(volume_willow(box)); print(" ")
+  print(fits_willow(box, 954800)); print("\n")
+}
+<tok>
+// expansion/struct_xenon.tok
+struct Box_xenon { w:i64, h:i64, depth:i64 }
+fn volume_xenon(b:Box_xenon) -> i64 { ret b.w * b.h * b.depth }
+fn fits_xenon(b:Box_xenon, limit:i64) -> bool { ret volume_xenon(b) <= limit }
+fn main() !io {
+  box := Box_xenon{w:627, h:12, depth:6}
+  print(volume_xenon(box)); print(" ")
+  print(fits_xenon(box, 150480)); print("\n")
+}
+<tok>
+// expansion/struct_yonder.tok
+struct Box_yonder { w:i64, h:i64, depth:i64 }
+fn volume_yonder(b:Box_yonder) -> i64 { ret b.w * b.h * b.depth }
+fn fits_yonder(b:Box_yonder, limit:i64) -> bool { ret volume_yonder(b) <= limit }
+fn main() !io {
+  box := Box_yonder{w:303, h:218, depth:3}
+  print(volume_yonder(box)); print(" ")
+  print(fits_yonder(box, 1321080)); print("\n")
+}
+<tok>
+// expansion/struct_zephyr.tok
+struct Box_zephyr { w:i64, h:i64, depth:i64 }
+fn volume_zephyr(b:Box_zephyr) -> i64 { ret b.w * b.h * b.depth }
+fn fits_zephyr(b:Box_zephyr, limit:i64) -> bool { ret volume_zephyr(b) <= limit }
+fn main() !io {
+  box := Box_zephyr{w:348, h:351, depth:5}
+  print(volume_zephyr(box)); print(" ")
+  print(fits_zephyr(box, 2442960)); print("\n")
+}
+<tok>
+// expansion/enum_alpha.tok
+enum Phase_alpha { Loading, Ready, Idle, Failed }
+fn label_alpha(p:Phase_alpha) -> []u8 {
+  ret match p {
+    Loading => "loading",
+    Ready => "ready",
+    Idle => "idle",
+    Failed => "failed"
+  }
+}
+fn main() !io {
+  for p in [Phase_alpha.Loading, Phase_alpha.Idle] {
+    print(label_alpha(p)); print(" ")
+  }
+  print("\n")
+}
+<tok>
+// expansion/enum_beta.tok
+enum Phase_beta { Ready, Failed, Idle, Loading }
+fn label_beta(p:Phase_beta) -> []u8 {
+  ret match p {
+    Ready => "ready",
+    Failed => "failed",
+    Idle => "idle",
+    Loading => "loading"
+  }
+}
+fn main() !io {
+  for p in [Phase_beta.Ready, Phase_beta.Idle] {
+    print(label_beta(p)); print(" ")
+  }
+  print("\n")
+}
+<tok>
+// expansion/enum_gamma.tok
+enum Phase_gamma { Loading, Idle, Failed, Ready }
+fn label_gamma(p:Phase_gamma) -> []u8 {
+  ret match p {
+    Loading => "loading",
+    Idle => "idle",
+    Failed => "failed",
+    Ready => "ready"
+  }
+}
+fn main() !io {
+  for p in [Phase_gamma.Loading, Phase_gamma.Failed] {
+    print(label_gamma(p)); print(" ")
+  }
+  print("\n")
+}
+<tok>
+// expansion/enum_delta.tok
+enum Phase_delta { Ready, Idle, Failed, Loading }
+fn label_delta(p:Phase_delta) -> []u8 {
+  ret match p {
+    Ready => "ready",
+    Idle => "idle",
+    Failed => "failed",
+    Loading => "loading"
+  }
+}
+fn main() !io {
+  for p in [Phase_delta.Ready, Phase_delta.Failed] {
+    print(label_delta(p)); print(" ")
+  }
+  print("\n")
+}
+<tok>
+// expansion/enum_omega.tok
+enum Phase_omega { Idle, Ready, Loading, Failed }
+fn label_omega(p:Phase_omega) -> []u8 {
+  ret match p {
+    Idle => "idle",
+    Ready => "ready",
+    Loading => "loading",
+    Failed => "failed"
+  }
+}
+fn main() !io {
+  for p in [Phase_omega.Idle, Phase_omega.Loading] {
+    print(label_omega(p)); print(" ")
+  }
+  print("\n")
+}
+<tok>
+// expansion/enum_nova.tok
+enum Phase_nova { Ready, Loading, Failed, Idle }
+fn label_nova(p:Phase_nova) -> []u8 {
+  ret match p {
+    Ready => "ready",
+    Loading => "loading",
+    Failed => "failed",
+    Idle => "idle"
+  }
+}
+fn main() !io {
+  for p in [Phase_nova.Ready, Phase_nova.Failed] {
+    print(label_nova(p)); print(" ")
+  }
+  print("\n")
+}
+<tok>
+// expansion/enum_echo.tok
+enum Phase_echo { Idle, Loading, Failed, Ready }
+fn label_echo(p:Phase_echo) -> []u8 {
+  ret match p {
+    Idle => "idle",
+    Loading => "loading",
+    Failed => "failed",
+    Ready => "ready"
+  }
+}
+fn main() !io {
+  for p in [Phase_echo.Idle, Phase_echo.Failed] {
+    print(label_echo(p)); print(" ")
+  }
+  print("\n")
+}
+<tok>
+// expansion/enum_flux.tok
+enum Phase_flux { Loading, Ready, Failed, Idle }
+fn label_flux(p:Phase_flux) -> []u8 {
+  ret match p {
+    Loading => "loading",
+    Ready => "ready",
+    Failed => "failed",
+    Idle => "idle"
+  }
+}
+fn main() !io {
+  for p in [Phase_flux.Loading, Phase_flux.Failed] {
+    print(label_flux(p)); print(" ")
+  }
+  print("\n")
+}
+<tok>
+// expansion/enum_orbit.tok
+enum Phase_orbit { Failed, Ready, Loading, Idle }
+fn label_orbit(p:Phase_orbit) -> []u8 {
+  ret match p {
+    Failed => "failed",
+    Ready => "ready",
+    Loading => "loading",
+    Idle => "idle"
+  }
+}
+fn main() !io {
+  for p in [Phase_orbit.Failed, Phase_orbit.Loading] {
+    print(label_orbit(p)); print(" ")
+  }
+  print("\n")
+}
+<tok>
+// expansion/enum_pixel.tok
+enum Phase_pixel { Loading, Failed, Idle, Ready }
+fn label_pixel(p:Phase_pixel) -> []u8 {
+  ret match p {
+    Loading => "loading",
+    Failed => "failed",
+    Idle => "idle",
+    Ready => "ready"
+  }
+}
+fn main() !io {
+  for p in [Phase_pixel.Loading, Phase_pixel.Idle] {
+    print(label_pixel(p)); print(" ")
+  }
+  print("\n")
+}
+<tok>
+// expansion/enum_quartz.tok
+enum Phase_quartz { Idle, Ready, Loading, Failed }
+fn label_quartz(p:Phase_quartz) -> []u8 {
+  ret match p {
+    Idle => "idle",
+    Ready => "ready",
+    Loading => "loading",
+    Failed => "failed"
+  }
+}
+fn main() !io {
+  for p in [Phase_quartz.Idle, Phase_quartz.Loading] {
+    print(label_quartz(p)); print(" ")
+  }
+  print("\n")
+}
+<tok>
+// expansion/enum_raven.tok
+enum Phase_raven { Ready, Idle, Failed, Loading }
+fn label_raven(p:Phase_raven) -> []u8 {
+  ret match p {
+    Ready => "ready",
+    Idle => "idle",
+    Failed => "failed",
+    Loading => "loading"
+  }
+}
+fn main() !io {
+  for p in [Phase_raven.Ready, Phase_raven.Failed] {
+    print(label_raven(p)); print(" ")
+  }
+  print("\n")
+}
+<tok>
+// expansion/enum_solar.tok
+enum Phase_solar { Failed, Loading, Idle, Ready }
+fn label_solar(p:Phase_solar) -> []u8 {
+  ret match p {
+    Failed => "failed",
+    Loading => "loading",
+    Idle => "idle",
+    Ready => "ready"
+  }
+}
+fn main() !io {
+  for p in [Phase_solar.Failed, Phase_solar.Idle] {
+    print(label_solar(p)); print(" ")
+  }
+  print("\n")
+}
+<tok>
+// expansion/enum_tango.tok
+enum Phase_tango { Ready, Idle, Loading, Failed }
+fn label_tango(p:Phase_tango) -> []u8 {
+  ret match p {
+    Ready => "ready",
+    Idle => "idle",
+    Loading => "loading",
+    Failed => "failed"
+  }
+}
+fn main() !io {
+  for p in [Phase_tango.Ready, Phase_tango.Loading] {
+    print(label_tango(p)); print(" ")
+  }
+  print("\n")
+}
+<tok>
+// expansion/enum_umbra.tok
+enum Phase_umbra { Failed, Ready, Loading, Idle }
+fn label_umbra(p:Phase_umbra) -> []u8 {
+  ret match p {
+    Failed => "failed",
+    Ready => "ready",
+    Loading => "loading",
+    Idle => "idle"
+  }
+}
+fn main() !io {
+  for p in [Phase_umbra.Failed, Phase_umbra.Loading] {
+    print(label_umbra(p)); print(" ")
+  }
+  print("\n")
+}
+<tok>
+// expansion/enum_velvet.tok
+enum Phase_velvet { Ready, Loading, Idle, Failed }
+fn label_velvet(p:Phase_velvet) -> []u8 {
+  ret match p {
+    Ready => "ready",
+    Loading => "loading",
+    Idle => "idle",
+    Failed => "failed"
+  }
+}
+fn main() !io {
+  for p in [Phase_velvet.Ready, Phase_velvet.Idle] {
+    print(label_velvet(p)); print(" ")
+  }
+  print("\n")
+}
+<tok>
+// expansion/enum_willow.tok
+enum Phase_willow { Ready, Failed, Idle, Loading }
+fn label_willow(p:Phase_willow) -> []u8 {
+  ret match p {
+    Ready => "ready",
+    Failed => "failed",
+    Idle => "idle",
+    Loading => "loading"
+  }
+}
+fn main() !io {
+  for p in [Phase_willow.Ready, Phase_willow.Idle] {
+    print(label_willow(p)); print(" ")
+  }
+  print("\n")
+}
+<tok>
+// expansion/enum_xenon.tok
+enum Phase_xenon { Failed, Idle, Loading, Ready }
+fn label_xenon(p:Phase_xenon) -> []u8 {
+  ret match p {
+    Failed => "failed",
+    Idle => "idle",
+    Loading => "loading",
+    Ready => "ready"
+  }
+}
+fn main() !io {
+  for p in [Phase_xenon.Failed, Phase_xenon.Loading] {
+    print(label_xenon(p)); print(" ")
+  }
+  print("\n")
+}
+<tok>
+// expansion/enum_yonder.tok
+enum Phase_yonder { Failed, Loading, Idle, Ready }
+fn label_yonder(p:Phase_yonder) -> []u8 {
+  ret match p {
+    Failed => "failed",
+    Loading => "loading",
+    Idle => "idle",
+    Ready => "ready"
+  }
+}
+fn main() !io {
+  for p in [Phase_yonder.Failed, Phase_yonder.Idle] {
+    print(label_yonder(p)); print(" ")
+  }
+  print("\n")
+}
+<tok>
+// expansion/enum_zephyr.tok
+enum Phase_zephyr { Idle, Loading, Ready, Failed }
+fn label_zephyr(p:Phase_zephyr) -> []u8 {
+  ret match p {
+    Idle => "idle",
+    Loading => "loading",
+    Ready => "ready",
+    Failed => "failed"
+  }
+}
+fn main() !io {
+  for p in [Phase_zephyr.Idle, Phase_zephyr.Ready] {
+    print(label_zephyr(p)); print(" ")
+  }
+  print("\n")
+}
+<tok>
+// expansion/error_alpha.tok
+fn divide_alpha(a:i64, b:i64) -> !i64 {
+  if b == 0 { ret err(1) }
+  ret ok(a / b)
+}
+fn main() !io {
+  print(match divide_alpha(167, 0) { Ok(v) => v, Err(e) => 0 - e })
+  print("\n")
+}
+<tok>
+// expansion/error_beta.tok
+fn divide_beta(a:i64, b:i64) -> !i64 {
+  if b == 0 { ret err(1) }
+  ret ok(a / b)
+}
+fn main() !io {
+  print(match divide_beta(375, 3) { Ok(v) => v, Err(e) => 0 - e })
+  print("\n")
+}
+<tok>
+// expansion/error_gamma.tok
+fn divide_gamma(a:i64, b:i64) -> !i64 {
+  if b == 0 { ret err(1) }
+  ret ok(a / b)
+}
+fn main() !io {
+  print(match divide_gamma(126, 7) { Ok(v) => v, Err(e) => 0 - e })
+  print("\n")
+}
+<tok>
+// expansion/error_delta.tok
+fn divide_delta(a:i64, b:i64) -> !i64 {
+  if b == 0 { ret err(1) }
+  ret ok(a / b)
+}
+fn main() !io {
+  print(match divide_delta(90, 5) { Ok(v) => v, Err(e) => 0 - e })
+  print("\n")
+}
+<tok>
+// expansion/error_omega.tok
+fn divide_omega(a:i64, b:i64) -> !i64 {
+  if b == 0 { ret err(1) }
+  ret ok(a / b)
+}
+fn main() !io {
+  print(match divide_omega(111, 2) { Ok(v) => v, Err(e) => 0 - e })
+  print("\n")
+}
+<tok>
+// expansion/error_nova.tok
+fn divide_nova(a:i64, b:i64) -> !i64 {
+  if b == 0 { ret err(1) }
+  ret ok(a / b)
+}
+fn main() !io {
+  print(match divide_nova(121, 3) { Ok(v) => v, Err(e) => 0 - e })
+  print("\n")
+}
+<tok>
+// expansion/error_echo.tok
+fn divide_echo(a:i64, b:i64) -> !i64 {
+  if b == 0 { ret err(1) }
+  ret ok(a / b)
+}
+fn main() !io {
+  print(match divide_echo(93, 5) { Ok(v) => v, Err(e) => 0 - e })
+  print("\n")
+}
+<tok>
+// expansion/error_flux.tok
+fn divide_flux(a:i64, b:i64) -> !i64 {
+  if b == 0 { ret err(1) }
+  ret ok(a / b)
+}
+fn main() !io {
+  print(match divide_flux(133, 7) { Ok(v) => v, Err(e) => 0 - e })
+  print("\n")
+}
+<tok>
+// expansion/error_orbit.tok
+fn divide_orbit(a:i64, b:i64) -> !i64 {
+  if b == 0 { ret err(1) }
+  ret ok(a / b)
+}
+fn main() !io {
+  print(match divide_orbit(286, 5) { Ok(v) => v, Err(e) => 0 - e })
+  print("\n")
+}
+<tok>
+// expansion/error_pixel.tok
+fn divide_pixel(a:i64, b:i64) -> !i64 {
+  if b == 0 { ret err(1) }
+  ret ok(a / b)
+}
+fn main() !io {
+  print(match divide_pixel(396, 7) { Ok(v) => v, Err(e) => 0 - e })
+  print("\n")
+}
+<tok>
+// expansion/error_quartz.tok
+fn divide_quartz(a:i64, b:i64) -> !i64 {
+  if b == 0 { ret err(1) }
+  ret ok(a / b)
+}
+fn main() !io {
+  print(match divide_quartz(432, 2) { Ok(v) => v, Err(e) => 0 - e })
+  print("\n")
+}
+<tok>
+// expansion/error_raven.tok
+fn divide_raven(a:i64, b:i64) -> !i64 {
+  if b == 0 { ret err(1) }
+  ret ok(a / b)
+}
+fn main() !io {
+  print(match divide_raven(350, 0) { Ok(v) => v, Err(e) => 0 - e })
+  print("\n")
+}
+<tok>
+// expansion/error_solar.tok
+fn divide_solar(a:i64, b:i64) -> !i64 {
+  if b == 0 { ret err(1) }
+  ret ok(a / b)
+}
+fn main() !io {
+  print(match divide_solar(450, 2) { Ok(v) => v, Err(e) => 0 - e })
+  print("\n")
+}
+<tok>
+// expansion/error_tango.tok
+fn divide_tango(a:i64, b:i64) -> !i64 {
+  if b == 0 { ret err(1) }
+  ret ok(a / b)
+}
+fn main() !io {
+  print(match divide_tango(268, 3) { Ok(v) => v, Err(e) => 0 - e })
+  print("\n")
+}
+<tok>
+// expansion/error_umbra.tok
+fn divide_umbra(a:i64, b:i64) -> !i64 {
+  if b == 0 { ret err(1) }
+  ret ok(a / b)
+}
+fn main() !io {
+  print(match divide_umbra(184, 7) { Ok(v) => v, Err(e) => 0 - e })
+  print("\n")
+}
+<tok>
+// expansion/error_velvet.tok
+fn divide_velvet(a:i64, b:i64) -> !i64 {
+  if b == 0 { ret err(1) }
+  ret ok(a / b)
+}
+fn main() !io {
+  print(match divide_velvet(125, 7) { Ok(v) => v, Err(e) => 0 - e })
+  print("\n")
+}
+<tok>
+// expansion/error_willow.tok
+fn divide_willow(a:i64, b:i64) -> !i64 {
+  if b == 0 { ret err(1) }
+  ret ok(a / b)
+}
+fn main() !io {
+  print(match divide_willow(54, 7) { Ok(v) => v, Err(e) => 0 - e })
+  print("\n")
+}
+<tok>
+// expansion/error_xenon.tok
+fn divide_xenon(a:i64, b:i64) -> !i64 {
+  if b == 0 { ret err(1) }
+  ret ok(a / b)
+}
+fn main() !io {
+  print(match divide_xenon(354, 3) { Ok(v) => v, Err(e) => 0 - e })
+  print("\n")
+}
+<tok>
+// expansion/error_yonder.tok
+fn divide_yonder(a:i64, b:i64) -> !i64 {
+  if b == 0 { ret err(1) }
+  ret ok(a / b)
+}
+fn main() !io {
+  print(match divide_yonder(305, 3) { Ok(v) => v, Err(e) => 0 - e })
+  print("\n")
+}
+<tok>
+// expansion/error_zephyr.tok
+fn divide_zephyr(a:i64, b:i64) -> !i64 {
+  if b == 0 { ret err(1) }
+  ret ok(a / b)
+}
+fn main() !io {
+  print(match divide_zephyr(90, 2) { Ok(v) => v, Err(e) => 0 - e })
+  print("\n")
+}
+<tok>
+// expansion/recursion_alpha.tok
+fn fib_alpha(x:i64) -> i64 {
+  if x < 2 { ret x }
+  ret fib_alpha(x - 1) + fib_alpha(x - 2)
+}
+fn main() !io {
+  for i in 0..15 { print(fib_alpha(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/recursion_beta.tok
+fn fib_beta(x:i64) -> i64 {
+  if x < 2 { ret x }
+  ret fib_beta(x - 1) + fib_beta(x - 2)
+}
+fn main() !io {
+  for i in 0..9 { print(fib_beta(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/recursion_gamma.tok
+fn fib_gamma(x:i64) -> i64 {
+  if x < 2 { ret x }
+  ret fib_gamma(x - 1) + fib_gamma(x - 2)
+}
+fn main() !io {
+  for i in 0..11 { print(fib_gamma(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/recursion_delta.tok
+fn fib_delta(x:i64) -> i64 {
+  if x < 2 { ret x }
+  ret fib_delta(x - 1) + fib_delta(x - 2)
+}
+fn main() !io {
+  for i in 0..11 { print(fib_delta(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/recursion_omega.tok
+fn fib_omega(x:i64) -> i64 {
+  if x < 2 { ret x }
+  ret fib_omega(x - 1) + fib_omega(x - 2)
+}
+fn main() !io {
+  for i in 0..5 { print(fib_omega(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/recursion_nova.tok
+fn fib_nova(x:i64) -> i64 {
+  if x < 2 { ret x }
+  ret fib_nova(x - 1) + fib_nova(x - 2)
+}
+fn main() !io {
+  for i in 0..13 { print(fib_nova(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/recursion_echo.tok
+fn fib_echo(x:i64) -> i64 {
+  if x < 2 { ret x }
+  ret fib_echo(x - 1) + fib_echo(x - 2)
+}
+fn main() !io {
+  for i in 0..13 { print(fib_echo(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/recursion_flux.tok
+fn fib_flux(x:i64) -> i64 {
+  if x < 2 { ret x }
+  ret fib_flux(x - 1) + fib_flux(x - 2)
+}
+fn main() !io {
+  for i in 0..15 { print(fib_flux(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/recursion_orbit.tok
+fn fib_orbit(x:i64) -> i64 {
+  if x < 2 { ret x }
+  ret fib_orbit(x - 1) + fib_orbit(x - 2)
+}
+fn main() !io {
+  for i in 0..12 { print(fib_orbit(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/recursion_pixel.tok
+fn fib_pixel(x:i64) -> i64 {
+  if x < 2 { ret x }
+  ret fib_pixel(x - 1) + fib_pixel(x - 2)
+}
+fn main() !io {
+  for i in 0..7 { print(fib_pixel(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/recursion_quartz.tok
+fn fib_quartz(x:i64) -> i64 {
+  if x < 2 { ret x }
+  ret fib_quartz(x - 1) + fib_quartz(x - 2)
+}
+fn main() !io {
+  for i in 0..6 { print(fib_quartz(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/recursion_raven.tok
+fn fib_raven(x:i64) -> i64 {
+  if x < 2 { ret x }
+  ret fib_raven(x - 1) + fib_raven(x - 2)
+}
+fn main() !io {
+  for i in 0..12 { print(fib_raven(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/recursion_solar.tok
+fn fib_solar(x:i64) -> i64 {
+  if x < 2 { ret x }
+  ret fib_solar(x - 1) + fib_solar(x - 2)
+}
+fn main() !io {
+  for i in 0..14 { print(fib_solar(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/recursion_tango.tok
+fn fib_tango(x:i64) -> i64 {
+  if x < 2 { ret x }
+  ret fib_tango(x - 1) + fib_tango(x - 2)
+}
+fn main() !io {
+  for i in 0..7 { print(fib_tango(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/recursion_umbra.tok
+fn fib_umbra(x:i64) -> i64 {
+  if x < 2 { ret x }
+  ret fib_umbra(x - 1) + fib_umbra(x - 2)
+}
+fn main() !io {
+  for i in 0..9 { print(fib_umbra(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/recursion_velvet.tok
+fn fib_velvet(x:i64) -> i64 {
+  if x < 2 { ret x }
+  ret fib_velvet(x - 1) + fib_velvet(x - 2)
+}
+fn main() !io {
+  for i in 0..13 { print(fib_velvet(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/recursion_willow.tok
+fn fib_willow(x:i64) -> i64 {
+  if x < 2 { ret x }
+  ret fib_willow(x - 1) + fib_willow(x - 2)
+}
+fn main() !io {
+  for i in 0..14 { print(fib_willow(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/recursion_xenon.tok
+fn fib_xenon(x:i64) -> i64 {
+  if x < 2 { ret x }
+  ret fib_xenon(x - 1) + fib_xenon(x - 2)
+}
+fn main() !io {
+  for i in 0..15 { print(fib_xenon(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/recursion_yonder.tok
+fn fib_yonder(x:i64) -> i64 {
+  if x < 2 { ret x }
+  ret fib_yonder(x - 1) + fib_yonder(x - 2)
+}
+fn main() !io {
+  for i in 0..15 { print(fib_yonder(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/recursion_zephyr.tok
+fn fib_zephyr(x:i64) -> i64 {
+  if x < 2 { ret x }
+  ret fib_zephyr(x - 1) + fib_zephyr(x - 2)
+}
+fn main() !io {
+  for i in 0..5 { print(fib_zephyr(i)); print(" ") }
+  print("\n")
+}
+<tok>
+// expansion/float_alpha.tok
+fn area_alpha(radius:f64) -> f64 {
+  ret 3.14159 * radius * radius
+}
+fn main() !io {
+  print(area_alpha(8.5)); print("\n")
+}
+<tok>
+// expansion/float_beta.tok
+fn area_beta(radius:f64) -> f64 {
+  ret 3.14159 * radius * radius
+}
+fn main() !io {
+  print(area_beta(7.5)); print("\n")
+}
+<tok>
+// expansion/float_gamma.tok
+fn area_gamma(radius:f64) -> f64 {
+  ret 3.14159 * radius * radius
+}
+fn main() !io {
+  print(area_gamma(17.5)); print("\n")
+}
+<tok>
+// expansion/float_delta.tok
+fn area_delta(radius:f64) -> f64 {
+  ret 3.14159 * radius * radius
+}
+fn main() !io {
+  print(area_delta(52.5)); print("\n")
+}
+<tok>
+// expansion/float_omega.tok
+fn area_omega(radius:f64) -> f64 {
+  ret 3.14159 * radius * radius
+}
+fn main() !io {
+  print(area_omega(53.5)); print("\n")
+}
+<tok>
+// expansion/float_nova.tok
+fn area_nova(radius:f64) -> f64 {
+  ret 3.14159 * radius * radius
+}
+fn main() !io {
+  print(area_nova(42.5)); print("\n")
+}
+<tok>
+// expansion/float_echo.tok
+fn area_echo(radius:f64) -> f64 {
+  ret 3.14159 * radius * radius
+}
+fn main() !io {
+  print(area_echo(35.5)); print("\n")
+}
+<tok>
+// expansion/float_flux.tok
+fn area_flux(radius:f64) -> f64 {
+  ret 3.14159 * radius * radius
+}
+fn main() !io {
+  print(area_flux(14.5)); print("\n")
+}
+<tok>
+// expansion/float_orbit.tok
+fn area_orbit(radius:f64) -> f64 {
+  ret 3.14159 * radius * radius
+}
+fn main() !io {
+  print(area_orbit(5.5)); print("\n")
+}
+<tok>
+// expansion/float_pixel.tok
+fn area_pixel(radius:f64) -> f64 {
+  ret 3.14159 * radius * radius
+}
+fn main() !io {
+  print(area_pixel(16.5)); print("\n")
+}
+<tok>
+// expansion/float_quartz.tok
+fn area_quartz(radius:f64) -> f64 {
+  ret 3.14159 * radius * radius
+}
+fn main() !io {
+  print(area_quartz(6.5)); print("\n")
+}
+<tok>
+// expansion/float_raven.tok
+fn area_raven(radius:f64) -> f64 {
+  ret 3.14159 * radius * radius
+}
+fn main() !io {
+  print(area_raven(28.5)); print("\n")
+}
+<tok>
+// expansion/float_solar.tok
+fn area_solar(radius:f64) -> f64 {
+  ret 3.14159 * radius * radius
+}
+fn main() !io {
+  print(area_solar(43.5)); print("\n")
+}
+<tok>
+// expansion/float_tango.tok
+fn area_tango(radius:f64) -> f64 {
+  ret 3.14159 * radius * radius
+}
+fn main() !io {
+  print(area_tango(55.5)); print("\n")
+}
+<tok>
+// expansion/float_umbra.tok
+fn area_umbra(radius:f64) -> f64 {
+  ret 3.14159 * radius * radius
+}
+fn main() !io {
+  print(area_umbra(37.5)); print("\n")
+}
+<tok>
+// expansion/float_velvet.tok
+fn area_velvet(radius:f64) -> f64 {
+  ret 3.14159 * radius * radius
+}
+fn main() !io {
+  print(area_velvet(16.5)); print("\n")
+}
+<tok>
+// expansion/float_willow.tok
+fn area_willow(radius:f64) -> f64 {
+  ret 3.14159 * radius * radius
+}
+fn main() !io {
+  print(area_willow(13.5)); print("\n")
+}
+<tok>
+// expansion/float_xenon.tok
+fn area_xenon(radius:f64) -> f64 {
+  ret 3.14159 * radius * radius
+}
+fn main() !io {
+  print(area_xenon(30.5)); print("\n")
+}
+<tok>
+// expansion/float_yonder.tok
+fn area_yonder(radius:f64) -> f64 {
+  ret 3.14159 * radius * radius
+}
+fn main() !io {
+  print(area_yonder(12.5)); print("\n")
+}
+<tok>
+// expansion/float_zephyr.tok
+fn area_zephyr(radius:f64) -> f64 {
+  ret 3.14159 * radius * radius
+}
+fn main() !io {
+  print(area_zephyr(9.5)); print("\n")
+}
+<tok>
+// expansion/arena_alpha.tok
+fn main() !io {
+  xs := alloc(i64, 3)
+  for i in 0..3 { xs[i] = (i + 1) * (i + 1) }
+  total := 0
+  for i in 0..3 { total += xs[i] }
+  print(total); print("\n")
+}
+<tok>
+// expansion/arena_beta.tok
+fn main() !io {
+  xs := alloc(i64, 4)
+  for i in 0..4 { xs[i] = (i + 1) * (i + 1) }
+  total := 0
+  for i in 0..4 { total += xs[i] }
+  print(total); print("\n")
+}
+<tok>
+// expansion/arena_gamma.tok
+fn main() !io {
+  xs := alloc(i64, 3)
+  for i in 0..3 { xs[i] = (i + 1) * (i + 1) }
+  total := 0
+  for i in 0..3 { total += xs[i] }
+  print(total); print("\n")
+}
+<tok>
+// expansion/arena_delta.tok
+fn main() !io {
+  xs := alloc(i64, 7)
+  for i in 0..7 { xs[i] = (i + 1) * (i + 1) }
+  total := 0
+  for i in 0..7 { total += xs[i] }
+  print(total); print("\n")
+}
+<tok>
+// expansion/arena_omega.tok
+fn main() !io {
+  xs := alloc(i64, 4)
+  for i in 0..4 { xs[i] = (i + 1) * (i + 1) }
+  total := 0
+  for i in 0..4 { total += xs[i] }
+  print(total); print("\n")
+}
+<tok>
+// expansion/arena_nova.tok
+fn main() !io {
+  xs := alloc(i64, 8)
+  for i in 0..8 { xs[i] = (i + 1) * (i + 1) }
+  total := 0
+  for i in 0..8 { total += xs[i] }
+  print(total); print("\n")
+}
+<tok>
+// expansion/arena_echo.tok
+fn main() !io {
+  xs := alloc(i64, 9)
+  for i in 0..9 { xs[i] = (i + 1) * (i + 1) }
+  total := 0
+  for i in 0..9 { total += xs[i] }
+  print(total); print("\n")
+}
+<tok>
+// expansion/arena_flux.tok
+fn main() !io {
+  xs := alloc(i64, 4)
+  for i in 0..4 { xs[i] = (i + 1) * (i + 1) }
+  total := 0
+  for i in 0..4 { total += xs[i] }
+  print(total); print("\n")
+}
+<tok>
+// expansion/arena_orbit.tok
+fn main() !io {
+  xs := alloc(i64, 7)
+  for i in 0..7 { xs[i] = (i + 1) * (i + 1) }
+  total := 0
+  for i in 0..7 { total += xs[i] }
+  print(total); print("\n")
+}
+<tok>
+// expansion/arena_pixel.tok
+fn main() !io {
+  xs := alloc(i64, 6)
+  for i in 0..6 { xs[i] = (i + 1) * (i + 1) }
+  total := 0
+  for i in 0..6 { total += xs[i] }
+  print(total); print("\n")
+}
+<tok>
+// expansion/arena_quartz.tok
+fn main() !io {
+  xs := alloc(i64, 8)
+  for i in 0..8 { xs[i] = (i + 1) * (i + 1) }
+  total := 0
+  for i in 0..8 { total += xs[i] }
+  print(total); print("\n")
+}
+<tok>
+// expansion/arena_raven.tok
+fn main() !io {
+  xs := alloc(i64, 8)
+  for i in 0..8 { xs[i] = (i + 1) * (i + 1) }
+  total := 0
+  for i in 0..8 { total += xs[i] }
+  print(total); print("\n")
+}
+<tok>
+// expansion/arena_solar.tok
+fn main() !io {
+  xs := alloc(i64, 4)
+  for i in 0..4 { xs[i] = (i + 1) * (i + 1) }
+  total := 0
+  for i in 0..4 { total += xs[i] }
+  print(total); print("\n")
+}
+<tok>
+// expansion/arena_tango.tok
+fn main() !io {
+  xs := alloc(i64, 5)
+  for i in 0..5 { xs[i] = (i + 1) * (i + 1) }
+  total := 0
+  for i in 0..5 { total += xs[i] }
+  print(total); print("\n")
+}
+<tok>
+// expansion/arena_umbra.tok
+fn main() !io {
+  xs := alloc(i64, 9)
+  for i in 0..9 { xs[i] = (i + 1) * (i + 1) }
+  total := 0
+  for i in 0..9 { total += xs[i] }
+  print(total); print("\n")
+}
+<tok>
+// expansion/arena_velvet.tok
+fn main() !io {
+  xs := alloc(i64, 6)
+  for i in 0..6 { xs[i] = (i + 1) * (i + 1) }
+  total := 0
+  for i in 0..6 { total += xs[i] }
+  print(total); print("\n")
+}
+<tok>
+// expansion/arena_willow.tok
+fn main() !io {
+  xs := alloc(i64, 8)
+  for i in 0..8 { xs[i] = (i + 1) * (i + 1) }
+  total := 0
+  for i in 0..8 { total += xs[i] }
+  print(total); print("\n")
+}
+<tok>
+// expansion/arena_xenon.tok
+fn main() !io {
+  xs := alloc(i64, 3)
+  for i in 0..3 { xs[i] = (i + 1) * (i + 1) }
+  total := 0
+  for i in 0..3 { total += xs[i] }
+  print(total); print("\n")
+}
+<tok>
+// expansion/arena_yonder.tok
+fn main() !io {
+  xs := alloc(i64, 4)
+  for i in 0..4 { xs[i] = (i + 1) * (i + 1) }
+  total := 0
+  for i in 0..4 { total += xs[i] }
+  print(total); print("\n")
+}
+<tok>
+// expansion/arena_zephyr.tok
+fn main() !io {
+  xs := alloc(i64, 9)
+  for i in 0..9 { xs[i] = (i + 1) * (i + 1) }
+  total := 0
+  for i in 0..9 { total += xs[i] }
+  print(total); print("\n")
+}
+<tok>
+// expansion/search_alpha.tok
+fn find_alpha(xs:[]i64, target:i64) -> i64 {
+  lo := 0
+  hi := len(xs) - 1
+  for lo <= hi {
+    mid := (lo + hi) / 2
+    if xs[mid] == target { ret mid }
+    if xs[mid] < target { lo = mid + 1 } else { hi = mid - 1 }
+  }
+  ret 0 - 1
+}
+fn main() !io {
+  data := [10, 19, 45, 63, 82, 101, 114]
+  print(find_alpha(data, 208)); print("\n")
+}
+<tok>
+// expansion/search_beta.tok
+fn find_beta(xs:[]i64, target:i64) -> i64 {
+  lo := 0
+  hi := len(xs) - 1
+  for lo <= hi {
+    mid := (lo + hi) / 2
+    if xs[mid] == target { ret mid }
+    if xs[mid] < target { lo = mid + 1 } else { hi = mid - 1 }
+  }
+  ret 0 - 1
+}
+fn main() !io {
+  data := [3, 46, 51, 133, 134, 145, 197]
+  print(find_beta(data, 134)); print("\n")
+}
+<tok>
+// expansion/search_gamma.tok
+fn find_gamma(xs:[]i64, target:i64) -> i64 {
+  lo := 0
+  hi := len(xs) - 1
+  for lo <= hi {
+    mid := (lo + hi) / 2
+    if xs[mid] == target { ret mid }
+    if xs[mid] < target { lo = mid + 1 } else { hi = mid - 1 }
+  }
+  ret 0 - 1
+}
+fn main() !io {
+  data := [6, 19, 20, 36, 68, 79, 85]
+  print(find_gamma(data, 79)); print("\n")
+}
+<tok>
+// expansion/search_delta.tok
+fn find_delta(xs:[]i64, target:i64) -> i64 {
+  lo := 0
+  hi := len(xs) - 1
+  for lo <= hi {
+    mid := (lo + hi) / 2
+    if xs[mid] == target { ret mid }
+    if xs[mid] < target { lo = mid + 1 } else { hi = mid - 1 }
+  }
+  ret 0 - 1
+}
+fn main() !io {
+  data := [50, 108, 111, 125, 144, 172, 179]
+  print(find_delta(data, 216)); print("\n")
+}
+<tok>
+// expansion/search_omega.tok
+fn find_omega(xs:[]i64, target:i64) -> i64 {
+  lo := 0
+  hi := len(xs) - 1
+  for lo <= hi {
+    mid := (lo + hi) / 2
+    if xs[mid] == target { ret mid }
+    if xs[mid] < target { lo = mid + 1 } else { hi = mid - 1 }
+  }
+  ret 0 - 1
+}
+fn main() !io {
+  data := [12, 19, 51, 54, 81, 113, 162]
+  print(find_omega(data, 162)); print("\n")
+}
+<tok>
+// expansion/search_nova.tok
+fn find_nova(xs:[]i64, target:i64) -> i64 {
+  lo := 0
+  hi := len(xs) - 1
+  for lo <= hi {
+    mid := (lo + hi) / 2
+    if xs[mid] == target { ret mid }
+    if xs[mid] < target { lo = mid + 1 } else { hi = mid - 1 }
+  }
+  ret 0 - 1
+}
+fn main() !io {
+  data := [5, 6, 17, 114, 138, 139, 145]
+  print(find_nova(data, 17)); print("\n")
+}
+<tok>
+// expansion/search_echo.tok
+fn find_echo(xs:[]i64, target:i64) -> i64 {
+  lo := 0
+  hi := len(xs) - 1
+  for lo <= hi {
+    mid := (lo + hi) / 2
+    if xs[mid] == target { ret mid }
+    if xs[mid] < target { lo = mid + 1 } else { hi = mid - 1 }
+  }
+  ret 0 - 1
+}
+fn main() !io {
+  data := [16, 71, 74, 106, 115, 156, 172]
+  print(find_echo(data, 279)); print("\n")
+}
+<tok>
+// expansion/search_flux.tok
+fn find_flux(xs:[]i64, target:i64) -> i64 {
+  lo := 0
+  hi := len(xs) - 1
+  for lo <= hi {
+    mid := (lo + hi) / 2
+    if xs[mid] == target { ret mid }
+    if xs[mid] < target { lo = mid + 1 } else { hi = mid - 1 }
+  }
+  ret 0 - 1
+}
+fn main() !io {
+  data := [28, 32, 76, 88, 130, 155, 188]
+  print(find_flux(data, 130)); print("\n")
+}
+<tok>
+// expansion/search_orbit.tok
+fn find_orbit(xs:[]i64, target:i64) -> i64 {
+  lo := 0
+  hi := len(xs) - 1
+  for lo <= hi {
+    mid := (lo + hi) / 2
+    if xs[mid] == target { ret mid }
+    if xs[mid] < target { lo = mid + 1 } else { hi = mid - 1 }
+  }
+  ret 0 - 1
+}
+fn main() !io {
+  data := [3, 8, 16, 112, 125, 191, 197]
+  print(find_orbit(data, 197)); print("\n")
+}
+<tok>
+// expansion/search_pixel.tok
+fn find_pixel(xs:[]i64, target:i64) -> i64 {
+  lo := 0
+  hi := len(xs) - 1
+  for lo <= hi {
+    mid := (lo + hi) / 2
+    if xs[mid] == target { ret mid }
+    if xs[mid] < target { lo = mid + 1 } else { hi = mid - 1 }
+  }
+  ret 0 - 1
+}
+fn main() !io {
+  data := [14, 43, 55, 67, 113, 191, 195]
+  print(find_pixel(data, 55)); print("\n")
+}
+<tok>
+// expansion/search_quartz.tok
+fn find_quartz(xs:[]i64, target:i64) -> i64 {
+  lo := 0
+  hi := len(xs) - 1
+  for lo <= hi {
+    mid := (lo + hi) / 2
+    if xs[mid] == target { ret mid }
+    if xs[mid] < target { lo = mid + 1 } else { hi = mid - 1 }
+  }
+  ret 0 - 1
+}
+fn main() !io {
+  data := [1, 16, 41, 100, 104, 108, 113]
+  print(find_quartz(data, 16)); print("\n")
+}
+<tok>
+// expansion/search_raven.tok
+fn find_raven(xs:[]i64, target:i64) -> i64 {
+  lo := 0
+  hi := len(xs) - 1
+  for lo <= hi {
+    mid := (lo + hi) / 2
+    if xs[mid] == target { ret mid }
+    if xs[mid] < target { lo = mid + 1 } else { hi = mid - 1 }
+  }
+  ret 0 - 1
+}
+fn main() !io {
+  data := [27, 47, 49, 90, 120, 140, 185]
+  print(find_raven(data, 140)); print("\n")
+}
+<tok>
+// expansion/search_solar.tok
+fn find_solar(xs:[]i64, target:i64) -> i64 {
+  lo := 0
+  hi := len(xs) - 1
+  for lo <= hi {
+    mid := (lo + hi) / 2
+    if xs[mid] == target { ret mid }
+    if xs[mid] < target { lo = mid + 1 } else { hi = mid - 1 }
+  }
+  ret 0 - 1
+}
+fn main() !io {
+  data := [4, 27, 29, 104, 106, 111, 195]
+  print(find_solar(data, 195)); print("\n")
+}
+<tok>
+// expansion/search_tango.tok
+fn find_tango(xs:[]i64, target:i64) -> i64 {
+  lo := 0
+  hi := len(xs) - 1
+  for lo <= hi {
+    mid := (lo + hi) / 2
+    if xs[mid] == target { ret mid }
+    if xs[mid] < target { lo = mid + 1 } else { hi = mid - 1 }
+  }
+  ret 0 - 1
+}
+fn main() !io {
+  data := [11, 34, 51, 80, 142, 154, 164]
+  print(find_tango(data, 164)); print("\n")
+}
+<tok>
+// expansion/search_umbra.tok
+fn find_umbra(xs:[]i64, target:i64) -> i64 {
+  lo := 0
+  hi := len(xs) - 1
+  for lo <= hi {
+    mid := (lo + hi) / 2
+    if xs[mid] == target { ret mid }
+    if xs[mid] < target { lo = mid + 1 } else { hi = mid - 1 }
+  }
+  ret 0 - 1
+}
+fn main() !io {
+  data := [19, 72, 135, 143, 191, 194, 195]
+  print(find_umbra(data, 135)); print("\n")
+}
+<tok>
+// expansion/search_velvet.tok
+fn find_velvet(xs:[]i64, target:i64) -> i64 {
+  lo := 0
+  hi := len(xs) - 1
+  for lo <= hi {
+    mid := (lo + hi) / 2
+    if xs[mid] == target { ret mid }
+    if xs[mid] < target { lo = mid + 1 } else { hi = mid - 1 }
+  }
+  ret 0 - 1
+}
+fn main() !io {
+  data := [30, 45, 85, 118, 130, 176, 187]
+  print(find_velvet(data, 118)); print("\n")
+}
+<tok>
+// expansion/search_willow.tok
+fn find_willow(xs:[]i64, target:i64) -> i64 {
+  lo := 0
+  hi := len(xs) - 1
+  for lo <= hi {
+    mid := (lo + hi) / 2
+    if xs[mid] == target { ret mid }
+    if xs[mid] < target { lo = mid + 1 } else { hi = mid - 1 }
+  }
+  ret 0 - 1
+}
+fn main() !io {
+  data := [8, 16, 48, 63, 71, 80, 193]
+  print(find_willow(data, 71)); print("\n")
+}
+<tok>
+// expansion/search_xenon.tok
+fn find_xenon(xs:[]i64, target:i64) -> i64 {
+  lo := 0
+  hi := len(xs) - 1
+  for lo <= hi {
+    mid := (lo + hi) / 2
+    if xs[mid] == target { ret mid }
+    if xs[mid] < target { lo = mid + 1 } else { hi = mid - 1 }
+  }
+  ret 0 - 1
+}
+fn main() !io {
+  data := [95, 120, 127, 133, 158, 164, 195]
+  print(find_xenon(data, 127)); print("\n")
+}
+<tok>
+// expansion/search_yonder.tok
+fn find_yonder(xs:[]i64, target:i64) -> i64 {
+  lo := 0
+  hi := len(xs) - 1
+  for lo <= hi {
+    mid := (lo + hi) / 2
+    if xs[mid] == target { ret mid }
+    if xs[mid] < target { lo = mid + 1 } else { hi = mid - 1 }
+  }
+  ret 0 - 1
+}
+fn main() !io {
+  data := [78, 82, 99, 140, 151, 164, 171]
+  print(find_yonder(data, 82)); print("\n")
+}
+<tok>
+// expansion/search_zephyr.tok
+fn find_zephyr(xs:[]i64, target:i64) -> i64 {
+  lo := 0
+  hi := len(xs) - 1
+  for lo <= hi {
+    mid := (lo + hi) / 2
+    if xs[mid] == target { ret mid }
+    if xs[mid] < target { lo = mid + 1 } else { hi = mid - 1 }
+  }
+  ret 0 - 1
+}
+fn main() !io {
+  data := [2, 47, 51, 82, 109, 149, 157]
+  print(find_zephyr(data, 109)); print("\n")
+}
+<tok>
+// expansion/grid_alpha.tok
+fn main() !io {
+  for row in 0..4 {
+    for col in 0..8 {
+      if (row + col) % 2 == 0 { print("#") } else { print(".") }
+    }
+    print("\n")
+  }
+}
+<tok>
+// expansion/grid_beta.tok
+fn main() !io {
+  for row in 0..2 {
+    for col in 0..9 {
+      if (row + col) % 2 == 0 { print("#") } else { print(".") }
+    }
+    print("\n")
+  }
+}
+<tok>
+// expansion/grid_gamma.tok
+fn main() !io {
+  for row in 0..6 {
+    for col in 0..4 {
+      if (row + col) % 2 == 0 { print("#") } else { print(".") }
+    }
+    print("\n")
+  }
+}
+<tok>
+// expansion/grid_delta.tok
+fn main() !io {
+  for row in 0..6 {
+    for col in 0..9 {
+      if (row + col) % 2 == 0 { print("#") } else { print(".") }
+    }
+    print("\n")
+  }
+}
+<tok>
+// expansion/grid_omega.tok
+fn main() !io {
+  for row in 0..2 {
+    for col in 0..3 {
+      if (row + col) % 2 == 0 { print("#") } else { print(".") }
+    }
+    print("\n")
+  }
+}
+<tok>
+// expansion/grid_nova.tok
+fn main() !io {
+  for row in 0..2 {
+    for col in 0..3 {
+      if (row + col) % 2 == 0 { print("#") } else { print(".") }
+    }
+    print("\n")
+  }
+}
+<tok>
+// expansion/grid_echo.tok
+fn main() !io {
+  for row in 0..2 {
+    for col in 0..7 {
+      if (row + col) % 2 == 0 { print("#") } else { print(".") }
+    }
+    print("\n")
+  }
+}
+<tok>
+// expansion/grid_flux.tok
+fn main() !io {
+  for row in 0..5 {
+    for col in 0..5 {
+      if (row + col) % 2 == 0 { print("#") } else { print(".") }
+    }
+    print("\n")
+  }
+}
+<tok>
+// expansion/grid_orbit.tok
+fn main() !io {
+  for row in 0..5 {
+    for col in 0..5 {
+      if (row + col) % 2 == 0 { print("#") } else { print(".") }
+    }
+    print("\n")
+  }
+}
+<tok>
+// expansion/grid_pixel.tok
+fn main() !io {
+  for row in 0..6 {
+    for col in 0..5 {
+      if (row + col) % 2 == 0 { print("#") } else { print(".") }
+    }
+    print("\n")
+  }
+}
+<tok>
+// expansion/grid_quartz.tok
+fn main() !io {
+  for row in 0..4 {
+    for col in 0..2 {
+      if (row + col) % 2 == 0 { print("#") } else { print(".") }
+    }
+    print("\n")
+  }
+}
+<tok>
+// expansion/grid_raven.tok
+fn main() !io {
+  for row in 0..5 {
+    for col in 0..3 {
+      if (row + col) % 2 == 0 { print("#") } else { print(".") }
+    }
+    print("\n")
+  }
+}
+<tok>
+// expansion/grid_solar.tok
+fn main() !io {
+  for row in 0..6 {
+    for col in 0..5 {
+      if (row + col) % 2 == 0 { print("#") } else { print(".") }
+    }
+    print("\n")
+  }
+}
+<tok>
+// expansion/grid_tango.tok
+fn main() !io {
+  for row in 0..6 {
+    for col in 0..3 {
+      if (row + col) % 2 == 0 { print("#") } else { print(".") }
+    }
+    print("\n")
+  }
+}
+<tok>
+// expansion/grid_umbra.tok
+fn main() !io {
+  for row in 0..3 {
+    for col in 0..2 {
+      if (row + col) % 2 == 0 { print("#") } else { print(".") }
+    }
+    print("\n")
+  }
+}
+<tok>
+// expansion/grid_velvet.tok
+fn main() !io {
+  for row in 0..5 {
+    for col in 0..4 {
+      if (row + col) % 2 == 0 { print("#") } else { print(".") }
+    }
+    print("\n")
+  }
+}
+<tok>
+// expansion/grid_willow.tok
+fn main() !io {
+  for row in 0..5 {
+    for col in 0..9 {
+      if (row + col) % 2 == 0 { print("#") } else { print(".") }
+    }
+    print("\n")
+  }
+}
+<tok>
+// expansion/grid_xenon.tok
+fn main() !io {
+  for row in 0..3 {
+    for col in 0..8 {
+      if (row + col) % 2 == 0 { print("#") } else { print(".") }
+    }
+    print("\n")
+  }
+}
+<tok>
+// expansion/grid_yonder.tok
+fn main() !io {
+  for row in 0..2 {
+    for col in 0..3 {
+      if (row + col) % 2 == 0 { print("#") } else { print(".") }
+    }
+    print("\n")
+  }
+}
+<tok>
+// expansion/grid_zephyr.tok
+fn main() !io {
+  for row in 0..4 {
+    for col in 0..5 {
+      if (row + col) % 2 == 0 { print("#") } else { print(".") }
+    }
+    print("\n")
+  }
+}

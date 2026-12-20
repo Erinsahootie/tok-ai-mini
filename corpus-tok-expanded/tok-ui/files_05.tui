@@ -1,0 +1,16 @@
+// files app, Bright & Cool (tok-ui identity)
+window "Files" {
+  col gap=3 pad=4 grow=1 {
+    heading "~/docs" id=path
+    grid cols=2 gap=3 {
+      card { label "One" bold
+        progress 70 }
+      card { label "Two" bold
+        progress 86 }
+    }
+    row gap=2 {
+      button "Open" primary id=open
+      button "Up" ghost id=up
+    }
+  }
+}

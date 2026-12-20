@@ -1,0 +1,10 @@
+// weather logic: state + click dispatch for weather.tui
+state := 19
+fn click(id:i64) -> i64 {
+  if id == 0 { state += 2 }
+  ret state
+}
+fn main() !io {
+  for i in 0..1 { print(click(i)); print(" ") }
+  print("\n")
+}

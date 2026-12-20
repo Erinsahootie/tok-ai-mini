@@ -1,0 +1,17 @@
+// notes app, Bright & Cool (tok-ui identity)
+window "Notes" {
+  col gap=3 pad=4 grow=1 {
+    tabs {
+      tab "Notes" sel
+      tab "More"
+      tab "About"
+    }
+    heading "Untitled" id=title
+    label "as light as possible" dim
+    row gap=2 {
+      button "Save" primary id=save
+      button "Share" ghost id=share
+    }
+    badge "new"
+  }
+}

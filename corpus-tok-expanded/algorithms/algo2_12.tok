@@ -1,0 +1,8 @@
+// partition around pivot
+fn main() !io {
+  vals := [9, 1, 31, 35, 37, 30, 10, 4]
+  for x in vals { if x < 49 { print(x); print(" ") } }
+  print("| ")
+  for x in vals { if x >= 49 { print(x); print(" ") } }
+  print("\n")
+}

@@ -1,0 +1,8 @@
+// http status code
+enum Status { Ok, Moved, NotFound, ServerError }
+fn code(s:Status) -> i64 {
+  ret match s {
+    Ok => 200, Moved => 301, NotFound => 404, ServerError => 500
+  }
+}
+fn main() !io { print(code(Status.Ok)); print("\n") }

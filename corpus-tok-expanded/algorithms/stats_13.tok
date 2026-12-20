@@ -1,0 +1,10 @@
+// count above average
+fn main() !io {
+  nums := [14, 50, 18, 46, 53, 63, 42, 38]
+  s := 0
+  for x in nums { s += x }
+  avg := s / len(nums)
+  n := 0
+  for x in nums { if x > avg { n += 1 } }
+  print(n); print("\n")
+}

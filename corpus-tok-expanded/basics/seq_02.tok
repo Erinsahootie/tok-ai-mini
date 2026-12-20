@@ -1,0 +1,8 @@
+// sequence sum
+fn fact_sum(n:i64) -> i64 {
+  s := 0
+  p := 1
+  for i in 1..n + 1 { p *= i; s += p }
+  ret s
+}
+fn main() !io { print(fact_sum(15)); print("\n") }

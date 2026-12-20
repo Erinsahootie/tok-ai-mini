@@ -1,0 +1,7 @@
+// rotate left by 2
+fn main() !io {
+  data := [4, 1, 22, 9, 5, 12, 9, 10]
+  n := len(data)
+  for i in 0..n { print(data[(i + 2) % n]); print(" ") }
+  print("\n")
+}

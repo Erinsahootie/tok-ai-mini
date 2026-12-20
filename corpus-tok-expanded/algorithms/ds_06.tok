@@ -1,0 +1,10 @@
+// fnv-1a hash
+fn hash(s:[]u8) -> i64 {
+  h := 1469598103934665603
+  for c in s {
+    h ^= i64(c)
+    h *= 1099511628211
+  }
+  ret h & 0xffffff
+}
+fn main() !io { print(hash("browser")); print("\n") }

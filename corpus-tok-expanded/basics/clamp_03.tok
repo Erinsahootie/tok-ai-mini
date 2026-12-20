@@ -1,0 +1,10 @@
+// clamp volume to 0..255
+fn vol(x:i64) -> i64 {
+  y := x
+  if y < 0 { y = 0 }
+  if y > 255 { y = 255 }
+  ret y
+}
+fn main() !io {
+  print(vol(299)); print("\n"); print(vol(0 - 20)); print("\n")
+}

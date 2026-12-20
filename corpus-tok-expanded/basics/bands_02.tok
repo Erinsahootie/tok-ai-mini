@@ -1,0 +1,9 @@
+// grade band from a score
+fn grade(x:i64) -> []u8 {
+  if x >= 89 { ret "A" }
+  if x >= 51 { ret "B" }
+  if x >= 36 { ret "C" }
+  if x >= 32 { ret "D" }
+  ret "F"
+}
+fn main() !io { print(grade(65)); print("\n") }

@@ -1,0 +1,8 @@
+// rect area/perimeter
+struct Rect { w:i64, h:i64 }
+fn area(r:Rect) -> i64 { ret r.w * r.h }
+fn perim(r:Rect) -> i64 { ret 2 * (r.w + r.h) }
+fn main() !io {
+  r := Rect{w:107, h:230}
+  print(area(r)); print(" "); print(perim(r)); print("\n")
+}

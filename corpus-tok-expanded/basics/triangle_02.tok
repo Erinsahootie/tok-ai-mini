@@ -1,0 +1,5 @@
+// triangle perimeter and area-ish
+fn main() !io {
+  a := 7; b := 3; c := 8
+  print(a + b + c); print(" "); print(a * b / 2); print("\n")
+}

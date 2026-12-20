@@ -1,0 +1,9 @@
+// initials
+fn main() !io {
+  s := "bright cool"
+  print(s[0])
+  for i in 1..len(s) {
+    if s[i - 1] == ' ' { print(s[i]) }
+  }
+  print("\n")
+}

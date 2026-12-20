@@ -1,0 +1,14 @@
+// music app, Bright & Cool (tok-ui identity)
+window "Music" {
+  col gap=3 pad=4 grow=1 {
+    heading "violet hour" id=track
+    label "local only" dim
+    row gap=2 {
+      button "Prev" ghost id=prev
+      button "Play" primary id=play
+      button "Next" ghost id=next
+    }
+    progress 57
+    label "used" dim
+  }
+}

@@ -1,0 +1,29 @@
+{
+ "micro_tok": {
+  "weights": "weights_ladder_micro_tok.bin",
+  "bytes": 517335,
+  "tokens": 200,
+  "wall_s": 0.158,
+  "tok_per_s": 1263.7,
+  "child_max_rss_mb": 35,
+  "sample": "<tok>\nfn main() !io {\n  if 2 1) := * = 0 { } = ret = > }\n  ret 1) ok(s_c = 9, print(\"\\n\")\n}\n\n<tok>\n// { expansion/f6463.tok> {\n    for -> { - main() = { match print(\" i += + x {\n  for { }\n  ret b \"); {\n  print(s[j i] e \"\n  ret + in 2 > }\n}\n"
+ },
+ "medium_tok": {
+  "weights": "weights_ladder_medium_tok.bin",
+  "bytes": 4101335,
+  "tokens": 100,
+  "wall_s": 0.445,
+  "tok_per_s": 224.7,
+  "child_max_rss_mb": 35,
+  "sample": "<tok>\nfn main() !io {\n  for i in 0..len(s) 0..8 {\n    print(cal); print(\" \") }\n    print(c_al); print(\"\\n\")\n}\n\n<tok>\n// expansion/count_flta.tok\nfn main() !i64(1497) {\n  if := s[5, alloc(i64, 0] = 0xs[0,\n"
+ },
+ "mini157k_v6": {
+  "weights": "weights6.bin",
+  "bytes": 636631,
+  "tokens": 200,
+  "wall_s": 0.2,
+  "tok_per_s": 999.5,
+  "child_max_rss_mb": 35,
+  "sample": "<tok>\nfn main() !io {\n  print(match(25, /1) - / /+ 1) }\n  print(\"\\n\")\n}\n\n\n<tok>\n// algorithms/tran_sumentsub(n), 7.tok\nstruct { y:i64) }\nstruct -> Plit { ret err.scorever {\n  if sum(b.0) := 0x80x46020:10; k Zero0}\n  if hau16); print(\" \") }\n"
+ }
+}

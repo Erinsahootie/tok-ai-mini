@@ -1,0 +1,9 @@
+// size band from a score
+fn size(x:i64) -> []u8 {
+  if x >= 94 { ret "xl" }
+  if x >= 92 { ret "large" }
+  if x >= 89 { ret "med" }
+  if x >= 45 { ret "small" }
+  ret "tiny"
+}
+fn main() !io { print(size(29)); print("\n") }

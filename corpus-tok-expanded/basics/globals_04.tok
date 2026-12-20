@@ -1,0 +1,7 @@
+// global counter
+count := 0
+fn bump() -> i64 { count += 1; ret count }
+fn main() !io {
+  for i in 0..6 { print(bump()); print(" ") }
+  print("\n")
+}

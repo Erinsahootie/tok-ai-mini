@@ -1,0 +1,5 @@
+// triangle inequality
+fn valid(a:i64, b:i64, c:i64) -> bool {
+  ret a + b > c && b + c > a && a + c > b
+}
+fn main() !io { print(valid(8, 7, 10)); print("\n") }

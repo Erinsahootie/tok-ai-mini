@@ -1,0 +1,131 @@
+{
+ "model": "tok-ai-mini v6 (streaming)",
+ "init": "weights5.bin",
+ "out": "weights6.bin",
+ "slice_gb": 1.5,
+ "slice_index": 1,
+ "slice_bytes": 15117517,
+ "slice_progress": 0.010078,
+ "offsets": {
+  "magicoder": 1600,
+  "codefeedback": 1600,
+  "codealpaca": 1600,
+  "tokenbender": 1600,
+  "python500k": 1600
+ },
+ "exhausted": [],
+ "totals": {
+  "fetched": 8000,
+  "accepted": 6525,
+  "heldout": 66,
+  "dedup": 713,
+  "filtered": 696,
+  "source_bytes": 15117517,
+  "pruned_bytes": 15125517,
+  "steps": 240
+ },
+ "per_dataset": {
+  "magicoder": {
+   "fetched": 1600,
+   "accepted": 1469,
+   "heldout": 15,
+   "dedup": 0,
+   "filtered": 116,
+   "bytes": 4215944
+  },
+  "codefeedback": {
+   "fetched": 1600,
+   "accepted": 863,
+   "heldout": 10,
+   "dedup": 651,
+   "filtered": 76,
+   "bytes": 3926675
+  },
+  "codealpaca": {
+   "fetched": 1600,
+   "accepted": 1225,
+   "heldout": 14,
+   "dedup": 0,
+   "filtered": 361,
+   "bytes": 545639
+  },
+  "tokenbender": {
+   "fetched": 1600,
+   "accepted": 1463,
+   "heldout": 12,
+   "dedup": 0,
+   "filtered": 125,
+   "bytes": 2036358
+  },
+  "python500k": {
+   "fetched": 1600,
+   "accepted": 1505,
+   "heldout": 15,
+   "dedup": 62,
+   "filtered": 18,
+   "bytes": 4392901
+  }
+ },
+ "filter_reasons": {
+  "lang": 132,
+  "minified": 46,
+  "secret": 44,
+  "short": 315,
+  "nocode": 150,
+  "nonprintable": 2,
+  "repetitive": 7
+ },
+ "heldout_examples": 66,
+ "slice_baseline": {
+  "original_bpc": 2.7804,
+  "tok_synthetic_bpc": 1.4889,
+  "hf_heldout_bpc": 2.3307,
+  "hf_heldout_nll": 3.0208,
+  "hf_heldout_examples": 10
+ },
+ "eval": {
+  "original_bpc": 2.7097,
+  "tok_synthetic_bpc": 1.538,
+  "hf_heldout_bpc": 2.1011,
+  "hf_heldout_nll": 2.719,
+  "hf_heldout_examples": 66
+ },
+ "history": [],
+ "datasets": {
+  "magicoder": {
+   "repo": "ise-uiuc/Magicoder-OSS-Instruct-75K",
+   "license": "MIT",
+   "rows": 75197,
+   "note": "OSS-instruct pairs seeded from permissive code"
+  },
+  "codefeedback": {
+   "repo": "m-a-p/CodeFeedback-Filtered-Instruction",
+   "license": "Apache-2.0",
+   "rows": 156526,
+   "note": "filtered multi-turn code instruction"
+  },
+  "codealpaca": {
+   "repo": "sahil2801/CodeAlpaca-20k",
+   "license": "CC-BY-4.0",
+   "rows": 20022,
+   "note": "attribution: CodeAlpaca-20k (sahil2801)"
+  },
+  "tokenbender": {
+   "repo": "TokenBender/code_instructions_122k_alpaca_style",
+   "license": "Apache-2.0",
+   "rows": 121959,
+   "note": "alpaca-style code instructions"
+  },
+  "python500k": {
+   "repo": "jtatman/python-code-dataset-500k",
+   "license": "MIT",
+   "rows": 559515,
+   "note": "python instruction/output, 1.46 GB uncompressed"
+  }
+ },
+ "gated_refused": {
+  "stack-smol": "bigcode/the-stack-smol (gated-auto; Erin terms + token via Secure Vault, see STACK.md)",
+  "stack-v2": "bigcode/the-stack-v2 (gated, IDs-only + S3, see STACK.md)"
+ },
+ "updated": "2026-12-19T08:53:45Z"
+}

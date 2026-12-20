@@ -1,0 +1,16 @@
+// binary tree in an arena, inorder
+struct Node { value:i64, left:i64, right:i64 }
+fn walk(nodes:[]Node, at:i64) !io {
+  if at < 0 { ret }
+  walk(nodes, nodes[at].left)
+  print(nodes[at].value); print(" ")
+  walk(nodes, nodes[at].right)
+}
+fn main() !io {
+  nodes := alloc(Node, 3)
+  nodes[0] = Node{value:5, left:1, right:2}
+  nodes[1] = Node{value:3, left:0 - 1, right:0 - 1}
+  nodes[2] = Node{value:11, left:0 - 1, right:0 - 1}
+  walk(nodes, 0)
+  print("\n")
+}

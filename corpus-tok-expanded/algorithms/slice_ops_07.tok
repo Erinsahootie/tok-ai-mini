@@ -1,0 +1,12 @@
+// reverse in place
+fn rev(items:[]i64) {
+  i := 0
+  j := len(items) - 1
+  for i < j { t := items[i]; items[i] = items[j]; items[j] = t; i += 1; j -= 1 }
+}
+fn main() !io {
+  items := [19, 12, 6, 14, 5, 18, 18, 17]
+  rev(items)
+  for x in items { print(x); print(" ") }
+  print("\n")
+}

@@ -1,0 +1,9 @@
+// lcg prng
+fn main() !io {
+  s := 4279
+  for i in 0..5 {
+    s = (s * 1103515245 + 12345) & 0x7fffffff
+    print(s % 100); print(" ")
+  }
+  print("\n")
+}

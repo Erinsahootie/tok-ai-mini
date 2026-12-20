@@ -1,0 +1,9 @@
+// array of structs
+struct Task { name:[]u8, done:bool }
+fn main() !io {
+  tasks := alloc(Task, 4)
+  for i in 0..4 { tasks[i] = Task{name:"job", done:i % 2 == 0} }
+  open := 0
+  for t in tasks { if !t.done { open += 1 } }
+  print(open); print(" open\n")
+}

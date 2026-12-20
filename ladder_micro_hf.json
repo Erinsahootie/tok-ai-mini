@@ -1,0 +1,59 @@
+{
+ "preset": "micro",
+ "variant": "hf",
+ "params": 128000,
+ "target": 128000,
+ "cfg": {
+  "d": 40,
+  "layers": 4,
+  "heads": 2,
+  "ctx": 416,
+  "mlp": 132,
+  "vocab": 512,
+  "rope": 0,
+  "tied": 0,
+  "act": "relu",
+  "rms": 0
+ },
+ "steps": 200,
+ "batch": 16,
+ "seq": 128,
+ "token_positions": 409600,
+ "train_seconds": 93.0,
+ "loss_first10": 5.9863,
+ "loss_last10": 3.2406,
+ "weights": "weights_ladder_micro_hf.bin",
+ "weights_bytes": 517335,
+ "eval": {
+  "tok_synthetic_bpc": 2.8503,
+  "dr_useful_bpc": 2.9774,
+  "gemini_bpc": 2.7897,
+  "expansion_bpc": 2.839,
+  "hf_heldout_bpc": 3.7624,
+  "compile_rate": 0.0,
+  "compile_n": 16,
+  "compile_samples": [
+   {
+    "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+    "compiled": false,
+    "program": "fn add(a:i64, b:i64) -> i64 {\n  print(\"_ main() == 1(\"[i/fanilec[i\\n\\n\") print(\"(\"\n  }\n\n<// in print\n  for 2\n  }\nfn m)); {\n    p_pc ret b := { x >\nfn fan() bal:in :="
+   },
+   {
+    "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+    "compiled": false,
+    "program": "fn add(a:i64, b:i64) -> i64 {\n  print(d.\n}\n\nfn main() }\n}\")\n// }\n\n<tok =>\nfn mainatch {(\"\\ntok\n\n<siono { { * 1x {\n  print(io }(\" -> in !(sto in {\n    print(fal len(y); i64"
+   },
+   {
+    "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+    "compiled": false,
+    "program": "fn square(x:i64) -> i64 {\n  print(h= <a }> { \"\n  ret io i\nfn print(\"\\n\")\n  if b((x i) == in=> == - print(tidri\n  for fan)); main() { }\n}\n\n<tok - 1) !"
+   },
+   {
+    "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+    "compiled": false,
+    "program": "fn square(x:i64) -> i64 {\n  x n in :== 1(p i(in {\n  ps.\") 0.(\"[(= == ex * + {\n  }\n  ret * { 2o fif ! }\n  fn { c io 1\nif in !i, }\n  if"
+   }
+  ]
+ },
+ "sample": "<tok>\nfn main() !io {\n  for := >= := s(a n {(\"\\n\")\n\n() } !b.i64) { !!i i print\n\n\n<sion:i64, ex {]\n  // * b print(\"\\n\")"
+}

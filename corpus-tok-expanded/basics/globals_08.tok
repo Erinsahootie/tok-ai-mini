@@ -1,0 +1,7 @@
+// running total global
+acc := 0
+fn add(x:i64) { acc += x }
+fn main() !io {
+  for x in [90, 81, 66, 6, 27] { add(x) }
+  print(acc); print("\n")
+}

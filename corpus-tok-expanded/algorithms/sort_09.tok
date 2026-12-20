@@ -1,0 +1,14 @@
+// bubble sort in place
+fn sort(nums:[]i64) {
+  for i in 0..len(nums) {
+    for j in 0..len(nums) - 1 - i {
+      if nums[j] > nums[j + 1] { t := nums[j]; nums[j] = nums[j + 1]; nums[j + 1] = t }
+    }
+  }
+}
+fn main() !io {
+  nums := [61, 74, 41, 73, 96, 29, 19]
+  sort(nums)
+  for x in nums { print(x); print(" ") }
+  print("\n")
+}

@@ -1,0 +1,6 @@
+// recursive gcd
+fn gcd(a:i64, b:i64) -> i64 {
+  if b == 0 { ret a }
+  ret gcd(b, a % b)
+}
+fn main() !io { print(gcd(117, 71)); print("\n") }

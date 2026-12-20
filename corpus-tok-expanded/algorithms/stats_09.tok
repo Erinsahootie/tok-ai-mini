@@ -1,0 +1,10 @@
+// min and max
+fn main() !io {
+  data := [92, 43, 78, 84, 23, 32, 69, 64]
+  lo := data[0]; hi := data[0]
+  for x in data {
+    if x < lo { lo = x }
+    if x > hi { hi = x }
+  }
+  print(lo); print("\n"); print(hi); print("\n")
+}

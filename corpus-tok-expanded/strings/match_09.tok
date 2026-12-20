@@ -1,0 +1,10 @@
+// palindrome check
+fn pal(s:[]u8) -> bool {
+  i := 0; j := len(s) - 1
+  for i < j {
+    if s[i] != s[j] { ret false }
+    i += 1; j -= 1
+  }
+  ret true
+}
+fn main() !io { print(pal("level")); print("\n") }

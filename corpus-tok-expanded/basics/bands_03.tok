@@ -1,0 +1,9 @@
+// risk band from a score
+fn risk(x:i64) -> []u8 {
+  if x >= 77 { ret "low" }
+  if x >= 60 { ret "mild" }
+  if x >= 52 { ret "high" }
+  if x >= 31 { ret "severe" }
+  ret "critical"
+}
+fn main() !io { print(risk(58)); print("\n") }

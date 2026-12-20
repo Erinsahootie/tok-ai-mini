@@ -1,0 +1,9 @@
+// command dispatch
+enum Cmd { Quit, Save, Load, Help }
+fn run(c:Cmd) -> []u8 {
+  ret match c {
+    Quit => "bye", Save => "saved",
+    Load => "loaded", Help => "commands"
+  }
+}
+fn main() !io { print(run(Cmd.Save)); print("\n") }

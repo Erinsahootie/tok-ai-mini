@@ -1,0 +1,12 @@
+{
+ "loss_first10": 5.3174,
+ "loss_last10": 2.2891,
+ "seconds": 258.5,
+ "held": {
+  "tok_synthetic": 2.3245,
+  "dr_useful": 2.5666,
+  "gemini": 1.8647,
+  "expansion": 2.132,
+  "mean_tok_bpc": 2.341
+ }
+}

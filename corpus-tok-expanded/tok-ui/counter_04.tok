@@ -1,0 +1,12 @@
+// counter logic: state + click dispatch for counter.tui
+state := 23
+fn click(id:i64) -> i64 {
+  if id == 0 { state += 3 }
+  if id == 1 { state += 2 }
+  if id == 2 { state += 2 }
+  ret state
+}
+fn main() !io {
+  for i in 0..3 { print(click(i)); print(" ") }
+  print("\n")
+}

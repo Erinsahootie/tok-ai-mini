@@ -1,0 +1,23 @@
+// timer app, Bright & Cool (tok-ui identity)
+window "Timer" {
+  row gap=3 pad=4 grow=1 {
+    panel w=180 {
+      label "Places" dim bold
+      list {
+        item "Home" icon=home sel
+        item "Docs" icon=folder
+      }
+    }
+    col grow=1 gap=3 {
+    heading "00:00" id=clock
+    label "tok-ui" dim
+    row gap=2 {
+      button "Start" primary id=start
+      button "Pause" ghost id=pause
+      button "Lap" ghost id=lap
+    }
+    toggle "Sync" on
+    slider 5
+    }
+  }
+}

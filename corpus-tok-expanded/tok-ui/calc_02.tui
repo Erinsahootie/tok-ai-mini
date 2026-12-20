@@ -1,0 +1,11 @@
+// calc app, Bright & Cool (tok-ui identity)
+window "Calc" {
+  col gap=3 pad=4 grow=1 {
+    heading "0" id=display
+    row gap=2 {
+      button "=" primary id=eq
+      button "C" ghost id=clr
+    }
+    badge "v2"
+  }
+}

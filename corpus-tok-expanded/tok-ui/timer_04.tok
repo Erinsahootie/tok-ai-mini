@@ -1,0 +1,12 @@
+// timer logic: state + click dispatch for timer.tui
+state := 30
+fn click(id:i64) -> i64 {
+  if id == 0 { state += 2 }
+  if id == 1 { state += 7 }
+  if id == 2 { state += 6 }
+  ret state
+}
+fn main() !io {
+  for i in 0..3 { print(click(i)); print(" ") }
+  print("\n")
+}

@@ -1,0 +1,21 @@
+// notes app, Bright & Cool (tok-ui identity)
+window "Notes" {
+  row gap=3 pad=4 grow=1 {
+    panel w=180 {
+      label "Places" dim bold
+      list {
+        item "Home" icon=home sel
+        item "Docs" icon=folder
+      }
+    }
+    col grow=1 gap=3 {
+    heading "Untitled" id=title
+    label "synced" dim
+    row gap=2 {
+      button "Save" primary id=save
+      button "Share" ghost id=share
+    }
+    input "Search" id=search
+    }
+  }
+}

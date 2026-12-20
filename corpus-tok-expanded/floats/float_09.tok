@@ -1,0 +1,7 @@
+// float average
+fn avg(nums:[]f64) -> f64 {
+  s := 0.0
+  for x in nums { s += x }
+  ret s / f64(len(nums))
+}
+fn main() !io { print(avg([30.5, 93.5, 54.5, 51.5, 92.5])); print("\n") }

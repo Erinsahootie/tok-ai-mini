@@ -1,0 +1,7 @@
+// varint encode length
+fn vlen(n:i64) -> i64 {
+  c := 1
+  for n >= 128 { n = n >> 7; c += 1 }
+  ret c
+}
+fn main() !io { print(vlen(5000)); print("\n") }
