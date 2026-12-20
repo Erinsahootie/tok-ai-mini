@@ -1,9 +1,9 @@
 # tok-ai-mini — status (2026-12-20)
 
 Tiny AI model, inference in Tok, training Python/numpy.
-Repo Erinsahootie/tok-ai-mini, main `8d85cd2`; local stack
+Repo Erinsahootie/tok-ai-mini, main `3ebf472` (stack pushed
 `90ea904` expanded corpus, `65dd842` streaming+ladder,
-`05fb262` cycle 2 — push awaiting Erin's word, binary weights
+`05fb262` cycle 2 + docs, Erin approved 2026-12-20), binary weights
 excluded from snapshot pushes.
 
 - Tok math builtins landed 2026-12-19 (tok-lang `39758c2`,
