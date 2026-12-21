@@ -1,0 +1,12 @@
+fn main() !io {
+  acc := 0
+  for i in 0..100 {
+    m := arena_mark()
+    buf := alloc(i64, 2048)
+    buf[0] = i
+    buf[2047] = i * 2
+    acc += buf[2047] - buf[0]
+    arena_reset(m)
+  }
+  print(acc)
+}

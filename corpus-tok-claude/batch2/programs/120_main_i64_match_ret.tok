@@ -1,0 +1,7 @@
+// 120 [main] main -> i64 returns from all arms of a match
+enum K { A, B(i64) }
+fn main() -> i64 {
+  k := K.B(21)
+  match k { A => { ret 1 }, B(n) => { ret n * 2 } }
+  ret 0
+}

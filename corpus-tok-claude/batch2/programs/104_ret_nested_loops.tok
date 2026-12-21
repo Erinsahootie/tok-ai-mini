@@ -1,0 +1,10 @@
+// 104 [ret] ret value from inside two loops
+fn find() -> i64 {
+  for i in 1..10 {
+    for j in 1..10 {
+      if i * j == 12 { ret i * 10 + j }
+    }
+  }
+  ret -1
+}
+fn main() !io { print(find()); print("\n") }

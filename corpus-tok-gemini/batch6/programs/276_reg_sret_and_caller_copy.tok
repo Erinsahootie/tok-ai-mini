@@ -1,0 +1,19 @@
+struct Big { a:i64, b:i64, c:i64 }
+
+fn make_big(x:i64) -> Big {
+  ret Big{a:x, b:x * 2, c:x * 3}
+}
+
+fn sum_big(v:Big) -> i64 {
+  v.a += 1
+  ret v.a + v.b + v.c - 1
+}
+
+fn main() !io {
+  keep1 := 10
+  keep2 := 20
+  keep3 := 30
+  b := make_big(15)
+  s := sum_big(b)
+  print(s + keep1 + keep2 + keep3)
+}

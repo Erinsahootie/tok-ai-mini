@@ -1,0 +1,6 @@
+// 008 [arith] i32 addition wraps
+fn main() !io {
+  x := i32(2000000000)
+  y := x + x
+  print(y); print("\n")
+}

@@ -1,0 +1,6 @@
+// 065 [float] f64(i) accumulation
+fn main() !io {
+  s := 0.0
+  for i in 0..10 { s += f64(i) }
+  print(s); print("\n")
+}

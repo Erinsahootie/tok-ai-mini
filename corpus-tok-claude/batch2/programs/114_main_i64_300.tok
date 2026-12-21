@@ -1,0 +1,2 @@
+// 114 [main] exit code is the low byte: 300 -> 44
+fn main() -> i64 { ret 300 }

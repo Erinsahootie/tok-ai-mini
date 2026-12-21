@@ -1,0 +1,2 @@
+// 113 [main] main -> i32 returns 3
+fn main() -> i32 { ret 3 }

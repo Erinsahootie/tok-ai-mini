@@ -1,0 +1,15 @@
+fn main() !io {
+  m1 := arena_mark()
+  a := alloc(i64, 2)
+  a[0] = 10
+  m2 := arena_mark()
+  b := alloc(i64, 2)
+  b[0] = 20
+  print(a[0])
+  print(",")
+  print(b[0])
+  arena_reset(m2)
+  print(",")
+  print(a[0])
+  arena_reset(m1)
+}

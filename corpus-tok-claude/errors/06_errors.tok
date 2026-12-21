@@ -1,0 +1,17 @@
+// 06 error values and ? -> "6 7"
+fn sdiv(a:i64, b:i64) -> !i64 {
+  if b == 0 { ret err(7) }
+  ret ok(a / b)
+}
+fn calc(a:i64, b:i64) -> !i64 {
+  q := sdiv(a, b)?
+  ret ok(q + 1)
+}
+fn main() !io {
+  r1 := calc(10, 2)
+  match r1 { Ok(v) => { print(v) }, Err(e) => { print(e) } }
+  print(" ")
+  r2 := calc(1, 0)
+  match r2 { Ok(v) => { print(v) }, Err(e) => { print(e) } }
+  print("\n")
+}

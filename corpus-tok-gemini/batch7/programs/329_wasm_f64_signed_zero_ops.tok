@@ -1,0 +1,10 @@
+fn main() !io {
+  nz := -0.0
+  print(floor(nz))
+  print(",")
+  print(ceil(nz))
+  print(",")
+  print(trunc(nz))
+  print(",")
+  print(sqrt(nz))
+}

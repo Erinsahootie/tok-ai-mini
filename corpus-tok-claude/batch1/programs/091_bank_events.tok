@@ -1,0 +1,13 @@
+// 091 [sim] event enum drives a balance, guarded withdraw
+enum Ev { Dep(i64), Wd(i64) }
+fn main() !io {
+  evs := [Ev.Dep(100), Ev.Wd(30), Ev.Wd(100), Ev.Dep(5)]
+  bal := 0
+  for e in evs {
+    match e {
+      Dep(n) => { bal += n },
+      Wd(n) => { if n <= bal { bal -= n } }
+    }
+  }
+  print(bal); print("\n")
+}

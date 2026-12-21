@@ -1,0 +1,9 @@
+// 093 [sim] trial-division factorisation of 360
+fn main() !io {
+  n := 360
+  p := 2
+  for n > 1 {
+    if n % p == 0 { print(p); print(" "); n = n / p } else { p += 1 }
+  }
+  print("\n")
+}

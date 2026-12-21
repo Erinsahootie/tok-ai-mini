@@ -1,0 +1,9 @@
+fn main() !io {
+  a := 4.0
+  b := 9.0
+  c := -2.5
+  d := 16.0
+  e := 3.0
+  r := ((sqrt(a) + sqrt(b)) * fabs(c) + (sqrt(d) - fmin(e, a))) + fmax(-1.0, 0.5)
+  print(r)
+}

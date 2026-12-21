@@ -1,0 +1,3 @@
+// 110 [ret] void function whose only statement is ret
+fn nop() { ret }
+fn main() !io { nop(); print("ok\n") }

@@ -1,0 +1,8 @@
+fn sum_plain(n:i64) -> i64 {
+  if n == 0 { ret 0 }
+  ret n + sum_plain(n - 1)
+}
+
+fn main() !io {
+  print(sum_plain(400))
+}

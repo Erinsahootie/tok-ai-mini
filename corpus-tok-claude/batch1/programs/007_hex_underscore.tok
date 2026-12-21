@@ -1,0 +1,2 @@
+// 007 [arith] hex and underscore literals
+fn main() !io { print(0xFF_FF + 1_000); print("\n") }

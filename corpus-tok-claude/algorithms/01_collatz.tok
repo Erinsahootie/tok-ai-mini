@@ -1,0 +1,11 @@
+// 01 collatz: steps for 27 -> 111
+fn steps(n:i64) -> i64 {
+  c := 0
+  x := n
+  for x != 1 {
+    if x % 2 == 0 { x = x / 2 } else { x = 3 * x + 1 }
+    c += 1
+  }
+  ret c
+}
+fn main() !io { print(steps(27)); print("\n") }

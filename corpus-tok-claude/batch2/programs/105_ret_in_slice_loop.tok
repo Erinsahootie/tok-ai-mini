@@ -1,0 +1,8 @@
+// 105 [ret] bare ret inside for-in over a slice
+fn firstneg(xs:[]i64) !io {
+  for x in xs {
+    if x < 0 { print(x); print("\n"); ret }
+  }
+  print("none\n")
+}
+fn main() !io { firstneg([3, -2, 5, -7]); firstneg([1, 2]) }

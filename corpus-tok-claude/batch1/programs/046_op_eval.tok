@@ -1,0 +1,15 @@
+// 046 [enum] enum with struct and scalar payloads
+struct Pair { a:i64, b:i64 }
+enum Op { Add(Pair), Mul(Pair), Neg(i64) }
+fn ev(o:Op) -> i64 {
+  ret match o {
+    Add(p) => p.a + p.b,
+    Mul(p) => p.a * p.b,
+    Neg(n) => -n
+  }
+}
+fn main() !io {
+  print(ev(Op.Add(Pair{a:3, b:4}))); print(" ")
+  print(ev(Op.Mul(Pair{a:5, b:6}))); print(" ")
+  print(ev(Op.Neg(9))); print("\n")
+}

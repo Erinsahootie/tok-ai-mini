@@ -1,0 +1,6 @@
+x := 1
+use "lib_238.tok"
+
+fn main() !io {
+  print(x)
+}

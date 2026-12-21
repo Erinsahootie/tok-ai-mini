@@ -1,0 +1,6 @@
+// 118 [main] main -> i64 !io returns a computed value
+fn tri(n:i64) -> i64 { ret n * (n + 1) / 2 }
+fn main() -> i64 !io {
+  print(tri(8)); print("\n")
+  ret tri(8) + 6
+}

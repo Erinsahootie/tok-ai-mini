@@ -1,0 +1,18 @@
+// 04 in-place slice reverse -> "5 4 3 2 1 "
+fn rev(xs:[]i64) {
+  i := 0
+  j := len(xs) - 1
+  for i < j {
+    t := xs[i]
+    xs[i] = xs[j]
+    xs[j] = t
+    i += 1
+    j -= 1
+  }
+}
+fn main() !io {
+  a := [1, 2, 3, 4, 5]
+  rev(a)
+  for x in a { print(x); print(" ") }
+  print("\n")
+}

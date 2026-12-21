@@ -1,0 +1,5 @@
+// 005 [arith] arithmetic >> and masked count
+fn main() !io {
+  x := -16
+  print(x >> 2); print(" "); print(x >> 70); print("\n")
+}

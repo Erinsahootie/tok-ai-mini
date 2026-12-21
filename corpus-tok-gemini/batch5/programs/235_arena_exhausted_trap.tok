@@ -1,0 +1,4 @@
+fn main() !io {
+  big := alloc(i64, 10000000)
+  print(len(big))
+}

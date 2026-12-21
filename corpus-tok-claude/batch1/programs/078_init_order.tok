@@ -1,0 +1,6 @@
+// 078 [global] globals initialise in order, may call functions
+base := 5
+double := base * 2
+fn f() -> i64 { ret 3 }
+triple := f() * 3
+fn main() !io { print(base + double + triple); print("\n") }

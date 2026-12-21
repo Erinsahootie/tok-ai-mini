@@ -1,0 +1,7 @@
+fn main() !io {
+  a := alloc(i64, 0)
+  b := alloc(u8, 0)
+  print(len(a))
+  print(",")
+  print(len(b))
+}

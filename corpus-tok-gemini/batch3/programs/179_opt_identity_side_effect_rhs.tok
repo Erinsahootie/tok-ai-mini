@@ -1,0 +1,14 @@
+calls := 0
+fn bump() -> i64 {
+  calls += 1
+  ret calls
+}
+fn main() !io {
+  a := bump() & -1
+  b := bump() | 0
+  c := bump() ^ 0
+  d := bump() << 0
+  e := ~~bump()
+  print(calls)
+  if a + b + c + d + e < 0 { print("unreachable") }
+}

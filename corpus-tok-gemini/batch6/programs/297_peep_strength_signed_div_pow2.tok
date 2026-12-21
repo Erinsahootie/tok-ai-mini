@@ -1,0 +1,8 @@
+fn main() !io {
+  neg := -7
+  q := neg / 4
+  r := neg % 4
+  print(q)
+  print(",")
+  print(r)
+}

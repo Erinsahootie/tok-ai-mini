@@ -1,0 +1,2 @@
+// 026 [string] len of string literal
+fn main() !io { print(len("hello world")); print("\n") }

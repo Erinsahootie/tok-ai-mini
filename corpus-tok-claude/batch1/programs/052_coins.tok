@@ -1,0 +1,11 @@
+// 052 [enum] match expression to table values
+enum Coin { Penny, Nickel, Dime, Quarter }
+fn val(c:Coin) -> i64 {
+  ret match c { Penny => 1, Nickel => 5, Dime => 10, Quarter => 25 }
+}
+fn main() !io {
+  cs := [Coin.Quarter, Coin.Dime, Coin.Dime, Coin.Penny]
+  t := 0
+  for c in cs { t += val(c) }
+  print(t); print("\n")
+}

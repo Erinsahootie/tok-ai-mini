@@ -1,0 +1,14 @@
+// 109 [ret] ret from a loop nested in a match arm
+enum W { Count(i64), Skip }
+fn f(w:W) -> i64 {
+  match w {
+    Count(n) => {
+      for i in 0..n { if i * i > 20 { ret i } }
+    },
+    Skip => { ret -2 }
+  }
+  ret -1
+}
+fn main() !io {
+  print(f(W.Count(10))); print(" "); print(f(W.Count(3))); print(" "); print(f(W.Skip)); print("\n")
+}

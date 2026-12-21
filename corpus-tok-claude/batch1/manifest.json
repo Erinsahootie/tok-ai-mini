@@ -1,0 +1,1002 @@
+[
+ {
+  "id": "001",
+  "file": "programs/001_wrap_max.tok",
+  "category": "arith",
+  "feature": "i64 overflow wraps",
+  "targets": "all",
+  "stdout": "-9223372036854775808\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "002",
+  "file": "programs/002_div_mod_signs.tok",
+  "category": "arith",
+  "feature": "truncating division, % takes dividend sign",
+  "targets": "all",
+  "stdout": "-3 -1 -3 1\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "003",
+  "file": "programs/003_u8_wrap.tok",
+  "category": "arith",
+  "feature": "u8 compound assignment wraps",
+  "targets": "all",
+  "stdout": "44\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "004",
+  "file": "programs/004_shift_mask.tok",
+  "category": "arith",
+  "feature": "shift count masked to 6 bits",
+  "targets": "all",
+  "stdout": "1 2\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "005",
+  "file": "programs/005_arith_shift.tok",
+  "category": "arith",
+  "feature": "arithmetic >> and masked count",
+  "targets": "all",
+  "stdout": "-4 -1\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "006",
+  "file": "programs/006_lowbit.tok",
+  "category": "arith",
+  "feature": "x & -x and x & (x-1)",
+  "targets": "all",
+  "stdout": "4 8\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "007",
+  "file": "programs/007_hex_underscore.tok",
+  "category": "arith",
+  "feature": "hex and underscore literals",
+  "targets": "all",
+  "stdout": "66535\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "008",
+  "file": "programs/008_i32_wrap.tok",
+  "category": "arith",
+  "feature": "i32 addition wraps",
+  "targets": "all",
+  "stdout": "-294967296\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "009",
+  "file": "programs/009_precedence.tok",
+  "category": "arith",
+  "feature": "Rust-like precedence for & and <<",
+  "targets": "all",
+  "stdout": "zero 8\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "010",
+  "file": "programs/010_xor_swap.tok",
+  "category": "arith",
+  "feature": "xor swap with compound ^=",
+  "targets": "all",
+  "stdout": "9 5\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "011",
+  "file": "programs/011_isqrt.tok",
+  "category": "arith",
+  "feature": "integer square root by loop",
+  "targets": "all",
+  "stdout": "1000 9\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "012",
+  "file": "programs/012_sum_formula.tok",
+  "category": "arith",
+  "feature": "loop sum vs closed form",
+  "targets": "all",
+  "stdout": "5050 5050\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "013",
+  "file": "programs/013_max.tok",
+  "category": "slice",
+  "feature": "max of a slice",
+  "targets": "all",
+  "stdout": "9\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "014",
+  "file": "programs/014_prefix_sums.tok",
+  "category": "slice",
+  "feature": "prefix sums into alloc'd slice",
+  "targets": "all",
+  "stdout": "1 3 6 10 15 \n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "015",
+  "file": "programs/015_bubble_sort.tok",
+  "category": "slice",
+  "feature": "in-place bubble sort",
+  "targets": "all",
+  "stdout": "1 2 5 5 6 9 \n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "016",
+  "file": "programs/016_binary_search.tok",
+  "category": "slice",
+  "feature": "binary search hit and miss",
+  "targets": "all",
+  "stdout": "3 -1\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "017",
+  "file": "programs/017_dot_int.tok",
+  "category": "slice",
+  "feature": "integer dot product",
+  "targets": "all",
+  "stdout": "32\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "018",
+  "file": "programs/018_insertion_desc.tok",
+  "category": "slice",
+  "feature": "insertion sort descending with && guard",
+  "targets": "all",
+  "stdout": "4 3 2 1 \n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "019",
+  "file": "programs/019_rotate.tok",
+  "category": "slice",
+  "feature": "rotate left via modulo indexing",
+  "targets": "all",
+  "stdout": "3 4 5 1 2 \n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "020",
+  "file": "programs/020_distinct_sorted.tok",
+  "category": "slice",
+  "feature": "count distinct in sorted slice",
+  "targets": "all",
+  "stdout": "4\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "021",
+  "file": "programs/021_sub_view.tok",
+  "category": "slice",
+  "feature": "sub() view and len",
+  "targets": "all",
+  "stdout": "12 3\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "022",
+  "file": "programs/022_matrix_diag.tok",
+  "category": "slice",
+  "feature": "flat 3x3 matrix diagonals",
+  "targets": "all",
+  "stdout": "15 15\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "023",
+  "file": "programs/023_two_pointer.tok",
+  "category": "slice",
+  "feature": "two-pointer pair sum, early ret in void fn",
+  "targets": "all",
+  "stdout": "4 11\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "024",
+  "file": "programs/024_merge_sorted.tok",
+  "category": "slice",
+  "feature": "merge two sorted slices",
+  "targets": "all",
+  "stdout": "1 2 3 4 7 9 \n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "025",
+  "file": "programs/025_gcd_fold.tok",
+  "category": "slice",
+  "feature": "fold gcd over a slice",
+  "targets": "all",
+  "stdout": "6\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "026",
+  "file": "programs/026_len_literal.tok",
+  "category": "string",
+  "feature": "len of string literal",
+  "targets": "all",
+  "stdout": "11\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "027",
+  "file": "programs/027_uppercase.tok",
+  "category": "string",
+  "feature": "map ASCII lower to upper",
+  "targets": "all",
+  "stdout": "TOK-LANG 42\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "028",
+  "file": "programs/028_palindrome.tok",
+  "category": "string",
+  "feature": "palindrome check returning bool",
+  "targets": "all",
+  "stdout": "yes no\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "029",
+  "file": "programs/029_digit_sum.tok",
+  "category": "string",
+  "feature": "sum digit characters",
+  "targets": "all",
+  "stdout": "14\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "030",
+  "file": "programs/030_atoi.tok",
+  "category": "string",
+  "feature": "parse signed decimal",
+  "targets": "all",
+  "stdout": "592\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "031",
+  "file": "programs/031_itoa.tok",
+  "category": "string",
+  "feature": "integer to decimal string via sub()",
+  "targets": "all",
+  "stdout": "90210\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "032",
+  "file": "programs/032_caesar.tok",
+  "category": "string",
+  "feature": "caesar shift on lowercase",
+  "targets": "all",
+  "stdout": "defabc\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "033",
+  "file": "programs/033_word_count.tok",
+  "category": "string",
+  "feature": "word count with in-word flag",
+  "targets": "all",
+  "stdout": "4\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "034",
+  "file": "programs/034_substring_find.tok",
+  "category": "string",
+  "feature": "naive substring search",
+  "targets": "all",
+  "stdout": "4 -1\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "035",
+  "file": "programs/035_rle.tok",
+  "category": "string",
+  "feature": "run-length encode into buffer",
+  "targets": "all",
+  "stdout": "a3b1c2d4\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "036",
+  "file": "programs/036_letter_freq.tok",
+  "category": "string",
+  "feature": "frequency table with indexed +=",
+  "targets": "all",
+  "stdout": "3 1 2\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "037",
+  "file": "programs/037_copy_semantics.tok",
+  "category": "struct",
+  "feature": "assignment copies a struct",
+  "targets": "all",
+  "stdout": "3 10\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "038",
+  "file": "programs/038_dist2.tok",
+  "category": "struct",
+  "feature": "struct params, squared distance",
+  "targets": "all",
+  "stdout": "25\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "039",
+  "file": "programs/039_nested_rect.tok",
+  "category": "struct",
+  "feature": "nested structs by value",
+  "targets": "all",
+  "stdout": "12\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "040",
+  "file": "programs/040_struct_slice_literal.tok",
+  "category": "struct",
+  "feature": "array literal of structs, for-in copy",
+  "targets": "all",
+  "stdout": "44\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "041",
+  "file": "programs/041_return_struct.tok",
+  "category": "struct",
+  "feature": "struct returned in two registers",
+  "targets": "all",
+  "stdout": "2 3\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "042",
+  "file": "programs/042_slice_field.tok",
+  "category": "struct",
+  "feature": "struct with a slice field",
+  "targets": "all",
+  "stdout": "6\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "043",
+  "file": "programs/043_alloc_struct_elem.tok",
+  "category": "struct",
+  "feature": "alloc struct slice, assign through xs[i].f",
+  "targets": "all",
+  "stdout": "99\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "044",
+  "file": "programs/044_big_struct_sret.tok",
+  "category": "struct",
+  "feature": "24-byte struct by hidden pointer and sret",
+  "targets": "all",
+  "stdout": "60\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "045",
+  "file": "programs/045_traffic_light.tok",
+  "category": "enum",
+  "feature": "payload-free enum cycle",
+  "targets": "all",
+  "stdout": "0:1 1:2 2:0 3:1 \n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "046",
+  "file": "programs/046_op_eval.tok",
+  "category": "enum",
+  "feature": "enum with struct and scalar payloads",
+  "targets": "all",
+  "stdout": "7 30 -9\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "047",
+  "file": "programs/047_wildcard_arm.tok",
+  "category": "enum",
+  "feature": "match with _ arm",
+  "targets": "all",
+  "stdout": "2\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "048",
+  "file": "programs/048_maybe.tok",
+  "category": "enum",
+  "feature": "option-like enum from a search",
+  "targets": "all",
+  "stdout": "6 -1\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "049",
+  "file": "programs/049_shape_slice.tok",
+  "category": "enum",
+  "feature": "slice of enums, summed areas",
+  "targets": "all",
+  "stdout": "14\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "050",
+  "file": "programs/050_token_eval.tok",
+  "category": "enum",
+  "feature": "statement match over a token stream",
+  "targets": "all",
+  "stdout": "12\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "051",
+  "file": "programs/051_robot_cmds.tok",
+  "category": "enum",
+  "feature": "enum with struct payload, empty arm",
+  "targets": "all",
+  "stdout": "1 7\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "052",
+  "file": "programs/052_coins.tok",
+  "category": "enum",
+  "feature": "match expression to table values",
+  "targets": "all",
+  "stdout": "46\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "053",
+  "file": "programs/053_digit_pair.tok",
+  "category": "error",
+  "feature": "? propagation across two calls",
+  "targets": "all",
+  "stdout": "47 1\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "054",
+  "file": "programs/054_safe_get.tok",
+  "category": "error",
+  "feature": "bounds-checked getter returning !i64",
+  "targets": "all",
+  "stdout": "60 2\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "055",
+  "file": "programs/055_validate_codes.tok",
+  "category": "error",
+  "feature": "distinct error codes per rule",
+  "targets": "all",
+  "stdout": "10 50 20 \n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "056",
+  "file": "programs/056_pipeline_short_circuit.tok",
+  "category": "error",
+  "feature": "? exits early; global counts stages run",
+  "targets": "all",
+  "stdout": "5 5 5\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "057",
+  "file": "programs/057_tryreadfile_missing.tok",
+  "category": "error",
+  "feature": "tryreadfile on a missing file",
+  "targets": "x86_64/windows/macos (needs a filesystem)",
+  "stdout": "err 1\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "058",
+  "file": "programs/058_result_bool.tok",
+  "category": "error",
+  "feature": "!bool with parity",
+  "targets": "all",
+  "stdout": "even odd err3 \n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "059",
+  "file": "programs/059_code_names.tok",
+  "category": "error",
+  "feature": "error code to message table",
+  "targets": "all",
+  "stdout": "enoent eperm eother \n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "060",
+  "file": "programs/060_result_f64.tok",
+  "category": "error",
+  "feature": "!f64 with sqrt",
+  "targets": "all",
+  "stdout": "4.0 1 \n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "061",
+  "file": "programs/061_circle_area.tok",
+  "category": "float",
+  "feature": "f64 multiply, literal formatting",
+  "targets": "all",
+  "stdout": "12.56636\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "062",
+  "file": "programs/062_mean.tok",
+  "category": "float",
+  "feature": "mean of an f64 slice",
+  "targets": "all",
+  "stdout": "3.0\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "063",
+  "file": "programs/063_conversions.tok",
+  "category": "float",
+  "feature": "f64<->i64 conversions truncate toward zero",
+  "targets": "all",
+  "stdout": "7 -7 2.5\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "064",
+  "file": "programs/064_rounding.tok",
+  "category": "float",
+  "feature": "floor/ceil/round (half-to-even)",
+  "targets": "all",
+  "stdout": "2.0 3.0 2.0 4.0\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "065",
+  "file": "programs/065_int_sum_as_float.tok",
+  "category": "float",
+  "feature": "f64(i) accumulation",
+  "targets": "all",
+  "stdout": "45.0\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "066",
+  "file": "programs/066_min_max_abs.tok",
+  "category": "float",
+  "feature": "fmin, fmax, fabs",
+  "targets": "all",
+  "stdout": "1.5 -2.5 2.5\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "067",
+  "file": "programs/067_interest.tok",
+  "category": "float",
+  "feature": "repeated f64 multiply",
+  "targets": "all",
+  "stdout": "1210.0\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "068",
+  "file": "programs/068_harmonic.tok",
+  "category": "float",
+  "feature": "float comparison as loop condition",
+  "targets": "all",
+  "stdout": "4\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "069",
+  "file": "programs/069_dot_f64.tok",
+  "category": "float",
+  "feature": "f64 dot product, order preserved",
+  "targets": "all",
+  "stdout": "7.0\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "070",
+  "file": "programs/070_mark_reset_same.tok",
+  "category": "arena",
+  "feature": "arena_mark returns to the mark after reset",
+  "targets": "all",
+  "stdout": "same 4\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "071",
+  "file": "programs/071_alloc_alignment.tok",
+  "category": "arena",
+  "feature": "allocations are 16-byte aligned",
+  "targets": "all",
+  "stdout": "16 7\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "072",
+  "file": "programs/072_scratch_in_loop.tok",
+  "category": "arena",
+  "feature": "per-call scratch with mark/reset",
+  "targets": "all",
+  "stdout": "1785\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "073",
+  "file": "programs/073_struct_slice_fill.tok",
+  "category": "arena",
+  "feature": "assign whole structs into slice elements",
+  "targets": "all",
+  "stdout": "14\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "074",
+  "file": "modules/074_include_math/main.tok",
+  "category": "module",
+  "feature": "use \"file.tok\" brings declarations into scope",
+  "targets": "all",
+  "stdout": "144\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "075",
+  "file": "modules/075_diamond_include/main.tok",
+  "category": "module",
+  "feature": "diamond imports include shared file once",
+  "targets": "all",
+  "stdout": "83\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "076",
+  "file": "modules/076_shared_global/main.tok",
+  "category": "module",
+  "feature": "a global in an included file is shared state",
+  "targets": "all",
+  "stdout": "1 2\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "077",
+  "file": "programs/077_lookup_table.tok",
+  "category": "global",
+  "feature": "global array literal table",
+  "targets": "all",
+  "stdout": "8\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "078",
+  "file": "programs/078_init_order.tok",
+  "category": "global",
+  "feature": "globals initialise in order, may call functions",
+  "targets": "all",
+  "stdout": "24\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "079",
+  "file": "programs/079_accumulator.tok",
+  "category": "global",
+  "feature": "global mutated from a void function",
+  "targets": "all",
+  "stdout": "45\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "080",
+  "file": "programs/080_fib20.tok",
+  "category": "recursion",
+  "feature": "double recursion",
+  "targets": "all",
+  "stdout": "6765\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "081",
+  "file": "programs/081_ackermann.tok",
+  "category": "recursion",
+  "feature": "nested recursive call",
+  "targets": "all",
+  "stdout": "9\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "082",
+  "file": "programs/082_hanoi_moves.tok",
+  "category": "recursion",
+  "feature": "count Tower of Hanoi moves",
+  "targets": "all",
+  "stdout": "1023\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "083",
+  "file": "programs/083_fast_pow.tok",
+  "category": "recursion",
+  "feature": "exponentiation by squaring",
+  "targets": "all",
+  "stdout": "1594323\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "084",
+  "file": "programs/084_tail_sum.tok",
+  "category": "recursion",
+  "feature": "accumulator recursion, 100k deep",
+  "targets": "all",
+  "stdout": "5000050000\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "085",
+  "file": "programs/085_mutual_even_odd.tok",
+  "category": "recursion",
+  "feature": "mutual recursion, forward reference",
+  "targets": "all",
+  "stdout": "even odd\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "086",
+  "file": "programs/086_mod3_fsm.tok",
+  "category": "sim",
+  "feature": "binary string mod 3 as a state machine",
+  "targets": "all",
+  "stdout": "0 2\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "087",
+  "file": "programs/087_add_sub_parser.tok",
+  "category": "sim",
+  "feature": "evaluate 12+34-5 with sign state",
+  "targets": "all",
+  "stdout": "41\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "088",
+  "file": "programs/088_bracket_stack.tok",
+  "category": "sim",
+  "feature": "bracket matching with a u8 stack",
+  "targets": "all",
+  "stdout": "yes no no \n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "089",
+  "file": "programs/089_life_blinker.tok",
+  "category": "sim",
+  "feature": "one Game of Life step on 5x5",
+  "targets": "all",
+  "stdout": ".....\n..#..\n..#..\n..#..\n.....\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "090",
+  "file": "programs/090_lcg.tok",
+  "category": "sim",
+  "feature": "linear congruential generator with masking",
+  "targets": "all",
+  "stdout": "0:6 1:75 2:24 3:73 4:78 \n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "091",
+  "file": "programs/091_bank_events.tok",
+  "category": "sim",
+  "feature": "event enum drives a balance, guarded withdraw",
+  "targets": "all",
+  "stdout": "75\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "092",
+  "file": "programs/092_ring_buffer.tok",
+  "category": "sim",
+  "feature": "capacity-4 ring buffer overwrites oldest",
+  "targets": "all",
+  "stdout": "3 4 5 6 \n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "093",
+  "file": "programs/093_prime_factors.tok",
+  "category": "sim",
+  "feature": "trial-division factorisation of 360",
+  "targets": "all",
+  "stdout": "2 2 2 3 3 5 \n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "094",
+  "file": "programs/094_index_negative.tok",
+  "category": "trap",
+  "feature": "negative index traps",
+  "targets": "all",
+  "stdout": "",
+  "exit": 1,
+  "stderr_contains": "trap: index out of bounds"
+ },
+ {
+  "id": "095",
+  "file": "programs/095_div_zero.tok",
+  "category": "trap",
+  "feature": "division by zero traps",
+  "targets": "all",
+  "stdout": "",
+  "exit": 1,
+  "stderr_contains": "trap: division by zero"
+ },
+ {
+  "id": "096",
+  "file": "programs/096_mod_zero.tok",
+  "category": "trap",
+  "feature": "modulo by zero traps",
+  "targets": "all",
+  "stdout": "",
+  "exit": 1,
+  "stderr_contains": "trap: division by zero"
+ },
+ {
+  "id": "097",
+  "file": "programs/097_sub_then_oob.tok",
+  "category": "trap",
+  "feature": "indexing past a sub() view's length traps",
+  "targets": "all",
+  "stdout": "",
+  "exit": 1,
+  "stderr_contains": "trap: index out of bounds"
+ },
+ {
+  "id": "098",
+  "file": "programs/098_arena_exhausted.tok",
+  "category": "trap",
+  "feature": "oversized alloc exhausts the 64 MiB arena",
+  "targets": "all",
+  "stdout": "",
+  "exit": 1,
+  "stderr_contains": "trap: arena exhausted"
+ },
+ {
+  "id": "099",
+  "file": "programs/099_libc_abs.tok",
+  "category": "extern",
+  "feature": "extern fn abs with i32",
+  "targets": "x86_64 / macOS / Windows(msvcrt) - needs libc",
+  "stdout": "42\n",
+  "exit": 0,
+  "stderr_contains": ""
+ },
+ {
+  "id": "100",
+  "file": "programs/100_libc_strlen.tok",
+  "category": "extern",
+  "feature": "extern fn strlen with a trailing []u8 as char*",
+  "targets": "x86_64 / macOS / Windows(msvcrt) - needs libc",
+  "stdout": "5\n",
+  "exit": 0,
+  "stderr_contains": ""
+ }
+]

@@ -1,0 +1,14 @@
+// 072 [arena] per-call scratch with mark/reset
+fn sq(n:i64) -> i64 {
+  m := arena_mark()
+  b := alloc(i64, n)
+  s := 0
+  for i in 0..n { b[i] = i * i; s += b[i] }
+  arena_reset(m)
+  ret s
+}
+fn main() !io {
+  t := 0
+  for r in 1..6 { t += sq(r * 3) }
+  print(t); print("\n")
+}

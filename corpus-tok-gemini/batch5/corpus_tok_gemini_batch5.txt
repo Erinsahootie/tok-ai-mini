@@ -1,0 +1,337 @@
+<tok>
+// gemini/batch5/228_arena_16byte_align.tok
+fn main() !io {
+  a := alloc(u8, 1)
+  b := alloc(u8, 3)
+  c := alloc(i64, 1)
+  print(addr(a) & 15)
+  print(",")
+  print(addr(b) & 15)
+  print(",")
+  print(addr(c) & 15)
+}
+
+<tok>
+// gemini/batch5/229_arena_zero_init_fresh.tok
+fn main() !io {
+  xs := alloc(i64, 4)
+  bs := alloc(u8, 8)
+  sum := xs[0] + xs[1] + xs[2] + xs[3]
+  bsum := i64(bs[0]) + i64(bs[7])
+  print(sum)
+  print(",")
+  print(bsum)
+}
+
+<tok>
+// gemini/batch5/230_arena_reset_no_rezero.tok
+fn main() !io {
+  m := arena_mark()
+  a := alloc(i64, 4)
+  a[0] = 777
+  arena_reset(m)
+  b := alloc(i64, 4)
+  print(b[0])
+}
+
+<tok>
+// gemini/batch5/231_arena_nested_marks.tok
+fn main() !io {
+  m1 := arena_mark()
+  a := alloc(i64, 2)
+  a[0] = 10
+  m2 := arena_mark()
+  b := alloc(i64, 2)
+  b[0] = 20
+  print(a[0])
+  print(",")
+  print(b[0])
+  arena_reset(m2)
+  print(",")
+  print(a[0])
+  arena_reset(m1)
+}
+
+<tok>
+// gemini/batch5/232_arena_zero_len_alloc.tok
+fn main() !io {
+  a := alloc(i64, 0)
+  b := alloc(u8, 0)
+  print(len(a))
+  print(",")
+  print(len(b))
+}
+
+<tok>
+// gemini/batch5/233_arena_bad_mark_neg_trap.tok
+fn main() !io {
+  arena_reset(-1)
+  print(0)
+}
+
+<tok>
+// gemini/batch5/234_arena_bad_mark_future_trap.tok
+fn main() !io {
+  m := arena_mark()
+  arena_reset(m + 16)
+  print(0)
+}
+
+<tok>
+// gemini/batch5/235_arena_exhausted_trap.tok
+fn main() !io {
+  big := alloc(i64, 10000000)
+  print(len(big))
+}
+
+<tok>
+// gemini/batch5/236_arena_global_init_order.tok
+g1 := 10
+fn triple(x:i64) -> i64 { ret x * 3 }
+g2 := triple(g1)
+g3 := g2 + 5
+
+fn main() !io {
+  print(g1)
+  print(",")
+  print(g2)
+  print(",")
+  print(g3)
+}
+
+<tok>
+// gemini/batch5/237_arena_array_literal_eval_order.tok
+seq := 0
+fn next_val() -> i64 {
+  seq += 1
+  ret seq
+}
+
+fn main() !io {
+  arr := [next_val(), next_val(), next_val()]
+  print(arr[0])
+  print(",")
+  print(arr[1])
+  print(",")
+  print(arr[2])
+}
+
+<tok>
+// gemini/batch5/238_mod_basic_import.tok
+use "lib_238.tok"
+
+fn main() !io {
+  b := Boxed{v:2}
+  print(add_mod(b))
+}
+
+<tok>
+// gemini/batch5/239_mod_diamond_include_once.tok
+use "lib_239_a.tok"
+use "lib_239_b.tok"
+
+fn main() !io {
+  if from_a() != from_b() { print("mismatch") }
+  print(from_a())
+}
+
+<tok>
+// gemini/batch5/240_mod_subdir_relative.tok
+use "sub240/leaf.tok"
+
+fn main() !io {
+  print(leaf_val())
+}
+
+<tok>
+// gemini/batch5/241_mod_blank_comment_before_use.tok
+// leading comment
+// second comment
+
+use "sub240/leaf.tok"
+
+fn main() !io {
+  if leaf_val() == 88 { print(7) }
+}
+
+<tok>
+// gemini/batch5/246_ext_9args_stack_spill.tok
+extern fn snprintf(buf:i64, cap:i64, fmt:i64, a:i64, b:i64, c:i64, d:i64, e:i64, f:i64) -> i32 !io
+extern fn strlen(s:i64) -> i64
+
+fn main() !io {
+  buf := alloc(u8, 64)
+  fmt := "%ld-%ld-%ld-%ld-%ld-%ld\0"
+  snprintf(addr(buf), 64, addr(fmt), 1, 2, 3, 4, 5, 6)
+  n := strlen(addr(buf))
+  print(sub(buf, 0, n))
+}
+
+<tok>
+// gemini/batch5/247_ext_slice_shifts_args.tok
+extern fn snprintf(buf:i64, cap:i64, fmt:i64, tag:[]u8, tail:i64) -> i32 !io
+extern fn strlen(s:i64) -> i64
+
+fn main() !io {
+  buf := alloc(u8, 64)
+  fmt := "%s:%ld:%ld\0"
+  tag := sub("tok!\0", 0, 4)
+  snprintf(addr(buf), 64, addr(fmt), tag, 99)
+  n := strlen(addr(buf))
+  print(sub(buf, 0, n))
+}
+
+<tok>
+// gemini/batch5/248_ext_nul_terminated_slice.tok
+extern fn strlen(s:[]u8) -> i64
+
+fn main() !io {
+  s := "hello\0"
+  print(strlen(s))
+}
+
+<tok>
+// gemini/batch5/249_ext_narrow_returns.tok
+extern fn abs(x:i32) -> i32
+
+fn pure_abs(x:i32) -> i32 {
+  ret abs(x)
+}
+
+fn main() !io {
+  print(pure_abs(i32(-42)))
+}
+
+<tok>
+// gemini/batch5/250_ext_mixed_fp_int_regs.tok
+extern fn ldexp(x:f64, exp:i32) -> f64
+
+fn main() !io {
+  print(ldexp(1.5, i32(4)))
+}
+
+<tok>
+// gemini/batch5/258_str_embedded_nul_len.tok
+fn main() !io {
+  s := "a\0b"
+  print(len(s))
+  print(",")
+  print(s[0])
+  print(",")
+  print(s[1])
+  print(",")
+  print(s[2])
+}
+
+<tok>
+// gemini/batch5/259_str_escapes_and_chars.tok
+fn main() !io {
+  s := "\n\t\r\\\"'"
+  print(len(s))
+  print(",")
+  print('\n')
+  print(",")
+  print('\t')
+  print(",")
+  print('\r')
+  print(",")
+  print('\\')
+  print(",")
+  print('\"')
+  print(",")
+  print('\'')
+}
+
+<tok>
+// gemini/batch5/260_str_sub_empty_slices.tok
+fn main() !io {
+  s := "hello"
+  e1 := sub(s, 0, 0)
+  e2 := sub(s, len(s), len(s))
+  print(len(e1))
+  print(",")
+  print(len(e2))
+  print(",")
+  print(len(s))
+}
+
+<tok>
+// gemini/batch5/261_str_for_each_byte.tok
+fn main() !io {
+  sum := 0
+  for ch in "ABCD" {
+    sum += i64(ch)
+  }
+  print(sum)
+}
+
+<tok>
+// gemini/batch5/262_host_missing_file_defined.tok
+fn main() !io {
+  got := readfile("definitely_missing_tok_file_262.txt")
+  print(len(got))
+}
+
+<tok>
+// gemini/batch5/263_host_tryreadfile_err_prop.tok
+fn read_wrap(p:[]u8) -> !i64 !io {
+  data := tryreadfile(p)?
+  ret ok(len(data))
+}
+
+fn main() !io {
+  r := read_wrap("definitely_missing_tok_file_263.txt")
+  code := match r {
+    Ok(n) => n,
+    Err(e) => e
+  }
+  print(code)
+}
+
+<tok>
+// gemini/batch5/264_host_write_and_read_roundtrip.tok
+fn roundtrip(p:[]u8, msg:[]u8) -> ![]u8 !io {
+  trywritefile(p, msg)?
+  got := tryreadfile(p)?
+  ret ok(got)
+}
+
+fn main() !io {
+  r := roundtrip("/tmp/tok_batch5_264.txt", "tok-ok")
+  match r {
+    Ok(s) => { print(s) },
+    Err(e) => { print(e) }
+  }
+}
+
+<tok>
+// gemini/batch5/265_host_arg_oob_empty.tok
+fn main() !io {
+  a := arg(-1)
+  b := arg(9999)
+  print(len(a))
+  print(",")
+  print(len(b))
+}
+
+<tok>
+// gemini/batch5/266_err_bare_stmt_propagate.tok
+fn check_ok(n:i64) -> !i64 {
+  if n < 0 { ret err(77) }
+  ret ok(n * 10)
+}
+
+fn pipeline(a:i64, b:i64) -> !i64 {
+  check_ok(a)?
+  check_ok(b)?
+  ret ok(1)
+}
+
+fn main() !io {
+  res := pipeline(5, -2)
+  out := match res {
+    Ok(v) => v,
+    Err(c) => c
+  }
+  print(out)
+}

@@ -1,0 +1,17 @@
+extern fn modf(x:f64, iptr:i64) -> f64
+extern fn frexp(x:f64, eptr:i64) -> f64
+
+struct Out { ipart:f64, exp:i32 }
+
+fn main() !io {
+  o := Out{ipart:0.0, exp:0}
+  frac := modf(3.25, addr(o.ipart))
+  mant := frexp(6.0, addr(o.exp))
+  print(o.ipart)
+  print(",")
+  print(frac)
+  print(",")
+  print(mant)
+  print(",")
+  print(o.exp)
+}

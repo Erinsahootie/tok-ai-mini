@@ -1,0 +1,5 @@
+// 096 [trap] modulo by zero traps
+fn main() !io {
+  z := 0
+  print(10 % z)
+}

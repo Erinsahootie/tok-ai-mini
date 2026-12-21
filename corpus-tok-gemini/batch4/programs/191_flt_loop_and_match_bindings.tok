@@ -1,0 +1,26 @@
+enum Val { Num(f64), None }
+
+fn extract(v:Val) -> f64 {
+  ret match v {
+    Num(x) => x * 1.5,
+    None => 0.0
+  }
+}
+
+fn main() !io {
+  f1 := 1.0
+  f2 := 2.0
+  f3 := 3.0
+  f4 := 4.0
+  f5 := 5.0
+  f6 := 6.0
+  f7 := 7.0
+  f8 := 8.0
+  xs := [1.0, 2.0, 3.0]
+  acc := 0.0
+  for item in xs {
+    acc += extract(Val.Num(item))
+  }
+  acc += extract(Val.None)
+  print(f1 + f2 + f3 + f4 + f5 + f6 + f7 + f8 + acc + 1.5)
+}

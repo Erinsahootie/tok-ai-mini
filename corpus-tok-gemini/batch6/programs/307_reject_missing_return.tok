@@ -1,0 +1,9 @@
+fn no_ret(flag:bool) -> i64 {
+  if flag {
+    ret 1
+  }
+}
+
+fn main() !io {
+  print(no_ret(true))
+}

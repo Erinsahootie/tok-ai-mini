@@ -1,0 +1,3 @@
+// 076 [module] a global in an included file is shared state
+use "counter.tok"
+fn main() !io { print(hit()); print(" "); print(hit()); print("\n") }

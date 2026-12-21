@@ -1,0 +1,3 @@
+// 074 [module] use "file.tok" brings declarations into scope
+use "math.tok"
+fn main() !io { print(square(12)); print("\n") }

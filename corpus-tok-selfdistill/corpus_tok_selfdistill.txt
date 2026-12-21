@@ -1,0 +1,13 @@
+<tok>
+// selfdistill cycle3 seed 1100 prompt '<tok>\nfn square(x:i64) -> i64 {\n  '
+fn square(x:i64) -> i64 {
+  ret (1) - 180 }
+fn main() !io { print(0); print("\n") }
+
+<tok>
+// selfdistill cycle3 seed 1700 prompt '<tok>\nfn greet(name:[]u8) !io {\n  '
+fn greet(name:[]u8) !io {
+  total := 0
+  }
+fn main() !io { print(0); print("\n") }
+

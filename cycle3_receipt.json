@@ -1,0 +1,243 @@
+{
+ "cycle": 3,
+ "base_checkpoint": "checkpoints/cycle2_B_r2_plus_expanded.npz",
+ "params": 1024000,
+ "cfg": {
+  "vocab": 512,
+  "d": 204,
+  "layers": 2,
+  "heads": 6,
+  "ctx": 256,
+  "mlp": 520,
+  "rope": 0,
+  "tied": 0,
+  "act": "relu",
+  "rms": 0
+ },
+ "decode": {
+  "protocol": "8 prompts x 2 seeds, temp 0.8, 80 tokens, tokc x86_64; A unconstrained, B mask, C mask+stop-balanced+bracket repair",
+  "arms": {
+   "A": {
+    "compile_rate": 0.0,
+    "compiled": 0,
+    "n": 16,
+    "seconds": 17.3,
+    "masked_fallbacks": 0,
+    "samples": [
+     {
+      "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+      "seed": 100,
+      "compiled": false,
+      "program": "fn add(a:i64, b:i64) -> i64 {\n  if n == 0 { ret err(a:0 <}\n  ret ok, 7) }\n}\nfn main() !io {\n  for y in [6, 19, 2] { print(cents:4}\n  print(revlue(a));"
+     },
+     {
+      "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+      "seed": 101,
+      "compiled": false,
+      "program": "fn add(a:i64, b:i64) -> i64 {\n  if y == 0 | == 0 | { ret err(100, -= 1)\n    lo - }\n  }\n  ret match p\n}\nfn main() !io {\n  b := [93, 41, 9, 92, 8"
+     },
+     {
+      "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+      "seed": 110,
+      "compiled": false,
+      "program": "fn square(x:i64) -> i64 {\n  if y == 0 { ret (c }\n  if x == 8 { ret lo = n }\n  ret match chowserce.<= tate\n}\nfn main() !io {\n  for i in { print(a(4 "
+     },
+     {
+      "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+      "seed": 111,
+      "compiled": false,
+      "program": "fn square(x:i64) -> i64 {\n  ret n }\nfn main() !io {\n  for c in 0..5 { print(fibal(1)); print(\" \") }\n  print(match diviomega(xs, + 14)); print(\"\\n\")\n}\n\n\n"
+     }
+    ],
+    "all_programs": [
+     "fn add(a:i64, b:i64) -> i64 {\n  if n == 0 { ret err(a:0 <}\n  ret ok, 7) }\n}\nfn main() !io {\n  for y in [6, 19, 2] { print(cents:4}\n  print(revlue(a));",
+     "fn add(a:i64, b:i64) -> i64 {\n  if y == 0 | == 0 | { ret err(100, -= 1)\n    lo - }\n  }\n  ret match p\n}\nfn main() !io {\n  b := [93, 41, 9, 92, 8",
+     "fn square(x:i64) -> i64 {\n  if y == 0 { ret (c }\n  if x == 8 { ret lo = n }\n  ret match chowserce.<= tate\n}\nfn main() !io {\n  for i in { print(a(4 ",
+     "fn square(x:i64) -> i64 {\n  ret n }\nfn main() !io {\n  for c in 0..5 { print(fibal(1)); print(\" \") }\n  print(match diviomega(xs, + 14)); print(\"\\n\")\n}\n\n\n",
+     "fn is_even(n:i64) -> bool {\n  if c == 0 || x <= 1 { ret 9 }\n  ret st\n}\nfn main() !io {\n  for in 0..2 { print(match s(100, x:5, total_e)); print(\" \")",
+     "fn is_even(n:i64) -> bool {\n  if id == 0 { ret state += 8 }\n  if id == 0 { state += 2 }\n  if id == { state += 3 } }\n  ret a\n}\nfn main() !io { print(",
+     "fn sum_to(n:i64) -> i64 {\n  y := 40 {\n  b := [s.x += 0]\n  for c != '\n  ret c ines (side + - b) / 1)\n}\n\n\n",
+     "fn sum_to(n:i64) -> i64 {\n  if x <= 1 { ret 0 }\n  sum := 400\n  for i in 0..len(a)) { if y > c { ret false }\n    s[i] }\n  }\n  print(fimpty := 0\n  ret lindst",
+     "fn main() !io {\n  print(match 04642100)); print(\" \"); print(\"\\n\") }\n\n\n",
+     "fn main() !io {\n  print(pcount(24, 3)); print(\"\\n\") }\n\n\n",
+     "struct Point { x:i64, y:i64 }\nfn main() !io {\n  b_area(84) := 4930}\nfn main() !io {\n  for narg(args() in 0..25 { print(click(i)); print(\"\\n\") }\n\n\n",
+     "struct Point { x:i64, y:i64 }\nfn main() !io {\n  print(match rs area(0)); print(\"\\n\") }\n\n\n",
+     "fn count(xs:[]i64) -> i64 {\n  for i in 0..len(s) {\n    if data[i] == {\n      c := c inside = false\n    }\n  }\n  ret st\n}\nfn main() !io {\n  for in 0..2 {\n    n print(s[100, ",
+     "fn count(xs:[]i64) -> i64 {\n  for i in 0..len(s)) {\n    if == st[i] == want { ret a[i] }; out[j] += 1 }\n  ret c\n}\nfn main() !io {\n  for xn in [29",
+     "fn greet(name:[]u8) !io {\n  print(powritech(a:i64, b)); print(\" \"); print(total(k)); print(\"\\n\")\n}\n\n\n",
+     "fn greet(name:[]u8) !io {\n  ret pize{\n  for n in 0..len(s))\n    print(fib)); print(\" \") }\n  }\n  print(\"\\n\")\n}\n\n\n"
+    ]
+   },
+   "B": {
+    "compile_rate": 0.0,
+    "compiled": 0,
+    "n": 16,
+    "seconds": 31.9,
+    "masked_fallbacks": 0,
+    "samples": [
+     {
+      "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+      "seed": 100,
+      "compiled": false,
+      "program": "fn add(a:i64, b:i64) -> i64 {\n  if \" == 0 { ret err(c)) } else { print(\" \") } } += 1 }? else { print(mid += 2 } } else !io { print(i)); print(\" }\n  print"
+     },
+     {
+      "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+      "seed": 101,
+      "compiled": false,
+      "program": "fn add(a:i64, b:i64) -> i64 {\n  if (g ret (coluesb 1), 2) }\n  ret (xs, 400, 60, 3)\nfn \":\"Coollinderrantarget:{ ret \" }, Ernext:_r(e0}) -> []u8 "
+     },
+     {
+      "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+      "seed": 110,
+      "compiled": false,
+      "program": "fn square(x:i64) -> i64 {\n  if (a:i64, x < 0 { ret - 289, 2527600, - 1435}\n  print(chant_need_dechomefields, main() !io.tok\nusefo flusing lation s_e"
+     },
+     {
+      "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+      "seed": 111,
+      "compiled": false,
+      "program": "fn square(x:i64) -> i64 {\n  ret (a:f64, b err loat := - 260\n  := 0\n  0\n  (x := 0\n  0\n  - dlo := 1\n  := p\n  for (s in [0] {total := x (s := x,"
+     }
+    ],
+    "all_programs": [
+     "fn add(a:i64, b:i64) -> i64 {\n  if \" == 0 { ret err(c)) } else { print(\" \") } } += 1 }? else { print(mid += 2 } } else !io { print(i)); print(\" }\n  print",
+     "fn add(a:i64, b:i64) -> i64 {\n  if (g ret (coluesb 1), 2) }\n  ret (xs, 400, 60, 3)\nfn \":\"Coollinderrantarget:{ ret \" }, Ernext:_r(e0}) -> []u8 ",
+     "fn square(x:i64) -> i64 {\n  if (a:i64, x < 0 { ret - 289, 2527600, - 1435}\n  print(chant_need_dechomefields, main() !io.tok\nusefo flusing lation s_e",
+     "fn square(x:i64) -> i64 {\n  ret (a:f64, b err loat := - 260\n  := 0\n  0\n  (x := 0\n  0\n  - dlo := 1\n  := p\n  for (s in [0] {total := x (s := x,",
+     "fn is_even(n:i64) -> bool {\n  if !in [i 1..0] { ret \" } { ret } }; dstate += 1 } }; else outed if carg(s, b) == { n } else { print(\"heading le",
+     "fn is_even(n:i64) -> bool {\n  if (i := 0 & c 25) { ret \"Fear(v, 25) - 100, 39, 105, 0}) })); print(\" \") }? print(\".\") } }\\n\"tok\nuse\n  print(m\n",
+     "fn sum_to(n:i64) -> i64 {\n  y := 40 {\n  b := [at := alloc(u8, 65, 1)\n  for == 0 {\n    if (sit i in + 1) + 1 }\n  ret - i64(c 2)\n { print(a print(\"\\n\") ",
+     "fn sum_to(n:i64) -> i64 {\n  if (2 == 0 | y 15 | (9) { ret (c st ret - 32) }\n  ret (mid dx else { n + 17 }\n  ret \n-main() !io { print(total",
+     "fn main() !io {\n  print(match \"helloberror_digrev(1) % 200)); print(\" \") }\\n\")\n}\n\n\n<tokusefuldedul\n\ndasicslimpssa_main0..tok\nusefo 0..len(xsrcle:{\n  for + b",
+     "fn main() !io {\n  print(pcount_0675359972864310045953994979 else { Ok ret \" } } if n == 20 { = c }; state = } 9 } elseard",
+     "struct Point { x:i64, y:i64 }\nfn main() !io {\n  b_areaxsum := 5800459660, { print(lumegravalink_betabit_hit_ordochome_y_reenrs.tok\nextered_revowel sum and o tenum Ci32",
+     "struct Point { x:i64, y:i64 }\nfn main() !io {\n  print(match {c := b_addrn:u8, -2, 2.0}\n  print(fbitemsumolues_hits, the parse_v_leoiledwo pack_reenumped_slinderarp_hit_hrarachar",
+     "fn count(xs:[]i64) -> i64 {\n  for (n := 0 {\n    i := 0\n  }\n  for := sum in [146, 12]\n  for == x x in {\n    if (xs, x:9, hi hi x) < { y ret (b match",
+     "fn count(xs:[]i64) -> i64 {\n  for % x in [i 0..5 {\n    sum := 0\n  }\n  for (s x in { print(c := false + 1; mid ret (i a b 10)\n  ret - digc\nf64(x 25",
+     "fn greet(name:[]u8) !io {\n  print(pow:10, 05, len(aux:3) -> i64 {\n  ret (c := a:i64, b64 ret (a b:i64, x err a t:u8) / b F0 with git with fall and and",
+     "fn greet(name:[]u8) !io {\n  ret \"Squarea(s, 1))? }); print(\"kate exp() + 200\n  }\n  print(clicksum := 0\n  25\n  := len(diviole0, 0\n  (ixffs := len(for < c 1.0) { to"
+    ]
+   },
+   "C": {
+    "compile_rate": 0.0,
+    "compiled": 0,
+    "n": 16,
+    "seconds": 25.2,
+    "masked_fallbacks": 0,
+    "samples": [
+     {
+      "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+      "seed": 100,
+      "compiled": false,
+      "program": "fn add(a:i64, b:i64) -> i64 {\n  if \" == 0 { ret err(c)) } else { print(\" \") } } += 1 }? else { print(mid += 2 } } else !io { print(i)); print(\" }\nfn main() !io { print(0); print(\"\\n\") }\n"
+     },
+     {
+      "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+      "seed": 101,
+      "compiled": false,
+      "program": "fn add(a:i64, b:i64) -> i64 {\n  if (g ret (coluesb 1), 2) }\nfn main() !io { print(0); print(\"\\n\") }\n"
+     },
+     {
+      "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+      "seed": 110,
+      "compiled": false,
+      "program": "fn square(x:i64) -> i64 {\n  if (a:i64, x < 0 { ret - 289, 2527600, - 1435}\n  print(chant_need_dechomefields, main() !io.tok\nusefo flusing lation s_e))}\nfn main() !io { print(0); print(\"\\n\") }\n"
+     },
+     {
+      "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+      "seed": 111,
+      "compiled": false,
+      "program": "fn square(x:i64) -> i64 {\n  ret (a:f64, b err loat := - 260\n  := 0\n  0\n  (x := 0\n  0\n  - dlo := 1\n  := p\n  for (s in [0] {total := x (s := x,)})))}\nfn main() !io { print(0); print(\"\\n\") }\n"
+     }
+    ],
+    "all_programs": [
+     "fn add(a:i64, b:i64) -> i64 {\n  if \" == 0 { ret err(c)) } else { print(\" \") } } += 1 }? else { print(mid += 2 } } else !io { print(i)); print(\" }\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "fn add(a:i64, b:i64) -> i64 {\n  if (g ret (coluesb 1), 2) }\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "fn square(x:i64) -> i64 {\n  if (a:i64, x < 0 { ret - 289, 2527600, - 1435}\n  print(chant_need_dechomefields, main() !io.tok\nusefo flusing lation s_e))}\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "fn square(x:i64) -> i64 {\n  ret (a:f64, b err loat := - 260\n  := 0\n  0\n  (x := 0\n  0\n  - dlo := 1\n  := p\n  for (s in [0] {total := x (s := x,)})))}\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "fn is_even(n:i64) -> bool {\n  if !in [i 1..0] { ret \" } { ret } }; dstate += 1 } }; else outed if carg(s, b) == { n } else { print(\"heading le}}\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "fn is_even(n:i64) -> bool {\n  if (i := 0 & c 25) { ret \"Fear(v, 25) - 100, 39, 105, 0}) })); print(\" \") }? print(\".\") } }\\n\"tok\nuse\n  print(m\n)}}\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "fn sum_to(n:i64) -> i64 {\n  y := 40 {\n  b := [at := alloc(u8, 65, 1)\n  for == 0 {\n    if (sit i in + 1) + 1 }\n  ret - i64(c 2)\n { print(a print(\"\\n\") )}]}}\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "fn sum_to(n:i64) -> i64 {\n  if (2 == 0 | y 15 | (9) { ret (c st ret - 32) }\n  ret (mid dx else { n + 17 }\n  ret \n-main() !io { print(total)}))}\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "fn main() !io {\n  print(match \"helloberror_digrev(1) % 200)); print(\" \") }\\n\")\n}\n",
+     "fn main() !io {\n  print(pcount_0675359972864310045953994979 else { Ok ret \" } } if n == 20 { = c }; state = } 9 } elseard\"})}\n",
+     "struct Point { x:i64, y:i64 }\nfn main() !io {\n  b_areaxsum := 5800459660, { print(lumegravalink_betabit_hit_ordochome_y_reenrs.tok\nextered_revowel sum and o tenum Ci32)}}\n",
+     "struct Point { x:i64, y:i64 }\nfn main() !io {\n  print(match {c := b_addrn:u8, -2, 2.0}\n  print(fbitemsumolues_hits, the parse_v_leoiledwo pack_reenumped_slinderarp_hit_hrarachar))}\n",
+     "fn count(xs:[]i64) -> i64 {\n  for (n := 0 {\n    i := 0\n  }\n  for := sum in [146, 12]\n  for == x x in {\n    if (xs, x:9, hi hi x) < { y ret (b match)}})}\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "fn count(xs:[]i64) -> i64 {\n  for % x in [i 0..5 {\n    sum := 0\n  }\n  for (s x in { print(c := false + 1; mid ret (i a b 10)\n  ret - digc\nf64(x 25))})]}\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "fn greet(name:[]u8) !io {\n  print(pow:10, 05, len(aux:3) -> i64 {\n  ret (c := a:i64, b64 ret (a b:i64, x err a t:u8) / b F0 with git with fall and and)})}\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "fn greet(name:[]u8) !io {\n  ret \"Squarea(s, 1))? }); print(\"kate exp() + 200\n  }\nfn main() !io { print(0); print(\"\\n\") }\n"
+    ]
+   }
+  },
+  "harvest": {
+   "tried": 64,
+   "unique_compiles": 2,
+   "seconds": 141.5,
+   "programs": [
+    "fn square(x:i64) -> i64 {\n  ret (1) - 180 }\nfn main() !io { print(0); print(\"\\n\") }\n",
+    "fn greet(name:[]u8) !io {\n  total := 0\n  }\nfn main() !io { print(0); print(\"\\n\") }\n"
+   ]
+  }
+ },
+ "command": "python3 cycle3.py --dr-steps 40",
+ "dr_upweight": {
+  "base_held_bpc": {
+   "tok_synthetic": 1.8907,
+   "dr_useful": 2.1929,
+   "gemini": 2.5829,
+   "expansion": 2.2726,
+   "expanded": 1.7756,
+   "primary": 2.0418,
+   "mean_incl_expanded": 1.9531,
+   "mean_all5": 2.1429
+  },
+  "steps": 40,
+  "batch": 8,
+  "seq": 128,
+  "lr_base": 0.001,
+  "muon_lr": 0.01,
+  "note": "fine-tune probe from cycle2 B, fresh optimizer, half LR; not from scratch",
+  "control": {
+   "pool_tokens": 509754,
+   "loss_first10": 1.2454,
+   "loss_last10": 1.2877,
+   "train_seconds": 387.1,
+   "held_bpc": {
+    "tok_synthetic": 1.8964,
+    "dr_useful": 2.2362,
+    "gemini": 2.6644,
+    "expansion": 2.2965,
+    "expanded": 1.7938,
+    "primary": 2.0663,
+    "mean_incl_expanded": 1.9755,
+    "mean_all5": 2.1775
+   }
+  },
+  "dr10": {
+   "pool_tokens": 661169,
+   "loss_first10": 1.2606,
+   "loss_last10": 1.3083,
+   "train_seconds": 459.8,
+   "held_bpc": {
+    "tok_synthetic": 1.9156,
+    "dr_useful": 2.191,
+    "gemini": 2.5923,
+    "expansion": 2.2859,
+    "expanded": 1.7813,
+    "primary": 2.0533,
+    "mean_incl_expanded": 1.9626,
+    "mean_all5": 2.1532
+   }
+  },
+  "delta_primary_dr10_minus_control": -0.013,
+  "delta_dr_useful": -0.0452,
+  "verdict": "KEEP dr upweight",
+  "weights": "weights_medium_cycle3.bin",
+  "weights_sha256": "980bdeb96caa59d31731ed6cf113034102adc623d2b5809f464e71cbffd0c110"
+ },
+ "total_seconds": 1271.4,
+ "at": "2026-12-20T13:37:26Z",
+ "ship_decision": "NOT SHIPPED as recommended weights: dr10 primary 2.0533 beats control 2.0663 (-0.0130) and recovers Dr held-out to base level (2.1910 vs base 2.1929), but both fine-tune arms are worse than the cycle-2 base primary 2.0418. Continued training after WSD decay hurts; dr upweight belongs in a from-scratch retrain mix, not a fine-tune. weights_medium_cycle3.bin kept local/gitignored for reference only."
+}

@@ -1,0 +1,7 @@
+fn pure_read() -> []u8 {
+  ret readfile("missing.txt")
+}
+
+fn main() !io {
+  print(len(pure_read()))
+}

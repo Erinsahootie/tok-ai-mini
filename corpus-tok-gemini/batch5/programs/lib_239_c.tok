@@ -1,0 +1,2 @@
+base_c := 100
+fn get_c() -> i64 { ret base_c }

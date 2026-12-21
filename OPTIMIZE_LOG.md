@@ -44,3 +44,15 @@ both arms. Single seed, small delta — next cycle candidates:
 expanded x1 vs x2, Dr upweight to recover dr, tied+RoPE A/B.
 Winner weights `weights_medium_cycle2.bin` (gitignored, sha256 in
 receipt); train 671.6s A / 669.1s B.
+
+Cycle 3 (2026-12-20, `cycle3.py`, receipt `cycle3_receipt.json`):
+constrained decoding on cycle-2 B (mask v2 identifier whitelist +
+KV stepper parity 2.9e-6): A 0/16, B mask 0/16, C mask+stop+
+scaffold repair 0/16; rejection harvest 2/64 unique compiles,
+both degenerate (constant ret / unused var) in
+`corpus-tok-selfdistill/`, not trained on. Dr-upweight fine-tune
+probe 40 steps: base primary 2.0418, control 2.0663, dr10 2.0533
+(dr held-out 2.1910 vs control 2.2362, base 2.1929). Dr upweight
+helps relative to control but fine-tune-after-decay hurts vs
+base -- put dr10 in next from-scratch mix, do not ship cycle-3
+weights. Tied+RoPE A/B still queued.

@@ -1,0 +1,7 @@
+use "lib_239_a.tok"
+use "lib_239_b.tok"
+
+fn main() !io {
+  if from_a() != from_b() { print("mismatch") }
+  print(from_a())
+}

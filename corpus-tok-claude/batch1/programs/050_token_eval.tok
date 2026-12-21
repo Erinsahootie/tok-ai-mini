@@ -1,0 +1,15 @@
+// 050 [enum] statement match over a token stream
+enum Tk { Num(i64), Plus, Minus }
+fn main() !io {
+  toks := [Tk.Num(10), Tk.Plus, Tk.Num(5), Tk.Minus, Tk.Num(3)]
+  acc := 0
+  sign := 1
+  for t in toks {
+    match t {
+      Num(n) => { acc += sign * n },
+      Plus => { sign = 1 },
+      Minus => { sign = -1 }
+    }
+  }
+  print(acc); print("\n")
+}

@@ -1,0 +1,7 @@
+fn poly(x:f64) -> f64 {
+  ret ((2.0 * x + 3.0) * x + 4.0) * x + 5.25
+}
+
+fn main() !io {
+  print(poly(1.5))
+}

@@ -1,0 +1,12 @@
+side := 0
+fn ping(v:bool) -> bool {
+  side += 1
+  ret v
+}
+
+fn main() !io {
+  r := (ping(false) && ping(true)) || (ping(true) && (ping(false) || !ping(true)))
+  print(side)
+  print(",")
+  if !r { print(1) } else { print(0) }
+}

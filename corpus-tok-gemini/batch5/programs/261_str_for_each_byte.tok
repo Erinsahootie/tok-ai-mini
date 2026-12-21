@@ -1,0 +1,7 @@
+fn main() !io {
+  sum := 0
+  for ch in "ABCD" {
+    sum += i64(ch)
+  }
+  print(sum)
+}

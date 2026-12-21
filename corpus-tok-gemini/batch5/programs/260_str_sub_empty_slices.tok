@@ -1,0 +1,10 @@
+fn main() !io {
+  s := "hello"
+  e1 := sub(s, 0, 0)
+  e2 := sub(s, len(s), len(s))
+  print(len(e1))
+  print(",")
+  print(len(e2))
+  print(",")
+  print(len(s))
+}

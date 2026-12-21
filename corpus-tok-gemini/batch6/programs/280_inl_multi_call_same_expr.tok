@@ -1,0 +1,14 @@
+fn clamp_step(x:i64) -> i64 {
+  y := x * 2
+  if y > 10 {
+    ret y - 3
+  } else {
+    ret y + 1
+  }
+}
+
+fn main() !io {
+  r := clamp_step(2) + clamp_step(6) * clamp_step(1)
+  r += 6
+  print(r)
+}

@@ -1,0 +1,10 @@
+// 019 [slice] rotate left via modulo indexing
+fn main() !io {
+  a := [1, 2, 3, 4, 5]
+  k := 2
+  n := len(a)
+  b := alloc(i64, n)
+  for i in 0..n { b[i] = a[(i + k) % n] }
+  for x in b { print(x); print(" ") }
+  print("\n")
+}

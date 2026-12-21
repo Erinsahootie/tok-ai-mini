@@ -28,3 +28,4 @@ weights_medium_r*.bin
 weights_micro_shell.bin
 weights_small_gambas.bin
 weights_medium_cycle2.bin
+weights_medium_cycle3.bin

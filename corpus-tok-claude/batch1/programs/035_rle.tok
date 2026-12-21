@@ -1,0 +1,16 @@
+// 035 [string] run-length encode into buffer
+fn main() !io {
+  s := "aaabccdddd"
+  buf := alloc(u8, 20)
+  k := 0
+  i := 0
+  for i < len(s) {
+    c := s[i]
+    n := 0
+    for i < len(s) && s[i] == c { n += 1; i += 1 }
+    buf[k] = c
+    buf[k + 1] = u8(n) + '0'
+    k += 2
+  }
+  print(sub(buf, 0, k)); print("\n")
+}

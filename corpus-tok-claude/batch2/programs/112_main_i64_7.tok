@@ -1,0 +1,2 @@
+// 112 [main] main -> i64 returns 7
+fn main() -> i64 { ret 7 }

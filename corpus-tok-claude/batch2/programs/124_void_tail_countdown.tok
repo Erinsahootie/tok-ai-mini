@@ -1,0 +1,6 @@
+// 124 [tail] void fn ending in a call to itself, 100k deep
+fn cnt(n:i64, acc:i64) !io {
+  if n == 0 { print(acc); print("\n"); ret }
+  cnt(n - 1, acc + n)
+}
+fn main() !io { cnt(100000, 0) }

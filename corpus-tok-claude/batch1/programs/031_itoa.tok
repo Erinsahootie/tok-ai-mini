@@ -1,0 +1,14 @@
+// 031 [string] integer to decimal string via sub()
+fn itoa(n:i64) -> []u8 !io {
+  buf := alloc(u8, 20)
+  i := 20
+  x := n
+  if x == 0 { i -= 1; buf[i] = '0' }
+  for x > 0 {
+    i -= 1
+    buf[i] = u8(x % 10) + '0'
+    x = x / 10
+  }
+  ret sub(buf, i, 20)
+}
+fn main() !io { print(itoa(90210)); print("\n") }

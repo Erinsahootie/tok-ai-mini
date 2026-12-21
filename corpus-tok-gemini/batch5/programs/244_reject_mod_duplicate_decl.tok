@@ -1,0 +1,7 @@
+use "sub240/leaf.tok"
+
+fn leaf_val() -> i64 { ret 99 }
+
+fn main() !io {
+  print(leaf_val())
+}

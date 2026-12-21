@@ -1,0 +1,491 @@
+<tok>
+// gemini/batch3/148_bce_provable_basic.tok
+fn main() !io {
+  xs := [2, 4, 6, 8, 10]
+  sum := 0
+  for i in 0..len(xs) {
+    sum += xs[i]
+  }
+  print(sum)
+}
+
+<tok>
+// gemini/batch3/149_bce_mutated_loop_var_trap.tok
+fn main() !io {
+  xs := [10, 20, 30]
+  sum := 0
+  for i in 0..len(xs) {
+    i += 5
+    sum += xs[i]
+  }
+  print(sum)
+}
+
+<tok>
+// gemini/batch3/150_bce_reassigned_slice_shorter.tok
+fn main() !io {
+  xs := [10, 20, 30, 40]
+  sum := 0
+  for i in 0..len(xs) {
+    if i == 2 {
+      xs = [99]
+    }
+    sum += xs[i]
+  }
+  print(sum)
+}
+
+<tok>
+// gemini/batch3/151_bce_reassigned_slice_longer.tok
+fn main() !io {
+  xs := [10, 20]
+  sum := 0
+  for i in 0..len(xs) {
+    if i == 0 {
+      xs = [40, 60, 80, 100]
+    }
+    sum += xs[i]
+  }
+  print(sum)
+}
+
+<tok>
+// gemini/batch3/152_bce_i_plus_one_trap.tok
+fn main() !io {
+  xs := [1, 2, 3]
+  sum := 0
+  for i in 0..len(xs) {
+    sum += xs[i + 1]
+  }
+  print(sum)
+}
+
+<tok>
+// gemini/batch3/153_bce_i_minus_one_trap.tok
+fn main() !io {
+  xs := [1, 2, 3]
+  sum := 0
+  for i in 0..len(xs) {
+    sum += xs[i - 1]
+  }
+  print(sum)
+}
+
+<tok>
+// gemini/batch3/154_bce_offset_guard_safe.tok
+fn main() !io {
+  xs := [1, 2, 3, 4]
+  sum := 0
+  for i in 0..(len(xs) - 1) {
+    sum += xs[i] + xs[i + 1]
+  }
+  print(sum)
+}
+
+<tok>
+// gemini/batch3/155_bce_sub_view_read_safe.tok
+fn main() !io {
+  xs := [1, 2, 3, 4]
+  total := 0
+  for i in 0..len(xs) {
+    v := sub(xs, i, len(xs))
+    if len(v) > 0 {
+      total += v[0]
+    }
+  }
+  print(total - 1)
+}
+
+<tok>
+// gemini/batch3/156_bce_sub_view_oob_hi_trap.tok
+fn main() !io {
+  xs := [10, 20, 30]
+  total := 0
+  for i in 0..len(xs) {
+    v := sub(xs, i, i + 2)
+    total += len(v)
+  }
+  print(total)
+}
+
+<tok>
+// gemini/batch3/157_bce_sub_view_lo_gt_hi_trap.tok
+fn main() !io {
+  xs := [10, 20, 30, 40]
+  total := 0
+  for i in 0..len(xs) {
+    v := sub(xs, 2, i)
+    total += len(v)
+  }
+  print(total)
+}
+
+<tok>
+// gemini/batch3/158_bce_sub_view_negative_lo_trap.tok
+fn main() !io {
+  xs := [10, 20, 30]
+  total := 0
+  for i in 0..len(xs) {
+    v := sub(xs, i - 1, len(xs))
+    total += len(v)
+  }
+  print(total)
+}
+
+<tok>
+// gemini/batch3/159_bce_sub_view_mutate_parent.tok
+fn main() !io {
+  xs := [1, 2, 3, 4]
+  v := sub(xs, 1, 3)
+  for j in 0..len(v) {
+    v[j] *= 10
+  }
+  for i in 0..len(xs) {
+    if i > 0 { print(",") }
+    print(xs[i])
+  }
+}
+
+<tok>
+// gemini/batch3/160_bce_shadowed_i.tok
+fn main() !io {
+  xs := [5, 10, 15]
+  sum := 0
+  for i in 0..len(xs) {
+    if true {
+      i := 99
+      sum += xs[i]
+    }
+  }
+  print(sum)
+}
+
+<tok>
+// gemini/batch3/161_bce_shadowed_slice.tok
+fn main() !io {
+  xs := [5, 10, 15]
+  sum := 0
+  for i in 0..len(xs) {
+    if true {
+      xs := [1]
+      sum += xs[i]
+    }
+  }
+  print(sum)
+}
+
+<tok>
+// gemini/batch3/162_bce_literal_index_oob_trap.tok
+fn main() !io {
+  x := [10, 20, 30][3]
+  print(x)
+}
+
+<tok>
+// gemini/batch3/163_bce_literal_neg_index_trap.tok
+fn main() !io {
+  x := [10, 20, 30][-1]
+  print(x)
+}
+
+<tok>
+// gemini/batch3/164_vec_i64_map_add_sub.tok
+fn main() !io {
+  a := alloc(i64, 7)
+  b := [10, 20, 30, 40, 50, 60, 70]
+  c := [3, 6, 9, 12, 15, 18, 21]
+  d := [1, 2, 3, 4, 5, 6, 7]
+  for i in 0..len(a) {
+    a[i] = b[i] + c[i]
+  }
+  for i in 0..len(a) {
+    a[i] = a[i] - d[i]
+  }
+  for i in 0..len(a) {
+    if i > 0 { print(",") }
+    print(a[i])
+  }
+}
+
+<tok>
+// gemini/batch3/165_vec_i64_bitwise_ops.tok
+fn main() !io {
+  a := alloc(i64, 5)
+  b := [1, 3, 7, 15, 31]
+  c := [2, 1, 2, 10, 31]
+  for i in 0..len(a) {
+    a[i] = b[i] & c[i]
+  }
+  for i in 0..len(a) {
+    a[i] = a[i] | 2
+  }
+  for i in 0..len(a) {
+    a[i] = a[i] ^ c[i]
+  }
+  for i in 0..len(a) {
+    if i > 0 { print(",") }
+    print(a[i])
+  }
+}
+
+<tok>
+// gemini/batch3/166_vec_i64_sum_reduction.tok
+fn main() !io {
+  xs := [10, -5, 20, -10, 30, -15, 40, -20, -5]
+  s := 0
+  for i in 0..len(xs) {
+    s += xs[i]
+  }
+  print(s)
+}
+
+<tok>
+// gemini/batch3/167_vec_f64_ops_and_scaled.tok
+fn main() !io {
+  a := alloc(f64, 5)
+  b := [1.0, 2.0, 3.0, 4.0, 5.0]
+  c := [2.0, 3.0, 4.0, 5.0, 6.0]
+  d := [5.5, 8.5, 11.5, 14.5, 17.5]
+  for i in 0..len(a) {
+    a[i] = b[i] * c[i] + d[i]
+  }
+  for i in 0..len(a) {
+    if i > 0 { print(",") }
+    print(a[i])
+  }
+}
+
+<tok>
+// gemini/batch3/168_vec_f64_order_preserved.tok
+fn main() !io {
+  xs := [1e16, 1.0, -1e16, 0.0, 0.0]
+  s := 0.0
+  for i in 0..len(xs) {
+    s += xs[i]
+  }
+  print(s)
+}
+
+<tok>
+// gemini/batch3/169_vec_exact_overlap_inplace.tok
+fn main() !io {
+  a := [10, 20, 30, 40, 50]
+  b := [1, 2, 3, 4, 5]
+  for i in 0..len(a) {
+    a[i] = a[i] + b[i]
+  }
+  for i in 0..len(a) {
+    a[i] = a[i] ^ a[i]
+  }
+  for i in 0..len(a) {
+    if i > 0 { print(",") }
+    print(a[i])
+  }
+}
+
+<tok>
+// gemini/batch3/170_vec_shifted_overlap_forward.tok
+fn main() !io {
+  buf := [1, 2, 3, 4, 5, 6]
+  src := sub(buf, 0, 5)
+  dst := sub(buf, 1, 6)
+  for i in 0..len(dst) {
+    dst[i] = src[i]
+  }
+  for i in 0..len(buf) {
+    if i > 0 { print(",") }
+    print(buf[i])
+  }
+}
+
+<tok>
+// gemini/batch3/171_vec_shifted_overlap_backward.tok
+fn main() !io {
+  buf := [1, 2, 3, 4, 5, 6]
+  dst := sub(buf, 0, 5)
+  src := sub(buf, 1, 6)
+  for i in 0..len(dst) {
+    dst[i] = src[i]
+  }
+  for i in 0..len(buf) {
+    if i > 0 { print(",") }
+    print(buf[i])
+  }
+}
+
+<tok>
+// gemini/batch3/172_vec_partial_overlap_2elem.tok
+fn main() !io {
+  buf := [1, 2, 3, 4, 5, 6]
+  src := sub(buf, 0, 4)
+  dst := sub(buf, 2, 6)
+  for i in 0..len(dst) {
+    dst[i] = src[i] + 9
+  }
+  for i in 0..len(buf) {
+    if i > 0 { print(",") }
+    print(buf[i])
+  }
+}
+
+<tok>
+// gemini/batch3/173_vec_short_source_trap.tok
+fn main() !io {
+  dst := alloc(i64, 6)
+  src := [1, 2, 3]
+  for i in 0..len(dst) {
+    dst[i] = src[i]
+  }
+  print(dst[0])
+}
+
+<tok>
+// gemini/batch3/174_vec_tiny_trip_counts.tok
+fn sum_n(xs:[]i64) -> i64 {
+  s := 0
+  for i in 0..len(xs) {
+    s += xs[i]
+  }
+  ret s
+}
+
+fn main() !io {
+  z := alloc(i64, 0)
+  print(sum_n(z))
+  print("|")
+  print(sum_n([10]))
+  print("|")
+  print(sum_n([10, 20]))
+  print("|")
+  print(sum_n([10, 20, 30]))
+}
+
+<tok>
+// gemini/batch3/175_vec_fill_and_copy.tok
+fn main() !io {
+  a := alloc(i64, 5)
+  b := alloc(i64, 5)
+  for i in 0..len(a) {
+    a[i] = 42
+  }
+  for i in 0..len(b) {
+    b[i] = a[i]
+  }
+  fa := alloc(f64, 5)
+  fb := alloc(f64, 5)
+  for i in 0..len(fa) {
+    fa[i] = 1.5
+  }
+  for i in 0..len(fb) {
+    fb[i] = fa[i]
+  }
+  for i in 0..len(b) {
+    if i > 0 { print(",") }
+    print(b[i])
+  }
+  print("|")
+  for i in 0..len(fb) {
+    if i > 0 { print(",") }
+    print(fb[i])
+  }
+}
+
+<tok>
+// gemini/batch3/176_vec_i64_mul_scalar_preserve.tok
+fn main() !io {
+  a := alloc(i64, 3)
+  b := [0, 2, -3]
+  c := [99, 3, 4]
+  for i in 0..len(a) {
+    a[i] = b[i] * c[i]
+  }
+  for i in 0..len(a) {
+    if i > 0 { print(",") }
+    print(a[i])
+  }
+}
+
+<tok>
+// gemini/batch3/177_vec_i64_shift_scalar_preserve.tok
+fn main() !io {
+  a := alloc(i64, 3)
+  b := [1, 8, 1]
+  c := [64, -1, 0]
+  for i in 0..len(a) {
+    a[i] = b[i] << c[i]
+  }
+  for i in 0..len(a) {
+    if i > 0 { print(",") }
+    print(a[i])
+  }
+}
+
+<tok>
+// gemini/batch3/178_opt_identity_trapping_rhs.tok
+fn main() !io {
+  z := 0
+  a := 0 * (1 / z)
+  b := (1 / z) & 0
+  print(a + b)
+}
+
+<tok>
+// gemini/batch3/179_opt_identity_side_effect_rhs.tok
+calls := 0
+fn bump() -> i64 {
+  calls += 1
+  ret calls
+}
+fn main() !io {
+  a := bump() & -1
+  b := bump() | 0
+  c := bump() ^ 0
+  d := bump() << 0
+  e := ~~bump()
+  print(calls)
+  if a + b + c + d + e < 0 { print("unreachable") }
+}
+
+<tok>
+// gemini/batch3/180_opt_div_zero_fold_trap.tok
+fn main() !io {
+  x := 10 / (2 - 2)
+  print(x)
+}
+
+<tok>
+// gemini/batch3/181_opt_i64_min_div_neg1.tok
+fn main() !io {
+  min_i64 := -9223372036854775807 - 1
+  neg1 := -1
+  q := min_i64 / neg1
+  r := min_i64 % neg1
+  print(q)
+  print(",")
+  print(r)
+}
+
+<tok>
+// gemini/batch3/182_opt_u8_wrap_and_strength.tok
+fn main() !io {
+  x := u8(200)
+  x += 100
+  y := u8(255)
+  q := y / 8
+  r := y % 16
+  print(x)
+  print(",")
+  print(q)
+  print(",")
+  print(r)
+}
+
+<tok>
+// gemini/batch3/183_opt_tail_call_deep.tok
+fn sum_tail(n:i64, acc:i64) -> i64 {
+  if n == 0 { ret acc }
+  ret sum_tail(n - 1, acc + n)
+}
+fn main() !io {
+  print(sum_tail(200000, 0))
+}

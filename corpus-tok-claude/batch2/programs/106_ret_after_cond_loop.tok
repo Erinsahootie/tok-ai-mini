@@ -1,0 +1,8 @@
+// 106 [ret] bare ret as last statement after a while-style loop
+fn count(n:i64) !io {
+  i := 0
+  for i < n { i += 1 }
+  print(i)
+  ret
+}
+fn main() !io { count(5); print("\n") }

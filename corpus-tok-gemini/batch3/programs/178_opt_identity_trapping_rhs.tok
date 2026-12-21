@@ -1,0 +1,6 @@
+fn main() !io {
+  z := 0
+  a := 0 * (1 / z)
+  b := (1 / z) & 0
+  print(a + b)
+}

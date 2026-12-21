@@ -1,0 +1,5 @@
+fn main() !io {
+  xs := [1, 2, 3, 4]
+  v := sub(xs, 2, 1)
+  print(len(v))
+}

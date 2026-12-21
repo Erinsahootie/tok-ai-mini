@@ -1,0 +1,2 @@
+use "lib_243_b.tok"
+fn fa() -> i64 { ret 1 }

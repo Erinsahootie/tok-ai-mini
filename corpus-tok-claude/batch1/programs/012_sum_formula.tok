@@ -1,0 +1,7 @@
+// 012 [arith] loop sum vs closed form
+fn main() !io {
+  s := 0
+  for i in 1..101 { s += i }
+  n := 100
+  print(s); print(" "); print(n * (n + 1) / 2); print("\n")
+}

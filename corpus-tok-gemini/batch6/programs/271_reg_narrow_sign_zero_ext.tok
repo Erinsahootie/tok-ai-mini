@@ -1,0 +1,14 @@
+fn touch(n:i64) -> i64 { ret n + 1 }
+
+fn main() !io {
+  a := i32(-1)
+  b := u8(255)
+  c := true
+  d := touch(10)
+  if d != 11 { print("bad") }
+  print(i64(a))
+  print(",")
+  print(i64(b))
+  print(",")
+  if c { print(1) } else { print(0) }
+}

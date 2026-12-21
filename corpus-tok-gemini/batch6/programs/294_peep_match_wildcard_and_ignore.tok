@@ -1,0 +1,12 @@
+enum Msg { Ping, Data(i64), Quit }
+
+fn handle(m:Msg) -> i64 {
+  ret match m {
+    Data(_) => 10,
+    _ => 0
+  }
+}
+
+fn main() !io {
+  print(handle(Msg.Data(999)) + handle(Msg.Ping) + handle(Msg.Quit))
+}

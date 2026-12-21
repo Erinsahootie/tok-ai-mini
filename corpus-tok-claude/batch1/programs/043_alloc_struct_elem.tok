@@ -1,0 +1,7 @@
+// 043 [struct] alloc struct slice, assign through xs[i].f
+struct P { x:i64, y:i64 }
+fn main() !io {
+  ps := alloc(P, 3)
+  ps[1].y = 99
+  print(ps[0].x + ps[1].y); print("\n")
+}

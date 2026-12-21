@@ -1,0 +1,13 @@
+fn main() !io {
+  a := 1 << 64
+  b := 8 >> -1
+  c := -16 >> 2
+  d := ~0
+  print(a)
+  print(",")
+  print(b)
+  print(",")
+  print(c)
+  print(",")
+  print(d)
+}

@@ -1,0 +1,13 @@
+// 09 arena mark/reset in a loop -> 999000
+fn main() !io {
+  total := 0
+  for r in 0..1000 {
+    m := arena_mark()
+    b := alloc(i64, 1000)
+    for i in 0..1000 { b[i] = i }
+    total += b[999]
+    arena_reset(m)
+  }
+  print(total)
+  print("\n")
+}

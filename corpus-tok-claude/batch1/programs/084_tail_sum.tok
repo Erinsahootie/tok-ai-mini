@@ -1,0 +1,6 @@
+// 084 [recursion] accumulator recursion, 100k deep
+fn sumto(n:i64, acc:i64) -> i64 {
+  if n == 0 { ret acc }
+  ret sumto(n - 1, acc + n)
+}
+fn main() !io { print(sumto(100000, 0)); print("\n") }

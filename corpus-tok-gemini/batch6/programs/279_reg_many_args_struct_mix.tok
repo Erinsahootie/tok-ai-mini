@@ -1,0 +1,11 @@
+struct Two { a:i64, b:i64 }
+
+fn mix(t:Two, xs:[]i64, p:i64, q:i64) -> i64 {
+  ret t.a + t.b + len(xs) + p + q
+}
+
+fn main() !io {
+  t := Two{a:10, b:20}
+  xs := [1, 2, 3]
+  print(mix(t, xs, 30, 48))
+}

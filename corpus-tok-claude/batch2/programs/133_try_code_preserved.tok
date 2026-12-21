@@ -1,0 +1,15 @@
+// 133 [try] error code survives three levels unchanged
+fn l3() -> !i64 { ret err(77) }
+fn l2() -> !i64 {
+  x := l3()?
+  ret ok(x + 1)
+}
+fn l1() -> !i64 {
+  x := l2()?
+  ret ok(x + 1)
+}
+fn main() !io {
+  r := l1()
+  match r { Ok(v) => { print(v) }, Err(e) => { print(e) } }
+  print("\n")
+}

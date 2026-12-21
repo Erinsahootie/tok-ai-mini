@@ -1,0 +1,13 @@
+struct Vec2 { x:i64, y:i64 }
+enum Geom { Pt(Vec2), Empty }
+
+fn eval_geom(g:Geom) -> i64 {
+  ret match g {
+    Pt(v) => v.x + v.y,
+    Empty => 0
+  }
+}
+
+fn main() !io {
+  print(eval_geom(Geom.Pt(Vec2{x:15, y:20})) + eval_geom(Geom.Empty))
+}

@@ -1,0 +1,5 @@
+// 044 [struct] 24-byte struct by hidden pointer and sret
+struct V { a:i64, b:i64, c:i64 }
+fn sum(v:V) -> i64 { ret v.a + v.b + v.c }
+fn scale(v:V, k:i64) -> V { ret V{a:v.a * k, b:v.b * k, c:v.c * k} }
+fn main() !io { print(sum(scale(V{a:1, b:2, c:3}, 10))); print("\n") }

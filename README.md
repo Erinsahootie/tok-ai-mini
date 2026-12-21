@@ -452,3 +452,24 @@ seed-replay receipts in `optimize_rounds.json`
   pushes. stack-smol/Stack-v2 still gated (Erin HF terms + token
   via Secure Vault). Next options: Dr upweight to recover the
   regression, tied-embeddings + RoPE reallocation A/B, or pause.
+
+## Cycle 3: constrained decoding + Dr upweight probe (2026-12-20)
+
+`cycle3.py` on the cycle-2 medium checkpoint (primary held-out
+2.042 bpc reproduced exactly, compile 0/16): grammar-mask decoding
+(bracket/string state + identifier whitelist; err/ok are not Tok
+builtins) with a KV-cache stepper (logits parity maxdiff 2.9e-6).
+8 prompts x 2 seeds, temp 0.8: unconstrained 0/16, mask 0/16,
+mask + stop-balanced + scaffold repair (default ret, stub main)
+0/16. Rejection-sampling harvest under the scaffold arm: 2/64
+unique compiles, both degenerate (constant ret / unused variable)
+— self-distillation mechanics proven, data not yet useful;
+`corpus-tok-selfdistill/` holds them, untrained. Dr-upweight
+fine-tune A/B (40 steps, half LR): control primary 2.066, dr10
+2.053, base 2.042 — upweight recovers Dr held-out (2.191 vs
+control 2.236) but fine-tuning after WSD decay hurts overall, so
+dr10 goes into the next from-scratch mix and cycle-3 weights are
+not shipped. Receipt `cycle3_receipt.json`, log in
+`OPTIMIZATION.md` round 3. CPU training stays the route: Joel's
+box OpenBLAS 83.6 GFLOPS model-size beats HD 4600 GL compute
+19.8, GPU trainer not worth building.

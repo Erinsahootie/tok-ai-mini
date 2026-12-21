@@ -1,0 +1,12 @@
+// 023 [slice] two-pointer pair sum, early ret in void fn
+fn main() !io {
+  a := [1, 2, 4, 7, 11, 15]
+  i := 0
+  j := len(a) - 1
+  for i < j {
+    s := a[i] + a[j]
+    if s == 15 { print(a[i]); print(" "); print(a[j]); print("\n"); ret }
+    if s < 15 { i += 1 } else { j -= 1 }
+  }
+  print("none\n")
+}

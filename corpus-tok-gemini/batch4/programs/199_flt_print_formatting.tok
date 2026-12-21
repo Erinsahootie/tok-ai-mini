@@ -1,0 +1,15 @@
+fn main() !io {
+  print(0.0)
+  print(",")
+  print(-0.0)
+  print(",")
+  print(3.75)
+  print(",")
+  print(7.0)
+  print(",")
+  print(0.0001)
+  print(",")
+  print(0.00009)
+  print(",")
+  print(1e15)
+}

@@ -1,0 +1,5 @@
+// 122 [main] exit(5) from void main
+fn main() !io {
+  print("bye\n")
+  exit(5)
+}

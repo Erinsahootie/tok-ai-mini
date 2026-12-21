@@ -1,0 +1,13 @@
+fn main() !io {
+  a := alloc(u8, 1)
+  b := alloc(u8, 7)
+  c := alloc(u8, 13)
+  d := alloc(i64, 1)
+  print(addr(a) & 15)
+  print(",")
+  print(addr(b) & 15)
+  print(",")
+  print(addr(c) & 15)
+  print(",")
+  print(addr(d) & 15)
+}

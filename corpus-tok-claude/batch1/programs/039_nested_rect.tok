@@ -1,0 +1,8 @@
+// 039 [struct] nested structs by value
+struct Pt { x:i64, y:i64 }
+struct Rect { a:Pt, b:Pt }
+fn area(r:Rect) -> i64 { ret (r.b.x - r.a.x) * (r.b.y - r.a.y) }
+fn main() !io {
+  r := Rect{a:Pt{x:1, y:1}, b:Pt{x:5, y:4}}
+  print(area(r)); print("\n")
+}

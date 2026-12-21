@@ -1,0 +1,7 @@
+// 002 [arith] truncating division, % takes dividend sign
+fn main() !io {
+  a := -7
+  b := 2
+  print(a / b); print(" "); print(a % b); print(" ")
+  print(7 / -b); print(" "); print(7 % -b); print("\n")
+}

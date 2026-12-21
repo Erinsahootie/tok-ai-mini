@@ -1,0 +1,8 @@
+fn main() !io {
+  m := arena_mark()
+  a := alloc(i64, 4)
+  a[0] = 777
+  arena_reset(m)
+  b := alloc(i64, 4)
+  print(b[0])
+}

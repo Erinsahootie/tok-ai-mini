@@ -1,0 +1,20 @@
+struct Pair { a:i64, b:i64 }
+
+fn main() !io {
+  x := 10
+  x += 5
+  x *= 3
+  x -= 9
+  xs := [24, 15]
+  xs[0] &= 31
+  xs[1] |= 8
+  xs[1] ^= 7
+  p := Pair{a:7, b:28}
+  p.a <<= 1
+  p.b >>= 1
+  print(x)
+  print(",")
+  print(xs[0])
+  print(",")
+  print(p.a)
+}

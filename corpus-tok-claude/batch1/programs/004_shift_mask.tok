@@ -1,0 +1,7 @@
+// 004 [arith] shift count masked to 6 bits
+fn main() !io {
+  s := 64
+  print(1 << s); print(" ")
+  s = 65
+  print(1 << s); print("\n")
+}

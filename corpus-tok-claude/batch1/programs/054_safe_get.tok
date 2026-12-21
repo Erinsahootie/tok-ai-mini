@@ -1,0 +1,15 @@
+// 054 [error] bounds-checked getter returning !i64
+fn get(xs:[]i64, i:i64) -> !i64 {
+  if i < 0 || i >= len(xs) { ret err(2) }
+  ret ok(xs[i])
+}
+fn main() !io {
+  xs := [10, 20, 30]
+  s := 0
+  bad := 0
+  for i in 0..5 {
+    r := get(xs, i)
+    match r { Ok(v) => { s += v }, Err(_) => { bad += 1 } }
+  }
+  print(s); print(" "); print(bad); print("\n")
+}

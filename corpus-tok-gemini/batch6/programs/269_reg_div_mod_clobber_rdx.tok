@@ -1,0 +1,13 @@
+fn main() !io {
+  xs := [10, 20, 30, 40, 50]
+  a := 100
+  b := 7
+  c := 3
+  acc := 0
+  for i in 0..len(xs) {
+    q := (a + xs[i]) / b
+    r := (a + xs[i]) % b
+    acc += (q - r) / c
+  }
+  print(acc)
+}

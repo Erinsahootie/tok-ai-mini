@@ -1,0 +1,14 @@
+// 108 [ret] ret value from arms of a statement match, fall-through
+enum S { Lo, Mid(i64), Hi }
+fn f(s:S) -> i64 {
+  match s {
+    Lo => { ret 1 },
+    Mid(n) => { if n > 5 { ret n } },
+    Hi => { ret 100 }
+  }
+  ret -1
+}
+fn main() !io {
+  print(f(S.Lo)); print(" "); print(f(S.Mid(9))); print(" ")
+  print(f(S.Mid(2))); print(" "); print(f(S.Hi)); print("\n")
+}

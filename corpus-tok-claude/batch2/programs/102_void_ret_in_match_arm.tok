@@ -1,0 +1,10 @@
+// 102 [ret] bare ret inside a match arm block
+enum E { A, B }
+fn f(e:E) !io {
+  match e {
+    A => { print("A"); ret },
+    B => { print("B") }
+  }
+  print("!")
+}
+fn main() !io { f(E.A); f(E.B); print("\n") }

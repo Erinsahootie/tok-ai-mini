@@ -1,0 +1,12 @@
+extern fn memcpy(dst:i64, src:i64, n:i64) -> i64
+
+struct Pair { x:i64, y:i64 }
+
+fn main() !io {
+  a := Pair{x:77, y:88}
+  b := Pair{x:0, y:0}
+  memcpy(addr(b), addr(a), 16)
+  print(b.x)
+  print(",")
+  print(b.y)
+}

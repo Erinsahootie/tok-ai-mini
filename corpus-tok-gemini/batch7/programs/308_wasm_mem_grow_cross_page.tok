@@ -1,0 +1,15 @@
+fn main() !io {
+  a := alloc(i64, 8192)
+  a[0] = 100
+  a[8191] = 200
+  b := alloc(i64, 8192)
+  b[0] = 300
+  b[8191] = 400
+  print(a[0])
+  print(",")
+  print(a[8191])
+  print(",")
+  print(b[0])
+  print(",")
+  print(b[8191])
+}

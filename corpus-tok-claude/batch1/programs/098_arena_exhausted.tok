@@ -1,0 +1,6 @@
+// 098 [trap] oversized alloc exhausts the 64 MiB arena
+fn main() !io {
+  b := alloc(i64, 100000000)
+  b[0] = 1
+  print(b[0])
+}

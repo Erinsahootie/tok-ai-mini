@@ -1,0 +1,12 @@
+// 055 [error] distinct error codes per rule
+fn check(n:i64) -> !i64 {
+  if n < 0 { ret err(10) }
+  if n > 100 { ret err(20) }
+  ret ok(n)
+}
+fn show(n:i64) !io {
+  r := check(n)
+  match r { Ok(v) => { print(v) }, Err(e) => { print(e) } }
+  print(" ")
+}
+fn main() !io { show(-5); show(50); show(500); print("\n") }

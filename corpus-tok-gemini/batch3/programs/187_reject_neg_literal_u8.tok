@@ -1,0 +1,6 @@
+fn bad() -> u8 {
+  ret -1
+}
+fn main() !io {
+  print(bad())
+}

@@ -1,0 +1,7 @@
+fn main() !io {
+  a := arg(-1)
+  b := arg(9999)
+  print(len(a))
+  print(",")
+  print(len(b))
+}

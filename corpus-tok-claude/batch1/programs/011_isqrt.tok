@@ -1,0 +1,7 @@
+// 011 [arith] integer square root by loop
+fn isqrt(n:i64) -> i64 {
+  r := 0
+  for (r + 1) * (r + 1) <= n { r += 1 }
+  ret r
+}
+fn main() !io { print(isqrt(1000000)); print(" "); print(isqrt(99)); print("\n") }

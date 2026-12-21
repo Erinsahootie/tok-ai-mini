@@ -1,0 +1,8 @@
+struct Inner { flag:u8, val:i64 }
+struct Outer { tag:u8, inner:Inner }
+
+fn main() !io {
+  arr := alloc(Outer, 2)
+  stride := addr(arr[1]) - addr(arr[0])
+  print(stride)
+}

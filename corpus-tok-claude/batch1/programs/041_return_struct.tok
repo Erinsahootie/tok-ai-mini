@@ -1,0 +1,7 @@
+// 041 [struct] struct returned in two registers
+struct P { x:i64, y:i64 }
+fn mid(a:P, b:P) -> P { ret P{x:(a.x + b.x) / 2, y:(a.y + b.y) / 2} }
+fn main() !io {
+  m := mid(P{x:0, y:2}, P{x:4, y:4})
+  print(m.x); print(" "); print(m.y); print("\n")
+}

@@ -1,0 +1,10 @@
+// 070 [arena] arena_mark returns to the mark after reset
+fn main() !io {
+  a := alloc(i64, 4)
+  m := arena_mark()
+  b := alloc(i64, 100)
+  b[0] = 1
+  arena_reset(m)
+  if arena_mark() == m { print("same") } else { print("diff") }
+  print(" "); print(len(a)); print("\n")
+}

@@ -1,0 +1,460 @@
+<tok>
+fn main() !io {
+  a := alloc(i64, 8192)
+  a[0] = 100
+  a[8191] = 200
+  b := alloc(i64, 8192)
+  b[0] = 300
+  b[8191] = 400
+  print(a[0])
+  print(",")
+  print(a[8191])
+  print(",")
+  print(b[0])
+  print(",")
+  print(b[8191])
+}
+</tok>
+<tok>
+fn main() !io {
+  acc := 0
+  for i in 0..100 {
+    m := arena_mark()
+    buf := alloc(i64, 2048)
+    buf[0] = i
+    buf[2047] = i * 2
+    acc += buf[2047] - buf[0]
+    arena_reset(m)
+  }
+  print(acc)
+}
+</tok>
+<tok>
+fn main() !io {
+  s1 := "hello"
+  s2 := "world"
+  buf := alloc(u8, 4096)
+  for i in 0..len(buf) {
+    buf[i] = u8(99)
+  }
+  print(s1)
+  print(",")
+  print(s2)
+  print(",")
+  print(buf[4095])
+}
+</tok>
+<tok>
+fn main() !io {
+  a := alloc(u8, 1)
+  b := alloc(u8, 7)
+  c := alloc(u8, 13)
+  d := alloc(i64, 1)
+  print(addr(a) & 15)
+  print(",")
+  print(addr(b) & 15)
+  print(",")
+  print(addr(c) & 15)
+  print(",")
+  print(addr(d) & 15)
+}
+</tok>
+<tok>
+fn main() !io {
+  xs := [0, 10, 20, 30, 40, 50, 60, 70]
+  s1 := sub(xs, 2, 7)
+  s2 := sub(s1, 1, 4)
+  print(s2[0])
+  print(",")
+  print(s2[1])
+  print(",")
+  print(s2[2])
+}
+</tok>
+<tok>
+fn main() !io {
+  xs := [1, 2, 3]
+  idx := 3
+  print(xs[idx])
+}
+</tok>
+<tok>
+fn main() !io {
+  xs := [1, 2, 3]
+  idx := -1
+  print(xs[idx])
+}
+</tok>
+<tok>
+fn main() !io {
+  xs := [1, 2, 3, 4]
+  v := sub(xs, 2, 1)
+  print(len(v))
+}
+</tok>
+<tok>
+fn main() !io {
+  m := arena_mark()
+  arena_reset(m + 8)
+  print(0)
+}
+</tok>
+<tok>
+fn main() !io {
+  big := alloc(i64, 200000000)
+  print(len(big))
+}
+</tok>
+<tok>
+fn main() !io {
+  min_val := -9223372036854775807 - 1
+  neg1 := -1
+  q := min_val / neg1
+  r := min_val % neg1
+  print(q)
+  print(",")
+  print(r)
+}
+</tok>
+<tok>
+fn main() !io {
+  min32 := i32(-2147483647) - i32(1)
+  neg1 := i32(-1)
+  q := min32 / neg1
+  r := min32 % neg1
+  print(q)
+  print(",")
+  print(r)
+}
+</tok>
+<tok>
+fn main() !io {
+  z := 0
+  print(10 / z)
+}
+</tok>
+<tok>
+fn main() !io {
+  z := 0
+  print(10 % z)
+}
+</tok>
+<tok>
+fn main() !io {
+  a := i32(127) + i32(1)
+  b := u8(0) - u8(1)
+  c := i64(b) & 128
+  print(a)
+  print(",")
+  print(b)
+  print(",")
+  print(c)
+}
+</tok>
+<tok>
+fn main() !io {
+  one := 1
+  neg1 := -1
+  s64 := 64
+  sm1 := -1
+  sm63 := -63
+  print(one << s64)
+  print(",")
+  print(one << sm1)
+  print(",")
+  print(neg1 >> s64)
+  print(",")
+  print(neg1 << sm63)
+}
+</tok>
+<tok>
+g_base := 15
+fn build_arr(n:i64) -> []i64 {
+  xs := alloc(i64, n)
+  for i in 0..n { xs[i] = g_base }
+  ret xs
+}
+g_arr := build_arr(3)
+g_sum := g_arr[0] + g_arr[1] + g_arr[2]
+
+fn main() !io {
+  print(g_base)
+  print(",")
+  print(g_sum)
+  print(",")
+  print(len(g_arr))
+}
+</tok>
+<tok>
+fn sum_plain(n:i64) -> i64 {
+  if n == 0 { ret 0 }
+  ret n + sum_plain(n - 1)
+}
+
+fn main() !io {
+  print(sum_plain(400))
+}
+</tok>
+<tok>
+fn main() !io {
+  hi := u8(200)
+  lo := u8(100)
+  neg := i32(-5)
+  pos := i32(3)
+  if hi > lo { print(1) } else { print(0) }
+  print(",")
+  if neg < pos { print(1) } else { print(0) }
+}
+</tok>
+<tok>
+fn main() !io {
+  print("done")
+  ret;
+  print("never")
+}
+</tok>
+<tok>
+fn main() !io {
+  print(round(0.5))
+  print(",")
+  print(round(1.5))
+  print(",")
+  print(round(2.5))
+  print(",")
+  print(round(-1.5))
+}
+</tok>
+<tok>
+fn main() !io {
+  nz := -0.0
+  print(floor(nz))
+  print(",")
+  print(ceil(nz))
+  print(",")
+  print(trunc(nz))
+  print(",")
+  print(sqrt(nz))
+}
+</tok>
+<tok>
+fn main() !io {
+  nz := -0.0
+  pz := 0.0
+  nanv := 0.0 / 0.0
+  print(fmin(nz, pz))
+  print(",")
+  print(fmax(nz, pz))
+  print(",")
+  print(fmin(nanv, 5.0))
+  print(",")
+  print(fmax(5.0, nanv))
+}
+</tok>
+<tok>
+fn main() !io {
+  print(i64(-0.9))
+  print(",")
+  print(i64(-4.9))
+  print(",")
+  print(i32(4.9))
+  print(",")
+  print(u8(254.99))
+}
+</tok>
+<tok>
+fn main() !io {
+  print(0.0001)
+  print(",")
+  print(0.00009999)
+  print(",")
+  print(1e15)
+  print(",")
+  print(1.0 / 0.0)
+  print(",")
+  print(-1.0 / 0.0)
+  print(",")
+  print(0.0 / 0.0)
+}
+</tok>
+<tok>
+fn main() !io {
+  z := 0.0
+  print(1.0 / z)
+  print(",")
+  print(-1.0 / z)
+  print(",")
+  print(z / z)
+}
+</tok>
+<tok>
+fn main() !io {
+  z := 0.0
+  nz := -z
+  print(nz)
+  print(",")
+  print(fabs(nz))
+}
+</tok>
+<tok>
+fn poly(x:f64) -> f64 {
+  ret ((2.0 * x + 3.0) * x + 4.0) * x + 5.25
+}
+
+fn main() !io {
+  print(poly(1.5))
+}
+</tok>
+<tok>
+fn make_seq(n:i64) -> []i64 {
+  xs := alloc(i64, n)
+  for i in 0..n {
+    xs[i] = (i + 1) * 10
+  }
+  ret xs
+}
+
+fn main() !io {
+  s := make_seq(4)
+  print(len(s))
+  print(",")
+  print(s[3])
+}
+</tok>
+<tok>
+struct Pair { a:i64, b:i64 }
+
+fn make_pair(x:i64) -> Pair {
+  ret Pair{a:x, b:x * 2}
+}
+
+fn main() !io {
+  p := make_pair(11)
+  print(p.a)
+  print(",")
+  print(p.b)
+}
+</tok>
+<tok>
+struct Quad { a:i64, b:i64, c:i64, d:i64 }
+
+fn shift_quad(q:Quad) -> Quad {
+  ret Quad{a:q.a * 10, b:q.b * 10, c:q.c * 10, d:q.d * 10}
+}
+
+fn main() !io {
+  q := shift_quad(Quad{a:10, b:20, c:30, d:40})
+  print(q.a)
+  print(",")
+  print(q.b)
+  print(",")
+  print(q.c)
+  print(",")
+  print(q.d)
+}
+</tok>
+<tok>
+struct Vec2 { x:i64, y:i64 }
+enum Geom { Pt(Vec2), Empty }
+
+fn eval_geom(g:Geom) -> i64 {
+  ret match g {
+    Pt(v) => v.x + v.y,
+    Empty => 0
+  }
+}
+
+fn main() !io {
+  print(eval_geom(Geom.Pt(Vec2{x:15, y:20})) + eval_geom(Geom.Empty))
+}
+</tok>
+<tok>
+fn get_tag(ok_flag:bool) -> ![]u8 {
+  if !ok_flag { ret err(1) }
+  ret ok("wasm")
+}
+
+fn check_len(ok_flag:bool) -> !i64 {
+  s := get_tag(ok_flag)?
+  ret ok(len(s))
+}
+
+fn main() !io {
+  res := check_len(true)
+  out := match res {
+    Ok(n) => n,
+    Err(e) => e
+  }
+  print(out)
+}
+</tok>
+<tok>
+fn step1(x:i64) -> !i64 {
+  if x < 0 { ret err(-7) }
+  ret ok(x)
+}
+
+fn step2(x:i64) -> !i64 {
+  v := step1(x)?
+  ret ok(v + 1)
+}
+
+fn main() !io {
+  out := match step2(-3) {
+    Ok(v) => v,
+    Err(e) => e
+  }
+  print(out)
+}
+</tok>
+<tok>
+struct Pt { x:i64, y:i64 }
+
+fn main() !io {
+  pts := [Pt{x:1, y:2}, Pt{x:3, y:4}, Pt{x:6, y:14}]
+  sx := 0
+  sy := 0
+  for p in pts {
+    sx += p.x
+    sy += p.y
+  }
+  print(sx)
+  print(",")
+  print(sy)
+}
+</tok>
+<tok>
+enum Tok { Num(i64), Add }
+
+fn main() !io {
+  toks := [Tok.Num(3), Tok.Add, Tok.Num(4)]
+  sum := 0
+  for t in toks {
+    sum += match t {
+      Num(v) => v,
+      Add => 0
+    }
+  }
+  print(sum)
+}
+</tok>
+<tok>
+fn main() !io {
+  if nargs() >= 1 && len(arg(0)) > 0 {
+    print(1)
+  } else {
+    print(0)
+  }
+}
+</tok>
+<tok>
+fn main() !io {
+  eprint("diag-msg\n")
+  print("stdout-only")
+}
+</tok>
+<tok>
+fn main() !io {
+  print("bye")
+  exit(259)
+}
+</tok>

@@ -1,0 +1,7 @@
+fn main() !io {
+  z := 0.0
+  nz := -z
+  print(nz)
+  print(",")
+  print(fabs(nz))
+}

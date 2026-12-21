@@ -1,0 +1,7 @@
+// 07 f64 Newton sqrt -> 1.414214
+fn nsqrt(a:f64) -> f64 {
+  x := a
+  for i in 0..30 { x = (x + a / x) / 2.0 }
+  ret x
+}
+fn main() !io { print(nsqrt(2.0)); print("\n") }

@@ -1,0 +1,12 @@
+fn main() !io {
+  a := alloc(i64, 3)
+  b := [0, 2, -3]
+  c := [99, 3, 4]
+  for i in 0..len(a) {
+    a[i] = b[i] * c[i]
+  }
+  for i in 0..len(a) {
+    if i > 0 { print(",") }
+    print(a[i])
+  }
+}

@@ -1,0 +1,5 @@
+g_mod := 40
+struct Boxed { v:i64 }
+fn add_mod(b:Boxed) -> i64 {
+  ret b.v + g_mod
+}

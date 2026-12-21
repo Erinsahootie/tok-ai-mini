@@ -1,0 +1,11 @@
+// 092 [sim] capacity-4 ring buffer overwrites oldest
+fn main() !io {
+  buf := alloc(i64, 4)
+  count := 0
+  for v in 1..7 {
+    buf[count % 4] = v
+    count += 1
+  }
+  for k in 0..4 { print(buf[(count - 4 + k) % 4]); print(" ") }
+  print("\n")
+}

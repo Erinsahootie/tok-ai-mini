@@ -1,0 +1,8 @@
+// 038 [struct] struct params, squared distance
+struct P { x:i64, y:i64 }
+fn d2(a:P, b:P) -> i64 {
+  dx := b.x - a.x
+  dy := b.y - a.y
+  ret dx * dx + dy * dy
+}
+fn main() !io { print(d2(P{x:1, y:2}, P{x:4, y:6})); print("\n") }

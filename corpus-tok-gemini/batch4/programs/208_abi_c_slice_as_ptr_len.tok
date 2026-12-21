@@ -1,0 +1,8 @@
+extern fn memcmp(a:i64, b:i64, n:i64) -> i32
+
+fn main() !io {
+  s1 := "tok-abi"
+  s2 := "tok-abi"
+  rc := memcmp(addr(s1), addr(s2), len(s1))
+  print(rc)
+}

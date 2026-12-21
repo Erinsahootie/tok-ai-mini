@@ -1,0 +1,4 @@
+// 128 [tail] tail call to a callee with more params than the caller
+fn f4(a:i64, b:i64, c:i64, d:i64) -> i64 { ret a * 1000 + b * 100 + c * 10 + d }
+fn g(x:i64) -> i64 { ret f4(x, x + 1, x + 2, x + 3) }
+fn main() !io { print(g(1)); print("\n") }

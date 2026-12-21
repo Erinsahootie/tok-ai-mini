@@ -1,0 +1,5 @@
+fn main() !io {
+  print("done")
+  ret;
+  print("never")
+}

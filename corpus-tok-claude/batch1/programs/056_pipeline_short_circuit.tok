@@ -1,0 +1,23 @@
+// 056 [error] ? exits early; global counts stages run
+calls := 0
+fn s1(x:i64) -> !i64 { calls += 1; ret ok(x + 1) }
+fn s2(x:i64) -> !i64 {
+  calls += 1
+  if x > 5 { ret err(5) }
+  ret ok(x * 2)
+}
+fn s3(x:i64) -> !i64 { calls += 1; ret ok(x - 1) }
+fn pipe(x:i64) -> !i64 {
+  a := s1(x)?
+  b := s2(a)?
+  c := s3(b)?
+  ret ok(c)
+}
+fn main() !io {
+  r1 := pipe(2)
+  match r1 { Ok(v) => { print(v) }, Err(e) => { print(e) } }
+  print(" ")
+  r2 := pipe(9)
+  match r2 { Ok(v) => { print(v) }, Err(e) => { print(e) } }
+  print(" "); print(calls); print("\n")
+}

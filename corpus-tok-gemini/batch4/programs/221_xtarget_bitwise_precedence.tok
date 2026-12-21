@@ -1,0 +1,9 @@
+fn main() !io {
+  x := 256
+  ok1 := 0
+  if x & 0xff == 0 { ok1 = 1 }
+  y := 2 << 1 + 2
+  print(ok1)
+  print(",")
+  print(y)
+}

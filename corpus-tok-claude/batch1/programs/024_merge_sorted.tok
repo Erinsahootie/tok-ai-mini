@@ -1,0 +1,21 @@
+// 024 [slice] merge two sorted slices
+fn merge(a:[]i64, b:[]i64) -> []i64 {
+  out := alloc(i64, len(a) + len(b))
+  i := 0
+  j := 0
+  for k in 0..len(out) {
+    if j >= len(b) || (i < len(a) && a[i] <= b[j]) {
+      out[k] = a[i]
+      i += 1
+    } else {
+      out[k] = b[j]
+      j += 1
+    }
+  }
+  ret out
+}
+fn main() !io {
+  m := merge([1, 4, 7], [2, 3, 9])
+  for x in m { print(x); print(" ") }
+  print("\n")
+}

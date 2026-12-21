@@ -1,0 +1,7 @@
+// 079 [global] global mutated from a void function
+total := 0
+fn add(n:i64) { total += n }
+fn main() !io {
+  for i in 1..10 { add(i) }
+  print(total); print("\n")
+}

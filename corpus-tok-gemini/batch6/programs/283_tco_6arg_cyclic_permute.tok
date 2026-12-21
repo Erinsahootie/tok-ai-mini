@@ -1,0 +1,8 @@
+fn rot6(n:i64, a:i64, b:i64, c:i64, d:i64, e:i64) -> i64 {
+  if n == 0 { ret a + b + c + d + e }
+  ret rot6(n - 1, b, c, d, e, a)
+}
+
+fn main() !io {
+  print(rot6(100001, 1, 2, 3, 4, 11))
+}

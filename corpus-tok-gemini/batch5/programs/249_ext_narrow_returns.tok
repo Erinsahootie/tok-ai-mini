@@ -1,0 +1,9 @@
+extern fn abs(x:i32) -> i32
+
+fn pure_abs(x:i32) -> i32 {
+  ret abs(x)
+}
+
+fn main() !io {
+  print(pure_abs(i32(-42)))
+}

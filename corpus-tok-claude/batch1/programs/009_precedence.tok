@@ -1,0 +1,9 @@
+// 009 [arith] Rust-like precedence for & and <<
+fn main() !io {
+  x := 0x1200
+  if x & 0xff == 0 { print("zero") } else { print("nonzero") }
+  print(" ")
+  a := 1
+  print(a << 1 + 2)
+  print("\n")
+}

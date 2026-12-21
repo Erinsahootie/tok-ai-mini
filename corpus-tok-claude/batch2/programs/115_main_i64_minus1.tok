@@ -1,0 +1,2 @@
+// 115 [main] exit code low byte: -1 -> 255
+fn main() -> i64 { ret -1 }

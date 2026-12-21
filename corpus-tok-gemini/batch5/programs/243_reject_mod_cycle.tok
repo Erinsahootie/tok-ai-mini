@@ -1,0 +1,5 @@
+use "lib_243_a.tok"
+
+fn main() !io {
+  print(fa())
+}

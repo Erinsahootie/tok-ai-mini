@@ -1,0 +1,11 @@
+// 045 [enum] payload-free enum cycle
+enum L { Red, Green, Yellow }
+fn next(l:L) -> L {
+  ret match l { Red => L.Green, Green => L.Yellow, Yellow => L.Red }
+}
+fn code(l:L) -> i64 { ret match l { Red => 0, Green => 1, Yellow => 2 } }
+fn main() !io {
+  l := L.Red
+  for i in 0..4 { l = next(l); print(i); print(":"); print(code(l)); print(" ") }
+  print("\n")
+}

@@ -1,0 +1,17 @@
+// 028 [string] palindrome check returning bool
+fn pal(s:[]u8) -> bool {
+  i := 0
+  j := len(s) - 1
+  for i < j {
+    if s[i] != s[j] { ret false }
+    i += 1
+    j -= 1
+  }
+  ret true
+}
+fn main() !io {
+  if pal("racecar") { print("yes") } else { print("no") }
+  print(" ")
+  if pal("token") { print("yes") } else { print("no") }
+  print("\n")
+}

@@ -1,0 +1,9 @@
+fn main() !io {
+  hi := u8(200)
+  lo := u8(100)
+  neg := i32(-5)
+  pos := i32(3)
+  if hi > lo { print(1) } else { print(0) }
+  print(",")
+  if neg < pos { print(1) } else { print(0) }
+}

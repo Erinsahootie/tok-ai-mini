@@ -1,0 +1,7 @@
+// 029 [string] sum digit characters
+fn main() !io {
+  s := "a1b22c333"
+  n := 0
+  for c in s { if c >= '0' && c <= '9' { n += i64(c - '0') } }
+  print(n); print("\n")
+}

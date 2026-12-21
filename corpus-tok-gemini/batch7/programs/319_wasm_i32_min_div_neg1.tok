@@ -1,0 +1,9 @@
+fn main() !io {
+  min32 := i32(-2147483647) - i32(1)
+  neg1 := i32(-1)
+  q := min32 / neg1
+  r := min32 % neg1
+  print(q)
+  print(",")
+  print(r)
+}

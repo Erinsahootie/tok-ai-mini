@@ -1,0 +1,4 @@
+fn main() !io {
+  x := 10 / (2 - 2)
+  print(x)
+}

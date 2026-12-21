@@ -1,0 +1,7 @@
+// 068 [float] float comparison as loop condition
+fn main() !io {
+  s := 0.0
+  n := 0
+  for s <= 2.0 { n += 1; s += 1.0 / f64(n) }
+  print(n); print("\n")
+}

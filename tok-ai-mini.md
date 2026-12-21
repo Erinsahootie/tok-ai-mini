@@ -21,6 +21,12 @@ excluded from snapshot pushes.
   tok-ui apps validate 110/110 + 39 instruct pairs.
 - Cycle 2: primary 2.076->2.042 bpc keep, Dr regressed
   2.090->2.193, compile 0/16. Idiom-shaped, not valid Tok.
-- Owed: push decision, cycle 3 choice (Dr upweight / tied+RoPE
-  A/B / pause), HF gated datasets terms+token, Joel's-box
-  longer training.
+- Cycle 3 (2026-12-20, local, receipt cycle3_receipt.json):
+  constrained decoding A/B/C all compile 0/16, rejection harvest
+  2/64 degenerate compiles (corpus-tok-selfdistill/, untrained);
+  Dr-upweight fine-tune dr10 primary 2.053 vs control 2.066 vs
+  base 2.042 -- upweight helps, fine-tune-after-decay hurts, not
+  shipped. Next: from-scratch retrain dr10 mix, tied+RoPE A/B,
+  grammar mask v3 + harvest quality filter.
+- Owed: push decision, HF gated datasets terms+token, Joel's-box
+  longer training (CPU/OpenBLAS route; GPU trainer not worth it).

@@ -1,0 +1,9 @@
+fn main() !io {
+  min_val := -9223372036854775807 - 1
+  neg1 := -1
+  q := min_val / neg1
+  r := min_val % neg1
+  print(q)
+  print(",")
+  print(r)
+}

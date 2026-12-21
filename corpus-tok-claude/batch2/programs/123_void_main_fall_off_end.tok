@@ -1,0 +1,6 @@
+// 123 [main] void main after a call returning nonzero exits 0
+fn f() -> i64 { ret 42 }
+fn main() !io {
+  x := f()
+  print(x); print("\n")
+}

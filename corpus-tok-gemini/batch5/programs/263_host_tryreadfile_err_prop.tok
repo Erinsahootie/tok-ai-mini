@@ -1,0 +1,13 @@
+fn read_wrap(p:[]u8) -> !i64 !io {
+  data := tryreadfile(p)?
+  ret ok(len(data))
+}
+
+fn main() !io {
+  r := read_wrap("definitely_missing_tok_file_263.txt")
+  code := match r {
+    Ok(n) => n,
+    Err(e) => e
+  }
+  print(code)
+}

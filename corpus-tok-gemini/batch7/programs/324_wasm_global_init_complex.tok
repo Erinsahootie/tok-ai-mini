@@ -1,0 +1,16 @@
+g_base := 15
+fn build_arr(n:i64) -> []i64 {
+  xs := alloc(i64, n)
+  for i in 0..n { xs[i] = g_base }
+  ret xs
+}
+g_arr := build_arr(3)
+g_sum := g_arr[0] + g_arr[1] + g_arr[2]
+
+fn main() !io {
+  print(g_base)
+  print(",")
+  print(g_sum)
+  print(",")
+  print(len(g_arr))
+}

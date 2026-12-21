@@ -1,0 +1,4 @@
+// 075 [module] diamond imports include shared file once
+use "a.tok"
+use "b.tok"
+fn main() !io { print(fa() + fb()); print("\n") }

@@ -1,0 +1,6 @@
+// 082 [recursion] count Tower of Hanoi moves
+fn moves(n:i64) -> i64 {
+  if n == 0 { ret 0 }
+  ret moves(n - 1) + 1 + moves(n - 1)
+}
+fn main() !io { print(moves(10)); print("\n") }

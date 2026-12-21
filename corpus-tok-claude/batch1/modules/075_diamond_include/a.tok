@@ -1,0 +1,2 @@
+use "c.tok"
+fn fa() -> i64 { ret base() + 1 }

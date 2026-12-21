@@ -1,0 +1,7 @@
+// 067 [float] repeated f64 multiply
+fn main() !io {
+  p := 1000.0
+  n := 0
+  for n < 2 { p *= 1.1; n += 1 }
+  print(p); print("\n")
+}

@@ -1,0 +1,4 @@
+fn main() !io {
+  print("bye")
+  exit(259)
+}

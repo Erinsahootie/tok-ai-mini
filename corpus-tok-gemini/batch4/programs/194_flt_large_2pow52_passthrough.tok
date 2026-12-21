@@ -1,0 +1,4 @@
+fn main() !io {
+  big := 4503599627370496.0 + 0.5
+  print(floor(big))
+}

@@ -1,0 +1,14 @@
+struct Pt { x:i64, y:i64 }
+
+fn main() !io {
+  pts := [Pt{x:1, y:2}, Pt{x:3, y:4}, Pt{x:6, y:14}]
+  sx := 0
+  sy := 0
+  for p in pts {
+    sx += p.x
+    sy += p.y
+  }
+  print(sx)
+  print(",")
+  print(sy)
+}

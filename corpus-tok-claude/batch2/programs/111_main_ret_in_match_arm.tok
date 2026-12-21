@@ -1,0 +1,7 @@
+// 111 [ret] bare ret inside a match arm in void main
+enum Q { X, Y }
+fn main() !io {
+  q := Q.Y
+  match q { X => { print("x") }, Y => { print("y\n"); ret } }
+  print("end\n")
+}

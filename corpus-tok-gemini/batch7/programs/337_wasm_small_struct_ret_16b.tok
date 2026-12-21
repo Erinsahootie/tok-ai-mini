@@ -1,0 +1,12 @@
+struct Pair { a:i64, b:i64 }
+
+fn make_pair(x:i64) -> Pair {
+  ret Pair{a:x, b:x * 2}
+}
+
+fn main() !io {
+  p := make_pair(11)
+  print(p.a)
+  print(",")
+  print(p.b)
+}

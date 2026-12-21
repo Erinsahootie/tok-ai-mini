@@ -1,0 +1,17 @@
+// 134 [try] ? on a call whose value is discarded
+fn chk(n:i64) -> !i64 {
+  if n < 0 { ret err(4) }
+  ret ok(n)
+}
+fn go(n:i64) -> !i64 {
+  chk(n)?
+  ret ok(1)
+}
+fn main() !io {
+  r := go(5)
+  match r { Ok(v) => { print(v) }, Err(e) => { print(e) } }
+  print(" ")
+  q := go(-1)
+  match q { Ok(v) => { print(v) }, Err(e) => { print(e) } }
+  print("\n")
+}

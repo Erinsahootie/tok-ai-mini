@@ -1,0 +1,10 @@
+fn main() !io {
+  a := i32(127) + i32(1)
+  b := u8(0) - u8(1)
+  c := i64(b) & 128
+  print(a)
+  print(",")
+  print(b)
+  print(",")
+  print(c)
+}

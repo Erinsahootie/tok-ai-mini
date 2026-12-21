@@ -1,0 +1,16 @@
+enum Flag { On, Off }
+
+fn early(f:Flag) -> i64 {
+  match f {
+    On => { ret 77 },
+    Off => { ret 11 }
+  }
+  dead := 999
+  ret dead
+}
+
+fn main() !io {
+  print(early(Flag.On))
+  ret;
+  print(12345)
+}

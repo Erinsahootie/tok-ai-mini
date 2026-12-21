@@ -1,0 +1,5 @@
+extern fn bad_slice() -> []u8
+
+fn main() !io {
+  print(0)
+}

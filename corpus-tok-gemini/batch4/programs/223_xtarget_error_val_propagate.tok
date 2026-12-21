@@ -1,0 +1,22 @@
+fn parse_pos(n:i64) -> !i64 {
+  if n < 0 { ret err(99) }
+  ret ok(n * 2)
+}
+
+fn double_pos(n:i64) -> !i64 {
+  v := parse_pos(n)?
+  ret ok(v + 2)
+}
+
+fn unwrap_or(r:!i64) -> i64 {
+  ret match r {
+    Ok(v) => v,
+    Err(code) => code
+  }
+}
+
+fn main() !io {
+  print(unwrap_or(double_pos(20)))
+  print(",")
+  print(unwrap_or(double_pos(-5)))
+}

@@ -1,0 +1,10 @@
+// 033 [string] word count with in-word flag
+fn words(s:[]u8) -> i64 {
+  n := 0
+  inw := false
+  for c in s {
+    if c == ' ' { inw = false } else { if !inw { n += 1 }; inw = true }
+  }
+  ret n
+}
+fn main() !io { print(words("the quick  brown fox")); print("\n") }

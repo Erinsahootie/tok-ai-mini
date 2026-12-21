@@ -1,0 +1,10 @@
+extern fn snprintf(buf:i64, cap:i64, fmt:i64, a:i64, b:i64, c:i64, d:i64, e:i64, f:i64) -> i32 !io
+extern fn strlen(s:i64) -> i64
+
+fn main() !io {
+  buf := alloc(u8, 64)
+  fmt := "%ld-%ld-%ld-%ld-%ld-%ld\0"
+  snprintf(addr(buf), 64, addr(fmt), 1, 2, 3, 4, 5, 6)
+  n := strlen(addr(buf))
+  print(sub(buf, 0, n))
+}

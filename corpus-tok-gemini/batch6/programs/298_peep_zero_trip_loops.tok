@@ -1,0 +1,9 @@
+fn main() !io {
+  x := 99
+  for i in 0..0 { x += 1 }
+  for i in 5..2 { x += 1 }
+  empty := alloc(i64, 0)
+  for v in empty { x += v }
+  for false { x += 1 }
+  print(x)
+}

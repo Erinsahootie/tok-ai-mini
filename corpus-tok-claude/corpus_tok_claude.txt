@@ -1,0 +1,1879 @@
+<tok>
+// claude/algorithms/01_collatz.tok
+// 01 collatz: steps for 27 -> 111
+fn steps(n:i64) -> i64 {
+  c := 0
+  x := n
+  for x != 1 {
+    if x % 2 == 0 { x = x / 2 } else { x = 3 * x + 1 }
+    c += 1
+  }
+  ret c
+}
+fn main() !io { print(steps(27)); print("\n") }
+
+<tok>
+// claude/algorithms/02_gcd.tok
+// 02 gcd via tail call -> 21
+fn gcd(a:i64, b:i64) -> i64 {
+  if b == 0 { ret a }
+  ret gcd(b, a % b)
+}
+fn main() !io { print(gcd(1071, 462)); print("\n") }
+
+<tok>
+// claude/algorithms/03_popcount.tok
+// 03 popcount with shifts -> 12
+fn pop(x:i64) -> i64 {
+  n := 0
+  v := x
+  for v != 0 { n += v & 1; v >>= 1 }
+  ret n
+}
+fn main() !io { print(pop(0xF0F0F)); print("\n") }
+
+<tok>
+// claude/algorithms/04_reverse.tok
+// 04 in-place slice reverse -> "5 4 3 2 1 "
+fn rev(xs:[]i64) {
+  i := 0
+  j := len(xs) - 1
+  for i < j {
+    t := xs[i]
+    xs[i] = xs[j]
+    xs[j] = t
+    i += 1
+    j -= 1
+  }
+}
+fn main() !io {
+  a := [1, 2, 3, 4, 5]
+  rev(a)
+  for x in a { print(x); print(" ") }
+  print("\n")
+}
+
+<tok>
+// claude/structs/05_shape.tok
+// 05 enum + exhaustive match -> 21
+struct Point { x:i64, y:i64 }
+enum Shape { Circle(i64), Rect(Point), Empty }
+fn area(s:Shape) -> i64 {
+  ret match s {
+    Circle(r) => r * r,
+    Rect(p) => p.x * p.y,
+    Empty => 0
+  }
+}
+fn main() !io {
+  p := Point{x:3, y:4}
+  print(area(Shape.Circle(3)) + area(Shape.Rect(p)) + area(Shape.Empty))
+  print("\n")
+}
+
+<tok>
+// claude/errors/06_errors.tok
+// 06 error values and ? -> "6 7"
+fn sdiv(a:i64, b:i64) -> !i64 {
+  if b == 0 { ret err(7) }
+  ret ok(a / b)
+}
+fn calc(a:i64, b:i64) -> !i64 {
+  q := sdiv(a, b)?
+  ret ok(q + 1)
+}
+fn main() !io {
+  r1 := calc(10, 2)
+  match r1 { Ok(v) => { print(v) }, Err(e) => { print(e) } }
+  print(" ")
+  r2 := calc(1, 0)
+  match r2 { Ok(v) => { print(v) }, Err(e) => { print(e) } }
+  print("\n")
+}
+
+<tok>
+// claude/floats/07_nsqrt.tok
+// 07 f64 Newton sqrt -> 1.414214
+fn nsqrt(a:f64) -> f64 {
+  x := a
+  for i in 0..30 { x = (x + a / x) / 2.0 }
+  ret x
+}
+fn main() !io { print(nsqrt(2.0)); print("\n") }
+
+<tok>
+// claude/strings/08_vowels.tok
+// 08 count vowels in a string -> 4
+fn vowels(s:[]u8) -> i64 {
+  n := 0
+  for c in s {
+    if c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u' { n += 1 }
+  }
+  ret n
+}
+fn main() !io { print(vowels("tokenizer")); print("\n") }
+
+<tok>
+// claude/systems/09_arena.tok
+// 09 arena mark/reset in a loop -> 999000
+fn main() !io {
+  total := 0
+  for r in 0..1000 {
+    m := arena_mark()
+    b := alloc(i64, 1000)
+    for i in 0..1000 { b[i] = i }
+    total += b[999]
+    arena_reset(m)
+  }
+  print(total)
+  print("\n")
+}
+
+<tok>
+// claude/algorithms/10_sieve.tok
+// 10 sieve, primes below 100 -> 25
+fn main() !io {
+  n := 100
+  s := alloc(u8, n)
+  c := 0
+  for i in 2..n {
+    if s[i] == 0 {
+      c += 1
+      j := i * i
+      for j < n { s[j] = 1; j += i }
+    }
+  }
+  print(c)
+  print("\n")
+}
+
+<tok>
+// claude/basics/11_global.tok
+// 11 global counter -> 3
+count := 0
+fn bump() -> i64 { count += 1; ret count }
+fn main() !io { bump(); bump(); print(bump()); print("\n") }
+
+<tok>
+// claude/errors/12_trap.tok
+// 12 TRAP case: prints "trap: index out of bounds", exit 1
+fn main() !io {
+  a := [1, 2, 3]
+  i := 3
+  print(a[i])
+}
+
+<tok>
+// claude/batch1/programs/001_wrap_max.tok
+// 001 [arith] i64 overflow wraps
+fn main() !io {
+  x := 9223372036854775807
+  x += 1
+  print(x); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/002_div_mod_signs.tok
+// 002 [arith] truncating division, % takes dividend sign
+fn main() !io {
+  a := -7
+  b := 2
+  print(a / b); print(" "); print(a % b); print(" ")
+  print(7 / -b); print(" "); print(7 % -b); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/003_u8_wrap.tok
+// 003 [arith] u8 compound assignment wraps
+fn main() !io {
+  x := u8(200)
+  x += 100
+  print(x); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/004_shift_mask.tok
+// 004 [arith] shift count masked to 6 bits
+fn main() !io {
+  s := 64
+  print(1 << s); print(" ")
+  s = 65
+  print(1 << s); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/005_arith_shift.tok
+// 005 [arith] arithmetic >> and masked count
+fn main() !io {
+  x := -16
+  print(x >> 2); print(" "); print(x >> 70); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/006_lowbit.tok
+// 006 [arith] x & -x and x & (x-1)
+fn main() !io {
+  x := 12
+  print(x & -x); print(" "); print(x & (x - 1)); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/007_hex_underscore.tok
+// 007 [arith] hex and underscore literals
+fn main() !io { print(0xFF_FF + 1_000); print("\n") }
+
+<tok>
+// claude/batch1/programs/008_i32_wrap.tok
+// 008 [arith] i32 addition wraps
+fn main() !io {
+  x := i32(2000000000)
+  y := x + x
+  print(y); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/009_precedence.tok
+// 009 [arith] Rust-like precedence for & and <<
+fn main() !io {
+  x := 0x1200
+  if x & 0xff == 0 { print("zero") } else { print("nonzero") }
+  print(" ")
+  a := 1
+  print(a << 1 + 2)
+  print("\n")
+}
+
+<tok>
+// claude/batch1/programs/010_xor_swap.tok
+// 010 [arith] xor swap with compound ^=
+fn main() !io {
+  a := 5
+  b := 9
+  a ^= b
+  b ^= a
+  a ^= b
+  print(a); print(" "); print(b); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/011_isqrt.tok
+// 011 [arith] integer square root by loop
+fn isqrt(n:i64) -> i64 {
+  r := 0
+  for (r + 1) * (r + 1) <= n { r += 1 }
+  ret r
+}
+fn main() !io { print(isqrt(1000000)); print(" "); print(isqrt(99)); print("\n") }
+
+<tok>
+// claude/batch1/programs/012_sum_formula.tok
+// 012 [arith] loop sum vs closed form
+fn main() !io {
+  s := 0
+  for i in 1..101 { s += i }
+  n := 100
+  print(s); print(" "); print(n * (n + 1) / 2); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/013_max.tok
+// 013 [slice] max of a slice
+fn mx(xs:[]i64) -> i64 {
+  m := xs[0]
+  for x in xs { if x > m { m = x } }
+  ret m
+}
+fn main() !io { print(mx([3, 9, 2, 7])); print("\n") }
+
+<tok>
+// claude/batch1/programs/014_prefix_sums.tok
+// 014 [slice] prefix sums into alloc'd slice
+fn main() !io {
+  a := [1, 2, 3, 4, 5]
+  p := alloc(i64, len(a))
+  run := 0
+  for i in 0..len(a) { run += a[i]; p[i] = run }
+  for x in p { print(x); print(" ") }
+  print("\n")
+}
+
+<tok>
+// claude/batch1/programs/015_bubble_sort.tok
+// 015 [slice] in-place bubble sort
+fn sort(xs:[]i64) {
+  n := len(xs)
+  for i in 0..n {
+    for j in 0..(n - 1 - i) {
+      if xs[j] > xs[j + 1] {
+        t := xs[j]
+        xs[j] = xs[j + 1]
+        xs[j + 1] = t
+      }
+    }
+  }
+}
+fn main() !io {
+  a := [5, 2, 9, 1, 5, 6]
+  sort(a)
+  for x in a { print(x); print(" ") }
+  print("\n")
+}
+
+<tok>
+// claude/batch1/programs/016_binary_search.tok
+// 016 [slice] binary search hit and miss
+fn find(xs:[]i64, k:i64) -> i64 {
+  lo := 0
+  hi := len(xs) - 1
+  for lo <= hi {
+    mid := (lo + hi) / 2
+    if xs[mid] == k { ret mid }
+    if xs[mid] < k { lo = mid + 1 } else { hi = mid - 1 }
+  }
+  ret -1
+}
+fn main() !io {
+  a := [1, 3, 5, 7, 9, 11]
+  print(find(a, 7)); print(" "); print(find(a, 4)); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/017_dot_int.tok
+// 017 [slice] integer dot product
+fn dot(a:[]i64, b:[]i64) -> i64 {
+  s := 0
+  for i in 0..len(a) { s += a[i] * b[i] }
+  ret s
+}
+fn main() !io { print(dot([1, 2, 3], [4, 5, 6])); print("\n") }
+
+<tok>
+// claude/batch1/programs/018_insertion_desc.tok
+// 018 [slice] insertion sort descending with && guard
+fn isort(xs:[]i64) {
+  for i in 1..len(xs) {
+    k := xs[i]
+    j := i - 1
+    for j >= 0 && xs[j] < k {
+      xs[j + 1] = xs[j]
+      j -= 1
+    }
+    xs[j + 1] = k
+  }
+}
+fn main() !io {
+  a := [4, 1, 3, 2]
+  isort(a)
+  for x in a { print(x); print(" ") }
+  print("\n")
+}
+
+<tok>
+// claude/batch1/programs/019_rotate.tok
+// 019 [slice] rotate left via modulo indexing
+fn main() !io {
+  a := [1, 2, 3, 4, 5]
+  k := 2
+  n := len(a)
+  b := alloc(i64, n)
+  for i in 0..n { b[i] = a[(i + k) % n] }
+  for x in b { print(x); print(" ") }
+  print("\n")
+}
+
+<tok>
+// claude/batch1/programs/020_distinct_sorted.tok
+// 020 [slice] count distinct in sorted slice
+fn main() !io {
+  a := [1, 1, 2, 3, 3, 3, 4]
+  d := 1
+  for i in 1..len(a) { if a[i] != a[i - 1] { d += 1 } }
+  print(d); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/021_sub_view.tok
+// 021 [slice] sub() view and len
+fn main() !io {
+  a := [1, 2, 3, 4, 5, 6, 7, 8]
+  v := sub(a, 2, 5)
+  s := 0
+  for x in v { s += x }
+  print(s); print(" "); print(len(v)); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/022_matrix_diag.tok
+// 022 [slice] flat 3x3 matrix diagonals
+fn main() !io {
+  m := [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  t := 0
+  u := 0
+  for i in 0..3 { t += m[i * 3 + i]; u += m[i * 3 + 2 - i] }
+  print(t); print(" "); print(u); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/023_two_pointer.tok
+// 023 [slice] two-pointer pair sum, early ret in void fn
+fn main() !io {
+  a := [1, 2, 4, 7, 11, 15]
+  i := 0
+  j := len(a) - 1
+  for i < j {
+    s := a[i] + a[j]
+    if s == 15 { print(a[i]); print(" "); print(a[j]); print("\n"); ret }
+    if s < 15 { i += 1 } else { j -= 1 }
+  }
+  print("none\n")
+}
+
+<tok>
+// claude/batch1/programs/024_merge_sorted.tok
+// 024 [slice] merge two sorted slices
+fn merge(a:[]i64, b:[]i64) -> []i64 {
+  out := alloc(i64, len(a) + len(b))
+  i := 0
+  j := 0
+  for k in 0..len(out) {
+    if j >= len(b) || (i < len(a) && a[i] <= b[j]) {
+      out[k] = a[i]
+      i += 1
+    } else {
+      out[k] = b[j]
+      j += 1
+    }
+  }
+  ret out
+}
+fn main() !io {
+  m := merge([1, 4, 7], [2, 3, 9])
+  for x in m { print(x); print(" ") }
+  print("\n")
+}
+
+<tok>
+// claude/batch1/programs/025_gcd_fold.tok
+// 025 [slice] fold gcd over a slice
+fn gcd(a:i64, b:i64) -> i64 {
+  if b == 0 { ret a }
+  ret gcd(b, a % b)
+}
+fn main() !io {
+  xs := [12, 18, 30]
+  g := xs[0]
+  for i in 1..len(xs) { g = gcd(g, xs[i]) }
+  print(g); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/026_len_literal.tok
+// 026 [string] len of string literal
+fn main() !io { print(len("hello world")); print("\n") }
+
+<tok>
+// claude/batch1/programs/027_uppercase.tok
+// 027 [string] map ASCII lower to upper
+fn up(s:[]u8) -> []u8 {
+  out := alloc(u8, len(s))
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 'a' && c <= 'z' { out[i] = c - 32 } else { out[i] = c }
+  }
+  ret out
+}
+fn main() !io { print(up("tok-lang 42")); print("\n") }
+
+<tok>
+// claude/batch1/programs/028_palindrome.tok
+// 028 [string] palindrome check returning bool
+fn pal(s:[]u8) -> bool {
+  i := 0
+  j := len(s) - 1
+  for i < j {
+    if s[i] != s[j] { ret false }
+    i += 1
+    j -= 1
+  }
+  ret true
+}
+fn main() !io {
+  if pal("racecar") { print("yes") } else { print("no") }
+  print(" ")
+  if pal("token") { print("yes") } else { print("no") }
+  print("\n")
+}
+
+<tok>
+// claude/batch1/programs/029_digit_sum.tok
+// 029 [string] sum digit characters
+fn main() !io {
+  s := "a1b22c333"
+  n := 0
+  for c in s { if c >= '0' && c <= '9' { n += i64(c - '0') } }
+  print(n); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/030_atoi.tok
+// 030 [string] parse signed decimal
+fn atoi(s:[]u8) -> i64 {
+  i := 0
+  neg := false
+  if len(s) > 0 && s[0] == '-' { neg = true; i = 1 }
+  n := 0
+  for k in i..len(s) { n = n * 10 + i64(s[k] - '0') }
+  if neg { ret -n }
+  ret n
+}
+fn main() !io { print(atoi("-408") + atoi("1000")); print("\n") }
+
+<tok>
+// claude/batch1/programs/031_itoa.tok
+// 031 [string] integer to decimal string via sub()
+fn itoa(n:i64) -> []u8 !io {
+  buf := alloc(u8, 20)
+  i := 20
+  x := n
+  if x == 0 { i -= 1; buf[i] = '0' }
+  for x > 0 {
+    i -= 1
+    buf[i] = u8(x % 10) + '0'
+    x = x / 10
+  }
+  ret sub(buf, i, 20)
+}
+fn main() !io { print(itoa(90210)); print("\n") }
+
+<tok>
+// claude/batch1/programs/032_caesar.tok
+// 032 [string] caesar shift on lowercase
+fn rot(s:[]u8, k:i64) -> []u8 {
+  out := alloc(u8, len(s))
+  for i in 0..len(s) {
+    v := (i64(s[i]) - 97 + k) % 26
+    out[i] = u8(v + 97)
+  }
+  ret out
+}
+fn main() !io { print(rot("abcxyz", 3)); print("\n") }
+
+<tok>
+// claude/batch1/programs/033_word_count.tok
+// 033 [string] word count with in-word flag
+fn words(s:[]u8) -> i64 {
+  n := 0
+  inw := false
+  for c in s {
+    if c == ' ' { inw = false } else { if !inw { n += 1 }; inw = true }
+  }
+  ret n
+}
+fn main() !io { print(words("the quick  brown fox")); print("\n") }
+
+<tok>
+// claude/batch1/programs/034_substring_find.tok
+// 034 [string] naive substring search
+fn idx(h:[]u8, n:[]u8) -> i64 {
+  for i in 0..(len(h) - len(n) + 1) {
+    m := true
+    for j in 0..len(n) { if h[i + j] != n[j] { m = false } }
+    if m { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  print(idx("tok-lang", "lang")); print(" "); print(idx("tok-lang", "xyz")); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/035_rle.tok
+// 035 [string] run-length encode into buffer
+fn main() !io {
+  s := "aaabccdddd"
+  buf := alloc(u8, 20)
+  k := 0
+  i := 0
+  for i < len(s) {
+    c := s[i]
+    n := 0
+    for i < len(s) && s[i] == c { n += 1; i += 1 }
+    buf[k] = c
+    buf[k + 1] = u8(n) + '0'
+    k += 2
+  }
+  print(sub(buf, 0, k)); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/036_letter_freq.tok
+// 036 [string] frequency table with indexed +=
+fn main() !io {
+  s := "banana"
+  f := alloc(i64, 26)
+  for c in s { f[i64(c - 'a')] += 1 }
+  print(f[0]); print(" "); print(f[1]); print(" "); print(f[13]); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/037_copy_semantics.tok
+// 037 [struct] assignment copies a struct
+struct Point { x:i64, y:i64 }
+fn main() !io {
+  p := Point{x:3, y:4}
+  q := p
+  q.x = 10
+  print(p.x); print(" "); print(q.x); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/038_dist2.tok
+// 038 [struct] struct params, squared distance
+struct P { x:i64, y:i64 }
+fn d2(a:P, b:P) -> i64 {
+  dx := b.x - a.x
+  dy := b.y - a.y
+  ret dx * dx + dy * dy
+}
+fn main() !io { print(d2(P{x:1, y:2}, P{x:4, y:6})); print("\n") }
+
+<tok>
+// claude/batch1/programs/039_nested_rect.tok
+// 039 [struct] nested structs by value
+struct Pt { x:i64, y:i64 }
+struct Rect { a:Pt, b:Pt }
+fn area(r:Rect) -> i64 { ret (r.b.x - r.a.x) * (r.b.y - r.a.y) }
+fn main() !io {
+  r := Rect{a:Pt{x:1, y:1}, b:Pt{x:5, y:4}}
+  print(area(r)); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/040_struct_slice_literal.tok
+// 040 [struct] array literal of structs, for-in copy
+struct P { x:i64, y:i64 }
+fn main() !io {
+  ps := [P{x:1, y:2}, P{x:3, y:4}, P{x:5, y:6}]
+  s := 0
+  for p in ps { s += p.x * p.y }
+  print(s); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/041_return_struct.tok
+// 041 [struct] struct returned in two registers
+struct P { x:i64, y:i64 }
+fn mid(a:P, b:P) -> P { ret P{x:(a.x + b.x) / 2, y:(a.y + b.y) / 2} }
+fn main() !io {
+  m := mid(P{x:0, y:2}, P{x:4, y:4})
+  print(m.x); print(" "); print(m.y); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/042_slice_field.tok
+// 042 [struct] struct with a slice field
+struct Buf { data:[]i64, n:i64 }
+fn total(b:Buf) -> i64 {
+  s := 0
+  for i in 0..b.n { s += b.data[i] }
+  ret s
+}
+fn main() !io {
+  b := Buf{data:[1, 2, 3], n:3}
+  print(total(b)); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/043_alloc_struct_elem.tok
+// 043 [struct] alloc struct slice, assign through xs[i].f
+struct P { x:i64, y:i64 }
+fn main() !io {
+  ps := alloc(P, 3)
+  ps[1].y = 99
+  print(ps[0].x + ps[1].y); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/044_big_struct_sret.tok
+// 044 [struct] 24-byte struct by hidden pointer and sret
+struct V { a:i64, b:i64, c:i64 }
+fn sum(v:V) -> i64 { ret v.a + v.b + v.c }
+fn scale(v:V, k:i64) -> V { ret V{a:v.a * k, b:v.b * k, c:v.c * k} }
+fn main() !io { print(sum(scale(V{a:1, b:2, c:3}, 10))); print("\n") }
+
+<tok>
+// claude/batch1/programs/045_traffic_light.tok
+// 045 [enum] payload-free enum cycle
+enum L { Red, Green, Yellow }
+fn next(l:L) -> L {
+  ret match l { Red => L.Green, Green => L.Yellow, Yellow => L.Red }
+}
+fn code(l:L) -> i64 { ret match l { Red => 0, Green => 1, Yellow => 2 } }
+fn main() !io {
+  l := L.Red
+  for i in 0..4 { l = next(l); print(i); print(":"); print(code(l)); print(" ") }
+  print("\n")
+}
+
+<tok>
+// claude/batch1/programs/046_op_eval.tok
+// 046 [enum] enum with struct and scalar payloads
+struct Pair { a:i64, b:i64 }
+enum Op { Add(Pair), Mul(Pair), Neg(i64) }
+fn ev(o:Op) -> i64 {
+  ret match o {
+    Add(p) => p.a + p.b,
+    Mul(p) => p.a * p.b,
+    Neg(n) => -n
+  }
+}
+fn main() !io {
+  print(ev(Op.Add(Pair{a:3, b:4}))); print(" ")
+  print(ev(Op.Mul(Pair{a:5, b:6}))); print(" ")
+  print(ev(Op.Neg(9))); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/047_wildcard_arm.tok
+// 047 [enum] match with _ arm
+enum Dir { North, East, South, West }
+fn vert(d:Dir) -> i64 { ret match d { North => 1, South => 1, _ => 0 } }
+fn main() !io {
+  print(vert(Dir.North) + vert(Dir.East) + vert(Dir.South) + vert(Dir.West)); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/048_maybe.tok
+// 048 [enum] option-like enum from a search
+enum Maybe { Some(i64), None }
+fn first_even(xs:[]i64) -> Maybe {
+  for x in xs { if x % 2 == 0 { ret Maybe.Some(x) } }
+  ret Maybe.None
+}
+fn show(m:Maybe) -> i64 { ret match m { Some(v) => v, None => -1 } }
+fn main() !io {
+  print(show(first_even([1, 3, 6, 7]))); print(" ")
+  print(show(first_even([1, 3, 5]))); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/049_shape_slice.tok
+// 049 [enum] slice of enums, summed areas
+struct Pt { x:i64, y:i64 }
+enum Shape { Circle(i64), Rect(Pt), Empty }
+fn area(s:Shape) -> i64 {
+  ret match s { Circle(r) => r * r, Rect(p) => p.x * p.y, Empty => 0 }
+}
+fn main() !io {
+  shapes := [Shape.Circle(2), Shape.Rect(Pt{x:2, y:5}), Shape.Empty]
+  t := 0
+  for s in shapes { t += area(s) }
+  print(t); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/050_token_eval.tok
+// 050 [enum] statement match over a token stream
+enum Tk { Num(i64), Plus, Minus }
+fn main() !io {
+  toks := [Tk.Num(10), Tk.Plus, Tk.Num(5), Tk.Minus, Tk.Num(3)]
+  acc := 0
+  sign := 1
+  for t in toks {
+    match t {
+      Num(n) => { acc += sign * n },
+      Plus => { sign = 1 },
+      Minus => { sign = -1 }
+    }
+  }
+  print(acc); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/051_robot_cmds.tok
+// 051 [enum] enum with struct payload, empty arm
+struct Pt { x:i64, y:i64 }
+enum Cmd { Move(Pt), Stop }
+fn main() !io {
+  cmds := [Cmd.Move(Pt{x:2, y:3}), Cmd.Move(Pt{x:-1, y:4}), Cmd.Stop]
+  x := 0
+  y := 0
+  for c in cmds {
+    match c {
+      Move(p) => { x += p.x; y += p.y },
+      Stop => { }
+    }
+  }
+  print(x); print(" "); print(y); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/052_coins.tok
+// 052 [enum] match expression to table values
+enum Coin { Penny, Nickel, Dime, Quarter }
+fn val(c:Coin) -> i64 {
+  ret match c { Penny => 1, Nickel => 5, Dime => 10, Quarter => 25 }
+}
+fn main() !io {
+  cs := [Coin.Quarter, Coin.Dime, Coin.Dime, Coin.Penny]
+  t := 0
+  for c in cs { t += val(c) }
+  print(t); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/053_digit_pair.tok
+// 053 [error] ? propagation across two calls
+fn digit(c:u8) -> !i64 {
+  if c >= '0' && c <= '9' { ret ok(i64(c - '0')) }
+  ret err(1)
+}
+fn two(a:u8, b:u8) -> !i64 {
+  x := digit(a)?
+  y := digit(b)?
+  ret ok(x * 10 + y)
+}
+fn main() !io {
+  r := two('4', '7')
+  match r { Ok(v) => { print(v) }, Err(e) => { print(e) } }
+  print(" ")
+  q := two('4', 'x')
+  match q { Ok(v) => { print(v) }, Err(e) => { print(e) } }
+  print("\n")
+}
+
+<tok>
+// claude/batch1/programs/054_safe_get.tok
+// 054 [error] bounds-checked getter returning !i64
+fn get(xs:[]i64, i:i64) -> !i64 {
+  if i < 0 || i >= len(xs) { ret err(2) }
+  ret ok(xs[i])
+}
+fn main() !io {
+  xs := [10, 20, 30]
+  s := 0
+  bad := 0
+  for i in 0..5 {
+    r := get(xs, i)
+    match r { Ok(v) => { s += v }, Err(_) => { bad += 1 } }
+  }
+  print(s); print(" "); print(bad); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/055_validate_codes.tok
+// 055 [error] distinct error codes per rule
+fn check(n:i64) -> !i64 {
+  if n < 0 { ret err(10) }
+  if n > 100 { ret err(20) }
+  ret ok(n)
+}
+fn show(n:i64) !io {
+  r := check(n)
+  match r { Ok(v) => { print(v) }, Err(e) => { print(e) } }
+  print(" ")
+}
+fn main() !io { show(-5); show(50); show(500); print("\n") }
+
+<tok>
+// claude/batch1/programs/056_pipeline_short_circuit.tok
+// 056 [error] ? exits early; global counts stages run
+calls := 0
+fn s1(x:i64) -> !i64 { calls += 1; ret ok(x + 1) }
+fn s2(x:i64) -> !i64 {
+  calls += 1
+  if x > 5 { ret err(5) }
+  ret ok(x * 2)
+}
+fn s3(x:i64) -> !i64 { calls += 1; ret ok(x - 1) }
+fn pipe(x:i64) -> !i64 {
+  a := s1(x)?
+  b := s2(a)?
+  c := s3(b)?
+  ret ok(c)
+}
+fn main() !io {
+  r1 := pipe(2)
+  match r1 { Ok(v) => { print(v) }, Err(e) => { print(e) } }
+  print(" ")
+  r2 := pipe(9)
+  match r2 { Ok(v) => { print(v) }, Err(e) => { print(e) } }
+  print(" "); print(calls); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/057_tryreadfile_missing.tok
+// 057 [error] tryreadfile on a missing file
+fn main() !io {
+  r := tryreadfile("no_such_file.txt")
+  match r { Ok(_) => { print("found") }, Err(e) => { print("err "); print(e) } }
+  print("\n")
+}
+
+<tok>
+// claude/batch1/programs/058_result_bool.tok
+// 058 [error] !bool with parity
+fn par(n:i64) -> !bool {
+  if n <= 0 { ret err(3) }
+  ret ok(n % 2 == 0)
+}
+fn show(n:i64) !io {
+  r := par(n)
+  match r {
+    Ok(b) => { if b { print("even") } else { print("odd") } },
+    Err(e) => { print("err"); print(e) }
+  }
+  print(" ")
+}
+fn main() !io { show(4); show(7); show(-1); print("\n") }
+
+<tok>
+// claude/batch1/programs/059_code_names.tok
+// 059 [error] error code to message table
+fn name(e:i64) -> []u8 {
+  if e == 1 { ret "enoent" }
+  if e == 2 { ret "eperm" }
+  ret "eother"
+}
+fn main() !io {
+  for i in 1..4 { print(name(i)); print(" ") }
+  print("\n")
+}
+
+<tok>
+// claude/batch1/programs/060_result_f64.tok
+// 060 [error] !f64 with sqrt
+fn rt(x:f64) -> !f64 {
+  if x < 0.0 { ret err(1) }
+  ret ok(sqrt(x))
+}
+fn show(x:f64) !io {
+  r := rt(x)
+  match r { Ok(v) => { print(v) }, Err(e) => { print(e) } }
+  print(" ")
+}
+fn main() !io { show(16.0); show(-1.0); print("\n") }
+
+<tok>
+// claude/batch1/programs/061_circle_area.tok
+// 061 [float] f64 multiply, literal formatting
+fn area(r:f64) -> f64 { ret 3.14159 * r * r }
+fn main() !io { print(area(2.0)); print("\n") }
+
+<tok>
+// claude/batch1/programs/062_mean.tok
+// 062 [float] mean of an f64 slice
+fn mean(xs:[]f64) -> f64 {
+  s := 0.0
+  for x in xs { s += x }
+  ret s / f64(len(xs))
+}
+fn main() !io { print(mean([1.5, 2.5, 3.5, 4.5])); print("\n") }
+
+<tok>
+// claude/batch1/programs/063_conversions.tok
+// 063 [float] f64<->i64 conversions truncate toward zero
+fn main() !io {
+  a := 7.9
+  b := -7.9
+  n := 5
+  print(i64(a)); print(" "); print(i64(b)); print(" "); print(f64(n) / 2.0); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/064_rounding.tok
+// 064 [float] floor/ceil/round (half-to-even)
+fn main() !io {
+  a := 2.7
+  b := 2.1
+  c := 2.5
+  d := 3.5
+  print(floor(a)); print(" "); print(ceil(b)); print(" ")
+  print(round(c)); print(" "); print(round(d)); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/065_int_sum_as_float.tok
+// 065 [float] f64(i) accumulation
+fn main() !io {
+  s := 0.0
+  for i in 0..10 { s += f64(i) }
+  print(s); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/066_min_max_abs.tok
+// 066 [float] fmin, fmax, fabs
+fn main() !io {
+  a := 1.5
+  b := -2.5
+  print(fmax(a, b)); print(" "); print(fmin(a, b)); print(" "); print(fabs(b)); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/067_interest.tok
+// 067 [float] repeated f64 multiply
+fn main() !io {
+  p := 1000.0
+  n := 0
+  for n < 2 { p *= 1.1; n += 1 }
+  print(p); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/068_harmonic.tok
+// 068 [float] float comparison as loop condition
+fn main() !io {
+  s := 0.0
+  n := 0
+  for s <= 2.0 { n += 1; s += 1.0 / f64(n) }
+  print(n); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/069_dot_f64.tok
+// 069 [float] f64 dot product, order preserved
+fn dot(a:[]f64, b:[]f64) -> f64 {
+  s := 0.0
+  for i in 0..len(a) { s += a[i] * b[i] }
+  ret s
+}
+fn main() !io { print(dot([1.5, 2.0, 3.0], [2.0, 0.5, 1.0])); print("\n") }
+
+<tok>
+// claude/batch1/programs/070_mark_reset_same.tok
+// 070 [arena] arena_mark returns to the mark after reset
+fn main() !io {
+  a := alloc(i64, 4)
+  m := arena_mark()
+  b := alloc(i64, 100)
+  b[0] = 1
+  arena_reset(m)
+  if arena_mark() == m { print("same") } else { print("diff") }
+  print(" "); print(len(a)); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/071_alloc_alignment.tok
+// 071 [arena] allocations are 16-byte aligned
+fn main() !io {
+  m0 := arena_mark()
+  b := alloc(u8, 1)
+  m1 := arena_mark()
+  b[0] = 7
+  print(m1 - m0); print(" "); print(b[0]); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/072_scratch_in_loop.tok
+// 072 [arena] per-call scratch with mark/reset
+fn sq(n:i64) -> i64 {
+  m := arena_mark()
+  b := alloc(i64, n)
+  s := 0
+  for i in 0..n { b[i] = i * i; s += b[i] }
+  arena_reset(m)
+  ret s
+}
+fn main() !io {
+  t := 0
+  for r in 1..6 { t += sq(r * 3) }
+  print(t); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/073_struct_slice_fill.tok
+// 073 [arena] assign whole structs into slice elements
+struct P { x:i64, y:i64 }
+fn main() !io {
+  ps := alloc(P, 4)
+  for i in 0..4 { ps[i] = P{x:i, y:i * i} }
+  s := 0
+  for p in ps { s += p.y }
+  print(s); print("\n")
+}
+
+<tok>
+// claude/batch1/modules/074_include_math/main.tok
+// claude/batch1/modules/074_include_math/math.tok
+fn square(x:i64) -> i64 { ret x * x }
+// claude/batch1/modules/074_include_math/main.tok (main)
+// 074 [module] use "file.tok" brings declarations into scope
+use "math.tok"
+fn main() !io { print(square(12)); print("\n") }
+
+<tok>
+// claude/batch1/modules/075_diamond_include/main.tok
+// claude/batch1/modules/075_diamond_include/a.tok
+use "c.tok"
+fn fa() -> i64 { ret base() + 1 }
+// claude/batch1/modules/075_diamond_include/b.tok
+use "c.tok"
+fn fb() -> i64 { ret base() + 2 }
+// claude/batch1/modules/075_diamond_include/c.tok
+fn base() -> i64 { ret 40 }
+// claude/batch1/modules/075_diamond_include/main.tok (main)
+// 075 [module] diamond imports include shared file once
+use "a.tok"
+use "b.tok"
+fn main() !io { print(fa() + fb()); print("\n") }
+
+<tok>
+// claude/batch1/modules/076_shared_global/main.tok
+// claude/batch1/modules/076_shared_global/counter.tok
+hits := 0
+fn hit() -> i64 { hits += 1; ret hits }
+// claude/batch1/modules/076_shared_global/main.tok (main)
+// 076 [module] a global in an included file is shared state
+use "counter.tok"
+fn main() !io { print(hit()); print(" "); print(hit()); print("\n") }
+
+<tok>
+// claude/batch1/programs/077_lookup_table.tok
+// 077 [global] global array literal table
+table := [1, 2, 4, 8, 16]
+fn main() !io { print(table[3]); print("\n") }
+
+<tok>
+// claude/batch1/programs/078_init_order.tok
+// 078 [global] globals initialise in order, may call functions
+base := 5
+double := base * 2
+fn f() -> i64 { ret 3 }
+triple := f() * 3
+fn main() !io { print(base + double + triple); print("\n") }
+
+<tok>
+// claude/batch1/programs/079_accumulator.tok
+// 079 [global] global mutated from a void function
+total := 0
+fn add(n:i64) { total += n }
+fn main() !io {
+  for i in 1..10 { add(i) }
+  print(total); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/080_fib20.tok
+// 080 [recursion] double recursion
+fn fib(n:i64) -> i64 {
+  if n < 2 { ret n }
+  ret fib(n - 1) + fib(n - 2)
+}
+fn main() !io { print(fib(20)); print("\n") }
+
+<tok>
+// claude/batch1/programs/081_ackermann.tok
+// 081 [recursion] nested recursive call
+fn ack(m:i64, n:i64) -> i64 {
+  if m == 0 { ret n + 1 }
+  if n == 0 { ret ack(m - 1, 1) }
+  ret ack(m - 1, ack(m, n - 1))
+}
+fn main() !io { print(ack(2, 3)); print("\n") }
+
+<tok>
+// claude/batch1/programs/082_hanoi_moves.tok
+// 082 [recursion] count Tower of Hanoi moves
+fn moves(n:i64) -> i64 {
+  if n == 0 { ret 0 }
+  ret moves(n - 1) + 1 + moves(n - 1)
+}
+fn main() !io { print(moves(10)); print("\n") }
+
+<tok>
+// claude/batch1/programs/083_fast_pow.tok
+// 083 [recursion] exponentiation by squaring
+fn pw(b:i64, e:i64) -> i64 {
+  if e == 0 { ret 1 }
+  h := pw(b, e / 2)
+  if e % 2 == 0 { ret h * h }
+  ret h * h * b
+}
+fn main() !io { print(pw(3, 13)); print("\n") }
+
+<tok>
+// claude/batch1/programs/084_tail_sum.tok
+// 084 [recursion] accumulator recursion, 100k deep
+fn sumto(n:i64, acc:i64) -> i64 {
+  if n == 0 { ret acc }
+  ret sumto(n - 1, acc + n)
+}
+fn main() !io { print(sumto(100000, 0)); print("\n") }
+
+<tok>
+// claude/batch1/programs/085_mutual_even_odd.tok
+// 085 [recursion] mutual recursion, forward reference
+fn ev(n:i64) -> bool {
+  if n == 0 { ret true }
+  ret od(n - 1)
+}
+fn od(n:i64) -> bool {
+  if n == 0 { ret false }
+  ret ev(n - 1)
+}
+fn main() !io {
+  if ev(10) { print("even") } else { print("odd") }
+  print(" ")
+  if ev(7) { print("even") } else { print("odd") }
+  print("\n")
+}
+
+<tok>
+// claude/batch1/programs/086_mod3_fsm.tok
+// 086 [sim] binary string mod 3 as a state machine
+fn mod3(s:[]u8) -> i64 {
+  st := 0
+  for c in s {
+    b := i64(c - '0')
+    st = (st * 2 + b) % 3
+  }
+  ret st
+}
+fn main() !io {
+  print(mod3("110")); print(" "); print(mod3("101")); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/087_add_sub_parser.tok
+// 087 [sim] evaluate 12+34-5 with sign state
+fn main() !io {
+  s := "12+34-5"
+  acc := 0
+  sign := 1
+  cur := 0
+  for c in s {
+    if c == '+' || c == '-' {
+      acc += sign * cur
+      cur = 0
+      if c == '+' { sign = 1 } else { sign = -1 }
+    } else {
+      cur = cur * 10 + i64(c - '0')
+    }
+  }
+  acc += sign * cur
+  print(acc); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/088_bracket_stack.tok
+// 088 [sim] bracket matching with a u8 stack
+fn bal(s:[]u8) -> bool {
+  st := alloc(u8, len(s))
+  top := 0
+  for c in s {
+    if c == '(' || c == '[' || c == '{' {
+      st[top] = c
+      top += 1
+    } else {
+      if top == 0 { ret false }
+      o := st[top - 1]
+      top -= 1
+      if c == ')' && o != '(' { ret false }
+      if c == ']' && o != '[' { ret false }
+      if c == '}' && o != '{' { ret false }
+    }
+  }
+  ret top == 0
+}
+fn show(s:[]u8) !io {
+  if bal(s) { print("yes") } else { print("no") }
+  print(" ")
+}
+fn main() !io { show("(()[]{})"); show("(]"); show("(("); print("\n") }
+
+<tok>
+// claude/batch1/programs/089_life_blinker.tok
+// 089 [sim] one Game of Life step on 5x5
+fn nb(g:[]u8, x:i64, y:i64) -> i64 {
+  n := 0
+  for dy in -1..2 {
+    for dx in -1..2 {
+      if dx != 0 || dy != 0 {
+        xx := x + dx
+        yy := y + dy
+        if xx >= 0 && xx < 5 && yy >= 0 && yy < 5 { n += i64(g[yy * 5 + xx]) }
+      }
+    }
+  }
+  ret n
+}
+fn main() !io {
+  g := alloc(u8, 25)
+  g[11] = 1
+  g[12] = 1
+  g[13] = 1
+  h := alloc(u8, 25)
+  for y in 0..5 {
+    for x in 0..5 {
+      n := nb(g, x, y)
+      a := g[y * 5 + x]
+      if a == 1 && (n == 2 || n == 3) { h[y * 5 + x] = 1 }
+      if a == 0 && n == 3 { h[y * 5 + x] = 1 }
+    }
+  }
+  for y in 0..5 {
+    for x in 0..5 {
+      if h[y * 5 + x] == 1 { print("#") } else { print(".") }
+    }
+    print("\n")
+  }
+}
+
+<tok>
+// claude/batch1/programs/090_lcg.tok
+// 090 [sim] linear congruential generator with masking
+fn main() !io {
+  x := 12345
+  for i in 0..5 {
+    x = (x * 1103515245 + 12345) & 0x7fffffff
+    print(i); print(":"); print(x % 100); print(" ")
+  }
+  print("\n")
+}
+
+<tok>
+// claude/batch1/programs/091_bank_events.tok
+// 091 [sim] event enum drives a balance, guarded withdraw
+enum Ev { Dep(i64), Wd(i64) }
+fn main() !io {
+  evs := [Ev.Dep(100), Ev.Wd(30), Ev.Wd(100), Ev.Dep(5)]
+  bal := 0
+  for e in evs {
+    match e {
+      Dep(n) => { bal += n },
+      Wd(n) => { if n <= bal { bal -= n } }
+    }
+  }
+  print(bal); print("\n")
+}
+
+<tok>
+// claude/batch1/programs/092_ring_buffer.tok
+// 092 [sim] capacity-4 ring buffer overwrites oldest
+fn main() !io {
+  buf := alloc(i64, 4)
+  count := 0
+  for v in 1..7 {
+    buf[count % 4] = v
+    count += 1
+  }
+  for k in 0..4 { print(buf[(count - 4 + k) % 4]); print(" ") }
+  print("\n")
+}
+
+<tok>
+// claude/batch1/programs/093_prime_factors.tok
+// 093 [sim] trial-division factorisation of 360
+fn main() !io {
+  n := 360
+  p := 2
+  for n > 1 {
+    if n % p == 0 { print(p); print(" "); n = n / p } else { p += 1 }
+  }
+  print("\n")
+}
+
+<tok>
+// claude/batch1/programs/094_index_negative.tok
+// 094 [trap] negative index traps
+fn main() !io {
+  a := [1, 2, 3]
+  i := -1
+  print(a[i])
+}
+
+<tok>
+// claude/batch1/programs/095_div_zero.tok
+// 095 [trap] division by zero traps
+fn main() !io {
+  z := 0
+  print(10 / z)
+}
+
+<tok>
+// claude/batch1/programs/096_mod_zero.tok
+// 096 [trap] modulo by zero traps
+fn main() !io {
+  z := 0
+  print(10 % z)
+}
+
+<tok>
+// claude/batch1/programs/097_sub_then_oob.tok
+// 097 [trap] indexing past a sub() view's length traps
+fn main() !io {
+  a := [1, 2, 3, 4]
+  s := sub(a, 0, 2)
+  print(s[2])
+}
+
+<tok>
+// claude/batch1/programs/098_arena_exhausted.tok
+// 098 [trap] oversized alloc exhausts the 64 MiB arena
+fn main() !io {
+  b := alloc(i64, 100000000)
+  b[0] = 1
+  print(b[0])
+}
+
+<tok>
+// claude/batch1/programs/099_libc_abs.tok
+// 099 [extern] extern fn abs with i32
+extern fn abs(x:i32) -> i32
+fn main() !io { print(abs(i32(-42))); print("\n") }
+
+<tok>
+// claude/batch1/programs/100_libc_strlen.tok
+// 100 [extern] extern fn strlen with a trailing []u8 as char*
+extern fn strlen(s:[]u8) -> i64
+fn main() !io { print(strlen("hello\0")); print("\n") }
+
+<tok>
+// 101 [ret] bare ret guarded after a statement match
+enum E { A, B }
+fn f(e:E, stop:bool) !io {
+  match e { A => { print("a") }, B => { print("b") } }
+  if stop { ret }
+  print("+")
+}
+fn main() !io { f(E.A, true); f(E.B, false); print("\n") }
+</tok>
+
+<tok>
+// 102 [ret] bare ret inside a match arm block
+enum E { A, B }
+fn f(e:E) !io {
+  match e {
+    A => { print("A"); ret },
+    B => { print("B") }
+  }
+  print("!")
+}
+fn main() !io { f(E.A); f(E.B); print("\n") }
+</tok>
+
+<tok>
+// 103 [ret] bare ret at different nesting depths
+fn g(a:i64, b:i64) !io {
+  if a > 0 {
+    if b > 0 { print("pp"); ret }
+    print("pn")
+  } else {
+    print("n")
+  }
+  print(".")
+}
+fn main() !io { g(1, 1); g(1, -1); g(-1, 0); print("\n") }
+</tok>
+
+<tok>
+// 104 [ret] ret value from inside two loops
+fn find() -> i64 {
+  for i in 1..10 {
+    for j in 1..10 {
+      if i * j == 12 { ret i * 10 + j }
+    }
+  }
+  ret -1
+}
+fn main() !io { print(find()); print("\n") }
+</tok>
+
+<tok>
+// 105 [ret] bare ret inside for-in over a slice
+fn firstneg(xs:[]i64) !io {
+  for x in xs {
+    if x < 0 { print(x); print("\n"); ret }
+  }
+  print("none\n")
+}
+fn main() !io { firstneg([3, -2, 5, -7]); firstneg([1, 2]) }
+</tok>
+
+<tok>
+// 106 [ret] bare ret as last statement after a while-style loop
+fn count(n:i64) !io {
+  i := 0
+  for i < n { i += 1 }
+  print(i)
+  ret
+}
+fn main() !io { count(5); print("\n") }
+</tok>
+
+<tok>
+// 107 [ret] void helper returns early, caller continues
+fn h(x:i64) !io {
+  if x == 0 { ret }
+  print(x)
+}
+fn main() !io { h(0); h(7); h(0); h(9); print("\n") }
+</tok>
+
+<tok>
+// 108 [ret] ret value from arms of a statement match, fall-through
+enum S { Lo, Mid(i64), Hi }
+fn f(s:S) -> i64 {
+  match s {
+    Lo => { ret 1 },
+    Mid(n) => { if n > 5 { ret n } },
+    Hi => { ret 100 }
+  }
+  ret -1
+}
+fn main() !io {
+  print(f(S.Lo)); print(" "); print(f(S.Mid(9))); print(" ")
+  print(f(S.Mid(2))); print(" "); print(f(S.Hi)); print("\n")
+}
+</tok>
+
+<tok>
+// 109 [ret] ret from a loop nested in a match arm
+enum W { Count(i64), Skip }
+fn f(w:W) -> i64 {
+  match w {
+    Count(n) => {
+      for i in 0..n { if i * i > 20 { ret i } }
+    },
+    Skip => { ret -2 }
+  }
+  ret -1
+}
+fn main() !io {
+  print(f(W.Count(10))); print(" "); print(f(W.Count(3))); print(" "); print(f(W.Skip)); print("\n")
+}
+</tok>
+
+<tok>
+// 110 [ret] void function whose only statement is ret
+fn nop() { ret }
+fn main() !io { nop(); print("ok\n") }
+</tok>
+
+<tok>
+// 111 [ret] bare ret inside a match arm in void main
+enum Q { X, Y }
+fn main() !io {
+  q := Q.Y
+  match q { X => { print("x") }, Y => { print("y\n"); ret } }
+  print("end\n")
+}
+</tok>
+
+<tok>
+// 112 [main] main -> i64 returns 7
+fn main() -> i64 { ret 7 }
+</tok>
+
+<tok>
+// 113 [main] main -> i32 returns 3
+fn main() -> i32 { ret 3 }
+</tok>
+
+<tok>
+// 114 [main] exit code is the low byte: 300 -> 44
+fn main() -> i64 { ret 300 }
+</tok>
+
+<tok>
+// 115 [main] exit code low byte: -1 -> 255
+fn main() -> i64 { ret -1 }
+</tok>
+
+<tok>
+// 116 [main] exit code low byte: i32 -2 -> 254
+fn main() -> i32 { ret -2 }
+</tok>
+
+<tok>
+// 117 [main] main -> i32 !io with ret in nested ifs
+fn main() -> i32 !io {
+  x := 5
+  if x > 2 { if x > 4 { print("big\n"); ret 9 } }
+  ret 1
+}
+</tok>
+
+<tok>
+// 118 [main] main -> i64 !io returns a computed value
+fn tri(n:i64) -> i64 { ret n * (n + 1) / 2 }
+fn main() -> i64 !io {
+  print(tri(8)); print("\n")
+  ret tri(8) + 6
+}
+</tok>
+
+<tok>
+// 119 [main] main -> i64 returns from inside a loop
+fn main() -> i64 {
+  for i in 0..100 { if i * i > 50 { ret i } }
+  ret 0
+}
+</tok>
+
+<tok>
+// 120 [main] main -> i64 returns from all arms of a match
+enum K { A, B(i64) }
+fn main() -> i64 {
+  k := K.B(21)
+  match k { A => { ret 1 }, B(n) => { ret n * 2 } }
+  ret 0
+}
+</tok>
+
+<tok>
+// 121 [main] main ends with a tail call to another function
+fn code() -> i64 { ret 11 }
+fn main() -> i64 !io { ret code() }
+</tok>
+
+<tok>
+// 122 [main] exit(5) from void main
+fn main() !io {
+  print("bye\n")
+  exit(5)
+}
+</tok>
+
+<tok>
+// 123 [main] void main after a call returning nonzero exits 0
+fn f() -> i64 { ret 42 }
+fn main() !io {
+  x := f()
+  print(x); print("\n")
+}
+</tok>
+
+<tok>
+// 124 [tail] void fn ending in a call to itself, 100k deep
+fn cnt(n:i64, acc:i64) !io {
+  if n == 0 { print(acc); print("\n"); ret }
+  cnt(n - 1, acc + n)
+}
+fn main() !io { cnt(100000, 0) }
+</tok>
+
+<tok>
+// 125 [tail] tail call permutes its own parameters
+fn sw(a:i64, b:i64, n:i64) -> i64 {
+  if n == 0 { ret a * 10 + b }
+  ret sw(b, a, n - 1)
+}
+fn main() !io { print(sw(1, 2, 5)); print("\n") }
+</tok>
+
+<tok>
+// 126 [tail] tail calls from match arm blocks
+enum Cmd { Dec, Stop }
+fn run(n:i64, c:Cmd) -> i64 {
+  match c {
+    Dec => {
+      if n == 0 { ret run(n, Cmd.Stop) }
+      ret run(n - 1, Cmd.Dec)
+    },
+    Stop => { ret n + 1000 }
+  }
+  ret -1
+}
+fn main() !io { print(run(50000, Cmd.Dec)); print("\n") }
+</tok>
+
+<tok>
+// 127 [tail] mutual tail recursion, 100k deep
+fn ping(n:i64) -> i64 {
+  if n == 0 { ret 1 }
+  ret pong(n - 1)
+}
+fn pong(n:i64) -> i64 {
+  if n == 0 { ret 2 }
+  ret ping(n - 1)
+}
+fn main() !io { print(ping(100000)); print("\n") }
+</tok>
+
+<tok>
+// 128 [tail] tail call to a callee with more params than the caller
+fn f4(a:i64, b:i64, c:i64, d:i64) -> i64 { ret a * 1000 + b * 100 + c * 10 + d }
+fn g(x:i64) -> i64 { ret f4(x, x + 1, x + 2, x + 3) }
+fn main() !io { print(g(1)); print("\n") }
+</tok>
+
+<tok>
+// 129 [tail] tail call passing a slice and a struct
+struct P { x:i64, y:i64 }
+fn acc(xs:[]i64, i:i64, p:P) -> i64 {
+  if i == len(xs) { ret p.x * 100 + p.y }
+  ret acc(xs, i + 1, P{x:p.x + xs[i], y:p.y + 1})
+}
+fn main() !io { print(acc([5, 6, 7], 0, P{x:0, y:0})); print("\n") }
+</tok>
+
+<tok>
+// 130 [tail] void tail recursion mutating a global
+total := 0
+fn add(n:i64) {
+  if n == 0 { ret }
+  total += n
+  add(n - 1)
+}
+fn main() !io { add(1000); print(total); print("\n") }
+</tok>
+
+<tok>
+// 131 [try] ? inside compound assignment in a loop
+fn step(i:i64) -> !i64 {
+  if i == 3 { ret err(33) }
+  ret ok(i * 2)
+}
+fn run(n:i64) -> !i64 {
+  s := 0
+  for i in 0..n { s += step(i)? }
+  ret ok(s)
+}
+fn main() !io {
+  r := run(3)
+  match r { Ok(v) => { print(v) }, Err(e) => { print(e) } }
+  print(" ")
+  q := run(5)
+  match q { Ok(v) => { print(v) }, Err(e) => { print(e) } }
+  print("\n")
+}
+</tok>
+
+<tok>
+// 132 [try] two ? inside ok(...)
+fn a() -> !i64 { ret ok(10) }
+fn b() -> !i64 { ret ok(5) }
+fn sum() -> !i64 { ret ok(a()? + b()?) }
+fn main() !io {
+  r := sum()
+  match r { Ok(v) => { print(v) }, Err(e) => { print(e) } }
+  print("\n")
+}
+</tok>
+
+<tok>
+// 133 [try] error code survives three levels unchanged
+fn l3() -> !i64 { ret err(77) }
+fn l2() -> !i64 {
+  x := l3()?
+  ret ok(x + 1)
+}
+fn l1() -> !i64 {
+  x := l2()?
+  ret ok(x + 1)
+}
+fn main() !io {
+  r := l1()
+  match r { Ok(v) => { print(v) }, Err(e) => { print(e) } }
+  print("\n")
+}
+</tok>
+
+<tok>
+// 134 [try] ? on a call whose value is discarded
+fn chk(n:i64) -> !i64 {
+  if n < 0 { ret err(4) }
+  ret ok(n)
+}
+fn go(n:i64) -> !i64 {
+  chk(n)?
+  ret ok(1)
+}
+fn main() !io {
+  r := go(5)
+  match r { Ok(v) => { print(v) }, Err(e) => { print(e) } }
+  print(" ")
+  q := go(-1)
+  match q { Ok(v) => { print(v) }, Err(e) => { print(e) } }
+  print("\n")
+}
+</tok>
+
+<tok>
+// 135 [try] ? inside a match arm block, ret in every arm
+enum W { Val(i64), Nope }
+fn chk(n:i64) -> !i64 {
+  if n < 0 { ret err(4) }
+  ret ok(n)
+}
+fn pick(w:W) -> !i64 {
+  match w {
+    Val(n) => {
+      x := chk(n)?
+      ret ok(x + 100)
+    },
+    Nope => { ret err(9) }
+  }
+  ret err(0)
+}
+fn show(w:W) !io {
+  r := pick(w)
+  match r { Ok(v) => { print(v) }, Err(e) => { print(e) } }
+  print(" ")
+}
+fn main() !io { show(W.Val(5)); show(W.Val(-5)); show(W.Nope); print("\n") }
+</tok>
+
+<tok>
+// 136 [try] ? on !bool then branching on the unwrapped bool
+fn pos(n:i64) -> !bool {
+  if n < 0 { ret err(6) }
+  ret ok(n > 0)
+}
+fn both(a:i64, b:i64) -> !i64 {
+  x := pos(a)?
+  y := pos(b)?
+  if x && y { ret ok(2) }
+  if x || y { ret ok(1) }
+  ret ok(0)
+}
+fn show(a:i64, b:i64) !io {
+  r := both(a, b)
+  match r { Ok(v) => { print(v) }, Err(e) => { print(e) } }
+  print(" ")
+}
+fn main() !io { show(1, 1); show(1, 0); show(0, 0); show(1, -1); print("\n") }
+</tok>
+
+<tok>
+// 137 [try] ? on !f64 with float arithmetic
+fn rt(x:f64) -> !f64 {
+  if x < 0.0 { ret err(1) }
+  ret ok(sqrt(x))
+}
+fn hyp(a:f64, b:f64) -> !f64 {
+  x := rt(a)?
+  y := rt(b)?
+  ret ok(x + y)
+}
+fn main() !io {
+  r := hyp(9.0, 16.0)
+  match r { Ok(v) => { print(v) }, Err(e) => { print(e) } }
+  print(" ")
+  q := hyp(9.0, -1.0)
+  match q { Ok(v) => { print(v) }, Err(e) => { print(e) } }
+  print("\n")
+}
+</tok>
+
+<tok>
+// 138 [try] ? used directly as a slice index
+fn idx(i:i64) -> !i64 {
+  if i > 2 { ret err(8) }
+  ret ok(i)
+}
+fn at(i:i64) -> !i64 {
+  xs := [10, 20, 30]
+  ret ok(xs[idx(i)?])
+}
+fn main() !io {
+  r := at(1)
+  match r { Ok(v) => { print(v) }, Err(e) => { print(e) } }
+  print(" ")
+  q := at(5)
+  match q { Ok(v) => { print(v) }, Err(e) => { print(e) } }
+  print("\n")
+}
+</tok>

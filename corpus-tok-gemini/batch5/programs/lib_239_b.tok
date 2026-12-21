@@ -1,0 +1,2 @@
+use "lib_239_c.tok"
+fn from_b() -> i64 { ret get_c() }

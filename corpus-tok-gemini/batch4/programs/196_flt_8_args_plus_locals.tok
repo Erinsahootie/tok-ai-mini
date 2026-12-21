@@ -1,0 +1,19 @@
+depth := 69
+fn sum6(a:f64, b:f64, c:f64, d:f64, e:f64, f:f64) -> f64 {
+  l1 := a + b
+  l2 := c + d
+  l3 := e + f
+  l4 := l1 + l2
+  l5 := l4 + l3
+  l6 := a * 2.0
+  l7 := b * 2.0
+  l8 := c * 2.0
+  if depth > 0 {
+    depth -= 1
+    ret sum6(a, b, c, d, e, f) + 1.0 + (l6 + l7 + l8) * 0.0
+  }
+  ret l5 + (l6 + l7 + l8) * 0.0
+}
+fn main() !io {
+  print(sum6(1.0, 2.0, 3.0, 4.0, 5.0, 6.0))
+}

@@ -1,0 +1,15 @@
+enum Step { Inc(i64), Reset }
+
+fn main() !io {
+  v := 10
+  s := Step.Inc(15)
+  match s {
+    Inc(d) => { v += d },
+    Reset => { v = 0 }
+  }
+  bonus := match Step.Reset {
+    Inc(_) => 99,
+    Reset => 0
+  }
+  print(v + bonus)
+}

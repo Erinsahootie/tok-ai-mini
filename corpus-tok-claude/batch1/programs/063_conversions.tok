@@ -1,0 +1,7 @@
+// 063 [float] f64<->i64 conversions truncate toward zero
+fn main() !io {
+  a := 7.9
+  b := -7.9
+  n := 5
+  print(i64(a)); print(" "); print(i64(b)); print(" "); print(f64(n) / 2.0); print("\n")
+}

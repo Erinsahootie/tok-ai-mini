@@ -1,0 +1,13 @@
+// 126 [tail] tail calls from match arm blocks
+enum Cmd { Dec, Stop }
+fn run(n:i64, c:Cmd) -> i64 {
+  match c {
+    Dec => {
+      if n == 0 { ret run(n, Cmd.Stop) }
+      ret run(n - 1, Cmd.Dec)
+    },
+    Stop => { ret n + 1000 }
+  }
+  ret -1
+}
+fn main() !io { print(run(50000, Cmd.Dec)); print("\n") }

@@ -1,0 +1,6 @@
+enum Boxed { Val(i64), Empty }
+
+fn main() !io {
+  b := Boxed.Empty()
+  print(0)
+}

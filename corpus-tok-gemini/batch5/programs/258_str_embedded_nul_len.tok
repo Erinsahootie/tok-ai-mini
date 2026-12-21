@@ -1,0 +1,10 @@
+fn main() !io {
+  s := "a\0b"
+  print(len(s))
+  print(",")
+  print(s[0])
+  print(",")
+  print(s[1])
+  print(",")
+  print(s[2])
+}

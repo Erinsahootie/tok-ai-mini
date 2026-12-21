@@ -1,0 +1,11 @@
+// 103 [ret] bare ret at different nesting depths
+fn g(a:i64, b:i64) !io {
+  if a > 0 {
+    if b > 0 { print("pp"); ret }
+    print("pn")
+  } else {
+    print("n")
+  }
+  print(".")
+}
+fn main() !io { g(1, 1); g(1, -1); g(-1, 0); print("\n") }

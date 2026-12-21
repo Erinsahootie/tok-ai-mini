@@ -1,0 +1,6 @@
+struct Pt { x:i64, y:i64 }
+extern fn bad_c(p:Pt) -> i64
+
+fn main() !io {
+  print(0)
+}

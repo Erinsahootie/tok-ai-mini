@@ -1,0 +1,11 @@
+// 042 [struct] struct with a slice field
+struct Buf { data:[]i64, n:i64 }
+fn total(b:Buf) -> i64 {
+  s := 0
+  for i in 0..b.n { s += b.data[i] }
+  ret s
+}
+fn main() !io {
+  b := Buf{data:[1, 2, 3], n:3}
+  print(total(b)); print("\n")
+}

@@ -1,0 +1,6 @@
+// 094 [trap] negative index traps
+fn main() !io {
+  a := [1, 2, 3]
+  i := -1
+  print(a[i])
+}

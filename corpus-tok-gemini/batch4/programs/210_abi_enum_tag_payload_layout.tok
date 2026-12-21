@@ -1,0 +1,12 @@
+extern fn memcpy(dst:i64, src:i64, n:i64) -> i64
+
+enum Item { First, Second(i64) }
+
+fn main() !io {
+  it := Item.Second(999)
+  raw := alloc(i64, 2)
+  memcpy(addr(raw), addr(it), 16)
+  print(raw[0])
+  print(",")
+  print(raw[1])
+}

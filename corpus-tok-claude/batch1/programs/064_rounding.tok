@@ -1,0 +1,9 @@
+// 064 [float] floor/ceil/round (half-to-even)
+fn main() !io {
+  a := 2.7
+  b := 2.1
+  c := 2.5
+  d := 3.5
+  print(floor(a)); print(" "); print(ceil(b)); print(" ")
+  print(round(c)); print(" "); print(round(d)); print("\n")
+}

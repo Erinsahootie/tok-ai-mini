@@ -1,0 +1,8 @@
+fn pure_bad(x:i64) -> i64 {
+  print(x)
+  ret x
+}
+
+fn main() !io {
+  print(pure_bad(1))
+}

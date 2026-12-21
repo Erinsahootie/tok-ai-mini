@@ -1,0 +1,558 @@
+<tok>
+// gemini/batch6/268_reg_14_live_locals.tok
+fn main() !io {
+  v1 := 1
+  v2 := 2
+  v3 := 3
+  v4 := 4
+  v5 := 5
+  v6 := 6
+  v7 := 7
+  v8 := 8
+  v9 := 9
+  v10 := 10
+  v11 := 11
+  v12 := 12
+  v13 := 13
+  v14 := 14
+  for i in 0..2 {
+    v1 += 1
+    v7 += 2
+    v14 += 4
+  }
+  total := v1 + v2 + v3 + v4 + v5 + v6 + v7 + v8 + v9 + v10 + v11 + v12 + v13 + v14
+  print(total)
+}
+
+<tok>
+// gemini/batch6/269_reg_div_mod_clobber_rdx.tok
+fn main() !io {
+  xs := [10, 20, 30, 40, 50]
+  a := 100
+  b := 7
+  c := 3
+  acc := 0
+  for i in 0..len(xs) {
+    q := (a + xs[i]) / b
+    r := (a + xs[i]) % b
+    acc += (q - r) / c
+  }
+  print(acc)
+}
+
+<tok>
+// gemini/batch6/270_reg_var_shift_clobber_rcx.tok
+fn add6(a:i64, b:i64, c:i64, d:i64, e:i64, f:i64) -> i64 {
+  ret a + b + c + d + e + f
+}
+
+fn main() !io {
+  s1 := 1
+  s2 := 2
+  s3 := 3
+  x := 4
+  y := 64
+  v1 := x << s1
+  v2 := y >> s2
+  v3 := x << s3
+  r := add6(v1, v2, v3, s1, s2, s3)
+  print(r + v1 + v2 + v3 + 22)
+}
+
+<tok>
+// gemini/batch6/271_reg_narrow_sign_zero_ext.tok
+fn touch(n:i64) -> i64 { ret n + 1 }
+
+fn main() !io {
+  a := i32(-1)
+  b := u8(255)
+  c := true
+  d := touch(10)
+  if d != 11 { print("bad") }
+  print(i64(a))
+  print(",")
+  print(i64(b))
+  print(",")
+  if c { print(1) } else { print(0) }
+}
+
+<tok>
+// gemini/batch6/272_reg_call_live_across_6args.tok
+fn fold_slices(a:[]i64, b:[]i64, x:i64, y:i64) -> i64 {
+  ret len(a) + len(b) + x + y
+}
+
+fn main() !io {
+  s1 := [10, 20, 30]
+  s2 := [40, 50]
+  k1 := 1
+  k2 := 2
+  k3 := 3
+  k4 := 4
+  k5 := 5
+  k6 := 6
+  k7 := 7
+  k8 := 8
+  res := fold_slices(s1, s2, k1 + k2, k3 + k4)
+  print(res + k1 + k2 + k3 + k4 + k5 + k6 + k7 + k8 + 69)
+}
+
+<tok>
+// gemini/batch6/273_reg_loop_nested_3deep.tok
+fn main() !io {
+  xs := [1, 2, 3]
+  ys := [4, 5, 6]
+  total := 0
+  for i in 0..len(xs) {
+    outer := xs[i]
+    for j in 0..len(ys) {
+      mid := ys[j]
+      for k in 0..2 {
+        total += outer + mid + k
+      }
+    }
+  }
+  print(total)
+}
+
+<tok>
+// gemini/batch6/274_reg_compound_targets.tok
+struct Pair { a:i64, b:i64 }
+
+fn main() !io {
+  x := 10
+  x += 5
+  x *= 3
+  x -= 9
+  xs := [24, 15]
+  xs[0] &= 31
+  xs[1] |= 8
+  xs[1] ^= 7
+  p := Pair{a:7, b:28}
+  p.a <<= 1
+  p.b >>= 1
+  print(x)
+  print(",")
+  print(xs[0])
+  print(",")
+  print(p.a)
+}
+
+<tok>
+// gemini/batch6/275_reg_deep_int_expr_tree.tok
+fn main() !io {
+  a := 1
+  b := 2
+  c := 3
+  d := 4
+  e := 5
+  f := 6
+  g := 7
+  h := 8
+  i := 9
+  j := 10
+  r := a + (b + (c + (d + (e + (f + (g + (h + (i + j))))))))
+  print(r)
+}
+
+<tok>
+// gemini/batch6/276_reg_sret_and_caller_copy.tok
+struct Big { a:i64, b:i64, c:i64 }
+
+fn make_big(x:i64) -> Big {
+  ret Big{a:x, b:x * 2, c:x * 3}
+}
+
+fn sum_big(v:Big) -> i64 {
+  v.a += 1
+  ret v.a + v.b + v.c - 1
+}
+
+fn main() !io {
+  keep1 := 10
+  keep2 := 20
+  keep3 := 30
+  b := make_big(15)
+  s := sum_big(b)
+  print(s + keep1 + keep2 + keep3)
+}
+
+<tok>
+// gemini/batch6/277_reg_for_slice_copy_clobber.tok
+struct Triple { x:i64, y:i64, z:i64 }
+
+fn main() !io {
+  arr := [Triple{x:1, y:2, z:3}, Triple{x:4, y:5, z:6}, Triple{x:7, y:8, z:9}]
+  acc1 := 10
+  acc2 := 20
+  acc3 := 15
+  for t in arr {
+    acc1 += t.x
+    acc2 += t.y
+    acc3 += t.z
+  }
+  print(acc1 + acc2 + acc3)
+}
+
+<tok>
+// gemini/batch6/278_reg_global_reload_after_call.tok
+g := 10
+
+fn bump_g(d:i64) -> i64 {
+  g += d
+  ret g
+}
+
+fn main() !io {
+  before := g
+  after := bump_g(15)
+  if after != g { print("stale") }
+  print(before)
+  print(",")
+  print(g)
+}
+
+<tok>
+// gemini/batch6/279_reg_many_args_struct_mix.tok
+struct Two { a:i64, b:i64 }
+
+fn mix(t:Two, xs:[]i64, p:i64, q:i64) -> i64 {
+  ret t.a + t.b + len(xs) + p + q
+}
+
+fn main() !io {
+  t := Two{a:10, b:20}
+  xs := [1, 2, 3]
+  print(mix(t, xs, 30, 48))
+}
+
+<tok>
+// gemini/batch6/280_inl_multi_call_same_expr.tok
+fn clamp_step(x:i64) -> i64 {
+  y := x * 2
+  if y > 10 {
+    ret y - 3
+  } else {
+    ret y + 1
+  }
+}
+
+fn main() !io {
+  r := clamp_step(2) + clamp_step(6) * clamp_step(1)
+  r += 6
+  print(r)
+}
+
+<tok>
+// gemini/batch6/281_inl_early_ret_chains.tok
+fn classify(n:i64) -> i64 {
+  if n == 0 { ret 1 }
+  if n == 1 { ret 3 }
+  if n == 2 { ret 5 }
+  if n == 3 { ret 7 }
+  ret 13
+}
+
+fn main() !io {
+  s := 0
+  for i in 0..5 {
+    s += classify(i)
+  }
+  print(s)
+}
+
+<tok>
+// gemini/batch6/282_inl_nested_inlining.tok
+fn h(x:u8) -> u8 { ret x + 1 }
+fn g(x:u8) -> i32 { ret i32(h(x)) * 2 }
+fn f(x:i64) -> i64 { ret i64(g(u8(x))) }
+
+fn main() !io {
+  print(f(9))
+}
+
+<tok>
+// gemini/batch6/283_tco_6arg_cyclic_permute.tok
+fn rot6(n:i64, a:i64, b:i64, c:i64, d:i64, e:i64) -> i64 {
+  if n == 0 { ret a + b + c + d + e }
+  ret rot6(n - 1, b, c, d, e, a)
+}
+
+fn main() !io {
+  print(rot6(100001, 1, 2, 3, 4, 11))
+}
+
+<tok>
+// gemini/batch6/284_tco_mutual_and_branch.tok
+fn even_sum(n:i64, acc:i64) -> i64 {
+  if n <= 0 { ret acc }
+  if n % 2 == 0 {
+    ret odd_sum(n - 1, acc + n)
+  } else {
+    ret odd_sum(n - 1, acc + n)
+  }
+}
+
+fn odd_sum(n:i64, acc:i64) -> i64 {
+  if n <= 0 { ret acc }
+  ret even_sum(n - 1, acc + n)
+}
+
+fn main() !io {
+  print(even_sum(10, 0))
+}
+
+<tok>
+// gemini/batch6/285_tco_slice_arg_tail.tok
+fn sum_rec(xs:[]i64, acc:i64) -> i64 {
+  if len(xs) == 0 { ret acc }
+  ret sum_rec(sub(xs, 1, len(xs)), acc + xs[0])
+}
+
+fn main() !io {
+  print(sum_rec([10, 20, 30, 40, 50], 0))
+}
+
+<tok>
+// gemini/batch6/286_tco_no_tco_large_struct.tok
+struct Trio { a:i64, b:i64, c:i64 }
+
+fn count_trio(n:i64) -> Trio {
+  if n == 0 {
+    ret Trio{a:10, b:20, c:30}
+  }
+  ret count_trio(n - 1)
+}
+
+fn main() !io {
+  t := count_trio(25)
+  print(t.a + t.b + t.c)
+}
+
+<tok>
+// gemini/batch6/287_inl_pure_with_match.tok
+enum Op { Add(i64), Sub(i64), Zero }
+
+fn eval_op(op:Op) -> i64 {
+  ret match op {
+    Add(v) => v + 1,
+    Sub(v) => 10 - v,
+    Zero => 0
+  }
+}
+
+fn main() !io {
+  ops := [Op.Add(10), Op.Sub(3), Op.Zero, Op.Add(25)]
+  s := 0
+  for item in ops {
+    s += eval_op(item)
+  }
+  print(s)
+}
+
+<tok>
+// gemini/batch6/288_peep_jump_chain_if_else.tok
+fn main() !io {
+  x := 4
+  out := 0
+  if x == 1 {
+  } else if x == 2 {
+    out = 2
+  } else if x == 3 {
+  } else if x == 4 {
+    out = 4
+  } else {
+    out = 9
+  }
+  print(out)
+}
+
+<tok>
+// gemini/batch6/289_peep_break_continue_loops.tok
+fn main() !io {
+  s1 := 0
+  for i in 0..10 {
+    if i % 2 == 0 { continue }
+    if i > 7 { break }
+    s1 += i
+  }
+  s1 += 8
+
+  xs := [2, 4, 6, 8, 10]
+  s2 := 0
+  for x in xs {
+    if x == 4 { continue }
+    if x == 10 { break }
+    s2 += x
+  }
+
+  k := 0
+  s3 := 0
+  for k < 10 {
+    k += 1
+    if k == 3 { continue }
+    if k == 6 { break }
+    s3 += k
+  }
+
+  print(s1)
+  print(",")
+  print(s2)
+  print(",")
+  print(s3)
+}
+
+<tok>
+// gemini/batch6/290_peep_dead_code_after_ret.tok
+enum Flag { On, Off }
+
+fn early(f:Flag) -> i64 {
+  match f {
+    On => { ret 77 },
+    Off => { ret 11 }
+  }
+  dead := 999
+  ret dead
+}
+
+fn main() !io {
+  print(early(Flag.On))
+  ret;
+  print(12345)
+}
+
+<tok>
+// gemini/batch6/291_peep_const_fold_shifts.tok
+fn main() !io {
+  a := 1 << 64
+  b := 8 >> -1
+  c := -16 >> 2
+  d := ~0
+  print(a)
+  print(",")
+  print(b)
+  print(",")
+  print(c)
+  print(",")
+  print(d)
+}
+
+<tok>
+// gemini/batch6/292_peep_narrow_wrap_all_sites.tok
+fn ret_wrap(a:u8) -> u8 {
+  ret a + u8(100)
+}
+
+fn main() !io {
+  x := u8(200)
+  y := ret_wrap(x)
+  arr := [u8(200)]
+  arr[0] += u8(100)
+  z := u8(300)
+  print(y)
+  print(",")
+  print(arr[0])
+  print(",")
+  print(z)
+}
+
+<tok>
+// gemini/batch6/293_peep_bool_short_circuit_tree.tok
+side := 0
+fn ping(v:bool) -> bool {
+  side += 1
+  ret v
+}
+
+fn main() !io {
+  r := (ping(false) && ping(true)) || (ping(true) && (ping(false) || !ping(true)))
+  print(side)
+  print(",")
+  if !r { print(1) } else { print(0) }
+}
+
+<tok>
+// gemini/batch6/294_peep_match_wildcard_and_ignore.tok
+enum Msg { Ping, Data(i64), Quit }
+
+fn handle(m:Msg) -> i64 {
+  ret match m {
+    Data(_) => 10,
+    _ => 0
+  }
+}
+
+fn main() !io {
+  print(handle(Msg.Data(999)) + handle(Msg.Ping) + handle(Msg.Quit))
+}
+
+<tok>
+// gemini/batch6/295_peep_match_stmt_vs_expr.tok
+enum Step { Inc(i64), Reset }
+
+fn main() !io {
+  v := 10
+  s := Step.Inc(15)
+  match s {
+    Inc(d) => { v += d },
+    Reset => { v = 0 }
+  }
+  bonus := match Step.Reset {
+    Inc(_) => 99,
+    Reset => 0
+  }
+  print(v + bonus)
+}
+
+<tok>
+// gemini/batch6/296_peep_strength_u8_div_mod.tok
+fn main() !io {
+  v := u8(255)
+  print(v / 1)
+  print(",")
+  print(v / 2)
+  print(",")
+  print(v / 4)
+  print(",")
+  print(v / 8)
+  print(",")
+  print(v / 16)
+  print(",")
+  print(v / 128)
+  print(",")
+  print(v % 128)
+}
+
+<tok>
+// gemini/batch6/297_peep_strength_signed_div_pow2.tok
+fn main() !io {
+  neg := -7
+  q := neg / 4
+  r := neg % 4
+  print(q)
+  print(",")
+  print(r)
+}
+
+<tok>
+// gemini/batch6/298_peep_zero_trip_loops.tok
+fn main() !io {
+  x := 99
+  for i in 0..0 { x += 1 }
+  for i in 5..2 { x += 1 }
+  empty := alloc(i64, 0)
+  for v in empty { x += v }
+  for false { x += 1 }
+  print(x)
+}
+
+<tok>
+// gemini/batch6/299_peep_self_assign_and_nop.tok
+fn main() !io {
+  x := 12
+  x = x
+  x += 0
+  x -= 0
+  x *= 1
+  print(x)
+}

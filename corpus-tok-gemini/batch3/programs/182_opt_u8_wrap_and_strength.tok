@@ -1,0 +1,12 @@
+fn main() !io {
+  x := u8(200)
+  x += 100
+  y := u8(255)
+  q := y / 8
+  r := y % 16
+  print(x)
+  print(",")
+  print(q)
+  print(",")
+  print(r)
+}

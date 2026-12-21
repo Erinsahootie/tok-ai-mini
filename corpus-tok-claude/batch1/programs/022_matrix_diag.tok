@@ -1,0 +1,8 @@
+// 022 [slice] flat 3x3 matrix diagonals
+fn main() !io {
+  m := [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  t := 0
+  u := 0
+  for i in 0..3 { t += m[i * 3 + i]; u += m[i * 3 + 2 - i] }
+  print(t); print(" "); print(u); print("\n")
+}

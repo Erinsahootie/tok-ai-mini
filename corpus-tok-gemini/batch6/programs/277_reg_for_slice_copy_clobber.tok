@@ -1,0 +1,14 @@
+struct Triple { x:i64, y:i64, z:i64 }
+
+fn main() !io {
+  arr := [Triple{x:1, y:2, z:3}, Triple{x:4, y:5, z:6}, Triple{x:7, y:8, z:9}]
+  acc1 := 10
+  acc2 := 20
+  acc3 := 15
+  for t in arr {
+    acc1 += t.x
+    acc2 += t.y
+    acc3 += t.z
+  }
+  print(acc1 + acc2 + acc3)
+}

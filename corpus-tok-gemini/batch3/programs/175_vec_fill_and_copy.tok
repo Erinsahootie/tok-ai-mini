@@ -1,0 +1,27 @@
+fn main() !io {
+  a := alloc(i64, 5)
+  b := alloc(i64, 5)
+  for i in 0..len(a) {
+    a[i] = 42
+  }
+  for i in 0..len(b) {
+    b[i] = a[i]
+  }
+  fa := alloc(f64, 5)
+  fb := alloc(f64, 5)
+  for i in 0..len(fa) {
+    fa[i] = 1.5
+  }
+  for i in 0..len(fb) {
+    fb[i] = fa[i]
+  }
+  for i in 0..len(b) {
+    if i > 0 { print(",") }
+    print(b[i])
+  }
+  print("|")
+  for i in 0..len(fb) {
+    if i > 0 { print(",") }
+    print(fb[i])
+  }
+}

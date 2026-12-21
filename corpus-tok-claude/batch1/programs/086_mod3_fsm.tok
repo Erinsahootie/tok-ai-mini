@@ -1,0 +1,12 @@
+// 086 [sim] binary string mod 3 as a state machine
+fn mod3(s:[]u8) -> i64 {
+  st := 0
+  for c in s {
+    b := i64(c - '0')
+    st = (st * 2 + b) % 3
+  }
+  ret st
+}
+fn main() !io {
+  print(mod3("110")); print(" "); print(mod3("101")); print("\n")
+}

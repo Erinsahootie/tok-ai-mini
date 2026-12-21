@@ -1,0 +1,5 @@
+fn main() !io {
+  x := u8(10)
+  y := x + 300
+  print(y)
+}

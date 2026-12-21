@@ -1,0 +1,15 @@
+g := 10
+
+fn bump_g(d:i64) -> i64 {
+  g += d
+  ret g
+}
+
+fn main() !io {
+  before := g
+  after := bump_g(15)
+  if after != g { print("stale") }
+  print(before)
+  print(",")
+  print(g)
+}

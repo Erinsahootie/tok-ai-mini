@@ -1,0 +1,6 @@
+// 12 TRAP case: prints "trap: index out of bounds", exit 1
+fn main() !io {
+  a := [1, 2, 3]
+  i := 3
+  print(a[i])
+}

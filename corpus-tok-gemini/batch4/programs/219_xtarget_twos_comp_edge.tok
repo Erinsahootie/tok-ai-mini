@@ -1,0 +1,15 @@
+fn main() !io {
+  q := -7 / 2
+  r := -7 % 2
+  b := u8(200)
+  b += 100
+  c := u8(0)
+  c -= 1
+  print(q)
+  print(",")
+  print(r)
+  print(",")
+  print(b)
+  print(",")
+  print(c)
+}

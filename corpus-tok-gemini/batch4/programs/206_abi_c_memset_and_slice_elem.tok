@@ -1,0 +1,13 @@
+extern fn memset(dst:i64, c:i32, n:i64) -> i64
+
+struct Box { v:i64 }
+
+fn main() !io {
+  xs := [Box{v:10}, Box{v:20}, Box{v:30}]
+  memset(addr(xs[1]), 0, 8)
+  print(xs[0].v)
+  print(",")
+  print(xs[1].v)
+  print(",")
+  print(xs[2].v)
+}

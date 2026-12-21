@@ -1,0 +1,2 @@
+// 116 [main] exit code low byte: i32 -2 -> 254
+fn main() -> i32 { ret -2 }

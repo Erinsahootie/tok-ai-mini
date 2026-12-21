@@ -1,0 +1,2 @@
+// 141 [reject] main cannot return !T
+fn main() -> !i64 { ret ok(0) }

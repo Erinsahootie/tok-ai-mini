@@ -1,0 +1,15 @@
+fn classify(n:i64) -> i64 {
+  if n == 0 { ret 1 }
+  if n == 1 { ret 3 }
+  if n == 2 { ret 5 }
+  if n == 3 { ret 7 }
+  ret 13
+}
+
+fn main() !io {
+  s := 0
+  for i in 0..5 {
+    s += classify(i)
+  }
+  print(s)
+}

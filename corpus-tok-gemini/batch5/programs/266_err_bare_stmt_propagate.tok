@@ -1,0 +1,19 @@
+fn check_ok(n:i64) -> !i64 {
+  if n < 0 { ret err(77) }
+  ret ok(n * 10)
+}
+
+fn pipeline(a:i64, b:i64) -> !i64 {
+  check_ok(a)?
+  check_ok(b)?
+  ret ok(1)
+}
+
+fn main() !io {
+  res := pipeline(5, -2)
+  out := match res {
+    Ok(v) => v,
+    Err(c) => c
+  }
+  print(out)
+}

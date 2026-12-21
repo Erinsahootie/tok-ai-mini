@@ -1,0 +1,18 @@
+// 131 [try] ? inside compound assignment in a loop
+fn step(i:i64) -> !i64 {
+  if i == 3 { ret err(33) }
+  ret ok(i * 2)
+}
+fn run(n:i64) -> !i64 {
+  s := 0
+  for i in 0..n { s += step(i)? }
+  ret ok(s)
+}
+fn main() !io {
+  r := run(3)
+  match r { Ok(v) => { print(v) }, Err(e) => { print(e) } }
+  print(" ")
+  q := run(5)
+  match q { Ok(v) => { print(v) }, Err(e) => { print(e) } }
+  print("\n")
+}

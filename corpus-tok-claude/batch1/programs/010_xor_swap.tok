@@ -1,0 +1,9 @@
+// 010 [arith] xor swap with compound ^=
+fn main() !io {
+  a := 5
+  b := 9
+  a ^= b
+  b ^= a
+  a ^= b
+  print(a); print(" "); print(b); print("\n")
+}

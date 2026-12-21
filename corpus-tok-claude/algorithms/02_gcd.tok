@@ -1,0 +1,6 @@
+// 02 gcd via tail call -> 21
+fn gcd(a:i64, b:i64) -> i64 {
+  if b == 0 { ret a }
+  ret gcd(b, a % b)
+}
+fn main() !io { print(gcd(1071, 462)); print("\n") }

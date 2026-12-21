@@ -1,0 +1,11 @@
+extern fn snprintf(buf:i64, cap:i64, fmt:i64, tag:[]u8, tail:i64) -> i32 !io
+extern fn strlen(s:i64) -> i64
+
+fn main() !io {
+  buf := alloc(u8, 64)
+  fmt := "%s:%ld:%ld\0"
+  tag := sub("tok!\0", 0, 4)
+  snprintf(addr(buf), 64, addr(fmt), tag, 99)
+  n := strlen(addr(buf))
+  print(sub(buf, 0, n))
+}

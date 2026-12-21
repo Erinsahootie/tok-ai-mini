@@ -1,0 +1,17 @@
+// 138 [try] ? used directly as a slice index
+fn idx(i:i64) -> !i64 {
+  if i > 2 { ret err(8) }
+  ret ok(i)
+}
+fn at(i:i64) -> !i64 {
+  xs := [10, 20, 30]
+  ret ok(xs[idx(i)?])
+}
+fn main() !io {
+  r := at(1)
+  match r { Ok(v) => { print(v) }, Err(e) => { print(e) } }
+  print(" ")
+  q := at(5)
+  match q { Ok(v) => { print(v) }, Err(e) => { print(e) } }
+  print("\n")
+}

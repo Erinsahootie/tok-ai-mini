@@ -1,0 +1,5 @@
+fn main() !io {
+  f := 3.14
+  p := addr(f)
+  print(p)
+}

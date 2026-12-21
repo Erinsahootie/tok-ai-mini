@@ -1,0 +1,5 @@
+// 142 [reject] ok(1) with no !T context
+fn main() !io {
+  x := ok(1)
+  print(0)
+}

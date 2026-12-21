@@ -1,0 +1,3 @@
+// 143 [reject] !!T is rejected
+fn f() -> !!i64 { ret ok(ok(1)) }
+fn main() !io { print(0) }

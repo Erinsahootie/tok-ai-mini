@@ -1,0 +1,2 @@
+use "lib_243_a.tok"
+fn fb() -> i64 { ret 2 }

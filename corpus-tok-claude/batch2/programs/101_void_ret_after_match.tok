@@ -1,0 +1,8 @@
+// 101 [ret] bare ret guarded after a statement match
+enum E { A, B }
+fn f(e:E, stop:bool) !io {
+  match e { A => { print("a") }, B => { print("b") } }
+  if stop { ret }
+  print("+")
+}
+fn main() !io { f(E.A, true); f(E.B, false); print("\n") }

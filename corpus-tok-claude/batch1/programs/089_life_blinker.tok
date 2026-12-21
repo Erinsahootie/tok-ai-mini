@@ -1,0 +1,35 @@
+// 089 [sim] one Game of Life step on 5x5
+fn nb(g:[]u8, x:i64, y:i64) -> i64 {
+  n := 0
+  for dy in -1..2 {
+    for dx in -1..2 {
+      if dx != 0 || dy != 0 {
+        xx := x + dx
+        yy := y + dy
+        if xx >= 0 && xx < 5 && yy >= 0 && yy < 5 { n += i64(g[yy * 5 + xx]) }
+      }
+    }
+  }
+  ret n
+}
+fn main() !io {
+  g := alloc(u8, 25)
+  g[11] = 1
+  g[12] = 1
+  g[13] = 1
+  h := alloc(u8, 25)
+  for y in 0..5 {
+    for x in 0..5 {
+      n := nb(g, x, y)
+      a := g[y * 5 + x]
+      if a == 1 && (n == 2 || n == 3) { h[y * 5 + x] = 1 }
+      if a == 0 && n == 3 { h[y * 5 + x] = 1 }
+    }
+  }
+  for y in 0..5 {
+    for x in 0..5 {
+      if h[y * 5 + x] == 1 { print("#") } else { print(".") }
+    }
+    print("\n")
+  }
+}

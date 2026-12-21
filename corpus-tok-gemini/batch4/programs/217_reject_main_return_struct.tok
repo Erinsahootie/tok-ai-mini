@@ -1,0 +1,5 @@
+struct Ret { x:i64 }
+
+fn main() -> Ret {
+  ret Ret{x:0}
+}

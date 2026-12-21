@@ -1,0 +1,11 @@
+// 030 [string] parse signed decimal
+fn atoi(s:[]u8) -> i64 {
+  i := 0
+  neg := false
+  if len(s) > 0 && s[0] == '-' { neg = true; i = 1 }
+  n := 0
+  for k in i..len(s) { n = n * 10 + i64(s[k] - '0') }
+  if neg { ret -n }
+  ret n
+}
+fn main() !io { print(atoi("-408") + atoi("1000")); print("\n") }

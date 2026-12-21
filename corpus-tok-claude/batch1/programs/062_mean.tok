@@ -1,0 +1,7 @@
+// 062 [float] mean of an f64 slice
+fn mean(xs:[]f64) -> f64 {
+  s := 0.0
+  for x in xs { s += x }
+  ret s / f64(len(xs))
+}
+fn main() !io { print(mean([1.5, 2.5, 3.5, 4.5])); print("\n") }

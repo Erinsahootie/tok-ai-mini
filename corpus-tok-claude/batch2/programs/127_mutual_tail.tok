@@ -1,0 +1,10 @@
+// 127 [tail] mutual tail recursion, 100k deep
+fn ping(n:i64) -> i64 {
+  if n == 0 { ret 1 }
+  ret pong(n - 1)
+}
+fn pong(n:i64) -> i64 {
+  if n == 0 { ret 2 }
+  ret ping(n - 1)
+}
+fn main() !io { print(ping(100000)); print("\n") }

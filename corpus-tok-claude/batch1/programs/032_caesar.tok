@@ -1,0 +1,10 @@
+// 032 [string] caesar shift on lowercase
+fn rot(s:[]u8, k:i64) -> []u8 {
+  out := alloc(u8, len(s))
+  for i in 0..len(s) {
+    v := (i64(s[i]) - 97 + k) % 26
+    out[i] = u8(v + 97)
+  }
+  ret out
+}
+fn main() !io { print(rot("abcxyz", 3)); print("\n") }

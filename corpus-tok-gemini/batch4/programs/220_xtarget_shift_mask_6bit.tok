@@ -1,0 +1,16 @@
+fn main() !io {
+  one := 1
+  neg1 := -1
+  s64 := 64
+  sm1 := -1
+  s129 := 129
+  print(one << s64)
+  print(",")
+  print(one << s129)
+  print(",")
+  print(neg1 >> s64)
+  print(",")
+  print(neg1 << 1)
+  print(",")
+  print(one << (sm1 & 1))
+}

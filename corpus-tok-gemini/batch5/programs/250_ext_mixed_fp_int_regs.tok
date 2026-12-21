@@ -1,0 +1,5 @@
+extern fn ldexp(x:f64, exp:i32) -> f64
+
+fn main() !io {
+  print(ldexp(1.5, i32(4)))
+}

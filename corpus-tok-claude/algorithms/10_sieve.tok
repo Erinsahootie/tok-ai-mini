@@ -1,0 +1,15 @@
+// 10 sieve, primes below 100 -> 25
+fn main() !io {
+  n := 100
+  s := alloc(u8, n)
+  c := 0
+  for i in 2..n {
+    if s[i] == 0 {
+      c += 1
+      j := i * i
+      for j < n { s[j] = 1; j += i }
+    }
+  }
+  print(c)
+  print("\n")
+}

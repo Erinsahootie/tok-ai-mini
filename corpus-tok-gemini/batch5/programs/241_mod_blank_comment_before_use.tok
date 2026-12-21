@@ -1,0 +1,8 @@
+// leading comment
+// second comment
+
+use "sub240/leaf.tok"
+
+fn main() !io {
+  if leaf_val() == 88 { print(7) }
+}

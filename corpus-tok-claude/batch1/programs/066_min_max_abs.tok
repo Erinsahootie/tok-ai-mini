@@ -1,0 +1,6 @@
+// 066 [float] fmin, fmax, fabs
+fn main() !io {
+  a := 1.5
+  b := -2.5
+  print(fmax(a, b)); print(" "); print(fmin(a, b)); print(" "); print(fabs(b)); print("\n")
+}

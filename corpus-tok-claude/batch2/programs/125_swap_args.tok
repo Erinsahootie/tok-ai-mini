@@ -1,0 +1,6 @@
+// 125 [tail] tail call permutes its own parameters
+fn sw(a:i64, b:i64, n:i64) -> i64 {
+  if n == 0 { ret a * 10 + b }
+  ret sw(b, a, n - 1)
+}
+fn main() !io { print(sw(1, 2, 5)); print("\n") }

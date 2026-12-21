@@ -118,6 +118,39 @@ Winner exported `weights_medium_cycle2.bin` (gitignored). Next:
 expanded x1 vs x2 / Dr upweight, then tied+RoPE reallocation A/B
 (still queued from round 1).
 
+### Round 3 — constrained decoding + Dr-upweight fine-tune probe
+Command: `python3 cycle3.py --dr-steps 40 --harvest-per-prompt 8`
+(receipt `cycle3_receipt.json`, base = cycle-2 B checkpoint, held-out
+reproduced exactly: primary 2.0418). Constrained decoding mask v2
+(bracket stack, string/comment state, identifier whitelist of
+declared names/keywords/types/builtins -- err/ok are not Tok
+builtins, top-level-only fn/struct/enum, no operator/comma after
+if/ret, no empty ret, no comma outside parens) + KV-cache stepper
+(parity maxdiff 2.9e-6; sandbox reference BLAS ~0.8 GFLOPS makes
+full-forward generation ~1.4 s/batch-token). Arms, 8 prompts x 2
+seeds temp 0.8: A unconstrained 0/16, B mask 0/16, C mask +
+stop-balanced + scaffold repair (bracket/string close, default ret,
+stub main -- tokc requires main, fn prompts have none) 0/16.
+Rejection harvest under C, 64 fresh seeds: **2/64 unique compiles
+(3.1%)**, both degenerate (constant ret / unused variable) --
+self-distillation prep proven mechanically, data not yet useful;
+needs a quality filter (uses params, non-constant ret, main calls
+the fn) and a stronger grammar mask (remaining errors are line-2
+syntax inside calls/conditions). Corpus: `corpus-tok-selfdistill/`
+(2 programs, not trained on).
+Dr-upweight fine-tune A/B (40 steps x 8 x 128, half LR, fresh
+optimizer, from cycle-2 B): control pool-B primary 2.0418 ->
+2.0663, dr10 (dr x10) -> 2.0533. Dr10 beats control primary
+-0.0130 and Dr held-out -0.0452 (2.1910, back to base 2.1929), but
+**both arms worse than base**: continued training after WSD decay
+hurts. Verdict: dr upweight direction KEEP for the next
+from-scratch mix, fine-tune continuation REVERT, cycle-3 weights
+not shipped as winner. Next: from-scratch 300-step retrain with
+dr10 mix (Joel's box CPU/OpenBLAS 83.6 GFLOPS model-size vs
+HD 4600 GL 19.8 -- GPU trainer not worth it; future i7 training
+box still needs a drive, Toshiba rescue parked), tied+RoPE A/B
+still queued, grammar mask v3 + harvest quality filter.
+
 ## Sources
 - Muon: Keller Jordan et al. 2024; Moonlight/Kimi K2 scale results,
   summarized https://llm-primer.pages.dev/en/training/weight-update-and-optimizers/

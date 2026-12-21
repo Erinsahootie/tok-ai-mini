@@ -1,0 +1,8 @@
+struct BadNode {
+  val:i64,
+  next:BadNode
+}
+
+fn main() !io {
+  print(0)
+}

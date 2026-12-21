@@ -1,0 +1,17 @@
+fn even_sum(n:i64, acc:i64) -> i64 {
+  if n <= 0 { ret acc }
+  if n % 2 == 0 {
+    ret odd_sum(n - 1, acc + n)
+  } else {
+    ret odd_sum(n - 1, acc + n)
+  }
+}
+
+fn odd_sum(n:i64, acc:i64) -> i64 {
+  if n <= 0 { ret acc }
+  ret even_sum(n - 1, acc + n)
+}
+
+fn main() !io {
+  print(even_sum(10, 0))
+}

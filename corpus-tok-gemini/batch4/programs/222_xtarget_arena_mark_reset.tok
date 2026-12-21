@@ -1,0 +1,11 @@
+fn main() !io {
+  total := 0
+  for i in 0..50 {
+    m := arena_mark()
+    tmp := alloc(i64, 128)
+    tmp[0] = i
+    total += tmp[0]
+    arena_reset(m)
+  }
+  print(total)
+}

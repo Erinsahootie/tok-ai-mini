@@ -1,0 +1,5 @@
+extern fn bad_err(x:i64) -> !i64
+
+fn main() !io {
+  print(0)
+}

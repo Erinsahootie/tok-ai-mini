@@ -1,0 +1,13 @@
+enum Tok { Num(i64), Add }
+
+fn main() !io {
+  toks := [Tok.Num(3), Tok.Add, Tok.Num(4)]
+  sum := 0
+  for t in toks {
+    sum += match t {
+      Num(v) => v,
+      Add => 0
+    }
+  }
+  print(sum)
+}

@@ -1,0 +1,4 @@
+fn main() !io {
+  break
+  print(0)
+}

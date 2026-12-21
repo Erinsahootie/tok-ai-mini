@@ -1,0 +1,6 @@
+// 117 [main] main -> i32 !io with ret in nested ifs
+fn main() -> i32 !io {
+  x := 5
+  if x > 2 { if x > 4 { print("big\n"); ret 9 } }
+  ret 1
+}

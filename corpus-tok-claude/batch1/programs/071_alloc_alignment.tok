@@ -1,0 +1,8 @@
+// 071 [arena] allocations are 16-byte aligned
+fn main() !io {
+  m0 := arena_mark()
+  b := alloc(u8, 1)
+  m1 := arena_mark()
+  b[0] = 7
+  print(m1 - m0); print(" "); print(b[0]); print("\n")
+}

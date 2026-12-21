@@ -1,0 +1,4 @@
+fn main() !io {
+  n := 16
+  print(sqrt(n))
+}

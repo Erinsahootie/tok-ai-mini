@@ -1,0 +1,7 @@
+fn four_slices(a:[]u8, b:[]u8, c:[]u8, d:[]u8) -> i64 {
+  ret len(a) + len(b) + len(c) + len(d)
+}
+
+fn main() !io {
+  print(four_slices("a", "b", "c", "d"))
+}

@@ -1,0 +1,7 @@
+// 140 [reject] ? in a fn returning i64
+fn f() -> !i64 { ret ok(1) }
+fn g() -> i64 {
+  x := f()?
+  ret x
+}
+fn main() !io { print(g()) }

@@ -1,0 +1,16 @@
+struct Quad { a:i64, b:i64, c:i64, d:i64 }
+
+fn shift_quad(q:Quad) -> Quad {
+  ret Quad{a:q.a * 10, b:q.b * 10, c:q.c * 10, d:q.d * 10}
+}
+
+fn main() !io {
+  q := shift_quad(Quad{a:10, b:20, c:30, d:40})
+  print(q.a)
+  print(",")
+  print(q.b)
+  print(",")
+  print(q.c)
+  print(",")
+  print(q.d)
+}

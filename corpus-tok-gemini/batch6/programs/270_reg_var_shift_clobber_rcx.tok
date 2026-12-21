@@ -1,0 +1,16 @@
+fn add6(a:i64, b:i64, c:i64, d:i64, e:i64, f:i64) -> i64 {
+  ret a + b + c + d + e + f
+}
+
+fn main() !io {
+  s1 := 1
+  s2 := 2
+  s3 := 3
+  x := 4
+  y := 64
+  v1 := x << s1
+  v2 := y >> s2
+  v3 := x << s3
+  r := add6(v1, v2, v3, s1, s2, s3)
+  print(r + v1 + v2 + v3 + 22)
+}

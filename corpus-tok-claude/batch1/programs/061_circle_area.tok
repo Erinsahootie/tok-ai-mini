@@ -1,0 +1,3 @@
+// 061 [float] f64 multiply, literal formatting
+fn area(r:f64) -> f64 { ret 3.14159 * r * r }
+fn main() !io { print(area(2.0)); print("\n") }

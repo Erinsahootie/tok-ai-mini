@@ -1,0 +1,6 @@
+use "lib_238.tok"
+
+fn main() !io {
+  b := Boxed{v:2}
+  print(add_mod(b))
+}

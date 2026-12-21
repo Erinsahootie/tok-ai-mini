@@ -1,0 +1,9 @@
+// 132 [try] two ? inside ok(...)
+fn a() -> !i64 { ret ok(10) }
+fn b() -> !i64 { ret ok(5) }
+fn sum() -> !i64 { ret ok(a()? + b()?) }
+fn main() !io {
+  r := sum()
+  match r { Ok(v) => { print(v) }, Err(e) => { print(e) } }
+  print("\n")
+}

@@ -1,0 +1,9 @@
+fn main() !io {
+  xs := [10, 20, 30, 40]
+  total := 0
+  for i in 0..len(xs) {
+    v := sub(xs, 2, i)
+    total += len(v)
+  }
+  print(total)
+}

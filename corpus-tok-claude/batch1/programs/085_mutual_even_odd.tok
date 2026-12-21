@@ -1,0 +1,15 @@
+// 085 [recursion] mutual recursion, forward reference
+fn ev(n:i64) -> bool {
+  if n == 0 { ret true }
+  ret od(n - 1)
+}
+fn od(n:i64) -> bool {
+  if n == 0 { ret false }
+  ret ev(n - 1)
+}
+fn main() !io {
+  if ev(10) { print("even") } else { print("odd") }
+  print(" ")
+  if ev(7) { print("even") } else { print("odd") }
+  print("\n")
+}

@@ -1,0 +1,6 @@
+// 057 [error] tryreadfile on a missing file
+fn main() !io {
+  r := tryreadfile("no_such_file.txt")
+  match r { Ok(_) => { print("found") }, Err(e) => { print("err "); print(e) } }
+  print("\n")
+}

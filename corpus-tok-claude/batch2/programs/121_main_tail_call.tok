@@ -1,0 +1,3 @@
+// 121 [main] main ends with a tail call to another function
+fn code() -> i64 { ret 11 }
+fn main() -> i64 !io { ret code() }

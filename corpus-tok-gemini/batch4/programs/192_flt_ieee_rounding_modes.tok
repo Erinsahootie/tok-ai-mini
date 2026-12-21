@@ -1,0 +1,13 @@
+fn main() !io {
+  print(round(2.5))
+  print(",")
+  print(round(3.5))
+  print(",")
+  print(round(-2.5))
+  print(",")
+  print(floor(-2.1))
+  print(",")
+  print(ceil(-2.9))
+  print(",")
+  print(trunc(-2.9))
+}

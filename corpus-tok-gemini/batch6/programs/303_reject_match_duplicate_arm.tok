@@ -1,0 +1,13 @@
+enum Color { Red, Green }
+
+fn code(c:Color) -> i64 {
+  ret match c {
+    Red => 1,
+    Red => 2,
+    Green => 3
+  }
+}
+
+fn main() !io {
+  print(code(Color.Red))
+}

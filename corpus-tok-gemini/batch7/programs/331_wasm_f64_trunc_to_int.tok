@@ -1,0 +1,9 @@
+fn main() !io {
+  print(i64(-0.9))
+  print(",")
+  print(i64(-4.9))
+  print(",")
+  print(i32(4.9))
+  print(",")
+  print(u8(254.99))
+}

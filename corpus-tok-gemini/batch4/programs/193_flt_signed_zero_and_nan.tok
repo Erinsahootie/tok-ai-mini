@@ -1,0 +1,14 @@
+fn main() !io {
+  nz := -0.0
+  pz := 0.0
+  nanv := sqrt(-1.0)
+  print(sqrt(nz))
+  print(",")
+  print(fmin(nz, pz))
+  print(",")
+  print(fmax(nz, pz))
+  print(",")
+  print(fmin(1.0, nanv))
+  print(",")
+  print(nanv)
+}

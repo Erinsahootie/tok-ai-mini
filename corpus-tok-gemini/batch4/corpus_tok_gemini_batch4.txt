@@ -1,0 +1,522 @@
+<tok>
+// gemini/batch4/188_flt_12_locals_spill.tok
+fn main() !io {
+  f1 := 1.0
+  f2 := 2.0
+  f3 := 3.0
+  f4 := 4.0
+  f5 := 5.0
+  f6 := 6.0
+  f7 := 7.0
+  f8 := 8.0
+  f9 := 9.0
+  f10 := 10.0
+  f11 := 11.0
+  f12 := 12.0
+  for i in 0..4 {
+    f1 += 0.25
+    f9 += 0.25
+    f12 -= 0.5
+  }
+  sum := f1 + f2 + f3 + f4 + f5 + f6 + f7 + f8 + f9 + f10 + f11 + f12
+  print(sum)
+}
+
+<tok>
+// gemini/batch4/189_flt_deep_expr_tree.tok
+fn main() !io {
+  a := 4.0
+  b := 9.0
+  c := -2.5
+  d := 16.0
+  e := 3.0
+  r := ((sqrt(a) + sqrt(b)) * fabs(c) + (sqrt(d) - fmin(e, a))) + fmax(-1.0, 0.5)
+  print(r)
+}
+
+<tok>
+// gemini/batch4/190_flt_call_clobber_xmm.tok
+fn helper(x:f64) -> f64 {
+  y := x * 2.0
+  z := y - 1.0
+  ret z + 1.0
+}
+
+fn main() !io {
+  a1 := 1.0
+  a2 := 2.0
+  a3 := 3.0
+  a4 := 4.0
+  a5 := 5.0
+  a6 := 6.0
+  a7 := 7.0
+  a8 := 8.0
+  a9 := 9.0
+  a10 := 10.0
+  t := helper(3.5)
+  if t < 0.0 { print("no") }
+  print(a1 + a2 + a3 + a4 + a5 + a6 + a7 + a8 + a9 + a10)
+}
+
+<tok>
+// gemini/batch4/191_flt_loop_and_match_bindings.tok
+enum Val { Num(f64), None }
+
+fn extract(v:Val) -> f64 {
+  ret match v {
+    Num(x) => x * 1.5,
+    None => 0.0
+  }
+}
+
+fn main() !io {
+  f1 := 1.0
+  f2 := 2.0
+  f3 := 3.0
+  f4 := 4.0
+  f5 := 5.0
+  f6 := 6.0
+  f7 := 7.0
+  f8 := 8.0
+  xs := [1.0, 2.0, 3.0]
+  acc := 0.0
+  for item in xs {
+    acc += extract(Val.Num(item))
+  }
+  acc += extract(Val.None)
+  print(f1 + f2 + f3 + f4 + f5 + f6 + f7 + f8 + acc + 1.5)
+}
+
+<tok>
+// gemini/batch4/192_flt_ieee_rounding_modes.tok
+fn main() !io {
+  print(round(2.5))
+  print(",")
+  print(round(3.5))
+  print(",")
+  print(round(-2.5))
+  print(",")
+  print(floor(-2.1))
+  print(",")
+  print(ceil(-2.9))
+  print(",")
+  print(trunc(-2.9))
+}
+
+<tok>
+// gemini/batch4/193_flt_signed_zero_and_nan.tok
+fn main() !io {
+  nz := -0.0
+  pz := 0.0
+  nanv := sqrt(-1.0)
+  print(sqrt(nz))
+  print(",")
+  print(fmin(nz, pz))
+  print(",")
+  print(fmax(nz, pz))
+  print(",")
+  print(fmin(1.0, nanv))
+  print(",")
+  print(nanv)
+}
+
+<tok>
+// gemini/batch4/194_flt_large_2pow52_passthrough.tok
+fn main() !io {
+  big := 4503599627370496.0 + 0.5
+  print(floor(big))
+}
+
+<tok>
+// gemini/batch4/195_flt_no_reassociation.tok
+fn main() !io {
+  a := 1e16
+  b := 1.0
+  c := -1e16
+  r1 := (a + b) + c
+  r2 := a + (b + c)
+  print(r1)
+  print(",")
+  print(r2)
+}
+
+<tok>
+// gemini/batch4/196_flt_8_args_plus_locals.tok
+depth := 69
+fn sum6(a:f64, b:f64, c:f64, d:f64, e:f64, f:f64) -> f64 {
+  l1 := a + b
+  l2 := c + d
+  l3 := e + f
+  l4 := l1 + l2
+  l5 := l4 + l3
+  l6 := a * 2.0
+  l7 := b * 2.0
+  l8 := c * 2.0
+  if depth > 0 {
+    depth -= 1
+    ret sum6(a, b, c, d, e, f) + 1.0 + (l6 + l7 + l8) * 0.0
+  }
+  ret l5 + (l6 + l7 + l8) * 0.0
+}
+fn main() !io {
+  print(sum6(1.0, 2.0, 3.0, 4.0, 5.0, 6.0))
+}
+
+<tok>
+// gemini/batch4/197_flt_int_conversions_trunc.tok
+fn main() !io {
+  a := i64(-3.9)
+  b := i32(3.9)
+  c := u8(255.8)
+  d := f64(42)
+  print(a)
+  print(",")
+  print(b)
+  print(",")
+  print(c)
+  print(",")
+  print(d)
+}
+
+<tok>
+// gemini/batch4/198_flt_div_zero_no_trap.tok
+fn main() !io {
+  z := 0.0
+  print(1.0 / z)
+  print(",")
+  print(-1.0 / z)
+  print(",")
+  print(z / z)
+}
+
+<tok>
+// gemini/batch4/199_flt_print_formatting.tok
+fn main() !io {
+  print(0.0)
+  print(",")
+  print(-0.0)
+  print(",")
+  print(3.75)
+  print(",")
+  print(7.0)
+  print(",")
+  print(0.0001)
+  print(",")
+  print(0.00009)
+  print(",")
+  print(1e15)
+}
+
+<tok>
+// gemini/batch4/204_abi_struct_padding_offsets.tok
+struct Mixed {
+  a:u8,
+  b:i32,
+  c:u8,
+  d:i64
+}
+
+fn main() !io {
+  m := Mixed{a:1, b:2, c:3, d:4}
+  base := addr(m)
+  print(addr(m.a) - base)
+  print(",")
+  print(addr(m.b) - base)
+  print(",")
+  print(addr(m.c) - base)
+  print(",")
+  print(addr(m.d) - base)
+}
+
+<tok>
+// gemini/batch4/205_abi_c_memcpy_struct.tok
+extern fn memcpy(dst:i64, src:i64, n:i64) -> i64
+
+struct Pair { x:i64, y:i64 }
+
+fn main() !io {
+  a := Pair{x:77, y:88}
+  b := Pair{x:0, y:0}
+  memcpy(addr(b), addr(a), 16)
+  print(b.x)
+  print(",")
+  print(b.y)
+}
+
+<tok>
+// gemini/batch4/206_abi_c_memset_and_slice_elem.tok
+extern fn memset(dst:i64, c:i32, n:i64) -> i64
+
+struct Box { v:i64 }
+
+fn main() !io {
+  xs := [Box{v:10}, Box{v:20}, Box{v:30}]
+  memset(addr(xs[1]), 0, 8)
+  print(xs[0].v)
+  print(",")
+  print(xs[1].v)
+  print(",")
+  print(xs[2].v)
+}
+
+<tok>
+// gemini/batch4/207_abi_c_modf_frexp_outptrs.tok
+extern fn modf(x:f64, iptr:i64) -> f64
+extern fn frexp(x:f64, eptr:i64) -> f64
+
+struct Out { ipart:f64, exp:i32 }
+
+fn main() !io {
+  o := Out{ipart:0.0, exp:0}
+  frac := modf(3.25, addr(o.ipart))
+  mant := frexp(6.0, addr(o.exp))
+  print(o.ipart)
+  print(",")
+  print(frac)
+  print(",")
+  print(mant)
+  print(",")
+  print(o.exp)
+}
+
+<tok>
+// gemini/batch4/208_abi_c_slice_as_ptr_len.tok
+extern fn memcmp(a:i64, b:i64, n:i64) -> i32
+
+fn main() !io {
+  s1 := "tok-abi"
+  s2 := "tok-abi"
+  rc := memcmp(addr(s1), addr(s2), len(s1))
+  print(rc)
+}
+
+<tok>
+// gemini/batch4/209_abi_large_struct_sret_copy.tok
+struct Quad { a:i64, b:i64, c:i64, d:i64 }
+
+fn bump_quad(q:Quad) -> Quad {
+  q.a += 1
+  q.b += 2
+  q.c += 3
+  q.d += 4
+  ret q
+}
+
+fn main() !io {
+  orig := Quad{a:9, b:18, c:27, d:36}
+  res := bump_quad(orig)
+  if orig.a != 9 { print("mutated") }
+  print(res.a)
+  print(",")
+  print(res.b)
+  print(",")
+  print(res.c)
+  print(",")
+  print(res.d)
+}
+
+<tok>
+// gemini/batch4/210_abi_enum_tag_payload_layout.tok
+extern fn memcpy(dst:i64, src:i64, n:i64) -> i64
+
+enum Item { First, Second(i64) }
+
+fn main() !io {
+  it := Item.Second(999)
+  raw := alloc(i64, 2)
+  memcpy(addr(raw), addr(it), 16)
+  print(raw[0])
+  print(",")
+  print(raw[1])
+}
+
+<tok>
+// gemini/batch4/211_abi_nested_struct_alignment.tok
+struct Inner { flag:u8, val:i64 }
+struct Outer { tag:u8, inner:Inner }
+
+fn main() !io {
+  arr := alloc(Outer, 2)
+  stride := addr(arr[1]) - addr(arr[0])
+  print(stride)
+}
+
+<tok>
+// gemini/batch4/212_abi_struct_value_no_alias.tok
+struct Cell { v:i64 }
+
+fn mutate_copy(c:Cell) -> i64 {
+  c.v = 999
+  ret c.v
+}
+
+fn main() !io {
+  a := Cell{v:1}
+  b := a
+  b.v = 2
+  xs := [Cell{v:3}]
+  for item in xs {
+    item.v = 888
+  }
+  t := mutate_copy(a)
+  if t != 999 { print("bad") }
+  print(a.v)
+  print(",")
+  print(b.v)
+  print(",")
+  print(xs[0].v)
+}
+
+<tok>
+// gemini/batch4/219_xtarget_twos_comp_edge.tok
+fn main() !io {
+  q := -7 / 2
+  r := -7 % 2
+  b := u8(200)
+  b += 100
+  c := u8(0)
+  c -= 1
+  print(q)
+  print(",")
+  print(r)
+  print(",")
+  print(b)
+  print(",")
+  print(c)
+}
+
+<tok>
+// gemini/batch4/220_xtarget_shift_mask_6bit.tok
+fn main() !io {
+  one := 1
+  neg1 := -1
+  s64 := 64
+  sm1 := -1
+  s129 := 129
+  print(one << s64)
+  print(",")
+  print(one << s129)
+  print(",")
+  print(neg1 >> s64)
+  print(",")
+  print(neg1 << 1)
+  print(",")
+  print(one << (sm1 & 1))
+}
+
+<tok>
+// gemini/batch4/221_xtarget_bitwise_precedence.tok
+fn main() !io {
+  x := 256
+  ok1 := 0
+  if x & 0xff == 0 { ok1 = 1 }
+  y := 2 << 1 + 2
+  print(ok1)
+  print(",")
+  print(y)
+}
+
+<tok>
+// gemini/batch4/222_xtarget_arena_mark_reset.tok
+fn main() !io {
+  total := 0
+  for i in 0..50 {
+    m := arena_mark()
+    tmp := alloc(i64, 128)
+    tmp[0] = i
+    total += tmp[0]
+    arena_reset(m)
+  }
+  print(total)
+}
+
+<tok>
+// gemini/batch4/223_xtarget_error_val_propagate.tok
+fn parse_pos(n:i64) -> !i64 {
+  if n < 0 { ret err(99) }
+  ret ok(n * 2)
+}
+
+fn double_pos(n:i64) -> !i64 {
+  v := parse_pos(n)?
+  ret ok(v + 2)
+}
+
+fn unwrap_or(r:!i64) -> i64 {
+  ret match r {
+    Ok(v) => v,
+    Err(code) => code
+  }
+}
+
+fn main() !io {
+  print(unwrap_or(double_pos(20)))
+  print(",")
+  print(unwrap_or(double_pos(-5)))
+}
+
+<tok>
+// gemini/batch4/224_xtarget_enum_recursive_slice.tok
+enum Tree { Leaf(i64), Branch([]Tree) }
+fn sum_kids(kids:[]Tree) -> i64 {
+  s := 0
+  for k in kids { s += sum_tree(k) }
+  ret s
+}
+fn sum_tree(t:Tree) -> i64 {
+  ret match t {
+    Leaf(v) => v,
+    Branch(kids) => sum_kids(kids)
+  }
+}
+fn main() !io {
+  t := Tree.Branch([Tree.Leaf(4), Tree.Branch([Tree.Leaf(5), Tree.Leaf(6)])])
+  print(sum_tree(t))
+}
+
+<tok>
+// gemini/batch4/225_xtarget_stage1_math_parity.tok
+fn main() !io {
+  print(sqrt(25.0))
+  print(",")
+  print(fabs(-3.5))
+  print(",")
+  print(floor(2.9))
+  print(",")
+  print(ceil(2.1))
+  print(",")
+  print(round(2.5))
+  print(",")
+  print(trunc(-2.9))
+  print(",")
+  print(fmin(-4.0, 9.0))
+  print(",")
+  print(fmax(-4.0, 9.0))
+}
+
+<tok>
+// gemini/batch4/226_xtarget_short_circuit_effects.tok
+hits := 0
+fn bump_true() -> bool {
+  hits += 1
+  ret true
+}
+
+fn main() !io {
+  z := 0
+  a := false && (1 / z == 0)
+  b := bump_true() || (1 / z == 0)
+  c := true || bump_true()
+  d := false && bump_true()
+  if a || !b || !c || d { print("bad") }
+  print(hits)
+  print(",")
+  print(hits + 1)
+}
+
+<tok>
+// gemini/batch4/227_xtarget_exit_code_low_byte.tok
+fn main() -> i64 !io {
+  print("ok")
+  ret 300
+}

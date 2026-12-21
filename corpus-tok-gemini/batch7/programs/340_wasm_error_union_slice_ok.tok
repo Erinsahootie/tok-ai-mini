@@ -1,0 +1,18 @@
+fn get_tag(ok_flag:bool) -> ![]u8 {
+  if !ok_flag { ret err(1) }
+  ret ok("wasm")
+}
+
+fn check_len(ok_flag:bool) -> !i64 {
+  s := get_tag(ok_flag)?
+  ret ok(len(s))
+}
+
+fn main() !io {
+  res := check_len(true)
+  out := match res {
+    Ok(n) => n,
+    Err(e) => e
+  }
+  print(out)
+}

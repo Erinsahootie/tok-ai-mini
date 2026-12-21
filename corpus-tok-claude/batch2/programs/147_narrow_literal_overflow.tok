@@ -1,0 +1,6 @@
+// 147 [reject] literal 300 does not fit u8
+fn main() !io {
+  x := u8(1)
+  y := x + 300
+  print(y)
+}

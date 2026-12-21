@@ -1,0 +1,6 @@
+// 047 [enum] match with _ arm
+enum Dir { North, East, South, West }
+fn vert(d:Dir) -> i64 { ret match d { North => 1, South => 1, _ => 0 } }
+fn main() !io {
+  print(vert(Dir.North) + vert(Dir.East) + vert(Dir.South) + vert(Dir.West)); print("\n")
+}

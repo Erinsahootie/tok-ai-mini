@@ -1,0 +1,11 @@
+fn main() !io {
+  xs := [10, 20]
+  sum := 0
+  for i in 0..len(xs) {
+    if i == 0 {
+      xs = [40, 60, 80, 100]
+    }
+    sum += xs[i]
+  }
+  print(sum)
+}

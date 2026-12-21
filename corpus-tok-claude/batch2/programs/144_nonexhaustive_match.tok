@@ -1,0 +1,4 @@
+// 144 [reject] missing variant and no _ arm
+enum E { A, B, C }
+fn f(e:E) -> i64 { ret match e { A => 1, B => 2 } }
+fn main() !io { print(f(E.A)) }

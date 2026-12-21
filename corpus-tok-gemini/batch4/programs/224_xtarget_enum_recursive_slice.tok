@@ -1,0 +1,16 @@
+enum Tree { Leaf(i64), Branch([]Tree) }
+fn sum_kids(kids:[]Tree) -> i64 {
+  s := 0
+  for k in kids { s += sum_tree(k) }
+  ret s
+}
+fn sum_tree(t:Tree) -> i64 {
+  ret match t {
+    Leaf(v) => v,
+    Branch(kids) => sum_kids(kids)
+  }
+}
+fn main() !io {
+  t := Tree.Branch([Tree.Leaf(4), Tree.Branch([Tree.Leaf(5), Tree.Leaf(6)])])
+  print(sum_tree(t))
+}

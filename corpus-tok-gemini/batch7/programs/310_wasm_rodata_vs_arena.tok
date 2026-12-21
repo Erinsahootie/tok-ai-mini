@@ -1,0 +1,13 @@
+fn main() !io {
+  s1 := "hello"
+  s2 := "world"
+  buf := alloc(u8, 4096)
+  for i in 0..len(buf) {
+    buf[i] = u8(99)
+  }
+  print(s1)
+  print(",")
+  print(s2)
+  print(",")
+  print(buf[4095])
+}

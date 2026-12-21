@@ -1,0 +1,5 @@
+use "sub240/leaf.tok"
+
+fn main() !io {
+  print(leaf_val())
+}

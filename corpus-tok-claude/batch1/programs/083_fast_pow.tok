@@ -1,0 +1,8 @@
+// 083 [recursion] exponentiation by squaring
+fn pw(b:i64, e:i64) -> i64 {
+  if e == 0 { ret 1 }
+  h := pw(b, e / 2)
+  if e % 2 == 0 { ret h * h }
+  ret h * h * b
+}
+fn main() !io { print(pw(3, 13)); print("\n") }

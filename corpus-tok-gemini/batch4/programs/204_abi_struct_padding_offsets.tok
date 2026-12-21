@@ -1,0 +1,18 @@
+struct Mixed {
+  a:u8,
+  b:i32,
+  c:u8,
+  d:i64
+}
+
+fn main() !io {
+  m := Mixed{a:1, b:2, c:3, d:4}
+  base := addr(m)
+  print(addr(m.a) - base)
+  print(",")
+  print(addr(m.b) - base)
+  print(",")
+  print(addr(m.c) - base)
+  print(",")
+  print(addr(m.d) - base)
+}

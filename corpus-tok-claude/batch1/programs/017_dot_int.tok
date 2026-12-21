@@ -1,0 +1,7 @@
+// 017 [slice] integer dot product
+fn dot(a:[]i64, b:[]i64) -> i64 {
+  s := 0
+  for i in 0..len(a) { s += a[i] * b[i] }
+  ret s
+}
+fn main() !io { print(dot([1, 2, 3], [4, 5, 6])); print("\n") }

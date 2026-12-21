@@ -1,0 +1,15 @@
+// 051 [enum] enum with struct payload, empty arm
+struct Pt { x:i64, y:i64 }
+enum Cmd { Move(Pt), Stop }
+fn main() !io {
+  cmds := [Cmd.Move(Pt{x:2, y:3}), Cmd.Move(Pt{x:-1, y:4}), Cmd.Stop]
+  x := 0
+  y := 0
+  for c in cmds {
+    match c {
+      Move(p) => { x += p.x; y += p.y },
+      Stop => { }
+    }
+  }
+  print(x); print(" "); print(y); print("\n")
+}

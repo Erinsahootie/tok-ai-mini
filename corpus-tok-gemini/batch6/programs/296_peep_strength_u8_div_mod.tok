@@ -1,0 +1,16 @@
+fn main() !io {
+  v := u8(255)
+  print(v / 1)
+  print(",")
+  print(v / 2)
+  print(",")
+  print(v / 4)
+  print(",")
+  print(v / 8)
+  print(",")
+  print(v / 16)
+  print(",")
+  print(v / 128)
+  print(",")
+  print(v % 128)
+}

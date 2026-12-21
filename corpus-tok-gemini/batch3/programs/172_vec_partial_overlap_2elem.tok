@@ -1,0 +1,12 @@
+fn main() !io {
+  buf := [1, 2, 3, 4, 5, 6]
+  src := sub(buf, 0, 4)
+  dst := sub(buf, 2, 6)
+  for i in 0..len(dst) {
+    dst[i] = src[i] + 9
+  }
+  for i in 0..len(buf) {
+    if i > 0 { print(",") }
+    print(buf[i])
+  }
+}

@@ -1,0 +1,6 @@
+// 001 [arith] i64 overflow wraps
+fn main() !io {
+  x := 9223372036854775807
+  x += 1
+  print(x); print("\n")
+}

@@ -1,0 +1,14 @@
+fn make_seq(n:i64) -> []i64 {
+  xs := alloc(i64, n)
+  for i in 0..n {
+    xs[i] = (i + 1) * 10
+  }
+  ret xs
+}
+
+fn main() !io {
+  s := make_seq(4)
+  print(len(s))
+  print(",")
+  print(s[3])
+}

@@ -1,0 +1,14 @@
+// 058 [error] !bool with parity
+fn par(n:i64) -> !bool {
+  if n <= 0 { ret err(3) }
+  ret ok(n % 2 == 0)
+}
+fn show(n:i64) !io {
+  r := par(n)
+  match r {
+    Ok(b) => { if b { print("even") } else { print("odd") } },
+    Err(e) => { print("err"); print(e) }
+  }
+  print(" ")
+}
+fn main() !io { show(4); show(7); show(-1); print("\n") }

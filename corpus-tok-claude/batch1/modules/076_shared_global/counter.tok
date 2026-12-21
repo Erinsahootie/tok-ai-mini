@@ -1,0 +1,2 @@
+hits := 0
+fn hit() -> i64 { hits += 1; ret hits }

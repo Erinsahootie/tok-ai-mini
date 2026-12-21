@@ -1,0 +1,6 @@
+// 146 [reject] i64 + u8 without a cast
+fn main() !io {
+  a := 1
+  b := u8(2)
+  print(a + b)
+}

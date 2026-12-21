@@ -1,0 +1,13 @@
+struct Trio { a:i64, b:i64, c:i64 }
+
+fn count_trio(n:i64) -> Trio {
+  if n == 0 {
+    ret Trio{a:10, b:20, c:30}
+  }
+  ret count_trio(n - 1)
+}
+
+fn main() !io {
+  t := count_trio(25)
+  print(t.a + t.b + t.c)
+}

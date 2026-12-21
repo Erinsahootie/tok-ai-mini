@@ -1,0 +1,22 @@
+struct Quad { a:i64, b:i64, c:i64, d:i64 }
+
+fn bump_quad(q:Quad) -> Quad {
+  q.a += 1
+  q.b += 2
+  q.c += 3
+  q.d += 4
+  ret q
+}
+
+fn main() !io {
+  orig := Quad{a:9, b:18, c:27, d:36}
+  res := bump_quad(orig)
+  if orig.a != 9 { print("mutated") }
+  print(res.a)
+  print(",")
+  print(res.b)
+  print(",")
+  print(res.c)
+  print(",")
+  print(res.d)
+}

@@ -1,0 +1,23 @@
+struct Cell { v:i64 }
+
+fn mutate_copy(c:Cell) -> i64 {
+  c.v = 999
+  ret c.v
+}
+
+fn main() !io {
+  a := Cell{v:1}
+  b := a
+  b.v = 2
+  xs := [Cell{v:3}]
+  for item in xs {
+    item.v = 888
+  }
+  t := mutate_copy(a)
+  if t != 999 { print("bad") }
+  print(a.v)
+  print(",")
+  print(b.v)
+  print(",")
+  print(xs[0].v)
+}

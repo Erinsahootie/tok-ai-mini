@@ -1,0 +1,18 @@
+fn sum_n(xs:[]i64) -> i64 {
+  s := 0
+  for i in 0..len(xs) {
+    s += xs[i]
+  }
+  ret s
+}
+
+fn main() !io {
+  z := alloc(i64, 0)
+  print(sum_n(z))
+  print("|")
+  print(sum_n([10]))
+  print("|")
+  print(sum_n([10, 20]))
+  print("|")
+  print(sum_n([10, 20, 30]))
+}

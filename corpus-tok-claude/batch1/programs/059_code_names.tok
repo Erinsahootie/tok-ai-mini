@@ -1,0 +1,10 @@
+// 059 [error] error code to message table
+fn name(e:i64) -> []u8 {
+  if e == 1 { ret "enoent" }
+  if e == 2 { ret "eperm" }
+  ret "eother"
+}
+fn main() !io {
+  for i in 1..4 { print(name(i)); print(" ") }
+  print("\n")
+}

@@ -1,0 +1,7 @@
+// 129 [tail] tail call passing a slice and a struct
+struct P { x:i64, y:i64 }
+fn acc(xs:[]i64, i:i64, p:P) -> i64 {
+  if i == len(xs) { ret p.x * 100 + p.y }
+  ret acc(xs, i + 1, P{x:p.x + xs[i], y:p.y + 1})
+}
+fn main() !io { print(acc([5, 6, 7], 0, P{x:0, y:0})); print("\n") }

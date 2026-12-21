@@ -1,0 +1,18 @@
+// 136 [try] ? on !bool then branching on the unwrapped bool
+fn pos(n:i64) -> !bool {
+  if n < 0 { ret err(6) }
+  ret ok(n > 0)
+}
+fn both(a:i64, b:i64) -> !i64 {
+  x := pos(a)?
+  y := pos(b)?
+  if x && y { ret ok(2) }
+  if x || y { ret ok(1) }
+  ret ok(0)
+}
+fn show(a:i64, b:i64) !io {
+  r := both(a, b)
+  match r { Ok(v) => { print(v) }, Err(e) => { print(e) } }
+  print(" ")
+}
+fn main() !io { show(1, 1); show(1, 0); show(0, 0); show(1, -1); print("\n") }

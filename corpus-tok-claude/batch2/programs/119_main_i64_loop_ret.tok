@@ -1,0 +1,5 @@
+// 119 [main] main -> i64 returns from inside a loop
+fn main() -> i64 {
+  for i in 0..100 { if i * i > 50 { ret i } }
+  ret 0
+}

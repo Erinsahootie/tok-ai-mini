@@ -1,0 +1,19 @@
+// 015 [slice] in-place bubble sort
+fn sort(xs:[]i64) {
+  n := len(xs)
+  for i in 0..n {
+    for j in 0..(n - 1 - i) {
+      if xs[j] > xs[j + 1] {
+        t := xs[j]
+        xs[j] = xs[j + 1]
+        xs[j + 1] = t
+      }
+    }
+  }
+}
+fn main() !io {
+  a := [5, 2, 9, 1, 5, 6]
+  sort(a)
+  for x in a { print(x); print(" ") }
+  print("\n")
+}

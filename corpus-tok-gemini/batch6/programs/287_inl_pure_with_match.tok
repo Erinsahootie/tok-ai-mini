@@ -1,0 +1,18 @@
+enum Op { Add(i64), Sub(i64), Zero }
+
+fn eval_op(op:Op) -> i64 {
+  ret match op {
+    Add(v) => v + 1,
+    Sub(v) => 10 - v,
+    Zero => 0
+  }
+}
+
+fn main() !io {
+  ops := [Op.Add(10), Op.Sub(3), Op.Zero, Op.Add(25)]
+  s := 0
+  for item in ops {
+    s += eval_op(item)
+  }
+  print(s)
+}

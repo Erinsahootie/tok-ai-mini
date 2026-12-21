@@ -1,0 +1,4 @@
+fn main() !io {
+  got := readfile("definitely_missing_tok_file_262.txt")
+  print(len(got))
+}

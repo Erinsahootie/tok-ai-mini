@@ -1,0 +1,8 @@
+fn sum_rec(xs:[]i64, acc:i64) -> i64 {
+  if len(xs) == 0 { ret acc }
+  ret sum_rec(sub(xs, 1, len(xs)), acc + xs[0])
+}
+
+fn main() !io {
+  print(sum_rec([10, 20, 30, 40, 50], 0))
+}

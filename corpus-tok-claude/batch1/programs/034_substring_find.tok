@@ -1,0 +1,12 @@
+// 034 [string] naive substring search
+fn idx(h:[]u8, n:[]u8) -> i64 {
+  for i in 0..(len(h) - len(n) + 1) {
+    m := true
+    for j in 0..len(n) { if h[i + j] != n[j] { m = false } }
+    if m { ret i }
+  }
+  ret -1
+}
+fn main() !io {
+  print(idx("tok-lang", "lang")); print(" "); print(idx("tok-lang", "xyz")); print("\n")
+}

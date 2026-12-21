@@ -1,0 +1,5 @@
+fn main() !io {
+  m := arena_mark()
+  arena_reset(m + 8)
+  print(0)
+}

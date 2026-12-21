@@ -1,0 +1,8 @@
+// 130 [tail] void tail recursion mutating a global
+total := 0
+fn add(n:i64) {
+  if n == 0 { ret }
+  total += n
+  add(n - 1)
+}
+fn main() !io { add(1000); print(total); print("\n") }

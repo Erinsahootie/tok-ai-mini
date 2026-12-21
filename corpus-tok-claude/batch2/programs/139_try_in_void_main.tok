@@ -1,0 +1,6 @@
+// 139 [reject] ? in a function that does not return !T
+fn f() -> !i64 { ret ok(1) }
+fn main() !io {
+  x := f()?
+  print(x)
+}

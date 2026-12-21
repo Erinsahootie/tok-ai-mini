@@ -1,0 +1,7 @@
+fn main() !io {
+  if nargs() >= 1 && len(arg(0)) > 0 {
+    print(1)
+  } else {
+    print(0)
+  }
+}

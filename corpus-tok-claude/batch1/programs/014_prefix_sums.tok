@@ -1,0 +1,9 @@
+// 014 [slice] prefix sums into alloc'd slice
+fn main() !io {
+  a := [1, 2, 3, 4, 5]
+  p := alloc(i64, len(a))
+  run := 0
+  for i in 0..len(a) { run += a[i]; p[i] = run }
+  for x in p { print(x); print(" ") }
+  print("\n")
+}

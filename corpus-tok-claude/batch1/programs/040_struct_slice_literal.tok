@@ -1,0 +1,8 @@
+// 040 [struct] array literal of structs, for-in copy
+struct P { x:i64, y:i64 }
+fn main() !io {
+  ps := [P{x:1, y:2}, P{x:3, y:4}, P{x:5, y:6}]
+  s := 0
+  for p in ps { s += p.x * p.y }
+  print(s); print("\n")
+}

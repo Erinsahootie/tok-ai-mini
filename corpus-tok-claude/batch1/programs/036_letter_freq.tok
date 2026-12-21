@@ -1,0 +1,7 @@
+// 036 [string] frequency table with indexed +=
+fn main() !io {
+  s := "banana"
+  f := alloc(i64, 26)
+  for c in s { f[i64(c - 'a')] += 1 }
+  print(f[0]); print(" "); print(f[1]); print(" "); print(f[13]); print("\n")
+}

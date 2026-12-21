@@ -1,0 +1,16 @@
+fn main() !io {
+  s := "\n\t\r\\\"'"
+  print(len(s))
+  print(",")
+  print('\n')
+  print(",")
+  print('\t')
+  print(",")
+  print('\r')
+  print(",")
+  print('\\')
+  print(",")
+  print('\"')
+  print(",")
+  print('\'')
+}

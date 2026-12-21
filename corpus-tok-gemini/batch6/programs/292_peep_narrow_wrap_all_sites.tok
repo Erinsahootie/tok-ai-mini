@@ -1,0 +1,16 @@
+fn ret_wrap(a:u8) -> u8 {
+  ret a + u8(100)
+}
+
+fn main() !io {
+  x := u8(200)
+  y := ret_wrap(x)
+  arr := [u8(200)]
+  arr[0] += u8(100)
+  z := u8(300)
+  print(y)
+  print(",")
+  print(arr[0])
+  print(",")
+  print(z)
+}

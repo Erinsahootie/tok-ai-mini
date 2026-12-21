@@ -1,0 +1,15 @@
+// 05 enum + exhaustive match -> 21
+struct Point { x:i64, y:i64 }
+enum Shape { Circle(i64), Rect(Point), Empty }
+fn area(s:Shape) -> i64 {
+  ret match s {
+    Circle(r) => r * r,
+    Rect(p) => p.x * p.y,
+    Empty => 0
+  }
+}
+fn main() !io {
+  p := Point{x:3, y:4}
+  print(area(Shape.Circle(3)) + area(Shape.Rect(p)) + area(Shape.Empty))
+  print("\n")
+}

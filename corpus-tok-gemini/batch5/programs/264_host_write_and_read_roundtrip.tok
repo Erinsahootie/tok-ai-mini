@@ -1,0 +1,13 @@
+fn roundtrip(p:[]u8, msg:[]u8) -> ![]u8 !io {
+  trywritefile(p, msg)?
+  got := tryreadfile(p)?
+  ret ok(got)
+}
+
+fn main() !io {
+  r := roundtrip("/tmp/tok_batch5_264.txt", "tok-ok")
+  match r {
+    Ok(s) => { print(s) },
+    Err(e) => { print(e) }
+  }
+}

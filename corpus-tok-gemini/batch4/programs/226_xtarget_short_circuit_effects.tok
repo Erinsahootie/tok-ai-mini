@@ -1,0 +1,17 @@
+hits := 0
+fn bump_true() -> bool {
+  hits += 1
+  ret true
+}
+
+fn main() !io {
+  z := 0
+  a := false && (1 / z == 0)
+  b := bump_true() || (1 / z == 0)
+  c := true || bump_true()
+  d := false && bump_true()
+  if a || !b || !c || d { print("bad") }
+  print(hits)
+  print(",")
+  print(hits + 1)
+}
