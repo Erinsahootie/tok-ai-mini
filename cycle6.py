@@ -80,6 +80,8 @@ from cycle5 import AUTHORS, EXCLUDED, WEIGHTS, load_authors, load_ckpt
 from ladder_train import compile_rate, load_expansion
 from model2 import backward, export2, forward, init_params
 from opt_cycle import is_hidden, newton_schulz, wsd_lr
+from fasttrain import (BatchPrefetcher, lr_scale_for_batch,
+                       thread_env_guidance, validate_batch)
 from stream_train import atomic_json
 from train3 import eval_bpc_tokens, load_synthetic
 from train4 import load_gemini
@@ -221,8 +223,16 @@ def make_batch(pool, rng, batch, seq):
     return rows[:, :-1], rows[:, 1:]
 
 
-def train_arm(pool, steps, batch, seq, resume=False):
+def train_arm(pool, steps, batch, seq, resume=False,
+              lr_scale_mode="sqrt", log_every=25, ckpt_every=50,
+              prefetch=2):
     """Cycle-2/5 winner recipe, CFG6, FIM batch mix, progress saves."""
+    validate_batch(batch, seq)
+    lr_scale = lr_scale_for_batch(batch, mode=lr_scale_mode)
+    print(f"batch {batch} seq {seq} lr_scale {lr_scale:.3f} "
+          f"({lr_scale_mode}) log_every {log_every} "
+          f"ckpt_every {ckpt_every} prefetch {prefetch}", flush=True)
+    print("threads:", thread_env_guidance(), flush=True)
     rng_init = np.random.default_rng(SEED)
     p = {k: x.astype(np.float32)
          for k, x in init_params(CFG, rng_init).items()}
@@ -239,16 +249,18 @@ def train_arm(pool, steps, batch, seq, resume=False):
         rng_data.bit_generator.state = saved["rng_state"]
         print(f"resumed at step {start_step}", flush=True)
     t0 = time.time()
+    prefetcher = BatchPrefetcher(
+        lambda: make_batch(pool, rng_data, batch, seq), depth=prefetch)
     for step in range(start_step + 1, steps + 1):
-        idx, tgt = make_batch(pool, rng_data, batch, seq)
+        idx, tgt = prefetcher.next()
         loss, cache = forward(p, CFG, idx, tgt)
         g = backward(p, CFG, idx, tgt, cache)
         norm = np.sqrt(sum(float((x * x).sum()) for x in g.values()))
         if norm > 1.0:
             for k in g:
                 g[k] = g[k] / norm
-        lr = wsd_lr(step, steps, LR_BASE)
-        mlr = MUON_LR * (lr / LR_BASE)
+        lr = wsd_lr(step, steps, LR_BASE * lr_scale)
+        mlr = MUON_LR * lr_scale * (lr / (LR_BASE * lr_scale))
         for k in p:
             if is_hidden(k):
                 m[k] = 0.95 * m[k] + g[k].astype(np.float32)
@@ -266,16 +278,17 @@ def train_arm(pool, steps, batch, seq, resume=False):
                 if p[k].ndim == 2:
                     p[k] -= (lr * WD * p[k]).astype(np.float32)
         losses.append(float(loss))
-        if step % 25 == 0 or step == steps:
+        if step % log_every == 0 or step == steps:
             print(f"arm cycle6 step {step}/{steps} "
-                  f"loss {np.mean(losses[-25:]):.3f} "
+                  f"loss {np.mean(losses[-log_every:]):.3f} "
                   f"{time.time()-t0:.0f}s", flush=True)
-        if step % 50 == 0 or step == steps:
+        if step % ckpt_every == 0 or step == steps:
             os.makedirs("checkpoints", exist_ok=True)
             with open(PROGRESS + ".tmp", "wb") as f:
                 pickle.dump(dict(p=p, m=m, v=v, losses=losses, step=step,
                                  rng_state=rng_data.bit_generator.state), f)
             os.replace(PROGRESS + ".tmp", PROGRESS)
+    prefetcher.close()
     return p, losses, time.time() - t0
 
 
@@ -464,6 +477,11 @@ def main():
     ap.add_argument("--skip-compile", action="store_true")
     ap.add_argument("--data-only", action="store_true")
     ap.add_argument("--resume", action="store_true")
+    ap.add_argument("--lr-scale", default="sqrt",
+                    choices=["sqrt", "linear", "none"])
+    ap.add_argument("--log-every", type=int, default=25)
+    ap.add_argument("--ckpt-every", type=int, default=50)
+    ap.add_argument("--prefetch", type=int, default=2)
     args = ap.parse_args()
     t_start = time.time()
     train_texts, held_texts, expanded_counts, author_counts = load_texts()
@@ -494,7 +512,11 @@ def main():
     ev5_orig = cycle5_receipt["arm"]["held_bpc"]
 
     p, losses, secs = train_arm(pool, args.steps, args.batch, args.seq,
-                                resume=args.resume)
+                                resume=args.resume,
+                                lr_scale_mode=args.lr_scale,
+                                log_every=args.log_every,
+                                ckpt_every=args.ckpt_every,
+                                prefetch=args.prefetch)
     ev_orig = eval_all(p, CFG, held_orig)
     ev_strip = eval_all(p, CFG, held_strip)
     print("cycle6 original held_bpc", json.dumps(ev_orig), flush=True)

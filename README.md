@@ -473,3 +473,13 @@ not shipped. Receipt `cycle3_receipt.json`, log in
 `OPTIMIZATION.md` round 3. CPU training stays the route: Joel's
 box OpenBLAS 83.6 GFLOPS model-size beats HD 4600 GL compute
 19.8, GPU trainer not worth building.
+
+## Int8 shipping pack TOKGPTQ2 (2026-12-22, local)
+
+`int8_pack.py` + `INT8_PACK.md`: per-channel int8 pack of the
+cycle-6 weights, 4,104,747 -> 1,065,237 bytes (3.85x), CRC32
+trailer, loader refuses corrupt/truncated packs, tests
+`tests/test_int8_pack.py` 4/4. Quality basis int8-channel delta
+-0.0001 bpc (`quantize_receipt.json`). Compute stays float32
+after dequant-on-load: size/embedding win, no speed claim.
+Identical packer in rust-ai-mini. Nothing pushed.

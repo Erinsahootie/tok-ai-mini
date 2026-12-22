@@ -1,0 +1,1057 @@
+{
+ "protocol": {
+  "prompts": [
+   "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+   "<tok>\nfn square(x:i64) -> i64 {\n  ",
+   "<tok>\nfn is_even(n:i64) -> bool {\n  ",
+   "<tok>\nfn sum_to(n:i64) -> i64 {\n  ",
+   "<tok>\nfn main() !io {\n  print(",
+   "<tok>\nstruct Point { x:i64, y:i64 }\nfn main() !io {\n  ",
+   "<tok>\nfn count(xs:[]i64) -> i64 {\n  ",
+   "<tok>\nfn greet(name:[]u8) !io {\n  "
+  ],
+  "seeds": "100+10*pi+s",
+  "tokens": 80,
+  "temp": 0.8,
+  "topk": 40,
+  "topp": 0.95,
+  "rep_penalty": 1.15,
+  "checkpoint": "checkpoints/cycle6_tok_bpe_fim.npz",
+  "weights_md5": "139f3db254d071b6382f655e6162ad46",
+  "baseline_cycle6_receipt": "0/16 unconstrained (float64 generate2; arm A is the paired re-run)"
+ },
+ "arms": {
+  "A": {
+   "gen_seconds": 53.8,
+   "compile_seconds": 7.2,
+   "raw_compiled": 0,
+   "repair_compiled": 0,
+   "n": 16,
+   "masked_fallbacks": 0,
+   "specials_emitted": 4,
+   "stopped_balanced": 0,
+   "raw_failures": {
+    "parse/syntax": 10,
+    "missing main": 4,
+    "undeclared/unknown name": 2
+   },
+   "repair_failures": {
+    "parse/syntax": 10,
+    "undeclared/unknown name": 5,
+    "type mismatch": 1
+   },
+   "results": [
+    {
+     "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+     "seed": 100,
+     "program": "fn add(a:i64, b:i64) -> i64 {\n  if b != 0 { ret false }\n  if x != a { ret false } }\n  ret d - lib.y\n// Ab.\nstruct Min { a.x = b.y * diff > m { ret day",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmp3h3gohf1/cand.tok: line 4: expected 'fn', got 'ret'"
+     },
+     "repaired_program": "fn add(a:i64, b:i64) -> i64 {\n  if b != 0 { ret false }\n  if x != a { ret false } }\n  ret d - lib.y\n// Ab.\nstruct Min { a.x = b.y * diff > m { ret day}}\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpu72jv69t/cand.tok: line 4: expected 'fn', got 'ret'"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+     "seed": 101,
+     "program": "fn add(a:i64, b:i64) -> i64 {\n  if b == 0 || x == 5 { ret lo } else { inside = true; lo += 1 }\n  print(lo)\n  print(\" \"); print(words(\"hello\")); print(\"\\n\")\n}\n\n\n",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "missing main",
+      "err_tail": "tokc: /tmp/tmpoz9yh3cd/cand.tok: no main function"
+     },
+     "repaired_program": "fn add(a:i64, b:i64) -> i64 {\n  if b == 0 || x == 5 { ret lo } else { inside = true; lo += 1 }\n  print(lo)\n  print(\" \"); print(words(\"hello\")); print(\"\\n\")\n}\n\n\n\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "repair": {
+      "compiled": false,
+      "failure": "undeclared/unknown name",
+      "err_tail": "tokc: /tmp/tmp95b0b3e3/cand.tok: line 2: unknown variable x"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+     "seed": 110,
+     "program": "fn square(x:i64) -> i64 {\n  if x < 0 { ret 0 }\n  if x >= 591 { ret \"B\" }\n  ret err(2)\n}\n\n\n",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 1,
+     "raw": {
+      "compiled": false,
+      "failure": "missing main",
+      "err_tail": "tokc: /tmp/tmp2uolebrg/cand.tok: no main function"
+     },
+     "repaired_program": "fn square(x:i64) -> i64 {\n  if x < 0 { ret 0 }\n  if x >= 591 { ret \"B\" }\n  ret err(2)\n}\n\n\n\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "repair": {
+      "compiled": false,
+      "failure": "type mismatch",
+      "err_tail": "tokc: /tmp/tmp3l4kq1ki/cand.tok: line 3: ret: expected i64, got []u8 (no implicit conversion; write i64(x))"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+     "seed": 111,
+     "program": "fn square(x:i64) -> i64 {\n  ret x + v(n - 1) * 255 + i64(129))\n  print(\" \")\n  print(neld(0.9)); print(\"\\n\")\n}\n\n\n",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmp230odgyg/cand.tok: line 2: unexpected ')'"
+     },
+     "repaired_program": "fn square(x:i64) -> i64 {\n  ret x + v(n - 1) * 255 + i64(129))\n  print(\" \")\n  print(neld(0.9)); print(\"\\n\")\n}\n\n\n}\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmp9e7zxe_s/cand.tok: line 2: unexpected ')'"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn is_even(n:i64) -> bool {\n  ",
+     "seed": 120,
+     "program": "fn is_even(n:i64) -> bool {\n  if n == 0 || c == ' ' {\n    n := true\n    for n > 2 { n = n / 10\n    if x == 0 { ret 4 }\n    if n == 3 { print(\"ouseen\") }",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpsxxcjqqt/cand.tok: line 7: unterminated block"
+     },
+     "repaired_program": "fn is_even(n:i64) -> bool {\n  if n == 0 || c == ' ' {\n    n := true\n    for n > 2 { n = n / 10\n    if x == 0 { ret 4 }\n    if n == 3 { print(\"ouseen\") }}}}\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "repair": {
+      "compiled": false,
+      "failure": "undeclared/unknown name",
+      "err_tail": "tokc: /tmp/tmp2hiaq0ym/cand.tok: line 2: unknown variable c"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn is_even(n:i64) -> bool {\n  ",
+     "seed": 121,
+     "program": "fn is_even(n:i64) -> bool {\n  if n == 0 { ret false }\n  ret true\n}\nfn main() !io { print(vowels(\"browser\")); print(\"\\n\") }\n\n\n",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 1,
+     "raw": {
+      "compiled": false,
+      "failure": "undeclared/unknown name",
+      "err_tail": "tokc: /tmp/tmpd8wq8rv2/cand.tok: line 5: unknown function vowels"
+     },
+     "repaired_program": "fn is_even(n:i64) -> bool {\n  if n == 0 { ret false }\n  ret true\n}\nfn main() !io { print(vowels(\"browser\")); print(\"\\n\") }\n\n\n\n",
+     "repair": {
+      "compiled": false,
+      "failure": "undeclared/unknown name",
+      "err_tail": "tokc: /tmp/tmp8bva2e5k/cand.tok: line 5: unknown function vowels"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn sum_to(n:i64) -> i64 {\n  ",
+     "seed": 130,
+     "program": "fn sum_to(n:i64) -> i64 {\n  if n == 0 { ret n }\n  ret x\n}\n\n\n",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "missing main",
+      "err_tail": "tokc: /tmp/tmpkc3ifo6g/cand.tok: no main function"
+     },
+     "repaired_program": "fn sum_to(n:i64) -> i64 {\n  if n == 0 { ret n }\n  ret x\n}\n\n\n\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "repair": {
+      "compiled": false,
+      "failure": "undeclared/unknown name",
+      "err_tail": "tokc: /tmp/tmpg4z3c6_0/cand.tok: line 3: unknown variable x"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn sum_to(n:i64) -> i64 {\n  ",
+     "seed": 131,
+     "program": "fn sum_to(n:i64) -> i64 {\n  total := 0\n  for n in 0..2 { print(total) + 1 }\n  print(\"\\n\")\n}\n\n\n",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "missing main",
+      "err_tail": "tokc: /tmp/tmp7qm_kb4a/cand.tok: no main function"
+     },
+     "repaired_program": "fn sum_to(n:i64) -> i64 {\n  total := 0\n  for n in 0..2 { print(total) + 1 }\n  print(\"\\n\")\n}\n\n\n\n  ret 0\n\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpv0qk5u2e/cand.tok: line 9: expected 'fn', got 'ret'"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn main() !io {\n  print(",
+     "seed": 140,
+     "program": "fn main() !io {\n  print(popcount(255)); print(\" \")\n  print(pop[1.1020, 255.0]); print(\"\\n\")\n}\n\n\n",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmp8p4__7nb/cand.tok: line 3: expected ']', got ','"
+     },
+     "repaired_program": "fn main() !io {\n  print(popcount(255)); print(\" \")\n  print(pop[1.1020, 255.0]); print(\"\\n\")\n}\n\n\n\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpt6gvjpw7/cand.tok: line 3: expected ']', got ','"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn main() !io {\n  print(",
+     "seed": 141,
+     "program": "fn main() !io {\n  print(area(1.700))\n  print(\"\\n\")\n}\n\n\n",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "undeclared/unknown name",
+      "err_tail": "tokc: /tmp/tmpwy7u_u6b/cand.tok: line 2: unknown function area"
+     },
+     "repaired_program": "fn main() !io {\n  print(area(1.700))\n  print(\"\\n\")\n}\n\n\n\n",
+     "repair": {
+      "compiled": false,
+      "failure": "undeclared/unknown name",
+      "err_tail": "tokc: /tmp/tmpr5j0trbb/cand.tok: line 2: unknown function area"
+     }
+    },
+    {
+     "prompt": "<tok>\nstruct Point { x:i64, y:i64 }\nfn main() !io {\n  ",
+     "seed": 150,
+     "program": "struct Point { x:i64, y:i64 }\nfn main() !io {\n  a:Status, Datedx with amemday_xustep(1, Pt.5, 4.0, 3.0) -> i64 {\n  x := addr(r.value) }\n  ret match p { Ok(v) => v, Err(e) => e })\n  ",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpvpu8zl_b/cand.tok: line 3: unexpected ':'"
+     },
+     "repaired_program": "struct Point { x:i64, y:i64 }\nfn main() !io {\n  a:Status, Datedx with amemday_xustep(1, Pt.5, 4.0, 3.0) -> i64 {\n  x := addr(r.value) }\n  ret match p { Ok(v) => v, Err(e) => e })\n  }\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpzbc_9r03/cand.tok: line 3: unexpected ':'"
+     }
+    },
+    {
+     "prompt": "<tok>\nstruct Point { x:i64, y:i64 }\nfn main() !io {\n  ",
+     "seed": 151,
+     "program": "struct Point { x:i64, y:i64 }\nfn main() !io {\n  q := alloc(We))\n  r := alloc(Play.3)\n  <fim_mid>:1, 4)\n  st, Circle(5)\n  toks[0] = Token.Wrst * match d { Empty => 0, Sen,\n    Cerins => { print(v) },\n      ",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 1,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmp2e7fqn_f/cand.tok: line 3: unexpected ')'"
+     },
+     "repaired_program": "struct Point { x:i64, y:i64 }\nfn main() !io {\n  q := alloc(We))\n  r := alloc(Play.3)\n  <fim_mid>:1, 4)\n  st, Circle(5)\n  toks[0] = Token.Wrst * match d { Empty => 0, Sen,\n    Cerins => { print(v) },\n      }}\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmp2pilqrbi/cand.tok: line 3: unexpected ')'"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn count(xs:[]i64) -> i64 {\n  ",
+     "seed": 160,
+     "program": "fn count(xs:[]i64) -> i64 {\n  lo := 0\n  for i in 1..len(xs) {\n    if xs[i] <= xs[i - 1] {\n      if xs[j] == xs[best { best = i } }\n    }\n    print(best)\n    print(\"\\n\")\n    }\n    if refix > best { best = curre",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmp50fcb46w/cand.tok: line 5: expected ']', got '{'"
+     },
+     "repaired_program": "fn count(xs:[]i64) -> i64 {\n  lo := 0\n  for i in 1..len(xs) {\n    if xs[i] <= xs[i - 1] {\n      if xs[j] == xs[best { best = i } }\n    }\n    print(best)\n    print(\"\\n\")\n    }\n    if refix > best { best = curre\n  ret 0\n}]}}}\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmp24ny2zb9/cand.tok: line 5: expected ']', got '{'"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn count(xs:[]i64) -> i64 {\n  ",
+     "seed": 161,
+     "program": "fn count(xs:[]i64) -> i64 {\n  ret 0 - i + len(a)\n}\nfn main() !io {\n  print(findrome(\"bit(9)); print(\" \")\n  print(try_lib.name_w())\n  print(\"\\n\")\n}\n\n\n",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpzttt2kwj/cand.tok: line 5: newline in string"
+     },
+     "repaired_program": "fn count(xs:[]i64) -> i64 {\n  ret 0 - i + len(a)\n}\nfn main() !io {\n  print(findrome(\"bit(9)); print(\" \")\n  print(try_lib.name_w())\n  print(\"\\n\")\n}\n\n\n\"))}\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpx4zvip6f/cand.tok: line 5: newline in string"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn greet(name:[]u8) !io {\n  ",
+     "seed": 170,
+     "program": "fn greet(name:[]u8) !io {\n  if len(name:405}\n  data))\n  print(\"\\n\")\n}\n\n\n",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmp936ovehr/cand.tok: line 2: expected ',', got ':'"
+     },
+     "repaired_program": "fn greet(name:[]u8) !io {\n  if len(name:405}\n  data))\n  print(\"\\n\")\n}\n\n\n)}\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpv240awgl/cand.tok: line 2: expected ',', got ':'"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn greet(name:[]u8) !io {\n  ",
+     "seed": 171,
+     "program": "fn greet(name:[]u8) !io {\n  i := len(data)\n  if len(b) == len(s) || s[0] = true; i += 1 }\n  ret sub(d, iul)\n}\n\n\n",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 1,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpis6wyocd/cand.tok: line 3: expected '{', got '='"
+     },
+     "repaired_program": "fn greet(name:[]u8) !io {\n  i := len(data)\n  if len(b) == len(s) || s[0] = true; i += 1 }\n  ret sub(d, iul)\n}\n\n\n\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpxzg9fht6/cand.tok: line 3: expected '{', got '='"
+     }
+    }
+   ]
+  },
+  "B": {
+   "gen_seconds": 72.6,
+   "compile_seconds": 7.6,
+   "raw_compiled": 0,
+   "repair_compiled": 0,
+   "n": 16,
+   "masked_fallbacks": 0,
+   "specials_emitted": 0,
+   "stopped_balanced": 0,
+   "raw_failures": {
+    "parse/syntax": 16
+   },
+   "repair_failures": {
+    "parse/syntax": 15,
+    "other: tokc: /tmp/tmp747b97cp/cand.tok: line 3: alloc is written alloc(T, n), T = i64/i": 1
+   },
+   "results": [
+    {
+     "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+     "seed": 100,
+     "program": "fn add(a:i64, b:i64) -> i64 {\n  if (n 24 { ret (r match { Red ret (i64), Green toks one or Number and ister code firorthreree on fer tryreading\nwindow pricess\nuse sum_seed_seenen",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpdil4sna2/cand.tok: line 2: expected ')', got 24"
+     },
+     "repaired_program": "fn add(a:i64, b:i64) -> i64 {\n  if (n 24 { ret (r match { Red ret (i64), Green toks one or Number and ister code firorthreree on fer tryreading\nwindow pricess\nuse sum_seed_seenen})})}\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmp5u366ahf/cand.tok: line 2: expected ')', got 24"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+     "seed": 101,
+     "program": "fn add(a:i64, b:i64) -> i64 {\n  if (r := 14492763 - b + r * 10\n// counter a slice h s\nexp/lon\nexp = hi hi from in {\n    ret -x f value value on for  != 0 { if",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmprg_c_dbn/cand.tok: line 2: expected ')', got ':='"
+     },
+     "repaired_program": "fn add(a:i64, b:i64) -> i64 {\n  if (r := 14492763 - b + r * 10\n// counter a slice h s\nexp/lon\nexp = hi hi from in {\n    ret -x f value value on for  != 0 { if}})}\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpo2ut96h6/cand.tok: line 2: expected ')', got ':='"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+     "seed": 110,
+     "program": "fn square(x:i64) -> i64 {\n  if (x + 1) > 0 { ret -1 }\n  ret -1\n}\n\nfn (x:i64) -> !i64 {\n  if  (5) { ret \"bareellight:2020, b:6}), mansksk_knn_kelg(k ",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmp81xybcuw/cand.tok: line 7: newline in string"
+     },
+     "repaired_program": "fn square(x:i64) -> i64 {\n  if (x + 1) > 0 { ret -1 }\n  ret -1\n}\n\nfn (x:i64) -> !i64 {\n  if  (5) { ret \"bareellight:2020, b:6}), mansksk_knn_kelg(k \"}}\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpi0vfmwx2/cand.tok: line 6: expected name, got '('"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+     "seed": 111,
+     "program": "fn square(x:i64) -> i64 {\n  ret (129 + f n f x * 10 + x / 5 + x - 1 + dx with f f_hploithmetic ranove in [floan mindefre adexxncent",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpnybeoy5w/cand.tok: line 2: expected ')', got 'n'"
+     },
+     "repaired_program": "fn square(x:i64) -> i64 {\n  ret (129 + f n f x * 10 + x / 5 + x - 1 + dx with f f_hploithmetic ranove in [floan mindefre adexxncent])}\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpzpkurbxk/cand.tok: line 2: expected ')', got 'n'"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn is_even(n:i64) -> bool {\n  ",
+     "seed": 120,
+     "program": "fn is_even(n:i64) -> bool {\n  if  != 0 { ret \"b } else { i += 1 } } }] } } } else { print(\"notes reket toksqueny cont and msivelesquared\nexp(x:i64) -> i64 {",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpw4xy6wd_/cand.tok: line 2: unexpected '!='"
+     },
+     "repaired_program": "fn is_even(n:i64) -> bool {\n  if  != 0 { ret \"b } else { i += 1 } } }] } } } else { print(\"notes reket toksqueny cont and msivelesquared\nexp(x:i64) -> i64 {}}}\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpmys2ytke/cand.tok: line 2: unexpected '!='"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn is_even(n:i64) -> bool {\n  ",
+     "seed": 121,
+     "program": "fn is_even(n:i64) -> bool {\n  if -f len(m in { total := 0; b := n + n * d  count with a slice slice\nexp := want:263}\nexp:i64) -> i64 {\n  c := n * n + n % ",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmp5yf6nt1w/cand.tok: line 2: expected '{', got 'len'"
+     },
+     "repaired_program": "fn is_even(n:i64) -> bool {\n  if -f len(m in { total := 0; b := n + n * d  count with a slice slice\nexp := want:263}\nexp:i64) -> i64 {\n  c := n * n + n % \n  ret false\n}}\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpn1z151fd/cand.tok: line 2: expected '{', got 'len'"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn sum_to(n:i64) -> i64 {\n  ",
+     "seed": 130,
+     "program": "fn sum_to(n:i64) -> i64 {\n  if (1) == 0 { ret \"12 } else { print(\"nos2 Fieroickmission to mark a prograt in [Trat and kerrorive in \") { ret \"1 + 1 ",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpdhvf32bk/cand.tok: line 2: unexpected 'in'"
+     },
+     "repaired_program": "fn sum_to(n:i64) -> i64 {\n  if (1) == 0 { ret \"12 } else { print(\"nos2 Fieroickmission to mark a prograt in [Trat and kerrorive in \") { ret \"1 + 1 ]}}\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpa3v4ckhf/cand.tok: line 2: unexpected 'in'"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn sum_to(n:i64) -> i64 {\n  ",
+     "seed": 131,
+     "program": "fn sum_to(n:i64) -> i64 {\n  total := 0\n  :i64 }\n\nfn !io {\n  print(total([x 0.4, 400]); print(popcount(0x010)); print(\" \")\n  print(popcount(0x0); shownF05070760819725924 355\n// 97",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmp_e2494b6/cand.tok: line 3: unexpected ':'"
+     },
+     "repaired_program": "fn sum_to(n:i64) -> i64 {\n  total := 0\n  :i64 }\n\nfn !io {\n  print(total([x 0.4, 400]); print(popcount(0x010)); print(\" \")\n  print(popcount(0x0); shownF05070760819725924 355\n// 97\n\n  ret 0\n))}\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpzh84yo9r/cand.tok: line 3: unexpected ':'"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn main() !io {\n  print(",
+     "seed": 140,
+     "program": "fn main() !io {\n  print(popcount(255)); print(\" \")\n  print(popcount(1000)\n  for  != 0..n in {\n    if !pings ot three chaunts othens from mal amoutes hlayer and hold print",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmp4x3m32zx/cand.tok: line 4: expected ',', got 'for'"
+     },
+     "repaired_program": "fn main() !io {\n  print(popcount(255)); print(\" \")\n  print(popcount(1000)\n  for  != 0..n in {\n    if !pings ot three chaunts othens from mal amoutes hlayer and hold print})}\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmp3a23xc39/cand.tok: line 4: expected ',', got 'for'"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn main() !io {\n  print(",
+     "seed": 141,
+     "program": "fn main() !io {\n  print(areas(0.25)); print(\" \")\n  print(run(0x40, 9990, 43000, 0x500)\n  print(sflon by 1024 < 27 {\n    if   != 0 { ret \"bare } else { print(\"AModderge ",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmp9d8_ar6z/cand.tok: line 4: expected ',', got 'print'"
+     },
+     "repaired_program": "fn main() !io {\n  print(areas(0.25)); print(\" \")\n  print(run(0x40, 9990, 43000, 0x500)\n  print(sflon by 1024 < 27 {\n    if   != 0 { ret \"bare } else { print(\"AModderge }}))}\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmphxt_7p0n/cand.tok: line 4: expected ',', got 'print'"
+     }
+    },
+    {
+     "prompt": "<tok>\nstruct Point { x:i64, y:i64 }\nfn main() !io {\n  ",
+     "seed": 150,
+     "program": "struct Point { x:i64, y:i64 }\nfn main() !io {\n  a:Status b:Ptst:2, y:10, b:a.y}\n  -> Pen := munt b:a.x - b.x - b.x + b.y\n-dsqt(latus:Miceen:{name:Player name:\"p) ->",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpkcv50a2t/cand.tok: line 5: newline in string"
+     },
+     "repaired_program": "struct Point { x:i64, y:i64 }\nfn main() !io {\n  a:Status b:Ptst:2, y:10, b:a.y}\n  -> Pen := munt b:a.x - b.x - b.x + b.y\n-dsqt(latus:Miceen:{name:Player name:\"p) ->\"})\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmps81gepfu/cand.tok: line 3: unexpected ':'"
+     }
+    },
+    {
+     "prompt": "<tok>\nstruct Point { x:i64, y:i64 }\nfn main() !io {\n  ",
+     "seed": 151,
+     "program": "struct Point { x:i64, y:i64 }\nfn main() !io {\n  q := alloc(Qe8)\n  r := alloc(Player5)?\n  ret \"bindd { Red => Light, Gen, Green => Light.Blue } } else { print(n(l:0, b:Di, Mot}); ",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpd43rc5ju/cand.tok: line 5: newline in string"
+     },
+     "repaired_program": "struct Point { x:i64, y:i64 }\nfn main() !io {\n  q := alloc(Qe8)\n  r := alloc(Player5)?\n  ret \"bindd { Red => Light, Gen, Green => Light.Blue } } else { print(n(l:0, b:Di, Mot}); \"}\n",
+     "repair": {
+      "compiled": false,
+      "failure": "other: tokc: /tmp/tmp747b97cp/cand.tok: line 3: alloc is written alloc(T, n), T = i64/i",
+      "err_tail": "tokc: /tmp/tmp747b97cp/cand.tok: line 3: alloc is written alloc(T, n), T = i64/i32/u8/bool/f64, a struct/enum, or fn(...) for fn values"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn count(xs:[]i64) -> i64 {\n  ",
+     "seed": 160,
+     "program": "fn count(xs:[]i64) -> i64 {\n  lo := 0\n  ; x := xs - 1, 2\n  }\n  s := 0\n    [0, 4, 7, 8, 19, 8]\n  for   != 0 {\n    sum := alloc(i64, 3)\n    count := xs[0]\n    for  < n in {\n      buf",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmp1rwch8qm/cand.tok: line 3: unexpected ','"
+     },
+     "repaired_program": "fn count(xs:[]i64) -> i64 {\n  lo := 0\n  ; x := xs - 1, 2\n  }\n  s := 0\n    [0, 4, 7, 8, 19, 8]\n  for   != 0 {\n    sum := alloc(i64, 3)\n    count := xs[0]\n    for  < n in {\n      buf\n  ret 0\n}}\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmp63vbfheu/cand.tok: line 3: unexpected ','"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn count(xs:[]i64) -> i64 {\n  ",
+     "seed": 161,
+     "program": "fn count(xs:[]i64) -> i64 {\n  ret (89) * 364 + n err(6) }\n  ret (r\nexp:i64) -> !i64 {\n  if (1) == 0 { ret -1 }\n  ret -1\n}\n\nfn !io {\n  xs := [10, 20, 30, 40, ",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmp2ocmxipk/cand.tok: line 3: expected 'fn', got 'ret'"
+     },
+     "repaired_program": "fn count(xs:[]i64) -> i64 {\n  ret (89) * 364 + n err(6) }\n  ret (r\nexp:i64) -> !i64 {\n  if (1) == 0 { ret -1 }\n  ret -1\n}\n\nfn !io {\n  xs := [10, 20, 30, 40, ]}\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpg1rb4na9/cand.tok: line 3: expected 'fn', got 'ret'"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn greet(name:[]u8) !io {\n  ",
+     "seed": 170,
+     "program": "fn greet(name:[]u8) !io {\n  if \"tok len(s) - len(data) { eprint(\"fasudwidffix:\") } else { print(is_pha(true() { ret false } } } } else { print(\"toend_iven(mpty with holds_with adra",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpfibc5gva/cand.tok: line 2: expected '{', got 'fasudwidffix'"
+     },
+     "repaired_program": "fn greet(name:[]u8) !io {\n  if \"tok len(s) - len(data) { eprint(\"fasudwidffix:\") } else { print(is_pha(true() { ret false } } } } else { print(\"toend_iven(mpty with holds_with adra)}\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpbwbzj46n/cand.tok: line 2: expected '{', got 'fasudwidffix'"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn greet(name:[]u8) !io {\n  ",
+     "seed": 171,
+     "program": "fn greet(name:[]u8) !io {\n  i := len(datas)\n  if  != len(path:[]Tok:[]u8, fix:[]u8) -> bool {\n  if !needleit else { ret \"flang\", \"tok  \"\n  start := 0\n  1; i += 1\n  }\n  ret (1 == --4",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpwhp5rddw/cand.tok: line 3: unexpected '!='"
+     },
+     "repaired_program": "fn greet(name:[]u8) !io {\n  i := len(datas)\n  if  != len(path:[]Tok:[]u8, fix:[]u8) -> bool {\n  if !needleit else { ret \"flang\", \"tok  \"\n  start := 0\n  1; i += 1\n  }\n  ret (1 == --4)}}\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmp3elyz58s/cand.tok: line 3: unexpected '!='"
+     }
+    }
+   ]
+  },
+  "C": {
+   "gen_seconds": 47.6,
+   "compile_seconds": 9.0,
+   "raw_compiled": 0,
+   "repair_compiled": 1,
+   "n": 16,
+   "masked_fallbacks": 0,
+   "specials_emitted": 0,
+   "stopped_balanced": 5,
+   "raw_failures": {
+    "parse/syntax": 14,
+    "missing main": 2
+   },
+   "repair_failures": {
+    "parse/syntax": 13,
+    "other: tokc: /tmp/tmpf464lie4/cand.tok: line 3: alloc is written alloc(T, n), T = i64/i": 1,
+    "undeclared/unknown name": 1
+   },
+   "results": [
+    {
+     "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+     "seed": 100,
+     "program": "fn add(a:i64, b:i64) -> i64 {\n  if (n 24 { ret (r match { Red ret (i64), Green toks one or Number and ister code firorthreree on fer tryreading\nwindow pricess\nuse sum_seed_seenen",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpfkmuktsv/cand.tok: line 2: expected ')', got 24"
+     },
+     "repaired_program": "fn add(a:i64, b:i64) -> i64 {\n  if (n 24 { ret (r match { Red ret (i64), Green toks one or Number and ister code firorthreree on fer tryreading\nwindow pricess\nuse sum_seed_seenen})})}\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpshb8nxwi/cand.tok: line 2: expected ')', got 24"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+     "seed": 101,
+     "program": "fn add(a:i64, b:i64) -> i64 {\n  if (r := 14492763 - b + r * 10\n// counter a slice h s\nexp/lon\nexp = hi hi from in {\n    ret -x f value value on for  != 0 { if",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmp6_d7ugzh/cand.tok: line 2: expected ')', got ':='"
+     },
+     "repaired_program": "fn add(a:i64, b:i64) -> i64 {\n  if (r := 14492763 - b + r * 10\n// counter a slice h s\nexp/lon\nexp = hi hi from in {\n    ret -x f value value on for  != 0 { if}})}\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpermk8h_v/cand.tok: line 2: expected ')', got ':='"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+     "seed": 110,
+     "program": "fn square(x:i64) -> i64 {\n  if (x + 1) > 0 { ret -1 }\n  ret -1\n}",
+     "tokens_generated": 26,
+     "stopped_balanced": true,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "missing main",
+      "err_tail": "tokc: /tmp/tmpcm_1gycv/cand.tok: no main function"
+     },
+     "repaired_program": "fn square(x:i64) -> i64 {\n  if (x + 1) > 0 { ret -1 }\n  ret -1\n}\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "repair": {
+      "compiled": true,
+      "failure": null,
+      "err_tail": ""
+     }
+    },
+    {
+     "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+     "seed": 111,
+     "program": "fn square(x:i64) -> i64 {\n  ret (129 + f n f x * 10 + x / 5 + x - 1 + dx with f f_hploithmetic ranove in [floan mindefre adexxncent",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpdlkl62hl/cand.tok: line 2: expected ')', got 'n'"
+     },
+     "repaired_program": "fn square(x:i64) -> i64 {\n  ret (129 + f n f x * 10 + x / 5 + x - 1 + dx with f f_hploithmetic ranove in [floan mindefre adexxncent])}\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpn2ydb_6e/cand.tok: line 2: expected ')', got 'n'"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn is_even(n:i64) -> bool {\n  ",
+     "seed": 120,
+     "program": "fn is_even(n:i64) -> bool {\n  if  != 0 { ret \"b } else { i += 1 } } }] } } } else { print(\"notes reket toksqueny cont and msivelesquared\nexp(x:i64) -> i64 {",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpmam_s1cw/cand.tok: line 2: unexpected '!='"
+     },
+     "repaired_program": "fn is_even(n:i64) -> bool {\n  if  != 0 { ret \"b } else { i += 1 } } }] } } } else { print(\"notes reket toksqueny cont and msivelesquared\nexp(x:i64) -> i64 {}}}\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmp3bd6owuv/cand.tok: line 2: unexpected '!='"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn is_even(n:i64) -> bool {\n  ",
+     "seed": 121,
+     "program": "fn is_even(n:i64) -> bool {\n  if -f len(m in { total := 0; b := n + n * d  count with a slice slice\nexp := want:263}\nexp:i64) -> i64 {\n  c := n * n + n % ",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmp4bphus6l/cand.tok: line 2: expected '{', got 'len'"
+     },
+     "repaired_program": "fn is_even(n:i64) -> bool {\n  if -f len(m in { total := 0; b := n + n * d  count with a slice slice\nexp := want:263}\nexp:i64) -> i64 {\n  c := n * n + n % \n  ret false\n}}\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmp3td_dh46/cand.tok: line 2: expected '{', got 'len'"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn sum_to(n:i64) -> i64 {\n  ",
+     "seed": 130,
+     "program": "fn sum_to(n:i64) -> i64 {\n  if (1) == 0 { ret \"12 } else { print(\"nos2 Fieroickmission to mark a prograt in [Trat and kerrorive in \") { ret \"1 + 1 ",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpy_9k05j6/cand.tok: line 2: unexpected 'in'"
+     },
+     "repaired_program": "fn sum_to(n:i64) -> i64 {\n  if (1) == 0 { ret \"12 } else { print(\"nos2 Fieroickmission to mark a prograt in [Trat and kerrorive in \") { ret \"1 + 1 ]}}\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmp8qgise0g/cand.tok: line 2: unexpected 'in'"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn sum_to(n:i64) -> i64 {\n  ",
+     "seed": 131,
+     "program": "fn sum_to(n:i64) -> i64 {\n  total := 0\n  :i64 }",
+     "tokens_generated": 9,
+     "stopped_balanced": true,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpsw7_tao9/cand.tok: line 3: unexpected ':'"
+     },
+     "repaired_program": "fn sum_to(n:i64) -> i64 {\n  total := 0\n  :i64 }\n  ret 0\n\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpi5kfnitq/cand.tok: line 3: unexpected ':'"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn main() !io {\n  print(",
+     "seed": 140,
+     "program": "fn main() !io {\n  print(popcount(255)); print(\" \")\n  print(popcount(1000)\n  for  != 0..n in {\n    if !pings ot three chaunts othens from mal amoutes hlayer and hold print",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpg7dre70n/cand.tok: line 4: expected ',', got 'for'"
+     },
+     "repaired_program": "fn main() !io {\n  print(popcount(255)); print(\" \")\n  print(popcount(1000)\n  for  != 0..n in {\n    if !pings ot three chaunts othens from mal amoutes hlayer and hold print})}\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmplij3ay0v/cand.tok: line 4: expected ',', got 'for'"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn main() !io {\n  print(",
+     "seed": 141,
+     "program": "fn main() !io {\n  print(areas(0.25)); print(\" \")\n  print(run(0x40, 9990, 43000, 0x500)\n  print(sflon by 1024 < 27 {\n    if   != 0 { ret \"bare } else { print(\"AModderge ",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpe1hqbtbu/cand.tok: line 4: expected ',', got 'print'"
+     },
+     "repaired_program": "fn main() !io {\n  print(areas(0.25)); print(\" \")\n  print(run(0x40, 9990, 43000, 0x500)\n  print(sflon by 1024 < 27 {\n    if   != 0 { ret \"bare } else { print(\"AModderge }}))}\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpnn33r9wz/cand.tok: line 4: expected ',', got 'print'"
+     }
+    },
+    {
+     "prompt": "<tok>\nstruct Point { x:i64, y:i64 }\nfn main() !io {\n  ",
+     "seed": 150,
+     "program": "struct Point { x:i64, y:i64 }\nfn main() !io {\n  a:Status b:Ptst:2, y:10, b:a.y}",
+     "tokens_generated": 21,
+     "stopped_balanced": true,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmplhdxa74g/cand.tok: line 3: unexpected ':'"
+     },
+     "repaired_program": "struct Point { x:i64, y:i64 }\nfn main() !io {\n  a:Status b:Ptst:2, y:10, b:a.y}\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpzt5vcw9h/cand.tok: line 3: unexpected ':'"
+     }
+    },
+    {
+     "prompt": "<tok>\nstruct Point { x:i64, y:i64 }\nfn main() !io {\n  ",
+     "seed": 151,
+     "program": "struct Point { x:i64, y:i64 }\nfn main() !io {\n  q := alloc(Qe8)\n  r := alloc(Player5)?\n  ret \"bindd { Red => Light, Gen, Green => Light.Blue } } else { print(n(l:0, b:Di, Mot}); ",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpmbm5snjq/cand.tok: line 5: newline in string"
+     },
+     "repaired_program": "struct Point { x:i64, y:i64 }\nfn main() !io {\n  q := alloc(Qe8)\n  r := alloc(Player5)?\n  ret \"bindd { Red => Light, Gen, Green => Light.Blue } } else { print(n(l:0, b:Di, Mot}); \"}\n",
+     "repair": {
+      "compiled": false,
+      "failure": "other: tokc: /tmp/tmpf464lie4/cand.tok: line 3: alloc is written alloc(T, n), T = i64/i",
+      "err_tail": "tokc: /tmp/tmpf464lie4/cand.tok: line 3: alloc is written alloc(T, n), T = i64/i32/u8/bool/f64, a struct/enum, or fn(...) for fn values"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn count(xs:[]i64) -> i64 {\n  ",
+     "seed": 160,
+     "program": "fn count(xs:[]i64) -> i64 {\n  lo := 0\n  ; x := xs - 1, 2\n  }",
+     "tokens_generated": 21,
+     "stopped_balanced": true,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmp6083btep/cand.tok: line 3: unexpected ','"
+     },
+     "repaired_program": "fn count(xs:[]i64) -> i64 {\n  lo := 0\n  ; x := xs - 1, 2\n  }\n  ret 0\n\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmp6nh7ji2i/cand.tok: line 3: unexpected ','"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn count(xs:[]i64) -> i64 {\n  ",
+     "seed": 161,
+     "program": "fn count(xs:[]i64) -> i64 {\n  ret (89) * 364 + n err(6) }",
+     "tokens_generated": 21,
+     "stopped_balanced": true,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "missing main",
+      "err_tail": "tokc: /tmp/tmpo2n3p5n_/cand.tok: no main function"
+     },
+     "repaired_program": "fn count(xs:[]i64) -> i64 {\n  ret (89) * 364 + n err(6) }\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "repair": {
+      "compiled": false,
+      "failure": "undeclared/unknown name",
+      "err_tail": "tokc: /tmp/tmphqtbrszb/cand.tok: line 2: unknown variable n"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn greet(name:[]u8) !io {\n  ",
+     "seed": 170,
+     "program": "fn greet(name:[]u8) !io {\n  if \"tok len(s) - len(data) { eprint(\"fasudwidffix:\") } else { print(is_pha(true() { ret false } } } } else { print(\"toend_iven(mpty with holds_with adra",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpm1wzujs6/cand.tok: line 2: expected '{', got 'fasudwidffix'"
+     },
+     "repaired_program": "fn greet(name:[]u8) !io {\n  if \"tok len(s) - len(data) { eprint(\"fasudwidffix:\") } else { print(is_pha(true() { ret false } } } } else { print(\"toend_iven(mpty with holds_with adra)}\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpncq6iqml/cand.tok: line 2: expected '{', got 'fasudwidffix'"
+     }
+    },
+    {
+     "prompt": "<tok>\nfn greet(name:[]u8) !io {\n  ",
+     "seed": 171,
+     "program": "fn greet(name:[]u8) !io {\n  i := len(datas)\n  if  != len(path:[]Tok:[]u8, fix:[]u8) -> bool {\n  if !needleit else { ret \"flang\", \"tok  \"\n  start := 0\n  1; i += 1\n  }\n  ret (1 == --4",
+     "tokens_generated": 80,
+     "stopped_balanced": false,
+     "masked_fallbacks": 0,
+     "specials_emitted": 0,
+     "raw": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpimh3e64a/cand.tok: line 3: unexpected '!='"
+     },
+     "repaired_program": "fn greet(name:[]u8) !io {\n  i := len(datas)\n  if  != len(path:[]Tok:[]u8, fix:[]u8) -> bool {\n  if !needleit else { ret \"flang\", \"tok  \"\n  start := 0\n  1; i += 1\n  }\n  ret (1 == --4)}}\nfn main() !io { print(0); print(\"\\n\") }\n",
+     "repair": {
+      "compiled": false,
+      "failure": "parse/syntax",
+      "err_tail": "tokc: /tmp/tmpwc3ua30_/cand.tok: line 3: unexpected '!='"
+     }
+    }
+   ]
+  }
+ },
+ "mask": {
+  "calls": 2258,
+  "ms_mean": 5.8,
+  "ms_median": 3.81,
+  "ms_p95": 23.7,
+  "ms_max": 69.08,
+  "allowed_mean": 531.1,
+  "allowed_min": 76,
+  "allowed_median": 605.0
+ }
+}

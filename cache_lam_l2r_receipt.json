@@ -1,0 +1,132 @@
+{
+ "round": "Q",
+ "local_only": true,
+ "training": false,
+ "checkpoint": "checkpoints/cycle6_tok_bpe_fim.npz",
+ "format_context": "L2R completion (cache is host-side)",
+ "default_format_unchanged": "psm",
+ "blocks_used": {
+  "confirm": 46,
+  "tune": 41
+ },
+ "lams": [
+  0.0,
+  0.02,
+  0.04,
+  0.06,
+  0.08,
+  0.1,
+  0.12,
+  0.15,
+  0.2
+ ],
+ "bars": {
+  "q1_confirm_nll_gain_min": 0.03,
+  "q2_top1_drop_max": 0.005,
+  "q3_lam_range": [
+   0.02,
+   0.15
+  ]
+ },
+ "tune": {
+  "0.0": {
+   "nll_per_token": 1.8134,
+   "top1": 0.6022,
+   "n": 2187
+  },
+  "0.02": {
+   "nll_per_token": 1.7583,
+   "top1": 0.6027,
+   "n": 2187
+  },
+  "0.04": {
+   "nll_per_token": 1.7418,
+   "top1": 0.6022,
+   "n": 2187
+  },
+  "0.06": {
+   "nll_per_token": 1.7341,
+   "top1": 0.6017,
+   "n": 2187
+  },
+  "0.08": {
+   "nll_per_token": 1.731,
+   "top1": 0.6022,
+   "n": 2187
+  },
+  "0.1": {
+   "nll_per_token": 1.731,
+   "top1": 0.6022,
+   "n": 2187
+  },
+  "0.12": {
+   "nll_per_token": 1.7332,
+   "top1": 0.6017,
+   "n": 2187
+  },
+  "0.15": {
+   "nll_per_token": 1.7397,
+   "top1": 0.6036,
+   "n": 2187
+  },
+  "0.2": {
+   "nll_per_token": 1.757,
+   "top1": 0.6045,
+   "n": 2187
+  }
+ },
+ "confirm": {
+  "0.0": {
+   "nll_per_token": 1.7687,
+   "top1": 0.6022,
+   "n": 2587
+  },
+  "0.02": {
+   "nll_per_token": 1.7109,
+   "top1": 0.6019,
+   "n": 2587
+  },
+  "0.04": {
+   "nll_per_token": 1.696,
+   "top1": 0.6026,
+   "n": 2587
+  },
+  "0.06": {
+   "nll_per_token": 1.6896,
+   "top1": 0.603,
+   "n": 2587
+  },
+  "0.08": {
+   "nll_per_token": 1.6876,
+   "top1": 0.6038,
+   "n": 2587
+  },
+  "0.1": {
+   "nll_per_token": 1.6885,
+   "top1": 0.6038,
+   "n": 2587
+  },
+  "0.12": {
+   "nll_per_token": 1.6915,
+   "top1": 0.6038,
+   "n": 2587
+  },
+  "0.15": {
+   "nll_per_token": 1.6991,
+   "top1": 0.6034,
+   "n": 2587
+  },
+  "0.2": {
+   "nll_per_token": 1.7179,
+   "top1": 0.603,
+   "n": 2587
+  }
+ },
+ "chosen_lam_from_tune": 0.08,
+ "q1": true,
+ "q2": true,
+ "q3": true,
+ "confirm_nll_gain": 0.0811,
+ "confirm_top1_drop": -0.0016,
+ "verdict": "cache_lam_ready"
+}

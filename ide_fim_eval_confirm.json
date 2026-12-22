@@ -1,0 +1,108 @@
+{
+ "tok_cycle6": {
+  "baseline32": {
+   "n": 48,
+   "mean_edit_sim": 0.2602,
+   "exact": 0,
+   "mean_tokens": 30.98,
+   "mean_prefix_match_tokens": 0.35,
+   "mean_overshoot_tokens": 11.83,
+   "repeat6_middles": 10,
+   "repeat6_rate": 0.2083
+  },
+  "no_repeat4": {
+   "n": 48,
+   "mean_edit_sim": 0.2611,
+   "exact": 0,
+   "mean_tokens": 30.4,
+   "mean_prefix_match_tokens": 0.35,
+   "mean_overshoot_tokens": 11.27,
+   "repeat6_middles": 0,
+   "repeat6_rate": 0.0
+  },
+  "cache_lam0.1": {
+   "n": 48,
+   "mean_edit_sim": 0.259,
+   "exact": 0,
+   "mean_tokens": 31.33,
+   "mean_prefix_match_tokens": 0.35,
+   "mean_overshoot_tokens": 12.02,
+   "repeat6_middles": 10,
+   "repeat6_rate": 0.2083
+  },
+  "cache+no_repeat6": {
+   "n": 48,
+   "mean_edit_sim": 0.2585,
+   "exact": 0,
+   "mean_tokens": 31.17,
+   "mean_prefix_match_tokens": 0.35,
+   "mean_overshoot_tokens": 11.85,
+   "repeat6_middles": 0,
+   "repeat6_rate": 0.0
+  },
+  "cache+no_repeat4": {
+   "n": 48,
+   "mean_edit_sim": 0.2628,
+   "exact": 0,
+   "mean_tokens": 30.9,
+   "mean_prefix_match_tokens": 0.35,
+   "mean_overshoot_tokens": 11.6,
+   "repeat6_middles": 0,
+   "repeat6_rate": 0.0
+  }
+ },
+ "rust_phase1": {
+  "baseline32": {
+   "n": 48,
+   "mean_edit_sim": 0.1863,
+   "exact": 0,
+   "mean_tokens": 32.0,
+   "mean_prefix_match_tokens": 0.19,
+   "mean_overshoot_tokens": 8.0,
+   "repeat6_middles": 37,
+   "repeat6_rate": 0.7708
+  },
+  "no_repeat4": {
+   "n": 48,
+   "mean_edit_sim": 0.228,
+   "exact": 0,
+   "mean_tokens": 31.44,
+   "mean_prefix_match_tokens": 0.19,
+   "mean_overshoot_tokens": 7.67,
+   "repeat6_middles": 0,
+   "repeat6_rate": 0.0
+  },
+  "cache_lam0.1": {
+   "n": 48,
+   "mean_edit_sim": 0.1844,
+   "exact": 0,
+   "mean_tokens": 32.0,
+   "mean_prefix_match_tokens": 0.19,
+   "mean_overshoot_tokens": 8.0,
+   "repeat6_middles": 42,
+   "repeat6_rate": 0.875
+  },
+  "cache+no_repeat6": {
+   "n": 48,
+   "mean_edit_sim": 0.2104,
+   "exact": 0,
+   "mean_tokens": 32.0,
+   "mean_prefix_match_tokens": 0.19,
+   "mean_overshoot_tokens": 8.0,
+   "repeat6_middles": 0,
+   "repeat6_rate": 0.0
+  },
+  "cache+no_repeat4": {
+   "n": 48,
+   "mean_edit_sim": 0.2312,
+   "exact": 0,
+   "mean_tokens": 31.1,
+   "mean_prefix_match_tokens": 0.19,
+   "mean_overshoot_tokens": 7.42,
+   "repeat6_middles": 0,
+   "repeat6_rate": 0.0
+  }
+ },
+ "seconds": 1339.6,
+ "at": "2026-12-22T17:53:14Z"
+}

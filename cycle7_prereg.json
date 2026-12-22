@@ -1,0 +1,170 @@
+{
+ "aio_time_basis": {
+  "aio_untouched_round_p": true,
+  "eval_budget_minutes": 15,
+  "measured": "0.58 s/step batch8 seq128 on AIO (rust 3000 steps in 29 min, OPTIMIZATION.md)",
+  "not_claimed": "fasttrain batch32 AIO speedup (unmeasured on AIO); first 20 steps timed as a gate, abort/re-price if >2 s/step",
+  "scaling_assumption": "seq256 step ~2x seq128 (positions); attention is quadratic in seq but small at d224/L2, range allows up to ~1.5x the naive estimate"
+ },
+ "arms": [
+  {
+   "aio_minutes_naive": 5.8,
+   "aio_minutes_range": [
+    6,
+    9
+   ],
+   "batch": 8,
+   "id": "A_equal_positions",
+   "note": "same token positions as cycle6; half the optimizer steps at double seq",
+   "positions": 614400,
+   "seq": 256,
+   "steps": 300,
+   "vs_cycle6_positions": 1.0
+  },
+  {
+   "aio_minutes_naive": 11.6,
+   "aio_minutes_range": [
+    12,
+    18
+   ],
+   "batch": 8,
+   "id": "B_double_positions_recommended",
+   "note": "same step count as cycle6; recommended primary arm",
+   "positions": 1228800,
+   "seq": 256,
+   "steps": 600,
+   "vs_cycle6_positions": 2.0
+  },
+  {
+   "aio_minutes_naive": 11.6,
+   "aio_minutes_range": [
+    12,
+    18
+   ],
+   "batch": 8,
+   "id": "C_psm_control",
+   "note": "optional: identical bundle, fmt='psm' FIM rows only; isolates SPM order from middle-only/block/seq256. B+C total range 24-36 min train + eval",
+   "positions": 1228800,
+   "seq": 256,
+   "steps": 600,
+   "vs_cycle6_positions": 2.0
+  }
+ ],
+ "baseline_packs": {
+  "rust_phase1": {
+   "greedy_sim_cap16": {
+    "l2r": 0.2767,
+    "psm": 0.2195,
+    "spm_untrained": 0.2545
+   },
+   "join_gap_closed_cap16": {
+    "l2r": -0.156,
+    "psm": -0.087,
+    "spm_untrained": -0.076
+   },
+   "tf_middle_nll": {
+    "l2r": 3.1012,
+    "psm": 3.2881,
+    "spm_untrained": 3.233
+   }
+  },
+  "tok_cycle6": {
+   "batch": 8,
+   "greedy_sim_cap16": {
+    "l2r": 0.4585,
+    "psm": 0.3062,
+    "spm_untrained": 0.3692
+   },
+   "join_gap_closed_cap16": {
+    "l2r": -0.049,
+    "psm": -0.24,
+    "spm_untrained": -0.109
+   },
+   "positions": 614400,
+   "seq": 128,
+   "steps": 600,
+   "tf_middle_nll": {
+    "l2r": 1.6049,
+    "psm": 2.0097,
+    "spm_untrained": 1.771
+   }
+  }
+ },
+ "date": "2026-12-22",
+ "decision_owner": "Erin: L2R default vs SPM flip vs train SPM/FIM cycle7; this doc prices the training option only, default stays PSM",
+ "erin_options": [
+  "B only (~12-18 min AIO train + ~15 eval): cheapest decisive suffix-use test",
+  "B+C (~24-36 min + eval): also isolates SPM order from the rest of the bundle",
+  "A only (~6-9 min + eval): equal-positions, weakest dose",
+  "skip training, flip L2R default on M evidence (no AIO time; suffix edits unserved)",
+  "skip training, flip SPM (dominated by L2R in M except Rust join-TF; not recommended on current numbers)"
+ ],
+ "eval_protocol": {
+  "compile_rate": "reported, not a bar (0/16 baseline on cycle6 even constrained)",
+  "pack_steps": "int8 pack + Q2 elf parity (ids == Python) before any greedy numbers count, as rounds G-M",
+  "reuse": "ide_fim_eval3.py (K suffix ablation) + ide_fim_eval4.py (M join + N stop) + ide_fim_eval5.py (O caps) pointed at the cycle7 int8 pack; same held cases, bars above fixed before training",
+  "rust": "cycle7 is Tok only; rust phase-2 SPM/FIM is a separate Erin call (same recipe would apply, rust held spans protocol)"
+ },
+ "kind": "cycle7_preregistration",
+ "machine_readable_twin_of": "CYCLE7_PREREG.md",
+ "recipe": {
+  "batch": 8,
+  "batch_code": "cycle7_prep.make_batch7(fmt='mixed', fim_frac=0.75, spm_share_of_fim=0.8, middle_weight=2.0) -- implemented + unit-tested round P, no training run",
+  "checkpoints": "every 150 steps; primary endpoint is the FINAL checkpoint, intermediates descriptive only (no cherry-picking)",
+  "data": "cycle6 pool unchanged: same mix weights, header-strip, held-outs untouched (pool 718936 tok, unique 228851); no new data, so format/bundle is the only change",
+  "fim_frac": 0.75,
+  "from": "scratch, seed 20261219 (cycle6 seed/init), vocab771 FIM tokenizer, cfg unchanged (d224 L2 ctx256, 1024000 params)",
+  "loss": "middle-only on FIM rows (middle + doc-sep), middle_weight 2.0; L2R rows weight 1 everywhere",
+  "loss_mass": {
+   "assumed_middle_plus_docsep": 28.5,
+   "fim_share": 0.4005,
+   "fim_weighted_positions_per_batch": 342,
+   "l2r_weighted_positions_per_batch": 512
+  },
+  "optimizer": "Muon hidden lr0.02 + AdamW lr2e-3 beta2=0.95 wd0.1 + WSD (cycle6 recipe, batch8 so no lr-scale change)",
+  "row_mix_batch8": {
+   "l2r": 2,
+   "psm_fim": 1,
+   "spm_fim": 5
+  },
+  "seq": 256,
+  "spans": "block-aligned (line start/end, equal brace depth), middle 12-43, min_ctx 20; measured tier block 388/400, line 7, any 5 at seq128 (cycle7_prep_receipt.json)",
+  "spm_share_of_fim": 0.8
+ },
+ "risks_and_falsifiers": [
+  "600 steps may simply be too few to teach suffix use at 1M params: K bars failing at B does not prove SPM unteachable, only untaught at this budget; A vs B gap is the dose signal",
+  "middle_weight 2.0 + fim_frac 0.75 is a judgment, not measured: loss-mass arithmetic is in the doc, the value is not tuned on held data",
+  "block-aligned spans train statement middles; cursor-mid-line completion is covered only by L2R rows + tier fallbacks -- greedy sim on the M protocol (mid-block middles) may understate IDE feel either way",
+  "seq256 doubles positions per step: B is 2x cycle6 compute, so B-vs-cycle6 gains confound bundle with budget unless arm C (or A) also runs"
+ ],
+ "round": "P",
+ "status": "pre_registered_not_run",
+ "success_bars": {
+  "completion_vs_l2r": {
+   "bar": "SPM greedy sim >= cycle6 L2R sim - 0.01 (Tok >=0.4485) AND SPM TF middle NLL <= cycle6 L2R 1.6049 + 0.02",
+   "stretch": "SPM beats L2R on both (suffix finally pays for itself)"
+  },
+  "join_M": {
+   "also_report": "join TF NLL, window sim, overlap>=4 vs M rows",
+   "bar": "SPM cap16 join gap-closed > 0 (inserting the middle makes the suffix head MORE predictable than inserting nothing; at cap16 every format/pack negative in M; round O found only Rust FIM cap8 positive, +0.0567 PSM / +0.0083 SPM, at large sim cost)"
+  },
+  "l2r_regression_guard": {
+   "bar": "L2R TF middle NLL <= cycle6 1.6049 + 0.02 and held bpc not worse than cycle6 primary by >0.02",
+   "why": "FIM rows are 75% of rows / ~40% of loss mass; the pack must not stop being a completer"
+  },
+  "primary_suffix_use_K": {
+   "both_required": true,
+   "k1_tf": "SPM real-suffix middle NLL beats empty AND shuffled AND wrong-file suffix by >=0.02 each (Tok held 75; cycle6 SPM gains were +0.0077/+0.0008/+0.0362, PSM negative)",
+   "k3_greedy": "SPM greedy sim (cap16+nr4, n=48) drops >=0.01 real->wrong suffix (cycle6 SPM drop +0.0003 Tok / +0.0049 Rust = no use)"
+  },
+  "stop_N": {
+   "bar": "TF argmax-stop after true middle >=0.5 AND greedy stop-by-32 >=0.5 (N bar; cycle6 <=0.19)",
+   "if_failed": "cap16 stays regardless of other wins (round O: no cap replaces 16; shorter caps join better but sim cost -0.018 to -0.052 mean)"
+  },
+  "verdict_labels": {
+   "completion_only": "completion clears, K or join fails -> SPM is a better prefix completer, still not suffix fit; L2R-default question stays open",
+   "no_gain": "completion fails -> bundle did not pay; keep cycle6 pack, default decision returns to L2R vs PSM on M evidence",
+   "suffix_use_taught": "K1+K3+completion+join all clear -> SPM default candidate, Erin's flip call with evidence"
+  }
+ }
+}

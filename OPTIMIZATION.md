@@ -310,3 +310,368 @@ load-verified 1,024,000) are the better L2R candidate; ship call
 is Erin's, nothing pushed. Next FIM fix candidates: SPM format,
 middle-only loss mask, block-aligned FIM spans, longer training,
 train seq 256 so IDE prefix+suffix fits the trained length.
+
+### Cycle 7 prep — FIM fixes prototyped (SPM + middle-only + block-aligned), grammar-mask-v3
+
+Local only, no long training (Erin's AIO busy), nothing pushed,
+weights untouched. Code `cycle7_prep.py` + `tests/test_cycle7_prep.py`
+(6 tests) + receipt `cycle7_prep_receipt.json`; `model2.py` gained
+optional per-position `loss_weights` in forward/backward (None =
+old plain mean, unit-tested identical loss+grads; masked grad
+finite-difference checked).
+
+Diagnosis of cycle-6 FIM failure (middle NLL 2.0100 vs L2R 1.6045),
+three compounding causes: (1) loss dilution — middle is 12-43 of
+128 FIM-row targets, so ~78% of FIM-row loss taught predicting the
+already-given prefix/suffix; (2) PSM order puts the prefix tail
+(cursor context, most predictive) a whole suffix away from the
+middle in RoPE distance; (3) random token cuts practise mid-line
+fragments, not cursor-in-a-block infill. Fixes prototyped:
+SPM order (`<fim_suf>` suffix `<fim_pre>` prefix `<fim_mid>` middle
+doc-sep, same specials/vocab), middle-only loss mask (weight 1 on
+middle+doc-sep targets, L2R rows all-1, normalised by weight sum),
+block-aligned spans (middle = whole lines, brace depth equal at
+both cuts; fallback line -> any, tier reported). Tokenizer trap
+found by the tests: vocab771 BPE merges newline+indent into one
+whitespace piece (`"\n  "`), so line-start = code token after a
+whitespace-with-newline piece; a naive `endswith("\n")` check
+silently degenerates to random cuts. On 400 real pool spans
+(seq128 geometry): block 388 / line 7 / any 5.
+
+Teacher-forced eval on cycle-6 weights, identical 75-block
+protocol (reproduces PSM 2.0100 / L2R 1.6045 exactly): **SPM
+zero-shot 1.7708, argmax 0.6168** — a format the model never
+trained on already beats trained PSM by 0.24 NLL/token, still
+behind L2R 1.6045. Format order is a real lever; suffix
+conditioning still not net-positive until trained properly.
+
+Smoke fine-tunes from cycle-6 weights (24 steps/bundle, batch8
+seq128, params discarded): at Adam LR 1e-3/Muon 0.01 fresh
+optimizer, both bundles got worse (old PSM 2.0100->2.0439, new
+SPM 1.7708->1.8908) -- too hot for fine-tuning, not evidence
+about the bundle. At 10x gentler LR (1e-4/0.001): old PSM
+1.9979 / SPM 1.7644 / L2R 1.5970; new SPM 1.7685 / L2R 1.6002
+(block tier 93/96 FIM rows). Movements are ~0.01 NLL, i.e.
+inconclusive at 24 steps; plumbing verified (tiers, masked loss,
+no NaN, no harm at sane LR). The zero-shot SPM gap above is the
+prep's actual signal.
+
+Pre-register before any cycle-7 train: (a) seq256 (ctx already
+256) — equal positions vs cycle 6 is batch8/seq256/300 steps or
+batch4/seq256/600, do not silently double budget; (b) with
+middle-only mask at fim_frac 0.5, FIM is only ~18% of weighted
+loss mass at seq128 (~28/(128+28) per row pair; less at seq256
+unless middle length scales) — decide fim_frac 0.5 vs 0.75 and
+middle length range up front; (c) verdict rule: SPM middle NLL <
+same-checkpoint L2R middle NLL on the 75-block protocol AND
+stripped bpc not worse than cycle 6 by more than a stated margin.
+From-scratch vs fine-tune-from-cycle6 also to decide: fine-tune
+inherits PSM habits (smoke above), from-scratch is the clean read
+but costs the full run.
+
+Grammar-mask-v3 prototype (queue item 3): `grammar_mask_v3(prefix,
+bpe)` in `cycle7_prep.py` ports cycle-3 mask v2 to vocab771 by
+running `cycle3.piece_ok` over FimBPE pieces, plus explicit ban of
+FIM specials 768-770 and doc-sep — needed because piece_ok's
+in-string/in-comment early return allows specials there and
+doc-sep almost everywhere (verified). Allowed counts on sample
+prefixes: 604/771 after `fn main() !io {`, 78/771 after `ret `,
+751/771 inside a string; ~2-8ms per mask build in Python (771
+piece_ok calls) — fine for generate-k reranking, cache by prefix
+state if used per-token in the IDE. Not yet wired into a
+constrained-compile arm on cycle-6 weights; that is the next
+cheap step (16 jobs, mask+repair, compare vs 0/16 unconstrained).
+
+### Quantization eval — post-hoc, cycle-6 weights (2026-12-22)
+Erin sent a Medium piece on quantization+distillation, asked
+what's useful. Tested no-retrain rounding of cycle-6 weights
+(`quantize_eval.py`, receipt `quantize_receipt.json`, tests
+`tests/test_quantize.py` 4/4): 2-D matrices only, biases/norms
+stay float32, symmetric scales, held-out stripped streams capped
+8,192 tokens each (identical windows per variant; fp32 capped
+mean_all10 1.2237 = receipt stripped number, so cap is not
+distorting).
+
+| variant | file est. | mean bpc | delta |
+|---|---|---|---|
+| fp32 | 4,104,747 | 1.2237 | — |
+| int8 per-tensor | 1,049,199 | 1.2250 | +0.0013 |
+| int8 per-channel | 1,065,175 | 1.2236 | -0.0001 (free) |
+| int4 per-tensor | 539,935 | 1.3570 | +0.1333 |
+| int4 per-channel | 555,911 | 1.2633 | +0.0396 (~3%) |
+| int2 per-channel | 301,279 | 3.5234 | +2.30 (destroyed) |
+| 1-bit per-channel | 173,963 | 2.8460 | +1.62 (destroyed) |
+
+Verdict: **int8 per-channel is the shipping format** — 3.85x
+smaller, zero measured loss; ideal for embedding in Tok IDE.
+int4 per-channel is a real option if size ever binds harder
+(7.4x, ~3% bpc cost). The article's 32x 1-bit headline does
+NOT transfer post-hoc: 1-bit/int2 rounding destroys a model
+this small (needs quantization-aware training, not rounding).
+Compute stays float32 after dequant-on-load (forward ~2,000
+tok/s seq128 both ways, dequant ~4ms), so no speed gain until
+the Tok runtime grows int8 kernels — win is size/load only.
+Distillation note: author-AI corpus is already text-form
+teacher->student; true soft-target distillation is a later
+cycle (train 10,240k rung on AIO, distill into 1,024k), not now.
+
+### Grammar-mask-v3 constrained-compile arm — cycle-6 weights (2026-12-22)
+
+Local only, cheap CPU, no training, nothing pushed, weights
+untouched (md5 `139f3db2…ad46` before/after, asserted in-script).
+Code `grammar_mask_eval.py`, receipt `grammar_mask_v3_receipt.json`
+(all 48 programs + tokc error tails), tests
+`tests/test_grammar_mask_eval.py` 4/4 (+ cycle7-prep 6/6 re-run).
+Same 16 jobs as the cycle-6 baseline (8 prompts x seeds
+100+10*pi+s, 80 tokens, temp 0.8/topk40/topp0.95/rep1.15, tokc
+x86_64). Arms: A unconstrained paired re-run (baseline receipt
+0/16 was float64 generate2; A is float32, cycle-3 sampler — same
+settings, not bit-identical RNG), B mask-v3 per token, C mask-v3 +
+stop-when-balanced. Every program compiled raw and after
+cycle-3 `repair` (scaffold: close brackets/string, default ret,
+stub main), so mask / early-stop / scaffold effects separate.
+Cycle-6 rope+tied cannot use cycle-3 KV step (flags=0 only);
+generation batches each prompt's 2 seeds through full forward.
+
+| arm | raw | +repair | gen s |
+|---|---|---|---|
+| A unconstrained | 0/16 | 0/16 | 53.8 |
+| B mask-v3 | 0/16 | 0/16 | 72.6 |
+| C mask-v3 + stop-balanced | 0/16 | **1/16** | 47.6 |
+
+Verdict: **mask-v3 alone does not move compile rate** (0/16 =
+baseline). The only compile is C+repair, seed 110 `square`: stopped
+at 26 tokens, body `if (x+1) > 0 { ret -1 } ret -1`, repair added
+the stub main — compiles, semantically degenerate (constant -1),
+n=16 so 1/16 is within noise of 0. Scaffold, not model skill.
+
+What the mask does do: FIM-special/doc-sep emissions 4 (A) -> 0
+(B/C), masked fallbacks 0/2258 calls, undeclared-name failures
+after repair 5 (A) -> 0 (B). What it does not do: syntax. All 16
+B-raw failures are tokc parse errors (`expected ')', got 24`,
+`unexpected '!='`, `expected '{', got 'fasudwidffix'`…); C+repair
+failures 13 parse / 1 alloc-form / 1 undeclared of 15. Root cause
+is selectivity: allowed pieces mean 531, median 605 of 771 (78%),
+min 76 — bracket/operator/identifier heuristics pass most of the
+vocab, and the partial-declaration loophole (a name being spelled
+may later close with `:=`) lets gibberish identifiers through.
+Early stop is the one clear lever: C stopped balanced on 5/16
+(9-26 tokens); B with identical seeds ran past the closed fn into
+garbage (`fn (x:i64) -> !i64 {…`) on the winning seed — C's
+program is a prefix of B's on 16/16. Next compile lever is a real
+parser-state mask (v4) and/or generate-k + compile reranking, not
+more heuristics of this kind; queue item 3 stays open in that form.
+
+Mask latency, 2,258 calls as shipped (re-runs `_init_pieces` per
+call): mean 5.8ms, median 3.81ms, p95 23.7ms, max 69.1ms.
+Re-profiled on stored prefixes, medians 1.5-7.8ms varying by
+prefix state, not length — p95 tail is likely sandbox contention
+(other lanes running), not mask cost; median ~4ms/token is the
+honest planning number, cacheable by prefix state in the IDE.
+
+### Cycle 7 pre-registration — finalised defaults (no train yet)
+
+Decisions the prep section left open, defaulted here so the run
+needs only Erin's go + a free box; change any before launch, not
+after seeing results. (a) Budget: equal positions to cycle 6
+(614,400) at seq256 = batch4 x 600 steps (keeps step count /
+optimizer schedule shape; batch8 x 300 is the alternative).
+(b) FIM share: fim_frac 0.75 with middle-only loss and middle
+12-43 tokens scaled x2 at seq256 (24-86), so FIM is ~35-40% of
+weighted loss mass instead of ~18%; L2R rows keep the bpc anchor.
+(c) Format/bundle: SPM + middle-only + block-aligned (prep bundle),
+from scratch (fine-tune inherits PSM habits; smoke was
+inconclusive), same corpus wiring/held-outs/seed as cycle 6,
+vocab771, exact 1,024,000. (d) Verdict rule: KEEP iff SPM middle
+NLL < same-checkpoint L2R middle NLL on the 75-block protocol
+AND stripped mean_all10 bpc <= cycle-6 1.2237 + 0.02 margin;
+else REVERT to cycle 6 as L2R candidate. (e) Compile eval in the
+same run: arm C protocol above (mask-v3 + stop + repair labelled
+scaffold) vs 0/16 baseline, plus generate-k rerank only if k and
+latency budget are stated before generation. Train/ship call is
+Erin's; AIO busy with rust training, nothing started.
+
+### Fast trainer pieces (2026-12-22, Erin: build them)
+Local only, nothing pushed. Shared `fasttrain.py` in tok-ai-model
++ rust-ai-mini (identical), wired into `cycle6.py` and
+`train_rust.py`; tests `tests/test_fasttrain.py` 7/7 both repos.
+
+Profile (sandbox, contended by other lanes, batch8 seq128):
+forward ~1.57s, backward ~3.31s, Muon Newton-Schulz ~3.14s —
+NS was ~39% of step, running float64. Fixes: NS now float32
+(max-abs diff vs fp64 3.7e-05 on real grads; Muon reference is
+bf16/fp32) and RoPE tables float32 (fp64 tables promoted rope
+math). Softmax/logits GEMM is inside forward/backward shares.
+
+Built:
+- Larger batch: `--batch` even >=2 validated; `--lr-scale
+  sqrt|linear|none` vs tuned batch8 (sqrt default, cap 4x;
+  batch32 -> LR x2 sqrt). Baseline batch8 unchanged (scale 1.0).
+- Batch prefetch: `--prefetch 2` producer thread, deterministic
+  (same RNG order as inline, test-verified). Caveat: checkpoint
+  rng_state is up to depth batches ahead, so exact-resume
+  reproducibility wants `--prefetch 0`.
+- Sequence packing: `pack_sequences` for doc-list corpora
+  (phase-2 public data); current stream sampling is already
+  implicit packing, no padding waste to reclaim there.
+- Cadence: `--log-every` / `--ckpt-every` options both trainers;
+  rust `run_aio.sh` env BATCH/LOG_EVERY/CKPT_EVERY/LR_SCALE.
+- Threads: run_aio.sh exports OPENBLAS/OMP/MKL_NUM_THREADS=4
+  (AIO i5-4590S physical cores) before numpy import.
+
+Smoke (sandbox synthetic, contended): batch8 loss
+6.712->6.535->6.205->5.736 over 4 steps, 175 tok/s; batch32
+1 step loss 6.711 (same init), 231 tok/s (+32% tok/s sandbox).
+Expected AIO: NS fp32 + batch32 should cut step time
+materially vs 0.58s/step batch8 fp64-NS baseline; exact number
+needs on-box run (OpenBLAS there vs sandbox BLAS here).
+
+Next AIO run (AFTER current rust resume-to-12000 finishes and
+Erin pulls; do NOT pull mid-train, bash reads run_aio.sh):
+  BATCH=32 STEPS=3000 ./run_aio.sh train
+  # 3000 steps x batch32 = 4x tokens of old 3000x8; for equal
+  # tokens to a 12000x8 run use STEPS=3000 BATCH=32.
+
+### Training-speed article eval — mixed precision / grad accum / ZeRO (2026-12-22)
+Erin sent MachineLearningMastery "3 Ways to Speed Up Model
+Training Without More GPUs" (mixed precision, gradient
+accumulation, ZeRO offloading + data-pipeline/profile bonus).
+All three are GPU-memory techniques; tested cheap in sandbox
+(numpy 1.26.4, contended shared CPU, ~2-6 GFLOPS vs AIO
+OpenBLAS 83.6 GFLOPS model-shape — ratios transfer, absolutes
+do not; rerun on AIO for shipping numbers).
+
+1. **Mixed precision: anti-win on CPU numpy.** Representative
+   cycle-6 matmuls (1024x224 @ 224x672 etc): fp32 104-129ms,
+   fp16 1012-2103ms (**~10-16x slower** — numpy CPU has no
+   fp16 BLAS, it emulates/upcasts), fp64 ~same as fp32 here.
+   bf16 not even available (no ml_dtypes). fp16-stored +
+   cast-to-fp32 per matmul = 57.2ms vs 56.4ms fp32 direct:
+   no gain, just precision loss. The article's 1.5-2x needs
+   GPU tensor cores; i5-4590S Haswell has none (AVX2 fp32 is
+   already our fast path). Keep fp32 training; int8 is for
+   inference shipping (above), not training.
+2. **Gradient accumulation: no speed, only memory.** We are
+   not memory-bound: batch64 seq128 activations are trivial
+   vs 10GB. Real fwd+bwd tok/s sandbox, seq128: batch8 380,
+   batch16 270, batch32 316, batch64 402 (noisy/contended,
+   flat within noise) — bigger batch does not buy throughput
+   at these shapes, and accumulation is strictly batch-N
+   with extra gradient-buffer adds. One real lever hiding
+   here: optimizer pass (Muon Newton-Schulz hidden + Adam
+   rest) is a fixed per-step cost (~1.15s proxy sandbox vs
+   2.7s batch8 step; AIO total step 0.58s so ratio differs
+   there). Fewer, larger steps amortise it — but that trades
+   update count/LR schedule, a convergence decision, not a
+   free speedup. If AIO profiling shows optimizer >~25% of
+   step, try batch16 + LR retune as an A/B, not accum.
+3. **ZeRO/offload: irrelevant at our scale.** 1M params:
+   params+grads+Adam m/v ~16MB (+Muon momentum ~4MB). 10M
+   rung: ~164MB (+41MB). AIO has 10GB. Sharding across
+   devices we don't have solves a problem three orders of
+   magnitude away. Gradient checkpointing likewise: trades
+   compute for memory we are not short of — pure slowdown.
+4. **Data pipeline: already free.** Batch sampling from
+   token stream: 0.02ms batch8 / 0.10ms batch64 (stack) vs
+   seconds per step. No workers/prefetch needed; corpus is
+   pre-encoded arrays in RAM. Profiling bonus tip is the
+   one that transfers: on AIO, split step time fwd/bwd vs
+   optimizer vs checkpoint I/O before optimising anything.
+
+What actually speeds AIO training, ranked: (a) keep fp32 +
+OpenBLAS (already), verify OPENBLAS_NUM_THREADS=4 on box
+(sandbox thread scaling flat 1/2/4 at 56-63ms — BLAS there
+is not the AIO's); (b) profile optimizer share, batch16 A/B
+only if it binds; (c) seq256 geometry decisions are budget
+decisions (cycle-7 pre-register), not speed; (d) the real
+multiplier remains the AIO itself (~7x sandbox) and, later,
+a Tok/C trainer with int8/fp32 kernels if numpy overhead
+ever binds. No code changes from this article.
+
+### Parser-state mask v4 + generate-k rerank — cycle-6 weights (2026-12-22)
+
+Local only, smoke-scale, no training, nothing pushed, weights
+untouched (md5 `139f3db2…ad46` asserted before/after). Code
+`parser_mask_v4.py` + `rerank_eval.py`, receipt
+`rerank_v4_receipt.json` (all 64 candidates + tokc error tails),
+tests `tests/test_parser_mask_v4.py` 5/5 +
+`tests/test_rerank_eval.py` 2/2 (+ grammar-mask-eval 4/4 re-run;
+no pytest in sandbox, test functions run directly).
+
+**Mask v4** replaces v3's bracket/operator heuristics with a
+subset Tok recursive-descent parser as a valid-prefix oracle:
+piece allowed iff prefix+piece is a prefix of some program in the
+grammar, final lexeme allowed partial (`re`->`ret`, `:`->`:=`,
+unterminated string) via completion expansion. State beyond
+syntax: declared-name whitelist with new identifiers only in
+declaration positions (closes v3's gibberish-decl loophole in
+expression position), brace/paren/bracket context via the grammar
+itself, fn return kind/type (empty `ret` in value fn, `ret true`
+in i64 fn banned), `!io` effect (print/readfile/nargs banned in
+pure fns), callable names (`a()` on an i64 param banned), builtin
+arity, and generation-only escape-hatch bans found by smoke
+generation: no new `//` comments (model hides in comments,
+closers swallowed, never balances), must exit an existing
+comment, string cap 24 chars before a closing quote is forced,
+no `//` completion for a trailing `/` (that dead end caused
+11 masked fallbacks in an intermediate run; final run 0).
+Grammar validation: 263/279 corpus .tok files parse (claude +
+deepseek + dr-useful; the 16 rejects are 14 `use`-include callers
+whose included names are unknown in-file, 1 must-reject
+missing-!io, 1 must-reject `!!T`); 5,414/5,418 char-truncation
+prefixes of valid files are valid prefixes (4 fails are
+forward-referenced mutual-recursion calls, banned during
+generation by design). Invalid prefix falls back to v3 mask
+(don't freeze). Selectivity on generation prefixes (3,755 calls):
+v4 allowed mean 216 / median 103 of 771 vs v3 on the same
+prefixes mean 422 / median 599 (v3 receipt mean was 531 on its
+own prefixes). At statement start v4 still allows ~560 (any
+identifier is a potential `name :=`; v4 then forces `:=`).
+Latency is the cost: v4 median 122ms/call in the final run
+(mean 177ms, p95 495ms) under heavy sandbox contention from
+other lanes; an earlier less-contended run measured median
+~60ms. Either way ~15-30x v3's ~4ms median — fine for
+generate-k reranking, needs prefix-state caching / a Tok-side
+port before per-token IDE use.
+
+**Arm D (v4 + stop-balanced, paired seeds = arm C jobs, 16):**
+raw **1/16**, +repair **2/16**, stopped balanced 5/16, fallbacks
+0, specials 0. Baselines (grammar_mask_v3_receipt): A
+unconstrained 0/16 raw 0/16 repair, B v3 0/16 0/16, C v3+stop
+0/16 raw 1/16 repair. Two intermediate v4 runs (before the
+comment-completion fix) also read 1/16 raw, 3/16 repair — the
+raw-compile gain over v3 is consistent but n=16, so 1-2 programs
+is not a proven rate change. The one raw compile is degenerate
+(`a:=136380` in main, Point unused); repair compiles are mostly
+constant-return bodies. Scaffold/semantics caveat stands.
+
+**Generate-k rerank** (same pool: k=8/prompt = 2 paired + 5 extra
+sampled seeds 300+10*pi+s + 1 greedy, all v4+stop, 80 tokens;
+selections per prompt, n=8 prompts):
+
+| selection | raw | +repair |
+|---|---|---|
+| first candidate | 1/8 | 2/8 |
+| greedy | 0/8 | 4/8 |
+| model score (mean logprob) | 1/8 | 5/8 |
+| compile-oracle (raw or repair) | 2/8 | 6/8 |
+| pass@8 (any candidate) | 2/8 prompts | 6/8 prompts |
+
+Pool: 3/64 raw, 14/64 +repair; stopped balanced 26/64.
+Model-score reranking beats first/greedy on repair compiles
+without a verifier; the compile oracle adds 1 prompt over
+model-score (both raw and repair) — in the IDE tokc is available,
+so oracle is deployable there at k compiles of latency, but it
+measures verifier+model, not model alone. Honest limits: prompts
+count/greet never compile in any candidate (0/16 pool each);
+remaining pool repair failures are parse 20, type mismatch 8,
+undeclared 6 — v4 is syntax+name+effect state, not a type
+checker (float literals in i64 exprs, `ok()` outside !T context,
+missing-ret-on-all-paths, char-literal length all still pass).
+Next compile levers, in order: (1) simple type state in the mask
+(literal/operand types, ok/err context, ret-path completeness at
+block close); (2) mask latency (cache by parser state, or port
+to Tok); (3) rejection-harvest under v4+oracle with the quality
+filter (uses params, non-constant ret) for self-distillation —
+pool repair-compile rate 14/64 is now high enough to harvest,
+but most compiles are degenerate, so the filter is the work.

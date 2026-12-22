@@ -1,0 +1,1156 @@
+// tok-ai-mini Q2 inference, written in Tok. Loads TOKGPTQ2 int8
+// per-channel packs (int8_pack.py) AND legacy TOKGPT02 fp32 / v1.
+// Q2: magic+cfg+merges+tokens, per-tensor kind/axis/scales/int8,
+// dequantize on load into the same flat f64 W layout model2.order
+// produces; CRC32 trailer verified before any weight is used;
+// bad magic / CRC / truncation / trailing bytes / bad channel
+// header are REFUSED (print REFUSE <why>, exit 3..8), never
+// silently loaded. Forward = v2: BPE, RoPE, RMSNorm/LN,
+// SwiGLU/GELU/ReLU, tied/untied, KV-cache incremental decode
+// (step_token: O(ctx*d) attention, no recompute), online softmax.
+// Modes: --dump w.bin | --logits w.bin "prompt" |
+//        --greedy w.bin "prompt" n | w.bin "prompt" [n temp seed rep]
+//        --logits-ids w.bin "768,12,769,34,770" |
+//        --greedy-ids w.bin "768,12,769,34,770" n [stop [no_repeat
+//          [cache_lam [cache_pre_ids cache_suf_ids]]]]
+// IDE FIM seam (ide_fim.py): a text prompt can never inject the FIM
+// specials 768/769/770 (bpe_encode is plain-text only), so the IDE
+// builds the PSM/SPM prompt as ids and passes them here. stop=1
+// stops BEFORE emitting a stop id (96 doc-sep, 768/769/770 FIM
+// specials) -- the generated middle only. prompt+n must fit CTX:
+// refused (REFUSE ctx, exit 9), never silently truncated, because
+// the KV-rebuild drop-oldest-half path would destroy FIM structure.
+// Bad/out-of-vocab ids: REFUSE id, exit 9.
+// Round I (2026-12-22): no_repeat + cache-LM ported from ide_fim.py
+// (banned_ngram_tokens / make_cache_hook, exact formula: uni 0.3,
+// bi 3.0, floor 0.01, segment bigrams never across the cursor,
+// P=(1-lam)P_model+lamP_cache). Elf defaults stay RAW (no_repeat=0,
+// cache_lam=0) so baseline trajectories are unchanged; the Python
+// seam passes its defaults explicitly (no_repeat=4, lam=0 -- cache
+// is scoring-only / opt-in for greedy, round H). Cache segments
+// default to the prompt's own prefix/suffix (PSM/SPM parsed, L2R =
+// whole prompt as prefix); cache_pre/cache_suf ids ("-" = empty)
+// override with e.g. whole-file ids beyond the kept window.
+// Bad no_repeat/lam/cache ids: REFUSE args/cache/id, exit 9.
+// Round AA (2026-12-22, native-wiring slice 1, local, flag off --
+// no IDE wiring, nothing default-on): --greedy-fim <pack>
+// <prefix_file> <suffix_file> <n> [fmt [no_repeat [cache_lam]]]
+// ("-" = empty side, same convention as cache ids: tryreadfile
+// cannot tell an empty file from a missing one, so an empty
+// FILE refuses fim-file and hosts pass "-" for cursor-at-EOF)
+// prints ONLY the ghost text (no trailing newline added), so the
+// IDE needs no BPE of its own. Defaults are the host defaults
+// (fmt=psm, no_repeat=4, cache_lam=0; stop ids always on), unlike
+// --greedy-ids whose raw defaults the Python seam overrides.
+// Prompt construction mirrors ide_fim.build_prompt exactly:
+// budget=ctx-3-n (l2r: ctx-n), suffix head <=40% of budget,
+// prefix tail the rest, slack flows back to suffix; empty
+// prefix+suffix, bad fmt/n/lam, unreadable file, non-FIM pack
+// (VER!=2 or V<771) REFUSE fim-*/args, exit 9. Suffix-echo trim
+// (ide_fim.trim_suffix_echo, min overlap 4) is applied here, so
+// stdout == finish_middle(greedy-ids ids).text. Cache segments
+// are the kept prefix/suffix window (whole-file cache override
+// stays --greedy-ids only). Encode cap: each side is windowed
+// to 8192 bytes nearest the cursor before BPE (prefix tail /
+// suffix head) so a huge file cannot hang the ghost; parity
+// with build_prompt is exact at/below the cap and scoped above
+// it (build_prompt encodes the whole side, then truncates).
+// bpe_encode now mirrors bpe.sanitize as it actually behaves
+// (tab -> ONE space: sanitize's tab->two-spaces replace is dead
+// code, the char filter already mapped tab to space; NUL ->
+// doc-sep 96, other control byte -> space; non-ASCII is per
+// BYTE here vs per character in Python, so parity is scoped
+// to ASCII sides) and sizes its chunk buffer from the input
+// (was a fixed
+// 4096 that a long chunk would overrun); text-mode prompts
+// without tab/control/non-ASCII bytes are bit-identical.
+V := 0
+D := 0
+NL := 0
+NH := 0
+CTX := 0
+MLP := 0
+W := alloc(f64, 1)
+VOC := alloc(u8, 1)
+X := alloc(f64, 1)
+H := alloc(f64, 1)
+QKV := alloc(f64, 1)
+AO := alloc(f64, 1)
+PRE := alloc(f64, 1)
+TMP := alloc(f64, 1)
+LOGITS := alloc(f64, 1)
+SC := alloc(f64, 1)
+KC := alloc(f64, 1)
+VC := alloc(f64, 1)
+CUR := 0
+FLAGS := 0
+VER := 1
+NMERGE := 0
+MERGEA := alloc(i64, 1)
+MERGEB := alloc(i64, 1)
+TOKOFF := alloc(i64, 1)
+TOKLEN := alloc(i64, 1)
+TOKSTR := alloc(u8, 1)
+PRE2 := alloc(f64, 1)
+SEEN := alloc(i64, 1)
+NW := 0
+NTOK := 0
+RAWLEN := 0
+TROWS := alloc(i64, 1)
+TCOLS := alloc(i64, 1)
+NT := 0
+SCORE := alloc(f64, 1)
+CPRE := alloc(i64, 1)
+CSUF := alloc(i64, 1)
+CPRELEN := 0
+CSUFLEN := 0
+GEN := alloc(i64, 1)
+GLEN := 0
+CACHE_LAM := 0.0
+NO_REPEAT := 0
+FIM_OUT := alloc(u8, 1)
+FIM_OUTLEN := 0
+FIM_SUF := alloc(u8, 0)
+FIM_IDS := alloc(i64, 1)
+RNG := 88172645463325252
+
+fn sq(x: f64) -> f64 {
+  if x <= 0.0 { ret 0.0 }
+  y := 1.0
+  if x > 1.0 { y = x }
+  for i in 0..60 { y = (y + x / y) / 2.0 }
+  ret y
+}
+fn ex(x: f64) -> f64 {
+  if x < -30.0 { x = -30.0 }
+  if x > 30.0 { x = 30.0 }
+  k := i64(x / 0.6931471805599453 + 0.5)
+  if x < 0.0 { k = i64(x / 0.6931471805599453 - 0.5) }
+  r := x - f64(k) * 0.6931471805599453
+  s := 1.0
+  term := 1.0
+  for i in 1..12 { term = term * r / f64(i); s += term }
+  for i in 0..k { s = s * 2.0 }
+  for i in 0..(0 - k) { s = s / 2.0 }
+  ret s
+}
+fn ssn(x: f64) -> f64 {
+  // Range-reduce by k*2pi in one step. The old loop subtracted
+  // 2pi at most 10 times, so RoPE angles (pos*freq, freq<=1)
+  // were unreduced past position ~62 and sin/cos went garbage --
+  // invisible to short-prompt parity tests, fatal to IDE-length
+  // FIM prompts (ctx 256). Found by ide_fim greedy parity at
+  // token 29 of a 42-token prompt (logits maxdiff 4.5).
+  k := i64(x / 6.283185307179586 + 0.5)
+  if x < 0.0 { k = i64(x / 6.283185307179586 - 0.5) }
+  x -= f64(k) * 6.283185307179586
+  t := x
+  term := x
+  for i in 1..8 { term = term * (0.0 - x * x) / f64((2 * i) * (2 * i + 1)); t += term }
+  ret t
+}
+fn csn(x: f64) -> f64 { ret ssn(x + 1.5707963267948966) }
+fn ln_(x: f64) -> f64 {
+  // ln via range reduction + atanh series
+  k := 0
+  for i in 0..40 { if x > 1.41421356 { x = x / 2.0; k += 1 } }
+  for i in 0..40 { if x < 0.70710678 { x = x * 2.0; k -= 1 } }
+  y := (x - 1.0) / (x + 1.0)
+  y2 := y * y
+  term := y
+  sum := y
+  for i in 1..10 { term = term * y2; sum += term / f64(2 * i + 1) }
+  ret 2.0 * sum + f64(k) * 0.6931471805599453
+}
+fn loglog(u: f64) -> f64 { ret ln_(0.0 - ln_(u)) }
+fn u32le(b: []u8, o: i64) -> i64 {
+  ret i64(b[o]) | (i64(b[o + 1]) << 8) | (i64(b[o + 2]) << 16) | (i64(b[o + 3]) << 24)
+}
+fn f32at(b: []u8, o: i64) -> f64 {
+  bits := u32le(b, o)
+  sign := 1.0
+  if (bits >> 31) & 1 == 1 { sign = -1.0 }
+  e := (bits >> 23) & 255
+  m := bits & 8388607
+  if e == 255 { ret sign * 1000000000000000000000000000000.0 }
+  v := 1.0 + f64(m) / 8388608.0
+  p := e - 127
+  if e == 0 { v = f64(m) / 8388608.0; p = -126 }
+  for i in 0..p { v = v * 2.0 }
+  for i in 0..(0 - p) { v = v / 2.0 }
+  ret sign * v
+}
+fn has(flag: i64) -> bool { ret (FLAGS & flag) != 0 }
+fn ln_sz() -> i64 { if has(16) { ret D } ret 2 * D }
+fn mlp_sz() -> i64 {
+  if has(4) { ret 2 * (D * MLP + MLP) + MLP * D + D }
+  ret D * MLP + MLP + MLP * D + D
+}
+fn layer_off(i: i64) -> i64 {
+  base := V * D
+  if has(1) == false { base += CTX * D }
+  sz := ln_sz() + D * 3 * D + 3 * D + D * D + D + ln_sz() + mlp_sz()
+  ret base + i * sz
+}
+fn final_off() -> i64 { ret layer_off(NL) }
+// layernorm single row X -> H
+fn ln(go: i64, bo: i64) {
+  if has(16) {
+    va := 0.0
+    for j in 0..D { va += X[j] * X[j] }
+    inv := 1.0 / sq(va / f64(D) + 0.00001)
+    for j in 0..D { H[j] = X[j] * inv * W[go + j] }
+    ret
+  }
+  mu := 0.0
+  for j in 0..D { mu += X[j] }
+  mu = mu / f64(D)
+  va := 0.0
+  for j in 0..D { c := X[j] - mu; va += c * c }
+  inv2 := 1.0 / sq(va / f64(D) + 0.00001)
+  for j in 0..D { H[j] = (X[j] - mu) * inv2 * W[go + j] + W[bo + j] }
+}
+// fused matmul+bias, single row, axpy order (contiguous W rows,
+// dst accumulation) so Tok vectorisation proofs can fire.
+// mode: 0:H->QKV 1:AO->TMP 2:H->PRE 3:PRE->TMP(relu-sparse) 4:H->LOGITS
+fn mm(mode: i64, wo: i64, bo: i64, ind: i64, outd: i64) {
+  src := H
+  dst := QKV
+  if mode == 1 { src = AO; dst = TMP }
+  if mode == 2 { src = H; dst = PRE }
+  if mode == 3 { src = PRE; dst = TMP }
+  if mode == 4 { src = H; dst = LOGITS }
+  if mode == 5 { src = H; dst = PRE2 }
+  for o in 0..outd { dst[o] = W[bo + o] }
+  for j in 0..ind {
+    a := src[j]
+    if a != 0.0 {
+      base := wo + j * outd
+      for o in 0..outd { dst[o] += a * W[base + o] }
+    }
+  }
+}
+fn add_tmp() { for i in 0..D { X[i] += TMP[i] } }
+// One token through the transformer with KV cache: O(ctx*d) attention,
+// no recompute of earlier positions. head=true also fills LOGITS.
+fn rope_rot(base: i64, pos: i64, hd: i64) {
+  // rotate Q (base=0) or K (base=D) pairs in QKV, per head
+  for h in 0..NH {
+    for i in 0..(hd / 2) {
+      freq := ex(-9.210340371976184 * f64(2 * i) / f64(hd))
+      ang := f64(pos) * freq
+      c := csn(ang)
+      snv := ssn(ang)
+      j := base + h * hd + 2 * i
+      a := QKV[j]
+      b := QKV[j + 1]
+      QKV[j] = a * c - b * snv
+      QKV[j + 1] = a * snv + b * c
+    }
+  }
+}
+fn step_token(id: i64, head: bool) {
+  pos := CUR
+  for j in 0..D {
+    X[j] = W[id * D + j]
+    if has(1) == false { X[j] += W[V * D + pos * D + j] }
+  }
+  hd := D / NH
+  scale := 1.0 / sq(f64(hd))
+  for li in 0..NL {
+    o := layer_off(li)
+    ln(o, o + D)
+    o += ln_sz()
+    mm(0, o, o + D * 3 * D, D, 3 * D)
+    o += D * 3 * D + 3 * D
+    if has(1) { rope_rot(0, pos, hd); rope_rot(D, pos, hd) }
+    koff := li * CTX * D + pos * D
+    for j in 0..D { KC[koff + j] = QKV[D + j]; VC[koff + j] = QKV[2 * D + j] }
+    // online-softmax (flash-style) attention: single pass over KV,
+    // running max/sum rescaling, no score array materialised.
+    for h in 0..NH {
+      mx := -1000000000.0
+      sum := 0.0
+      for j in 0..hd { AO[h * hd + j] = 0.0 }
+      for s in 0..(pos + 1) {
+        dot := 0.0
+        for j in 0..hd { dot += QKV[h * hd + j] * KC[li * CTX * D + s * D + h * hd + j] }
+        sc := dot * scale
+        if sc > mx {
+          corr := ex(mx - sc)
+          if s == 0 { corr = 0.0 }
+          sum = sum * corr
+          for j in 0..hd { AO[h * hd + j] = AO[h * hd + j] * corr }
+          mx = sc
+        }
+        w := ex(sc - mx)
+        sum += w
+        for j in 0..hd { AO[h * hd + j] += w * VC[li * CTX * D + s * D + h * hd + j] }
+      }
+      for j in 0..hd { AO[h * hd + j] = AO[h * hd + j] / sum }
+    }
+    mm(1, o, o + D * D, D, D)
+    o += D * D + D
+    add_tmp()
+    ln(o, o + D)
+    o += ln_sz()
+    if has(4) {
+      mm(2, o, o + D * MLP, D, MLP)
+      o += D * MLP + MLP
+      mm(5, o, o + D * MLP, D, MLP)
+      o += D * MLP + MLP
+      for i in 0..MLP {
+        g := PRE[i]
+        PRE[i] = g / (1.0 + ex(0.0 - g)) * PRE2[i]
+      }
+    }
+    if has(4) == false {
+      mm(2, o, o + D * MLP, D, MLP)
+      o += D * MLP + MLP
+      for i in 0..MLP {
+        if has(8) {
+          x := PRE[i]
+          u := 0.7978845608 * (x + 0.044715 * x * x * x)
+          e2 := ex(2.0 * u)
+          PRE[i] = 0.5 * x * (1.0 + (e2 - 1.0) / (e2 + 1.0))
+        }
+        if has(8) == false { if PRE[i] < 0.0 { PRE[i] = 0.0 } }
+      }
+    }
+    mm(3, o, o + MLP * D, MLP, D)
+    add_tmp()
+  }
+  CUR += 1
+  if head {
+    fo := final_off()
+    ln(fo, fo + D)
+    if has(2) {
+      // tied head: logits = H . tok_emb rows (contiguous rows)
+      for v in 0..V {
+        acc := 0.0
+        base := v * D
+        for j in 0..D { acc += H[j] * W[base + j] }
+        LOGITS[v] = acc
+      }
+    }
+    if has(2) == false {
+      ho := fo + ln_sz()
+      mm(4, ho, ho + D * V, D, V)
+    }
+  }
+}
+fn forward(ids: []i64, t: i64) {
+  CUR = 0
+  start := 0
+  if t > CTX { start = t - CTX }
+  for r in start..t { step_token(ids[r], r == t - 1) }
+}
+fn rnd() -> f64 {
+  RNG = RNG ^ (RNG << 13)
+  RNG = RNG ^ (RNG >> 7)
+  RNG = RNG ^ (RNG << 17)
+  ret f64((RNG >> 11) & 9007199254740991) / 9007199254740992.0
+}
+fn parse_int(s: []u8) -> i64 {
+  v := 0
+  for i in 0..len(s) { if s[i] >= 48 { if s[i] <= 57 { v = v * 10 + i64(s[i]) - 48 } } }
+  ret v
+}
+fn parse_f64(s: []u8) -> f64 {
+  v := 0.0
+  frac := 0.1
+  dot := false
+  for i in 0..len(s) {
+    if s[i] == 46 { dot = true }
+    if s[i] >= 48 { if s[i] <= 57 {
+      if dot { v += f64(i64(s[i]) - 48) * frac; frac = frac / 10.0 }
+      if dot == false { v = v * 10.0 + f64(i64(s[i]) - 48) }
+    } }
+  }
+  ret v
+}
+fn char_id(c: u8) -> i64 {
+  if VER == 2 {
+    // base alphabet: printable ASCII 32..126 -> 0..94, newline 95,
+    // doc-sep 96; bpe.sanitize maps every other byte to space (0)
+    if c == 10 { ret 95 }
+    if c == 0 { ret 96 }
+    if c >= 32 { if c < 127 { ret i64(c) - 32 } }
+    ret 0
+  }
+  for i in 0..V { if VOC[i] == c { ret i } }
+  for i in 0..V { if VOC[i] == 32 { ret i } }
+  ret 0
+}
+fn is_space(c: u8) -> i64 {
+  // whitespace AFTER sanitize: space/newline/tab (tab becomes one
+  // space) plus every byte sanitize turns into a space; NUL is
+  // kept by sanitize and is non-whitespace (doc-sep)
+  if c == 0 { ret 0 }
+  if c == 10 { ret 1 }
+  if c < 32 { ret 1 }
+  if c == 32 { ret 1 }
+  if c >= 127 { ret 1 }
+  ret 0
+}
+fn bpe_encode(prompt: []u8, ids: []i64) -> i64 {
+  // chunk = whitespace run or non-whitespace run; greedy lowest-rank
+  // merges, one occurrence per step, exactly bpe.BPE.encode_chunk.
+  // Caller sizes ids >= len(prompt)+2; chunk likewise (2*len here
+  // is slack, not a requirement).
+  t := 0
+  i := 0
+  chunk := alloc(i64, 2 * len(prompt) + 2)
+  for i < len(prompt) {
+    sp := is_space(prompt[i])
+    cn := 0
+    for i < len(prompt) {
+      if is_space(prompt[i]) != sp { break }
+      chunk[cn] = char_id(prompt[i]); cn += 1; i += 1
+    }
+    for cn > 1 {
+      best := 1000000
+      bi := -1
+      for j in 0..(cn - 1) {
+        for m in 0..NMERGE {
+          if MERGEA[m] == chunk[j] { if MERGEB[m] == chunk[j + 1] {
+            if m < best { best = m; bi = j }
+          } }
+        }
+      }
+      if bi < 0 { break }
+      chunk[bi] = 97 + best
+      for j in (bi + 1)..(cn - 1) { chunk[j] = chunk[j + 1] }
+      cn -= 1
+    }
+    for j in 0..cn { ids[t] = chunk[j]; t += 1 }
+  }
+  ret t
+}
+fn print_token(id: i64) !io {
+  if VER == 2 {
+    if id >= NTOK { ret }
+    for j in 0..TOKLEN[id] {
+      c := TOKSTR[TOKOFF[id] + j]
+      if c == 0 { c = 10 }
+      one := alloc(u8, 1)
+      one[0] = c
+      print(one)
+    }
+    ret
+  }
+  one2 := alloc(u8, 1)
+  one2[0] = VOC[id]
+  print(one2)
+}
+
+fn refuse(msg: []u8, code: i64) !io {
+  print("REFUSE ")
+  print(msg)
+  print("\n")
+  exit(code)
+}
+fn parse_ids(s: []u8, ids: []i64) -> i64 !io {
+  t := 0
+  cur := 0
+  have := 0
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 48 { if c <= 57 { cur = cur * 10 + i64(c) - 48; have = 1 } }
+    if c == 44 {
+      if have == 0 { refuse("id", 9) }
+      if cur >= V { refuse("id", 9) }
+      ids[t] = cur; t += 1; cur = 0; have = 0
+    }
+    if c != 44 { if c != 32 { if c < 48 { refuse("id", 9) } } }
+    if c > 57 { refuse("id", 9) }
+  }
+  if have == 1 {
+    if cur >= V { refuse("id", 9) }
+    ids[t] = cur; t += 1
+  }
+  if t == 0 { refuse("id", 9) }
+  ret t
+}
+fn valid_uint(s: []u8) -> bool {
+  if len(s) == 0 { ret false }
+  for i in 0..len(s) {
+    if s[i] < 48 { ret false }
+    if s[i] > 57 { ret false }
+  }
+  ret true
+}
+fn valid_lam(s: []u8) -> bool {
+  // digits with at most one dot, at least one digit; no sign
+  // (parse_f64 would silently ignore a '-')
+  if len(s) == 0 { ret false }
+  dots := 0
+  digits := 0
+  for i in 0..len(s) {
+    if s[i] == 46 { dots += 1 }
+    if s[i] >= 48 { if s[i] <= 57 { digits += 1 } }
+    if s[i] != 46 { if s[i] < 48 { ret false } }
+    if s[i] > 57 { ret false }
+  }
+  if dots > 1 { ret false }
+  if digits == 0 { ret false }
+  ret true
+}
+fn parse_cache_ids(s: []u8, dst: []i64) -> i64 !io {
+  // "-" is the empty segment; anything else is parse_ids rules
+  if len(s) == 1 { if s[0] == 45 { ret 0 } }
+  ret parse_ids(s, dst)
+}
+fn extract_cache(ids: []i64, t: i64) !io {
+  // Default cache segments = the prompt's own prefix/suffix.
+  // PSM: 768 pre 769 suf 770. SPM: 769 suf 768 pre 770.
+  // L2R: no specials, whole prompt is the prefix. Any other
+  // special layout refuses -- a guessed segment split would
+  // silently build the wrong cache.
+  CPRE = alloc(i64, t + 1)
+  CSUF = alloc(i64, t + 1)
+  CPRELEN = 0
+  CSUFLEN = 0
+  nspecial := 0
+  for i in 0..t { if ids[i] >= 768 { if ids[i] <= 770 { nspecial += 1 } } }
+  if nspecial == 0 {
+    for i in 0..t { CPRE[i] = ids[i] }
+    CPRELEN = t
+    ret
+  }
+  if nspecial != 3 { refuse("cache", 9) }
+  if t < 3 { refuse("cache", 9) }
+  if ids[t - 1] != 770 { refuse("cache", 9) }
+  mid_at := -1
+  want_mid := 0
+  if ids[0] == 768 { want_mid = 769 }
+  if ids[0] == 769 { want_mid = 768 }
+  if want_mid == 0 { refuse("cache", 9) }
+  for i in 1..(t - 1) { if ids[i] == want_mid { mid_at = i } }
+  if mid_at < 0 { refuse("cache", 9) }
+  // first segment ids[1..mid_at], second ids[mid_at+1..t-1];
+  // PSM first=prefix, SPM first=suffix
+  for i in 1..mid_at {
+    if ids[0] == 768 { CPRE[CPRELEN] = ids[i]; CPRELEN += 1 }
+    if ids[0] == 769 { CSUF[CSUFLEN] = ids[i]; CSUFLEN += 1 }
+  }
+  for i in (mid_at + 1)..(t - 1) {
+    if ids[0] == 768 { CSUF[CSUFLEN] = ids[i]; CSUFLEN += 1 }
+    if ids[0] == 769 { CPRE[CPRELEN] = ids[i]; CPRELEN += 1 }
+  }
+}
+fn is_banned(tok: i64) -> bool {
+  // ide_fim.banned_ngram_tokens exactly: tail = last NO_REPEAT-1
+  // generated; any earlier occurrence of that (n-1)-gram bans the
+  // token that followed it. n<2 or GLEN<n bans nothing.
+  n := NO_REPEAT
+  if n < 2 { ret false }
+  if GLEN < n { ret false }
+  for i in 0..(GLEN - n + 1) {
+    if GEN[i + n - 1] == tok {
+      same := true
+      for j in 0..(n - 1) {
+        if GEN[i + j] != GEN[GLEN - (n - 1) + j] { same = false }
+      }
+      if same { ret true }
+    }
+  }
+  ret false
+}
+fn fill_score() {
+  // SCORE = LOGITS at lam=0 (raw path bit-identical to before);
+  // else (1-lam)*softmax(LOGITS) + lam*P_cache, make_cache_hook's
+  // formula: pc = 0.01 + 0.3*uni(seen) + 3.0*bi(prev->tok),
+  // seen = prefix+suffix+generated, bigrams within prefix /
+  // within suffix / along prefix-tail+generated, never across
+  // the cursor. prev = last generated, else prefix tail, else -1.
+  if CACHE_LAM == 0.0 {
+    for i in 0..V { SCORE[i] = LOGITS[i] }
+    ret
+  }
+  uni := alloc(i64, V)
+  bi := alloc(i64, V)
+  for i in 0..V { uni[i] = 0; bi[i] = 0 }
+  for i in 0..CPRELEN { if CPRE[i] < V { uni[CPRE[i]] += 1 } }
+  for i in 0..CSUFLEN { if CSUF[i] < V { uni[CSUF[i]] += 1 } }
+  for i in 0..GLEN { uni[GEN[i]] += 1 }
+  prev := -1
+  if CPRELEN > 0 { prev = CPRE[CPRELEN - 1] }
+  if GLEN > 0 { prev = GEN[GLEN - 1] }
+  for i in 0..(CPRELEN - 1) {
+    if CPRE[i] == prev { if CPRE[i + 1] < V { bi[CPRE[i + 1]] += 1 } }
+  }
+  for i in 0..(CSUFLEN - 1) {
+    if CSUF[i] == prev { if CSUF[i + 1] < V { bi[CSUF[i + 1]] += 1 } }
+  }
+  // chain pairs: (prefix tail, gen[0]) then generated bigrams;
+  // with an empty prefix the chain is just the generated ids
+  if CPRELEN > 0 {
+    if GLEN > 0 {
+      if CPRE[CPRELEN - 1] == prev { bi[GEN[0]] += 1 }
+    }
+  }
+  for i in 0..(GLEN - 1) {
+    if GEN[i] == prev { bi[GEN[i + 1]] += 1 }
+  }
+  mx := LOGITS[0]
+  for i in 1..V { if LOGITS[i] > mx { mx = LOGITS[i] } }
+  psum := 0.0
+  csum := 0.0
+  for i in 0..V {
+    SCORE[i] = ex(LOGITS[i] - mx)
+    psum += SCORE[i]
+    csum += 0.01 + 0.3 * f64(uni[i]) + 3.0 * f64(bi[i])
+  }
+  for i in 0..V {
+    pc := (0.01 + 0.3 * f64(uni[i]) + 3.0 * f64(bi[i])) / csum
+    SCORE[i] = (1.0 - CACHE_LAM) * (SCORE[i] / psum) + CACHE_LAM * pc
+  }
+}
+fn refuse_slice(msg: []u8) -> []u8 !io {
+  refuse(msg, 9)
+  ret alloc(u8, 0)
+}
+fn read_or_refuse(path: []u8) -> []u8 !io {
+  ret match tryreadfile(path) {
+    Ok(d) => d, Err(e) => refuse_slice("fim-file")
+  }
+}
+fn fim_window(data: []u8, tail: bool) -> []u8 {
+  // 8192-byte encode cap, bytes nearest the cursor (see header)
+  if len(data) <= 8192 { ret data }
+  if tail { ret sub(data, len(data) - 8192, len(data)) }
+  ret sub(data, 0, 8192)
+}
+fn build_fim_ids(pre_text: []u8, suf_text: []u8, fmt: i64,
+                 gn: i64) -> i64 !io {
+  // prompt ids land in FIM_IDS (6-register limit: no ids param)
+  ids := FIM_IDS
+  // ide_fim.build_prompt exactly; fmt 0=psm 1=spm 2=l2r.
+  // Also fills CPRE/CSUF with the kept window for the cache.
+  pre_all := alloc(i64, 2 * len(pre_text) + 2)
+  pre_len := bpe_encode(pre_text, pre_all)
+  suf_all := alloc(i64, 2 * len(suf_text) + 2)
+  suf_len := 0
+  if fmt != 2 { suf_len = bpe_encode(suf_text, suf_all) }
+  if pre_len == 0 { if suf_len == 0 { refuse("fim-empty", 9) } }
+  n_special := 3
+  if fmt == 2 { n_special = 0 }
+  budget := CTX - n_special - gn
+  if budget < 8 { refuse("fim-ctx", 9) }
+  suf_cap := 0
+  if suf_len > 0 { suf_cap = budget * 2 / 5 }
+  suf_kept := suf_len
+  if suf_kept > suf_cap { suf_kept = suf_cap }
+  pre_kept := pre_len
+  if pre_kept > budget - suf_kept { pre_kept = budget - suf_kept }
+  if pre_kept + suf_kept < budget {
+    if suf_len > 0 {
+      suf_kept = budget - pre_kept
+      if suf_kept > suf_len { suf_kept = suf_len }
+    }
+  }
+  CPRE = alloc(i64, pre_kept + 1)
+  CSUF = alloc(i64, suf_kept + 1)
+  CPRELEN = pre_kept
+  CSUFLEN = suf_kept
+  for i in 0..pre_kept {
+    CPRE[i] = pre_all[pre_len - pre_kept + i]
+  }
+  for i in 0..suf_kept { CSUF[i] = suf_all[i] }
+  t := 0
+  if fmt == 0 {
+    ids[t] = 768; t += 1
+    for i in 0..CPRELEN { ids[t] = CPRE[i]; t += 1 }
+    ids[t] = 769; t += 1
+    for i in 0..CSUFLEN { ids[t] = CSUF[i]; t += 1 }
+    ids[t] = 770; t += 1
+  }
+  if fmt == 1 {
+    ids[t] = 769; t += 1
+    for i in 0..CSUFLEN { ids[t] = CSUF[i]; t += 1 }
+    ids[t] = 768; t += 1
+    for i in 0..CPRELEN { ids[t] = CPRE[i]; t += 1 }
+    ids[t] = 770; t += 1
+  }
+  if fmt == 2 {
+    for i in 0..CPRELEN { ids[t] = CPRE[i]; t += 1 }
+  }
+  ret t
+}
+fn fim_append_token(id: i64) {
+  // decoded bytes into FIM_OUT (NUL -> newline, as print_token /
+  // bpe.decode); specials never reach here (stop ids break first)
+  if id >= NTOK { ret }
+  for j in 0..TOKLEN[id] {
+    c := TOKSTR[TOKOFF[id] + j]
+    if c == 0 { c = 10 }
+    FIM_OUT[FIM_OUTLEN] = c
+    FIM_OUTLEN += 1
+  }
+}
+fn fim_print_trimmed() !io {
+  // ide_fim.trim_suffix_echo: longest k>=4 with the ghost ending
+  // in FIM_SUF[:k] is cut; print exactly the rest, no newline
+  best := 0
+  kmax := FIM_OUTLEN
+  if len(FIM_SUF) < kmax { kmax = len(FIM_SUF) }
+  for k in 4..(kmax + 1) {
+    same := true
+    for j in 0..k {
+      if FIM_OUT[FIM_OUTLEN - k + j] != FIM_SUF[j] { same = false }
+    }
+    if same { best = k }
+  }
+  print(sub(FIM_OUT, 0, FIM_OUTLEN - best))
+}
+fn greedy_run(ids: []i64, t0: i64, gn: i64, stop: i64,
+              text_mode: bool) !io {
+  // shared greedy loop: ids mode prints "id id ...\n", fim text
+  // mode buffers decoded bytes and prints the trimmed ghost only
+  t := t0
+  GEN = alloc(i64, gn + 1)
+  GLEN = 0
+  FIM_OUT = alloc(u8, gn * 256 + 1)
+  FIM_OUTLEN = 0
+  forward(ids, t)
+  for step in 0..gn {
+    fill_score()
+    best := -1
+    for i in 0..V {
+      if is_banned(i) == false {
+        if best < 0 { best = i }
+        if best >= 0 { if SCORE[i] > SCORE[best] { best = i } }
+      }
+    }
+    if best < 0 { best = 0 }
+    if stop == 1 {
+      if best == 96 { break }
+      if best >= 768 { if best <= 770 { break } }
+    }
+    if text_mode { fim_append_token(best) }
+    if text_mode == false { print(best); print(" ") }
+    GEN[GLEN] = best
+    GLEN += 1
+    ids[t] = best
+    t += 1
+    if CUR >= CTX {
+      keep := CTX / 2
+      CUR = 0
+      for i in 0..keep { step_token(ids[t - keep + i], i == keep - 1) }
+    }
+    if CUR < CTX { step_token(best, true) }
+  }
+  if text_mode { fim_print_trimmed() }
+  if text_mode == false { print("\n") }
+}
+fn crc32(b: []u8, n: i64) -> i64 {
+  crc := 4294967295
+  for i in 0..n {
+    crc = crc ^ i64(b[i])
+    for k in 0..8 {
+      m := 0 - (crc & 1)
+      crc = (crc >> 1) ^ (3988292384 & m)
+    }
+    crc = crc & 4294967295
+  }
+  ret crc ^ 4294967295
+}
+fn need(off: i64, n: i64) !io {
+  // payload must end before the 4-byte CRC trailer
+  if off < 0 { refuse("truncated", 5) }
+  if off + n > RAWLEN - 4 { refuse("truncated", 5) }
+}
+fn add_tensor(r: i64, c: i64) {
+  TROWS[NT] = r
+  TCOLS[NT] = c
+  NT += 1
+  NW += r * c
+}
+fn tensor_shapes() {
+  // model2.order(cfg) exactly; 1-D params as rows x 1
+  NT = 0
+  NW = 0
+  TROWS = alloc(i64, 16 + NL * 16)
+  TCOLS = alloc(i64, 16 + NL * 16)
+  add_tensor(V, D)
+  if has(1) == false { add_tensor(CTX, D) }
+  for li in 0..NL {
+    add_tensor(D, 1)
+    if has(16) == false { add_tensor(D, 1) }
+    add_tensor(D, 3 * D)
+    add_tensor(3 * D, 1)
+    add_tensor(D, D)
+    add_tensor(D, 1)
+    add_tensor(D, 1)
+    if has(16) == false { add_tensor(D, 1) }
+    if has(4) {
+      add_tensor(D, MLP)
+      add_tensor(MLP, 1)
+      add_tensor(D, MLP)
+      add_tensor(MLP, 1)
+    }
+    if has(4) == false {
+      add_tensor(D, MLP)
+      add_tensor(MLP, 1)
+    }
+    add_tensor(MLP, D)
+    add_tensor(D, 1)
+  }
+  add_tensor(D, 1)
+  if has(16) == false { add_tensor(D, 1) }
+  if has(2) == false {
+    add_tensor(D, V)
+    add_tensor(V, 1)
+  }
+}
+fn magic_is(raw: []u8, a: u8, b: u8) -> bool {
+  // TOKGPT + a + b, e.g. Q2 / 02 / 01
+  if len(raw) < 8 { ret false }
+  ok := raw[0] == 84
+  if raw[1] != 79 { ok = false }
+  if raw[2] != 75 { ok = false }
+  if raw[3] != 71 { ok = false }
+  if raw[4] != 80 { ok = false }
+  if raw[5] != 84 { ok = false }
+  if raw[6] != a { ok = false }
+  if raw[7] != b { ok = false }
+  ret ok
+}
+fn load_q2(raw: []u8) -> i64 !io {
+  // CRC before anything is trusted
+  if RAWLEN < 8 + 28 + 4 { refuse("truncated", 5) }
+  stored := u32le(raw, RAWLEN - 4)
+  if crc32(raw, RAWLEN - 4) != stored { refuse("crc", 4) }
+  VER = 2
+  V = u32le(raw, 8); D = u32le(raw, 12); NL = u32le(raw, 16)
+  NH = u32le(raw, 20); CTX = u32le(raw, 24); MLP = u32le(raw, 28)
+  FLAGS = u32le(raw, 32)
+  if V <= 0 { refuse("cfg", 6) }
+  if D <= 0 { refuse("cfg", 6) }
+  if NL <= 0 { refuse("cfg", 6) }
+  if NH <= 0 { refuse("cfg", 6) }
+  if CTX <= 0 { refuse("cfg", 6) }
+  if MLP <= 0 { refuse("cfg", 6) }
+  if D % NH != 0 { refuse("cfg", 6) }
+  if V > 1000000 { refuse("cfg", 6) }
+  need(36, 4)
+  NMERGE = u32le(raw, 36)
+  if NMERGE < 0 { refuse("cfg", 6) }
+  if NMERGE > V { refuse("cfg", 6) }
+  need(40, NMERGE * 8)
+  MERGEA = alloc(i64, NMERGE + 1); MERGEB = alloc(i64, NMERGE + 1)
+  for m in 0..NMERGE {
+    MERGEA[m] = u32le(raw, 40 + m * 8)
+    MERGEB[m] = u32le(raw, 44 + m * 8)
+    if MERGEA[m] < 0 { refuse("merge-id", 6) }
+    if MERGEA[m] >= V { refuse("merge-id", 6) }
+    if MERGEB[m] < 0 { refuse("merge-id", 6) }
+    if MERGEB[m] >= V { refuse("merge-id", 6) }
+  }
+  off := 40 + NMERGE * 8
+  need(off, 4)
+  NTOK = u32le(raw, off); off += 4
+  if NTOK < 0 { refuse("cfg", 6) }
+  if NTOK > V { refuse("cfg", 6) }
+  TOKOFF = alloc(i64, V); TOKLEN = alloc(i64, V)
+  TOKSTR = alloc(u8, RAWLEN)
+  so := 0
+  for v in 0..NTOK {
+    need(off, 1)
+    ln := i64(raw[off]); off += 1
+    need(off, ln)
+    TOKOFF[v] = so; TOKLEN[v] = ln
+    for j in 0..ln { TOKSTR[so + j] = raw[off + j] }
+    so += ln; off += ln
+  }
+  tensor_shapes()
+  W = alloc(f64, NW)
+  woff := 0
+  for t in 0..NT {
+    rows := TROWS[t]
+    cols := TCOLS[t]
+    n := rows * cols
+    need(off, 1)
+    kind := i64(raw[off]); off += 1
+    if kind == 0 {
+      need(off, 4 * n)
+      for i in 0..n { W[woff + i] = f32at(raw, off + i * 4) }
+      off += 4 * n
+    }
+    if kind == 1 {
+      need(off, 3)
+      axis := i64(raw[off])
+      nscales := i64(raw[off + 1]) | (i64(raw[off + 2]) << 8)
+      off += 3
+      if axis != 0 { if axis != 1 { refuse("axis", 7) } }
+      want := cols
+      if axis == 0 { want = rows }
+      if nscales != want { refuse("n-scales", 7) }
+      need(off, 4 * nscales + n)
+      scales := alloc(f64, nscales)
+      for i in 0..nscales { scales[i] = f32at(raw, off + i * 4) }
+      off += 4 * nscales
+      for r in 0..rows {
+        for c in 0..cols {
+          q := i64(raw[off + r * cols + c])
+          if q > 127 { q = q - 256 }
+          sc := scales[c]
+          if axis == 0 { sc = scales[r] }
+          W[woff + r * cols + c] = f64(q) * sc
+        }
+      }
+      off += n
+    }
+    if kind != 0 { if kind != 1 { refuse("kind", 7) } }
+    woff += n
+  }
+  if off != RAWLEN - 4 { refuse("trailing", 8) }
+  ret NW
+}
+fn alloc_state() {
+  X = alloc(f64, D); H = alloc(f64, D)
+  QKV = alloc(f64, 3 * D); AO = alloc(f64, D)
+  PRE = alloc(f64, MLP); PRE2 = alloc(f64, MLP); TMP = alloc(f64, D)
+  KC = alloc(f64, NL * CTX * D); VC = alloc(f64, NL * CTX * D)
+  LOGITS = alloc(f64, V); SCORE = alloc(f64, V)
+  SC = alloc(f64, CTX + V)
+  SEEN = alloc(i64, V)
+}
+fn load(path: []u8) -> !i64 !io {
+  raw := tryreadfile(path)?
+  RAWLEN = len(raw)
+  if magic_is(raw, 81, 50) {
+    n := load_q2(raw)
+    alloc_state()
+    ret ok(n)
+  }
+  if magic_is(raw, 48, 50) == false {
+    if magic_is(raw, 48, 49) == false { refuse("magic", 3) }
+  }
+  VER = i64(raw[7]) - 48
+  V = u32le(raw, 8); D = u32le(raw, 12); NL = u32le(raw, 16)
+  NH = u32le(raw, 20); CTX = u32le(raw, 24); MLP = u32le(raw, 28)
+  woff := 32 + V
+  if VER == 2 {
+    FLAGS = u32le(raw, 32)
+    NMERGE = u32le(raw, 36)
+    MERGEA = alloc(i64, NMERGE + 1); MERGEB = alloc(i64, NMERGE + 1)
+    for m in 0..NMERGE {
+      MERGEA[m] = u32le(raw, 40 + m * 8)
+      MERGEB[m] = u32le(raw, 44 + m * 8)
+    }
+    off := 40 + NMERGE * 8
+    NTOK = V
+    TOKOFF = alloc(i64, V); TOKLEN = alloc(i64, V)
+    TOKSTR = alloc(u8, len(raw))
+    so := 0
+    for v in 0..V {
+      ln := i64(raw[off]); off += 1
+      TOKOFF[v] = so; TOKLEN[v] = ln
+      for j in 0..ln { TOKSTR[so + j] = raw[off + j] }
+      so += ln; off += ln
+    }
+    woff = off
+  }
+  if VER == 1 {
+    VOC = alloc(u8, V)
+    for i in 0..V { VOC[i] = raw[32 + i] }
+  }
+  n := (len(raw) - woff) / 4
+  NW = n
+  W = alloc(f64, n)
+  for i in 0..n { W[i] = f32at(raw, woff + i * 4) }
+  alloc_state()
+  ret ok(n)
+}
+fn main() !io {
+  // usage: tok_ai_mini weights.bin "prompt" [n] [temp] [seed]
+  //        tok_ai_mini --logits weights.bin "prompt"
+  logits_mode := false
+  dump_mode := false
+  greedy_mode := false
+  ids_mode := false
+  fim_mode := false
+  ai := 1
+  if nargs() > 1 {
+    if arg(1) == "--logits" { logits_mode = true; ai = 2 }
+    if arg(1) == "--dump" { dump_mode = true; ai = 2 }
+    if arg(1) == "--greedy" { greedy_mode = true; ai = 2 }
+    if arg(1) == "--logits-ids" { logits_mode = true; ids_mode = true; ai = 2 }
+    if arg(1) == "--greedy-ids" { greedy_mode = true; ids_mode = true; ai = 2 }
+    if arg(1) == "--greedy-fim" { fim_mode = true; ai = 2 }
+  }
+  loaded := match load(arg(ai)) { Ok(v) => v, Err(e) => 0 - e }
+  if dump_mode {
+    print(V); print(" "); print(D); print(" "); print(NL); print(" ")
+    print(NH); print(" "); print(CTX); print(" "); print(MLP)
+    print(" "); print(FLAGS); print(" "); print(NMERGE)
+    print(" "); print(NTOK); print(" "); print(NW); print("\n")
+    sum := 0.0
+    sumsq := 0.0
+    for i in 0..NW { sum += W[i]; sumsq += W[i] * W[i] }
+    print(sum); print(" "); print(sumsq); print(" ")
+    print(W[0]); print(" "); print(W[1]); print(" ")
+    print(W[NW / 2]); print(" "); print(W[NW - 1]); print("\n")
+    exit(0)
+  }
+  if fim_mode {
+    // --greedy-fim pack prefix_file suffix_file n [fmt [nr [lam]]]
+    if nargs() < ai + 4 { refuse("args", 9) }
+    if nargs() > ai + 7 { refuse("args", 9) }
+    if VER != 2 { refuse("fim-pack", 9) }
+    if V < 771 { refuse("fim-pack", 9) }
+    if NTOK < 768 { refuse("fim-pack", 9) }
+    if valid_uint(arg(ai + 3)) == false { refuse("args", 9) }
+    if len(arg(ai + 3)) > 6 { refuse("args", 9) }
+    gn := parse_int(arg(ai + 3))
+    if gn < 1 { refuse("args", 9) }
+    fmt := 0
+    if nargs() > ai + 4 {
+      if arg(ai + 4) == "psm" { fmt = 0 }
+      if arg(ai + 4) == "spm" { fmt = 1 }
+      if arg(ai + 4) == "l2r" { fmt = 2 }
+      if arg(ai + 4) != "psm" {
+        if arg(ai + 4) != "spm" {
+          if arg(ai + 4) != "l2r" { refuse("fim-fmt", 9) }
+        }
+      }
+    }
+    NO_REPEAT = 4
+    if nargs() > ai + 5 {
+      if valid_uint(arg(ai + 5)) == false { refuse("args", 9) }
+      if len(arg(ai + 5)) > 6 { refuse("args", 9) }
+      NO_REPEAT = parse_int(arg(ai + 5))
+    }
+    CACHE_LAM = 0.0
+    if nargs() > ai + 6 {
+      if valid_lam(arg(ai + 6)) == false { refuse("args", 9) }
+      CACHE_LAM = parse_f64(arg(ai + 6))
+      if CACHE_LAM > 1.0 { refuse("args", 9) }
+    }
+    pre_raw := alloc(u8, 0)
+    if arg(ai + 1) != "-" { pre_raw = read_or_refuse(arg(ai + 1)) }
+    suf_raw := alloc(u8, 0)
+    if arg(ai + 2) != "-" { suf_raw = read_or_refuse(arg(ai + 2)) }
+    // echo trim uses the raw suffix even for l2r, matching
+    // finish_middle; only the prompt ignores it there
+    FIM_SUF = suf_raw
+    FIM_IDS = alloc(i64, CTX + gn + 16)
+    ft := build_fim_ids(fim_window(pre_raw, true),
+                        fim_window(suf_raw, false), fmt, gn)
+    greedy_run(FIM_IDS, ft, gn, 1, true)
+    exit(0)
+  }
+  prompt := arg(ai + 1)
+  ids := alloc(i64, 2 * len(prompt) + CTX + 8192)
+  t := 0
+  if ids_mode { t = parse_ids(prompt, ids) }
+  if ids_mode == false { if VER == 2 { t = bpe_encode(prompt, ids) } }
+  if ids_mode == false { if VER == 1 {
+    for i in 0..len(prompt) { ids[t] = char_id(prompt[i]); t += 1 }
+  } }
+  if t == 0 { ids[0] = char_id(32); t = 1 }
+  for i in 0..t { SEEN[ids[i]] += 1 }
+  if logits_mode {
+    forward(ids, t)
+    for i in 0..V { print(LOGITS[i]); print(" ") }
+    print("\n")
+    exit(0)
+  }
+  if greedy_mode {
+    gn := 16
+    if nargs() > ai + 2 {
+      if valid_uint(arg(ai + 2)) == false { refuse("args", 9) }
+      gn = parse_int(arg(ai + 2))
+    }
+    stop := 0
+    if ids_mode == false {
+      // text greedy takes n only; extra args would be silently
+      // ignored, so refuse them instead
+      if nargs() > ai + 3 { refuse("args", 9) }
+    }
+    if ids_mode {
+      if nargs() > ai + 3 {
+        if valid_uint(arg(ai + 3)) == false { refuse("args", 9) }
+        stop = parse_int(arg(ai + 3))
+      }
+      if nargs() > ai + 4 {
+        if valid_uint(arg(ai + 4)) == false { refuse("args", 9) }
+        NO_REPEAT = parse_int(arg(ai + 4))
+      }
+      if nargs() > ai + 5 {
+        if valid_lam(arg(ai + 5)) == false { refuse("args", 9) }
+        CACHE_LAM = parse_f64(arg(ai + 5))
+        if CACHE_LAM < 0.0 { refuse("args", 9) }
+        if CACHE_LAM > 1.0 { refuse("args", 9) }
+      }
+      if nargs() > ai + 7 {
+        CPRE = alloc(i64, len(arg(ai + 6)) + 1)
+        CSUF = alloc(i64, len(arg(ai + 7)) + 1)
+        CPRELEN = parse_cache_ids(arg(ai + 6), CPRE)
+        CSUFLEN = parse_cache_ids(arg(ai + 7), CSUF)
+      }
+      if nargs() == ai + 7 {
+        // one cache segment without the other is ambiguous
+        refuse("args", 9)
+      }
+      if nargs() > ai + 8 { refuse("args", 9) }
+      if nargs() <= ai + 6 {
+        if CACHE_LAM > 0.0 { extract_cache(ids, t) }
+      }
+    }
+    if ids_mode { if t + gn > CTX { refuse("ctx", 9) } }
+    greedy_run(ids, t, gn, stop, false)
+    exit(0)
+  }
+  n := 160
+  temp := 0.8
+  if nargs() > ai + 2 { n = parse_int(arg(ai + 2)) }
+  if nargs() > ai + 3 { temp = parse_f64(arg(ai + 3)) }
+  if nargs() > ai + 4 { RNG = parse_int(arg(ai + 4)) * 2654435761 + 97 }
+  one := alloc(u8, 1)
+  for i in 0..len(prompt) { one[0] = prompt[i]; print(one) }
+  rep := 1.15
+  if nargs() > ai + 5 { rep = parse_f64(arg(ai + 5)) }
+  forward(ids, t)
+  for step in 0..n {
+    if rep != 1.0 {
+      for i in 0..V {
+        if SEEN[i] > 0 {
+          if LOGITS[i] > 0.0 { LOGITS[i] = LOGITS[i] / rep }
+          if LOGITS[i] <= 0.0 { LOGITS[i] = LOGITS[i] * rep }
+        }
+      }
+    }
+    // min-p (0.05) + Gumbel-max sampling: O(V) single pass, exact
+    // categorical draw over kept tokens, no exp/sum/top-k scans.
+    mx := -1000000000.0
+    for i in 0..V { if LOGITS[i] > mx { mx = LOGITS[i] } }
+    thresh := mx + temp * -3.0
+    chosen := 0
+    best := -1000000000.0
+    for i in 0..V {
+      if LOGITS[i] >= thresh {
+        u := rnd()
+        if u < 0.000001 { u = 0.000001 }
+        if u > 0.999999 { u = 0.999999 }
+        g := 0.0 - loglog(u)
+        score := LOGITS[i] / temp + g
+        if score > best { best = score; chosen = i }
+      }
+    }
+    ids[t] = chosen
+    t += 1
+    SEEN[chosen] += 1
+    print_token(chosen)
+    if CUR >= CTX {
+      // context full: drop oldest half, rebuild KV cache (amortised)
+      keep := CTX / 2
+      CUR = 0
+      for i in 0..keep { step_token(ids[t - keep + i], i == keep - 1) }
+    }
+    if CUR < CTX { step_token(chosen, true) }
+  }
+  print("\n")
+}

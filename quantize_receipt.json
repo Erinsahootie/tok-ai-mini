@@ -1,0 +1,82 @@
+{
+ "weights": "weights_medium_cycle6.bin",
+ "cap_tokens_per_stream": 8192,
+ "header_overhead_bytes": 8747,
+ "rows": [
+  {
+   "variant": "fp32",
+   "payload_bytes": 4096000,
+   "file_bytes_est": 4104747,
+   "mean_all10_bpc": 1.2237,
+   "primary_bpc": 1.1359,
+   "author_mean_bpc": 1.3539,
+   "delta_mean_bpc": 0.0,
+   "dequant_s": 0.004
+  },
+  {
+   "variant": "int8-tensor",
+   "payload_bytes": 1040452,
+   "file_bytes_est": 1049199,
+   "mean_all10_bpc": 1.225,
+   "primary_bpc": 1.1376,
+   "author_mean_bpc": 1.3547,
+   "delta_mean_bpc": 0.0013,
+   "dequant_s": 0.008
+  },
+  {
+   "variant": "int8-channel",
+   "payload_bytes": 1056428,
+   "file_bytes_est": 1065175,
+   "mean_all10_bpc": 1.2236,
+   "primary_bpc": 1.1359,
+   "author_mean_bpc": 1.354,
+   "delta_mean_bpc": -0.0001,
+   "dequant_s": 0.004
+  },
+  {
+   "variant": "int4-tensor",
+   "payload_bytes": 531188,
+   "file_bytes_est": 539935,
+   "mean_all10_bpc": 1.357,
+   "primary_bpc": 1.2899,
+   "author_mean_bpc": 1.4813,
+   "delta_mean_bpc": 0.1333,
+   "dequant_s": 0.003
+  },
+  {
+   "variant": "int4-channel",
+   "payload_bytes": 547164,
+   "file_bytes_est": 555911,
+   "mean_all10_bpc": 1.2633,
+   "primary_bpc": 1.1753,
+   "author_mean_bpc": 1.3985,
+   "delta_mean_bpc": 0.0396,
+   "dequant_s": 0.004
+  },
+  {
+   "variant": "int2-channel",
+   "payload_bytes": 292532,
+   "file_bytes_est": 301279,
+   "mean_all10_bpc": 3.5234,
+   "primary_bpc": 3.6145,
+   "author_mean_bpc": 3.489,
+   "delta_mean_bpc": 2.2997,
+   "dequant_s": 0.005
+  },
+  {
+   "variant": "1bit-channel",
+   "payload_bytes": 165216,
+   "file_bytes_est": 173963,
+   "mean_all10_bpc": 2.846,
+   "primary_bpc": 2.9306,
+   "author_mean_bpc": 2.8044,
+   "delta_mean_bpc": 1.6223,
+   "dequant_s": 0.008
+  }
+ ],
+ "forward_tok_per_s_seq128": {
+  "fp32": 2024,
+  "int8-channel-deq": 1984
+ },
+ "note": "compute stays float32 post-dequant; no speed gain without int kernels in Tok runtime"
+}

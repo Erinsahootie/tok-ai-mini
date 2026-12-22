@@ -95,7 +95,8 @@ def rope_tables(T, hd):
     pos = np.arange(T)[:, None]
     freq = 1.0 / (10000.0 ** (np.arange(0, hd, 2) / hd))
     ang = pos * freq
-    return np.cos(ang), np.sin(ang)  # (T, hd/2)
+    # float32: fp64 tables promoted rope_apply math to fp64
+    return np.cos(ang).astype(np.float32), np.sin(ang).astype(np.float32)
 
 def rope_apply(x, cos, sin, inverse=False):
     # x (B,H,T,hd); rotate pairs (2i,2i+1)
@@ -118,7 +119,11 @@ def act_bwd(dact, pre, kind):
     du = 0.7978845608 * (1 + 3 * 0.044715 * pre**2)
     return dact * (0.5 * (1 + t) + 0.5 * pre * (1 - t*t) * du)
 
-def forward(p, cfg, idx, targets=None, dropout=0.0, rng=None, label_smooth=0.0):
+def forward(p, cfg, idx, targets=None, dropout=0.0, rng=None, label_smooth=0.0,
+            loss_weights=None):
+    # loss_weights (B,T) float, cycle7 prep: per-position CE weights
+    # (middle-only FIM mask); None = plain mean, identical to before.
+    assert loss_weights is None or label_smooth == 0.0
     B, T = idx.shape; d, H = cfg["d"], cfg["heads"]; hd = d // H
     x = p["tok_emb"][idx].copy()
     if not cfg["rope"]: x = x + p["pos_emb"][:T]
@@ -161,19 +166,26 @@ def forward(p, cfg, idx, targets=None, dropout=0.0, rng=None, label_smooth=0.0):
     if targets is None: return logits, (caches, cf, xf, cos, sin)
     z = logits - logits.max(-1, keepdims=True); e = np.exp(z); pr = e / e.sum(-1, keepdims=True)
     nll = -np.log(pr[np.arange(B)[:, None], np.arange(T)[None, :], targets] + 1e-12)
-    loss = nll.mean()
+    if loss_weights is not None:
+        loss = (loss_weights * nll).sum() / loss_weights.sum()
+    else:
+        loss = nll.mean()
     if label_smooth > 0:
         loss = (1 - label_smooth) * loss - label_smooth * np.log(pr + 1e-12).mean()
     return loss, (caches, cf, xf, pr, cos, sin)
 
-def backward(p, cfg, idx, targets, cache, label_smooth=0.0):
+def backward(p, cfg, idx, targets, cache, label_smooth=0.0,
+             loss_weights=None):
     caches, cf, xf, pr, cos, sin = cache
     B, T = idx.shape; d, H = cfg["d"], cfg["heads"]; hd = d // H
     g = {k: np.zeros_like(v) for k, v in p.items()}
     dl = pr.copy()
     dl[np.arange(B)[:, None], np.arange(T)[None, :], targets] -= (1 - label_smooth)
     if label_smooth > 0: dl -= label_smooth / cfg["vocab"]
-    dl /= (B * T)
+    if loss_weights is not None:
+        dl *= (loss_weights / loss_weights.sum())[:, :, None]
+    else:
+        dl /= (B * T)
     if cfg["tied"]:
         g["tok_emb"] += dl.reshape(-1, cfg["vocab"]).T @ xf.reshape(-1, d)
         dxf = dl @ p["tok_emb"]

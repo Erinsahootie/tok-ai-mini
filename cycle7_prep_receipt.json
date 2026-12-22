@@ -1,0 +1,84 @@
+{
+ "cycle6_weights_eval": {
+  "psm": {
+   "middle_nll_per_token": 2.01,
+   "n_tokens": 1443,
+   "argmax_accuracy": 0.5669
+  },
+  "spm": {
+   "middle_nll_per_token": 1.7708,
+   "n_tokens": 1443,
+   "argmax_accuracy": 0.6168
+  },
+  "l2r": {
+   "middle_nll_per_token": 1.6045,
+   "n_tokens": 1443,
+   "argmax_accuracy": 0.6438
+  }
+ },
+ "span_tiers_seq128": {
+  "block": 388,
+  "any": 5,
+  "line": 7
+ },
+ "smoke": [
+  {
+   "bundle": "old",
+   "steps": 24,
+   "lr_base": 0.0001,
+   "tiers": {
+    "any": 96
+   },
+   "loss_first5": 1.2933,
+   "loss_last5": 1.4464,
+   "seconds": 69.9,
+   "eval": {
+    "psm": {
+     "middle_nll_per_token": 1.9979,
+     "n_tokens": 1443,
+     "argmax_accuracy": 0.5648
+    },
+    "spm": {
+     "middle_nll_per_token": 1.7644,
+     "n_tokens": 1443,
+     "argmax_accuracy": 0.614
+    },
+    "l2r": {
+     "middle_nll_per_token": 1.597,
+     "n_tokens": 1443,
+     "argmax_accuracy": 0.6417
+    }
+   }
+  },
+  {
+   "bundle": "new",
+   "steps": 24,
+   "lr_base": 0.0001,
+   "tiers": {
+    "block": 93,
+    "line": 1,
+    "any": 2
+   },
+   "loss_first5": 1.179,
+   "loss_last5": 1.4632,
+   "seconds": 70.8,
+   "eval": {
+    "psm": {
+     "middle_nll_per_token": 2.012,
+     "n_tokens": 1443,
+     "argmax_accuracy": 0.5586
+    },
+    "spm": {
+     "middle_nll_per_token": 1.7685,
+     "n_tokens": 1443,
+     "argmax_accuracy": 0.6168
+    },
+    "l2r": {
+     "middle_nll_per_token": 1.6002,
+     "n_tokens": 1443,
+     "argmax_accuracy": 0.6396
+    }
+   }
+  }
+ ]
+}

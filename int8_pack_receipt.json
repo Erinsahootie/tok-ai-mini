@@ -1,0 +1,43 @@
+{
+ "weights": "weights_medium_cycle6.bin",
+ "pack": "weights_medium_cycle6.int8.bin",
+ "params": 1024000,
+ "cfg": {
+  "vocab": 771,
+  "d": 224,
+  "layers": 2,
+  "heads": 7,
+  "ctx": 256,
+  "mlp": 496,
+  "rope": 1,
+  "tied": 1,
+  "act": "relu",
+  "rms": 0
+ },
+ "fp32_bytes": 4104747,
+ "int8_bytes": 1065237,
+ "ratio": 3.853,
+ "max_abs_err_overall": 0.0018196268938481808,
+ "max_abs_err_by_tensor": {
+  "tok_emb": 0.001815,
+  "l0.wqkv": 0.001052,
+  "l0.wo": 0.001171,
+  "l0.w1": 0.001066,
+  "l0.w2": 0.001747,
+  "l1.wqkv": 0.001018,
+  "l1.wo": 0.001197,
+  "l1.w1": 0.001063,
+  "l1.w2": 0.00182
+ },
+ "logits_maxdiff_seq128": 0.07727241516113281,
+ "logits_argmax_same": true,
+ "load_median_s": {
+  "fp32": 0.0198,
+  "int8": 0.0224
+ },
+ "forward_median_s_seq128_batch1": {
+  "fp32": 0.116,
+  "int8_dequant": 0.1874
+ },
+ "note": "compute stays float32 after dequant-on-load; win is size/load/embedding, not forward speed; quality delta in quantize_receipt.json (int8-channel ~free)"
+}
