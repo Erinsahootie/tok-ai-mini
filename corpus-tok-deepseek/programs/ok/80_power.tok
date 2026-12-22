@@ -1,0 +1,10 @@
+fn pow(b:i64, e:i64) -> i64 {
+    r := 1
+    for e > 0 {
+        if e & 1 == 1 { r *= b }
+        b *= b
+        e >>= 1
+    }
+    ret r
+}
+fn main() !io { print(pow(2, 10)); print("\n") }

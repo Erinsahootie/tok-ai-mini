@@ -1,0 +1,7 @@
+extern fn puts(s:[]u8) -> i32 !io
+extern fn fflush(f:i64) -> i32 !io
+fn main() !io {
+    puts("c side\0")
+    fflush(0)
+    print("tok side\n")
+}

@@ -1,0 +1,7 @@
+fn main() !io {
+  n := 40
+  count := 0
+  for n > 0 { if n & 1 == 0 { count += 1; n = n >> 1 } else { break } }
+  print(count)
+  print("\n")
+}

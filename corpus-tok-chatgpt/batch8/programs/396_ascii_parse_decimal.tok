@@ -1,0 +1,7 @@
+fn main() !io {
+  text := "4072"
+  value := 0
+  for i in 0..len(text) { value = value * 10 + i64(text[i] - 48) }
+  print(value)
+  print("\n")
+}

@@ -1,0 +1,11 @@
+struct Box { width:i64, height:i64 }
+fn area(b:Box) -> i64 { ret b.width * b.height }
+fn main() !io {
+  a := Box{width:3, height:4}
+  b := a
+  b.width = 10
+  print(area(a))
+  print(" ")
+  print(area(b))
+  print("\n")
+}

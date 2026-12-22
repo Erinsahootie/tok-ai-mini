@@ -1,0 +1,11 @@
+fn main() !io {
+  n := 99
+  lo := 0
+  hi := 99
+  for lo <= hi {
+    mid := (lo + hi) / 2
+    if mid * mid <= n { lo = mid + 1 } else { hi = mid - 1 }
+  }
+  print(hi)
+  print("\n")
+}

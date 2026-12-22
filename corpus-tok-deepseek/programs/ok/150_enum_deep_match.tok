@@ -1,0 +1,9 @@
+enum Expr { Lit(i64), Add(i64), Mul(i64) }
+fn eval(e:Expr) -> i64 {
+    ret match e {
+        Lit(n) => n,
+        Add(n) => n + 1,
+        Mul(n) => n * 2
+    }
+}
+fn main() !io { print(eval(Expr.Mul(5))); print("\n") }

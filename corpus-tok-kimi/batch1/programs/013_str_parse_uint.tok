@@ -1,0 +1,19 @@
+// 013 str_parse_uint.tok — parse a decimal string to i64 and double it
+// Expected output:
+// 987654321
+// 1975308642
+fn parse_uint(s:[]u8) -> i64 {
+  v := 0
+  for i in 0..len(s) {
+    v = v * 10 + i64(s[i] - '0')
+  }
+  ret v
+}
+
+fn main() !io {
+  v := parse_uint("987654321")
+  print(v)
+  print("\n")
+  print(v * 2)
+  print("\n")
+}

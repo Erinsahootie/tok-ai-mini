@@ -1,0 +1,7 @@
+fn main() !io {
+  scale := fn(x:i64) -> i64 { ret x * 3 }
+  shift := fn(x:i64) -> i64 { ret x + 2 }
+  value := shift(scale(5))
+  print(value)
+  print("\n")
+}

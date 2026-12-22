@@ -1,0 +1,7 @@
+fn main() !io {
+  xs := [9, 4, 7, 2, 6]
+  found := false
+  for x in xs { if x == 7 { found = true } }
+  print(found)
+  print("\n")
+}

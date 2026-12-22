@@ -1,0 +1,6 @@
+fn main() !io {
+  count := 0
+  for n in 2..31 { prime := true; for d in 2..n { if d * d <= n && n % d == 0 { prime = false } }; if prime { count += 1 } }
+  print(count)
+  print("\n")
+}

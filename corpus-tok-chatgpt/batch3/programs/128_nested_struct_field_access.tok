@@ -1,0 +1,7 @@
+struct Point { x:i64, y:i64 }
+struct Rect { origin:Point, width:i64, height:i64 }
+fn main() !io {
+  r := Rect{origin:Point{x:2, y:3}, width:5, height:7}
+  print(r.origin.x + r.origin.y + r.width + r.height)
+  print("\n")
+}

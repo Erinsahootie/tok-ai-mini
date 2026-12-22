@@ -1,0 +1,9 @@
+fn main() !io {
+  xs := [5, 2, 7, 4, 1, 6]
+  out := alloc(i64, len(xs))
+  k := 0
+  for x in xs { if x % 2 == 0 { out[k] = x; k += 1 } }
+  for x in xs { if x % 2 != 0 { out[k] = x; k += 1 } }
+  for x in out { print(x); print(" ") }
+  print("\n")
+}

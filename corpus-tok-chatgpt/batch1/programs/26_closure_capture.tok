@@ -1,0 +1,5 @@
+fn main() !io {
+  bias := 7
+  add_bias := fn(x:i64) -> i64 { ret x + bias }
+  print(add_bias(5)); print("\n")
+}

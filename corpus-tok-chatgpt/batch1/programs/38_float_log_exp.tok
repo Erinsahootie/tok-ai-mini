@@ -1,0 +1,3 @@
+fn main() !io {
+  print(round(log(exp(2.0)))); print(" "); print(round(log10(1000.0))); print("\n")
+}

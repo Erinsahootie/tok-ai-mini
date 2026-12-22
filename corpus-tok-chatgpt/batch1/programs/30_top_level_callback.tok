@@ -1,0 +1,5 @@
+fn triple(x:i64) -> i64 { ret x * 3 }
+fn apply(x:i64, cb:fn(i64) -> i64) -> i64 { ret cb(x) }
+fn main() !io {
+  print(apply(14, triple)); print("\n")
+}

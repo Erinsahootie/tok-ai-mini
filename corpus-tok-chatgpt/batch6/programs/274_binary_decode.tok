@@ -1,0 +1,7 @@
+fn main() !io {
+  bits := [1, 1, 0, 1, 0, 1]
+  value := 0
+  for bit in bits { value = value * 2 + bit }
+  print(value)
+  print("\n")
+}

@@ -1,0 +1,8 @@
+enum Data { Bytes([]u8), Empty }
+fn main() !io {
+    d := Data.Bytes("hello")
+    match d {
+        Bytes(s) => { print(s); print("\n") }
+        Empty => { print("none\n") }
+    }
+}

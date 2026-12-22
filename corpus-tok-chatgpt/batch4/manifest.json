@@ -1,0 +1,355 @@
+{
+  "batch": 4,
+  "programs": [
+    {
+      "id": 151,
+      "file": "151.tok",
+      "title": "Count set bits by repeated division",
+      "expected_stdout": "4\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 152,
+      "file": "152.tok",
+      "title": "Find the first power of two above a threshold",
+      "expected_stdout": "128\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 153,
+      "file": "153.tok",
+      "title": "Compute integer square root by binary search",
+      "expected_stdout": "9\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 154,
+      "file": "154.tok",
+      "title": "Euclidean remainder normalization",
+      "expected_stdout": "3\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 155,
+      "file": "155.tok",
+      "title": "Count divisors",
+      "expected_stdout": "9\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 156,
+      "file": "156.tok",
+      "title": "Check perfect number",
+      "expected_stdout": "perfect\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 157,
+      "file": "157.tok",
+      "title": "Find amicable pair sum",
+      "expected_stdout": "amicable\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 158,
+      "file": "158.tok",
+      "title": "Generate multiplication table row",
+      "expected_stdout": "7 14 21 28 35 42 49 56 63 70 \n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 159,
+      "file": "159.tok",
+      "title": "Sum of squares",
+      "expected_stdout": "55\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 160,
+      "file": "160.tok",
+      "title": "Sum of odd numbers in interval",
+      "expected_stdout": "100\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 161,
+      "file": "161.tok",
+      "title": "Count trailing zero bits",
+      "expected_stdout": "3\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 162,
+      "file": "162.tok",
+      "title": "Extract byte-sized hexadecimal nibbles",
+      "expected_stdout": "10 15\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 163,
+      "file": "163.tok",
+      "title": "Rotate a 8-bit value left by two",
+      "expected_stdout": "54\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 164,
+      "file": "164.tok",
+      "title": "Compute population parity",
+      "expected_stdout": "even\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 165,
+      "file": "165.tok",
+      "title": "Interleave two integer sequences",
+      "expected_stdout": "12 34 56 \n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 166,
+      "file": "166.tok",
+      "title": "Find longest nondecreasing prefix",
+      "expected_stdout": "3\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 167,
+      "file": "167.tok",
+      "title": "Count local maxima",
+      "expected_stdout": "3\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 168,
+      "file": "168.tok",
+      "title": "Find first index of target",
+      "expected_stdout": "1\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 169,
+      "file": "169.tok",
+      "title": "Count distinct adjacent transitions",
+      "expected_stdout": "3\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 170,
+      "file": "170.tok",
+      "title": "Find minimum absolute difference",
+      "expected_stdout": "3\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 171,
+      "file": "171.tok",
+      "title": "Compute weighted checksum",
+      "expected_stdout": "46\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 172,
+      "file": "172.tok",
+      "title": "Find median of five values by sorting",
+      "expected_stdout": "5\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 173,
+      "file": "173.tok",
+      "title": "Compute array range",
+      "expected_stdout": "22\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 174,
+      "file": "174.tok",
+      "title": "Count values in a closed interval",
+      "expected_stdout": "4\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 175,
+      "file": "175.tok",
+      "title": "Find index of minimum value",
+      "expected_stdout": "3\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 176,
+      "file": "176.tok",
+      "title": "Compute prefix maximums",
+      "expected_stdout": "4 4 9 9 9 \n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 177,
+      "file": "177.tok",
+      "title": "Count pairs with equal values",
+      "expected_stdout": "4\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 178,
+      "file": "178.tok",
+      "title": "Find majority candidate and verify",
+      "expected_stdout": "3\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 179,
+      "file": "179.tok",
+      "title": "Calculate matrix main diagonal sum",
+      "expected_stdout": "13\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 180,
+      "file": "180.tok",
+      "title": "Calculate matrix anti-diagonal sum",
+      "expected_stdout": "19\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 181,
+      "file": "181.tok",
+      "title": "Transpose a 2 by 3 matrix",
+      "expected_stdout": "1 4 2 5 3 6 \n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 182,
+      "file": "182.tok",
+      "title": "Compute row sums of a matrix",
+      "expected_stdout": "6 15 \n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 183,
+      "file": "183.tok",
+      "title": "Compute column sums of a matrix",
+      "expected_stdout": "5 7 9 \n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 184,
+      "file": "184.tok",
+      "title": "Check whether a matrix is symmetric",
+      "expected_stdout": "symmetric\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 185,
+      "file": "185.tok",
+      "title": "Compute triangular number iteratively",
+      "expected_stdout": "325\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 186,
+      "file": "186.tok",
+      "title": "Compute binomial coefficient",
+      "expected_stdout": "15\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 187,
+      "file": "187.tok",
+      "title": "Count ways with one or two steps",
+      "expected_stdout": "34\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 188,
+      "file": "188.tok",
+      "title": "Compute digital root",
+      "expected_stdout": "2\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 189,
+      "file": "189.tok",
+      "title": "Check whether number is a power of three",
+      "expected_stdout": "yes\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 190,
+      "file": "190.tok",
+      "title": "Find greatest power of three not exceeding limit",
+      "expected_stdout": "243\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 191,
+      "file": "191.tok",
+      "title": "Compute integer exponentiation by squaring",
+      "expected_stdout": "243\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 192,
+      "file": "192.tok",
+      "title": "Compute gcd of a list",
+      "expected_stdout": "42\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 193,
+      "file": "193.tok",
+      "title": "Find least common multiple",
+      "expected_stdout": "90\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 194,
+      "file": "194.tok",
+      "title": "Count primes up to a limit",
+      "expected_stdout": "10\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 195,
+      "file": "195.tok",
+      "title": "Find next prime after a value",
+      "expected_stdout": "31\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 196,
+      "file": "196.tok",
+      "title": "Count vowels in lowercase ASCII text",
+      "expected_stdout": "5\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 197,
+      "file": "197.tok",
+      "title": "Count words separated by spaces",
+      "expected_stdout": "3\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 198,
+      "file": "198.tok",
+      "title": "Check whether ASCII text is all digits",
+      "expected_stdout": "digits\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 199,
+      "file": "199.tok",
+      "title": "Compute string byte checksum",
+      "expected_stdout": "302\n",
+      "expected_exit_code": 0
+    },
+    {
+      "id": 200,
+      "file": "200.tok",
+      "title": "Convert lowercase ASCII to uppercase",
+      "expected_stdout": "84 79 75 \n",
+      "expected_exit_code": 0
+    }
+  ]
+}

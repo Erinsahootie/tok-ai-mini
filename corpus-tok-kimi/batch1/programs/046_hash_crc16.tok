@@ -1,0 +1,39 @@
+// 046 hash_crc16.tok — CRC-16/CCITT-FALSE with hex printer
+// Expected output:
+// 29b1
+// 514a
+fn hex4(v:i64) -> []u8 {
+  buf := alloc(u8, 4)
+  for i in 0..4 {
+    nib := (v >> (12 - i * 4)) & 15
+    d := u8(nib)
+    if d < 10 {
+      buf[i] = '0' + d
+    } else {
+      buf[i] = 'a' + (d - 10)
+    }
+  }
+  ret buf
+}
+
+fn crc16(s:[]u8) -> i64 {
+  crc := 65535
+  for i in 0..len(s) {
+    crc = (crc ^ (i64(s[i]) << 8)) & 65535
+    for j in 0..8 {
+      if (crc & 32768) != 0 {
+        crc = ((crc << 1) ^ 4129) & 65535
+      } else {
+        crc = (crc << 1) & 65535
+      }
+    }
+  }
+  ret crc
+}
+
+fn main() !io {
+  print(hex4(crc16("123456789")))
+  print("\n")
+  print(hex4(crc16("abc")))
+  print("\n")
+}

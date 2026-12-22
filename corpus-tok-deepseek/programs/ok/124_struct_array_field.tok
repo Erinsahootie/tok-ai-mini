@@ -1,0 +1,5 @@
+struct Pair { xs:[]i64, n:i64 }
+fn main() !io {
+    p := Pair{xs:[1, 2, 3], n:3}
+    print(len(p.xs)); print("\n")
+}

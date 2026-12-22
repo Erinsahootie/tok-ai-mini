@@ -1,0 +1,15 @@
+fn main() !io {
+  n := 360
+  count := 0
+  d := 2
+  for d * d <= n {
+    if n % d == 0 {
+      count += 1
+      for n % d == 0 { n = n / d }
+    }
+    d += 1
+  }
+  if n > 1 { count += 1 }
+  print(count)
+  print("\n")
+}

@@ -1,0 +1,1 @@
+fn main() !io { x := u8(200); print(i64(x)); print("\n") }

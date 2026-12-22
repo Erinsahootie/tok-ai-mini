@@ -1,0 +1,6 @@
+struct Point { x:i64, y:i64 }
+fn main() !io {
+    p := Point{x:0, y:0}
+    p.x = 5; p.y = 6
+    print(p.x + p.y); print("\n")
+}

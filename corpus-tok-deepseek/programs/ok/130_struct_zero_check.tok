@@ -1,0 +1,7 @@
+struct Point { x:i64, y:i64 }
+fn main() !io {
+    ps := alloc(Point, 4)
+    s := 0
+    for i in 0..len(ps) { s += ps[i].x }
+    print(s); print("\n")
+}

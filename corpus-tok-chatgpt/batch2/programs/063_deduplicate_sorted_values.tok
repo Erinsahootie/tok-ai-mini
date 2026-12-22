@@ -1,0 +1,10 @@
+fn main() !io {
+  xs := [1, 1, 2, 2, 2, 4, 4, 7]
+  out := alloc(i64, len(xs))
+  n := 0
+  for x in xs {
+    if n == 0 || out[n - 1] != x { out[n] = x; n += 1 }
+  }
+  for i in 0..n { print(out[i]); print(" ") }
+  print("\n")
+}

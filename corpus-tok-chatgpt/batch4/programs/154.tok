@@ -1,0 +1,8 @@
+fn main() !io {
+  a := -17
+  b := 5
+  r := a % b
+  if r < 0 { r += b }
+  print(r)
+  print("\n")
+}

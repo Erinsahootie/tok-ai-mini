@@ -1,0 +1,10 @@
+fn main() !io {
+  a := 7
+  m := 26
+  answer := -1
+  for x in 1..m {
+    if (a * x) % m == 1 { answer = x }
+  }
+  print(answer)
+  print("\n")
+}

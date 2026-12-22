@@ -1,0 +1,17 @@
+fn main() !io {
+  n := 254
+  digits := alloc(i64, 2)
+  k := 0
+  for n > 0 {
+    digits[k] = n % 16
+    n = n / 16
+    k += 1
+  }
+  out := alloc(u8, 2)
+  for i in 0..k {
+    d := digits[k - 1 - i]
+    if d < 10 { out[i] = u8(d + 48) } else { out[i] = u8(d + 55) }
+  }
+  print(out)
+  print("\n")
+}

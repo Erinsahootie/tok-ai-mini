@@ -1,0 +1,10 @@
+fn main() !io {
+  text := "a b c"
+  out := alloc(u8, len(text))
+  for i in 0..len(text) {
+    out[i] = text[i]
+    if out[i] == 32 { out[i] = 45 }
+  }
+  print(out)
+  print("\n")
+}

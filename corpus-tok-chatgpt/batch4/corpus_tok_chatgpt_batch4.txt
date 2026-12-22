@@ -1,0 +1,495 @@
+<tok>
+// chatgpt/batch4/151.tok
+fn main() !io {
+  n := 45
+  count := 0
+  for n > 0 {
+    if n % 2 == 1 { count += 1 }
+    n = n / 2
+  }
+  print(count)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/152.tok
+fn main() !io {
+  p := 1
+  for p <= 100 { p *= 2 }
+  print(p)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/153.tok
+fn main() !io {
+  n := 99
+  lo := 0
+  hi := 99
+  for lo <= hi {
+    mid := (lo + hi) / 2
+    if mid * mid <= n { lo = mid + 1 } else { hi = mid - 1 }
+  }
+  print(hi)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/154.tok
+fn main() !io {
+  a := -17
+  b := 5
+  r := a % b
+  if r < 0 { r += b }
+  print(r)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/155.tok
+fn main() !io {
+  n := 36
+  count := 0
+  for i in 1..37 { if n % i == 0 { count += 1 } }
+  print(count)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/156.tok
+fn main() !io {
+  n := 28
+  total := 0
+  for i in 1..n { if n % i == 0 { total += i } }
+  if total == n { print("perfect\n") } else { print("not perfect\n") }
+}
+
+<tok>
+// chatgpt/batch4/157.tok
+fn main() !io {
+  a := 220
+  b := 284
+  sa := 0
+  sb := 0
+  for i in 1..a { if a % i == 0 { sa += i } }
+  for i in 1..b { if b % i == 0 { sb += i } }
+  if sa == b && sb == a { print("amicable\n") } else { print("no\n") }
+}
+
+<tok>
+// chatgpt/batch4/158.tok
+fn main() !io {
+  n := 7
+  for i in 1..11 { print(n * i); print(" ") }
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/159.tok
+fn main() !io {
+  total := 0
+  for i in 1..6 { total += i * i }
+  print(total)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/160.tok
+fn main() !io {
+  total := 0
+  for i in 1..20 { if i % 2 == 1 { total += i } }
+  print(total)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/161.tok
+fn main() !io {
+  n := 40
+  count := 0
+  for n > 0 { if n & 1 == 0 { count += 1; n = n >> 1 } else { break } }
+  print(count)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/162.tok
+fn main() !io {
+  n := 175
+  hi := n / 16
+  lo := n % 16
+  print(hi)
+  print(" ")
+  print(lo)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/163.tok
+fn main() !io {
+  n := 141
+  r := ((n << 2) | (n >> 6)) & 255
+  print(r)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/164.tok
+fn main() !io {
+  n := 123
+  count := 0
+  for n > 0 { count += n & 1; n = n >> 1 }
+  if count % 2 == 0 { print("even\n") } else { print("odd\n") }
+}
+
+<tok>
+// chatgpt/batch4/165.tok
+fn main() !io {
+  a := [1, 3, 5]
+  b := [2, 4, 6]
+  for i in 0..3 { print(a[i]); print(b[i]); print(" ") }
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/166.tok
+fn main() !io {
+  xs := [2, 2, 4, 3, 8, 9]
+  n := 1
+  for i in 1..len(xs) { if xs[i] >= xs[i - 1] { n += 1 } else { break } }
+  print(n)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/167.tok
+fn main() !io {
+  xs := [1, 5, 2, 7, 3, 4, 1]
+  count := 0
+  for i in 1..6 { if xs[i] > xs[i - 1] && xs[i] > xs[i + 1] { count += 1 } }
+  print(count)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/168.tok
+fn main() !io {
+  xs := [8, 3, 9, 3, 2]
+  found := -1
+  for i in 0..len(xs) { if xs[i] == 3 && found == -1 { found = i } }
+  print(found)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/169.tok
+fn main() !io {
+  xs := [4, 4, 1, 1, 1, 7, 2, 2]
+  changes := 0
+  for i in 1..len(xs) { if xs[i] != xs[i - 1] { changes += 1 } }
+  print(changes)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/170.tok
+fn main() !io {
+  xs := [14, 3, 20, 8, 11]
+  best := 1000
+  for i in 0..len(xs) { for j in i + 1..len(xs) { d := xs[i] - xs[j]; if d < 0 { d = 0 - d }; if d < best { best = d } } }
+  print(best)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/171.tok
+fn main() !io {
+  xs := [3, 1, 4, 1, 5]
+  total := 0
+  for i in 0..len(xs) { total += (i + 1) * xs[i] }
+  print(total)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/172.tok
+fn main() !io {
+  xs := [9, 2, 7, 4, 5]
+  for i in 0..5 { for j in 0..4 { if j + 1 < 5 && xs[j] > xs[j + 1] { t := xs[j]; xs[j] = xs[j + 1]; xs[j + 1] = t } } }
+  print(xs[2])
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/173.tok
+fn main() !io {
+  xs := [12, -3, 7, 19, 4]
+  lo := xs[0]
+  hi := xs[0]
+  for x in xs { if x < lo { lo = x }; if x > hi { hi = x } }
+  print(hi - lo)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/174.tok
+fn main() !io {
+  xs := [1, 5, 8, 3, 10, 6, 4]
+  count := 0
+  for x in xs { if x >= 4 && x <= 8 { count += 1 } }
+  print(count)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/175.tok
+fn main() !io {
+  xs := [7, 3, 9, -2, 5]
+  at := 0
+  for i in 1..len(xs) { if xs[i] < xs[at] { at = i } }
+  print(at)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/176.tok
+fn main() !io {
+  xs := [4, 2, 9, 1, 7]
+  m := xs[0]
+  for x in xs { if x > m { m = x }; print(m); print(" ") }
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/177.tok
+fn main() !io {
+  xs := [2, 1, 2, 2, 1]
+  pairs := 0
+  for i in 0..len(xs) { for j in i + 1..len(xs) { if xs[i] == xs[j] { pairs += 1 } } }
+  print(pairs)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/178.tok
+fn main() !io {
+  xs := [3, 3, 4, 3, 2, 3, 3]
+  candidate := xs[0]
+  balance := 0
+  for x in xs { if balance == 0 { candidate = x }; if x == candidate { balance += 1 } else { balance -= 1 } }
+  count := 0
+  for x in xs { if x == candidate { count += 1 } }
+  if count > len(xs) / 2 { print(candidate); print("\n") } else { print("none\n") }
+}
+
+<tok>
+// chatgpt/batch4/179.tok
+fn main() !io {
+  a := [2, 1, 0, 4, 3, 5, 7, 6, 8]
+  total := 0
+  for i in 0..3 { total += a[i * 3 + i] }
+  print(total)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/180.tok
+fn main() !io {
+  a := [2, 1, 9, 4, 3, 5, 7, 6, 8]
+  total := 0
+  for i in 0..3 { total += a[i * 3 + (2 - i)] }
+  print(total)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/181.tok
+fn main() !io {
+  a := [1, 2, 3, 4, 5, 6]
+  for c in 0..3 { for r in 0..2 { print(a[r * 3 + c]); print(" ") } }
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/182.tok
+fn main() !io {
+  a := [1, 2, 3, 4, 5, 6]
+  for r in 0..2 { s := 0; for c in 0..3 { s += a[r * 3 + c] }; print(s); print(" ") }
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/183.tok
+fn main() !io {
+  a := [1, 2, 3, 4, 5, 6]
+  for c in 0..3 { s := 0; for r in 0..2 { s += a[r * 3 + c] }; print(s); print(" ") }
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/184.tok
+fn main() !io {
+  a := [1, 2, 3, 2, 4, 5, 3, 5, 6]
+  ok := true
+  for r in 0..3 { for c in 0..3 { if a[r * 3 + c] != a[c * 3 + r] { ok = false } } }
+  if ok { print("symmetric\n") } else { print("not symmetric\n") }
+}
+
+<tok>
+// chatgpt/batch4/185.tok
+fn main() !io {
+  n := 25
+  total := 0
+  for i in 1..n + 1 { total += i }
+  print(total)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/186.tok
+fn main() !io {
+  n := 6
+  k := 2
+  top := 1
+  bot := 1
+  for i in 1..k + 1 { top *= n - k + i; bot *= i }
+  print(top / bot)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/187.tok
+fn main() !io {
+  n := 8
+  a := 1
+  b := 1
+  for i in 2..n + 1 { t := a + b; a = b; b = t }
+  print(b)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/188.tok
+fn main() !io {
+  n := 9875
+  for n >= 10 { s := 0; for n > 0 { s += n % 10; n = n / 10 }; n = s }
+  print(n)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/189.tok
+fn main() !io {
+  n := 243
+  for n > 1 { if n % 3 != 0 { break }; n = n / 3 }
+  if n == 1 { print("yes\n") } else { print("no\n") }
+}
+
+<tok>
+// chatgpt/batch4/190.tok
+fn main() !io {
+  p := 1
+  for p * 3 <= 500 { p *= 3 }
+  print(p)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/191.tok
+fn main() !io {
+  base := 3
+  exp := 5
+  result := 1
+  for exp > 0 { if exp % 2 == 1 { result *= base }; base *= base; exp = exp / 2 }
+  print(result)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/192.tok
+fn main() !io {
+  xs := [84, 126, 210]
+  g := xs[0]
+  for i in 1..len(xs) { a := g; b := xs[i]; for b != 0 { t := a % b; a = b; b = t }; g = a }
+  print(g)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/193.tok
+fn main() !io {
+  a := 18
+  b := 30
+  x := a
+  y := b
+  for y != 0 { t := x % y; x = y; y = t }
+  print((a / x) * b)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/194.tok
+fn main() !io {
+  count := 0
+  for n in 2..31 { prime := true; for d in 2..n { if d * d <= n && n % d == 0 { prime = false } }; if prime { count += 1 } }
+  print(count)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/195.tok
+fn main() !io {
+  n := 30
+  found := 0
+  for found == 0 { n += 1; prime := true; for d in 2..n { if d * d <= n && n % d == 0 { prime = false } }; if prime { found = n } }
+  print(found)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/196.tok
+fn main() !io {
+  s := "tok language"
+  count := 0
+  for c in s { if c == 97 || c == 101 || c == 105 || c == 111 || c == 117 { count += 1 } }
+  print(count)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/197.tok
+fn main() !io {
+  s := "one two  three"
+  words := 0
+  inside := false
+  for c in s { if c != 32 { if !inside { words += 1 }; inside = true } else { inside = false } }
+  print(words)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/198.tok
+fn main() !io {
+  s := "50821"
+  ok := true
+  for c in s { if c < 48 || c > 57 { ok = false } }
+  if ok { print("digits\n") } else { print("other\n") }
+}
+
+<tok>
+// chatgpt/batch4/199.tok
+fn main() !io {
+  s := "Tok"
+  total := 0
+  for c in s { total += i64(c) }
+  print(total)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch4/200.tok
+fn main() !io {
+  s := "tok"
+  for c in s { if c >= 97 && c <= 122 { print(c - 32); print(" ") } }
+  print("\n")
+}

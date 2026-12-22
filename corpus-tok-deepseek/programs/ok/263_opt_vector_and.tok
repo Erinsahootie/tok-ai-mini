@@ -1,0 +1,8 @@
+fn main() !io {
+    a := alloc(i64, 8)
+    b := alloc(i64, 8)
+    c := alloc(i64, 8)
+    for i in 0..8 { a[i] = i; b[i] = 255 }
+    for i in 0..8 { c[i] = a[i] & b[i] }
+    print(c[7]); print("\n")
+}

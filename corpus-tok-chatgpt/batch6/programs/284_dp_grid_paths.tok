@@ -1,0 +1,9 @@
+fn main() !io {
+  dp := alloc(i64, 16)
+  for i in 0..4 { dp[i * 4] = 1; dp[i] = 1 }
+  for r in 1..4 {
+    for c in 1..4 { dp[r * 4 + c] = dp[(r - 1) * 4 + c] + dp[r * 4 + c - 1] }
+  }
+  print(dp[15])
+  print("\n")
+}

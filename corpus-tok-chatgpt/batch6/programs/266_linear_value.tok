@@ -1,0 +1,6 @@
+fn main() !io {
+  x := 7
+  y := 3 * x + 5
+  print(y)
+  print("\n")
+}

@@ -1,0 +1,1 @@
+fn main() !io { print(20 % 3); print("\n") }

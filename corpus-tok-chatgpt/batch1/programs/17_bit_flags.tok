@@ -1,0 +1,4 @@
+fn main() !io {
+  flags := 0x15
+  print(flags & 0x0f); print(" "); print(flags | 0x20); print(" "); print(flags ^ 0x03); print("\n")
+}

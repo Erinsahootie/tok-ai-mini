@@ -1,0 +1,20 @@
+// 045 text_caesar.tok — caesar shift 8 on lowercase letters
+// Expected output:
+// hello world
+// pmttw ewztl
+fn main() !io {
+  s := "hello world"
+  print(s)
+  print("\n")
+  buf := alloc(u8, len(s))
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 'a' && c <= 'z' {
+      buf[i] = 'a' + ((c - 'a' + 8) % 26)
+    } else {
+      buf[i] = c
+    }
+  }
+  print(buf)
+  print("\n")
+}

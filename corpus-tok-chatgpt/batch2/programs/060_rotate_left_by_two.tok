@@ -1,0 +1,7 @@
+fn main() !io {
+  xs := [10, 20, 30, 40, 50]
+  out := alloc(i64, len(xs))
+  for i in 0..len(xs) { out[i] = xs[(i + 2) % len(xs)] }
+  for x in out { print(x); print(" ") }
+  print("\n")
+}

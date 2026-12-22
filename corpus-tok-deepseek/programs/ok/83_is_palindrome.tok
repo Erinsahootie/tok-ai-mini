@@ -1,0 +1,7 @@
+fn pal(n:i64) -> bool {
+    orig := n
+    r := 0
+    for n > 0 { r = r * 10 + n % 10; n /= 10 }
+    ret r == orig
+}
+fn main() !io { print(pal(12321)); print("\n") }

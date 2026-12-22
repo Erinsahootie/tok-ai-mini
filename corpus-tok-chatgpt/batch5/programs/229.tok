@@ -1,0 +1,17 @@
+fn main() !io {
+ a := 3
+ b := 5
+ c := 9
+ d := 12
+ packed := a | (b << 4) | (c << 8) | (d << 12)
+ print(packed)
+ print("\n")
+ print(packed & 15)
+ print("\n")
+ print((packed >> 4) & 15)
+ print("\n")
+ print((packed >> 8) & 15)
+ print("\n")
+ print((packed >> 12) & 15)
+ print("\n")
+}

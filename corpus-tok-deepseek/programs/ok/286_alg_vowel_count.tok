@@ -1,0 +1,8 @@
+fn is_vowel(c:u8) -> bool {
+    ret c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u'
+}
+fn main() !io {
+    c := 0
+    for ch in "education" { if is_vowel(ch) { c += 1 } }
+    print(c); print("\n")
+}

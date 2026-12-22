@@ -1,0 +1,6 @@
+fn main() !io {
+    s := "ABC"
+    out := alloc(u8, len(s))
+    for i in 0..len(s) { out[i] = u8(s[i] + 32) }
+    print(out); print("\n")
+}

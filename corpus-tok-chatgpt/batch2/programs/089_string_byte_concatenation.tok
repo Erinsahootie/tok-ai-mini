@@ -1,0 +1,9 @@
+fn main() !io {
+  a := "north"
+  b := "star"
+  out := alloc(u8, len(a) + len(b))
+  for i in 0..len(a) { out[i] = a[i] }
+  for i in 0..len(b) { out[len(a) + i] = b[i] }
+  print(out)
+  print("\n")
+}

@@ -1,0 +1,8 @@
+fn main() !io {
+  players := 4
+  turns := 11
+  current := 0
+  for i in 0..turns { current = (current + 1) % players }
+  print(current)
+  print("\n")
+}

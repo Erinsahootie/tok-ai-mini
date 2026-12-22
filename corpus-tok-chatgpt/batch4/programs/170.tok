@@ -1,0 +1,7 @@
+fn main() !io {
+  xs := [14, 3, 20, 8, 11]
+  best := 1000
+  for i in 0..len(xs) { for j in i + 1..len(xs) { d := xs[i] - xs[j]; if d < 0 { d = 0 - d }; if d < best { best = d } } }
+  print(best)
+  print("\n")
+}

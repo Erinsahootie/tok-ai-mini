@@ -1,0 +1,7 @@
+fn main() !io {
+  text := "a  b c   d"
+  count := 0
+  for i in 0..len(text) { if text[i] == 32 { count += 1 } }
+  print(count)
+  print("\n")
+}

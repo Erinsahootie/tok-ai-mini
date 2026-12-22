@@ -1,0 +1,10 @@
+fn main() !io {
+ count := 0
+ for a in 0..6 {
+  for b in 0..6 {
+   if a + b == 5 { count += 1 }
+  }
+ }
+ print(count)
+ print("\n")
+}

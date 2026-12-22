@@ -1,0 +1,42 @@
+// 007 ds_queue_ring.tok — ring-buffer queue: wraparound + overflow drop
+// Expected output:
+// 1 2 3 4 5 6 
+fn main() !io {
+  q := alloc(i64, 4)
+  head := 0
+  tail := 0
+  count := 0
+  out := alloc(i64, 8)
+  nout := 0
+  for v in 1..5 {
+    if count < len(q) {
+      q[tail] = v
+      tail = (tail + 1) % len(q)
+      count += 1
+    }
+  }
+  for k in 0..2 {
+    out[nout] = q[head]
+    nout += 1
+    head = (head + 1) % len(q)
+    count -= 1
+  }
+  for v in 5..7 {
+    if count < len(q) {
+      q[tail] = v
+      tail = (tail + 1) % len(q)
+      count += 1
+    }
+  }
+  for count > 0 {
+    out[nout] = q[head]
+    nout += 1
+    head = (head + 1) % len(q)
+    count -= 1
+  }
+  for i in 0..nout {
+    print(out[i])
+    print(" ")
+  }
+  print("\n")
+}

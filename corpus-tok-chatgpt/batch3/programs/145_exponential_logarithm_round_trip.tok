@@ -1,0 +1,5 @@
+fn main() !io {
+  x := 2.0
+  print(fabs(log(exp(x)) - x) < 0.000001)
+  print("\n")
+}

@@ -1,0 +1,2 @@
+fn f(x:i32) -> i32 { ret x + i32(1) }
+fn main() !io { print(f(i32(5))); print("\n") }

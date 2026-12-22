@@ -1,0 +1,1 @@
+fn main() !io { print(len("hello")); print("\n") }

@@ -1,0 +1,15 @@
+fn main() !io {
+ xs := alloc(i64, 4)
+ xs[0] = 4
+ xs[1] = 1
+ xs[2] = 3
+ xs[3] = 2
+ count := 0
+ for i in 0..len(xs) {
+  for j in i + 1..len(xs) {
+   if xs[i] > xs[j] { count += 1 }
+  }
+ }
+ print(count)
+ print("\n")
+}

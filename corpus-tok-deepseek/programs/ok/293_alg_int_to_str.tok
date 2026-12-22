@@ -1,0 +1,17 @@
+fn main() !io {
+    n := 123
+    buf := alloc(u8, 16)
+    i := 0
+    for n > 0 {
+        buf[i] = u8(48 + n % 10)
+        n /= 10
+        i += 1
+    }
+    // digits are reversed; reverse in place
+    lo := 0; hi := i - 1
+    for lo < hi {
+        t := buf[lo]; buf[lo] = buf[hi]; buf[hi] = t
+        lo += 1; hi -= 1
+    }
+    print(sub(buf, 0, i)); print("\n")
+}

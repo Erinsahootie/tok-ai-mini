@@ -1,0 +1,12 @@
+fn main() !io {
+  rows := 5
+  cols := 7
+  count := 0
+  for r in 0..rows {
+    for c in 0..cols {
+      if r == 0 || r == rows - 1 || c == 0 || c == cols - 1 { count += 1 }
+    }
+  }
+  print(count)
+  print("\n")
+}

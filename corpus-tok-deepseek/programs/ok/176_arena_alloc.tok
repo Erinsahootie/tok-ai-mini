@@ -1,0 +1,4 @@
+fn main() !io {
+    xs := alloc(i64, 10)
+    print(len(xs)); print("\n")
+}

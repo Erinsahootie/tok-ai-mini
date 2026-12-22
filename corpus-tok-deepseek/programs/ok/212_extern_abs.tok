@@ -1,0 +1,2 @@
+extern fn abs(x:i32) -> i32
+fn main() !io { print(abs(i32(-5))); print("\n") }

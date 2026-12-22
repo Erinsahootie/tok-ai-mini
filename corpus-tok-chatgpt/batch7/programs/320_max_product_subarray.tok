@@ -1,0 +1,22 @@
+fn main() !io {
+  xs := [2, 3, -2, 4]
+  max_here := xs[0]
+  min_here := xs[0]
+  best := xs[0]
+  for i in 1..len(xs) {
+    x := xs[i]
+    a := max_here * x
+    b := min_here * x
+    hi := x
+    lo := x
+    if a > hi { hi = a }
+    if b > hi { hi = b }
+    if a < lo { lo = a }
+    if b < lo { lo = b }
+    max_here = hi
+    min_here = lo
+    if hi > best { best = hi }
+  }
+  print(best)
+  print("\n")
+}

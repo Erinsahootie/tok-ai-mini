@@ -1,0 +1,8 @@
+enum Reading { Known(i64), Missing }
+fn show(r:Reading) !io {
+  match r {
+    Known(v) => { print("value="); print(v); print("\n") }
+    Missing => { print("missing\n") }
+  }
+}
+fn main() !io { show(Reading.Known(73)); show(Reading.Missing) }

@@ -1,0 +1,5 @@
+struct Point { x:i64, y:i64 }
+export fn sum_point(p:i64) -> i64 {
+    q := Point{0, 0}
+    ret p
+}

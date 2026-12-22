@@ -1,0 +1,8 @@
+enum Color { Red, Green, Blue }
+fn main() !io {
+    c := Color.Green
+    match c {
+        Red => { print("r\n") }
+        _ => { print("other\n") }
+    }
+}

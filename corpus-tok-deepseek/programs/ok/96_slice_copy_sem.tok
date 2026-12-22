@@ -1,0 +1,6 @@
+fn main() !io {
+    xs := [1, 2, 3]
+    ys := xs
+    ys[0] = 99
+    print(xs[0]); print(" "); print(ys[0]); print("\n")
+}

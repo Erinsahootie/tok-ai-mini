@@ -1,0 +1,83 @@
+// 043 game_nim.tok — Nim with nim-sum strategy vs fixed human
+// Expected output:
+// 2 5 7
+// 2 5 6
+// 2 4 6
+// 2 4 5
+// 1 4 5
+// 1 4 4
+// 0 4 4
+// 0 3 4
+// 0 3 3
+// 0 2 3
+// 0 2 2
+// 0 1 2
+// 0 1 1
+// 0 0 1
+// 0 0 0
+// computer wins
+fn main() !io {
+  a := 3
+  b := 5
+  c := 7
+  turn := 0
+  for a + b + c > 0 {
+    if turn == 0 {
+      x := a ^ b ^ c
+      moved := 0
+      if x != 0 {
+        t := a ^ x
+        if moved == 0 && t < a {
+          a = t
+          moved = 1
+        }
+        t = b ^ x
+        if moved == 0 && t < b {
+          b = t
+          moved = 1
+        }
+        t = c ^ x
+        if moved == 0 && t < c {
+          c = t
+          moved = 1
+        }
+      }
+      if moved == 0 {
+        if a > 0 {
+          a -= 1
+        } else if b > 0 {
+          b -= 1
+        } else {
+          c -= 1
+        }
+      }
+    } else {
+      m := a
+      if b > m {
+        m = b
+      }
+      if c > m {
+        m = c
+      }
+      if a == m {
+        a -= 1
+      } else if b == m {
+        b -= 1
+      } else {
+        c -= 1
+      }
+    }
+    print(a)
+    print(" ")
+    print(b)
+    print(" ")
+    print(c)
+    print("\n")
+    turn = 1 - turn
+  }
+  if turn == 1 {
+    print("computer wins\n")
+  } else {
+    print("human wins\n")
+  }
+}

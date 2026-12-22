@@ -1,0 +1,6 @@
+fn main() !io {
+    xs := [3, 7, 1, 9, 4]
+    m := xs[0]
+    for x in xs { if x < m { m = x } }
+    print(m); print("\n")
+}

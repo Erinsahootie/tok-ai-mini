@@ -1,0 +1,7 @@
+fn main() !io {
+  xs := [7, 3, 9, -2, 5]
+  at := 0
+  for i in 1..len(xs) { if xs[i] < xs[at] { at = i } }
+  print(at)
+  print("\n")
+}

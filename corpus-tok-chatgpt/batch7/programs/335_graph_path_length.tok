@@ -1,0 +1,5 @@
+fn main() !io {
+  path := [0, 2, 4, 5, 7]
+  print(len(path) - 1)
+  print("\n")
+}

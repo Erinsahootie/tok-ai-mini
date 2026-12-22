@@ -1,0 +1,5 @@
+fn main() !io {
+    xs := [1, 2, 3]
+    for i in 0..len(xs) { print(xs[i]) }
+    print("\n")
+}

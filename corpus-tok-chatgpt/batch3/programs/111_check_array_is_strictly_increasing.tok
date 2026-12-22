@@ -1,0 +1,9 @@
+fn main() !io {
+  xs := [1, 2, 2, 5, 9]
+  good := true
+  for i in 1..len(xs) {
+    if xs[i] <= xs[i - 1] { good = false }
+  }
+  print(good)
+  print("\n")
+}

@@ -1,0 +1,17 @@
+fn main() !io {
+  a := [1, 4, 7]
+  b := [2, 3, 8, 9]
+  out := alloc(i64, len(a) + len(b))
+  i := 0
+  j := 0
+  k := 0
+  for i < len(a) && j < len(b) {
+    if a[i] < b[j] { out[k] = a[i]; i += 1 }
+    else { out[k] = b[j]; j += 1 }
+    k += 1
+  }
+  for i < len(a) { out[k] = a[i]; i += 1; k += 1 }
+  for j < len(b) { out[k] = b[j]; j += 1; k += 1 }
+  for x in out { print(x); print(" ") }
+  print("\n")
+}

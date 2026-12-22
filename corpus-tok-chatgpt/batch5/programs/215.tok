@@ -1,0 +1,18 @@
+fn main() !io {
+ a := alloc(i64, 4)
+ b := alloc(i64, 4)
+ a[0] = 8
+ a[1] = 2
+ a[2] = 5
+ a[3] = 1
+ b[0] = 3
+ b[1] = 7
+ b[2] = 5
+ b[3] = 9
+ for i in 0..4 {
+  d := a[i] - b[i]
+  if d < 0 { d = 0 - d }
+  print(d)
+  print("\n")
+ }
+}

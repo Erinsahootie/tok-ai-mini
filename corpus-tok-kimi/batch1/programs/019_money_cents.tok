@@ -1,0 +1,40 @@
+// 019 money_cents.tok — money arithmetic in cents, manual formatting
+// Expected output:
+// $5.99
+// $3.49
+// $12.99
+// $22.47
+// change $2.53
+fn fmt_money(c:i64) !io {
+  v := c
+  if v < 0 {
+    print("-")
+    v = -v
+  }
+  print(v / 100)
+  print(".")
+  r := v % 100
+  if r < 10 {
+    print("0")
+  }
+  print(r)
+}
+
+fn main() !io {
+  items := [599, 349, 1299]
+  for it in items {
+    print("$")
+    fmt_money(it)
+    print("\n")
+  }
+  total := 0
+  for it in items {
+    total += it
+  }
+  print("$")
+  fmt_money(total)
+  print("\n")
+  print("change $")
+  fmt_money(2500 - total)
+  print("\n")
+}

@@ -1,0 +1,12 @@
+fn grade(score:i64) -> i64 {
+  band := score / 10
+  if band >= 9 { ret i64('A') }
+  if band == 8 { ret i64('B') }
+  if band == 7 { ret i64('C') }
+  if band == 6 { ret i64('D') }
+  ret i64('F')
+}
+fn main() !io {
+  print(grade(84))
+  print("\n")
+}

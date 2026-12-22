@@ -1,0 +1,6 @@
+fn main() !io {
+  print(round(2.5) == 2.0)
+  print(" ")
+  print(round(3.5) == 4.0)
+  print("\n")
+}

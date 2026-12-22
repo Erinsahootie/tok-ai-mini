@@ -1,0 +1,5 @@
+fn maybe(n:i64) !io {
+    if n < 0 { print("neg\n"); ret }
+    print("nonneg\n")
+}
+fn main() !io { maybe(-1); maybe(1) }

@@ -1,0 +1,12 @@
+fn main() !io {
+  state := 0
+  inputs := [1, 1, 0, 1, 0, 0, 1]
+  for x in inputs {
+    if state == 0 && x == 1 { state = 1 }
+    else if state == 1 && x == 1 { state = 2 }
+    else if state == 2 && x == 0 { state = 0 }
+    else if x == 0 { state = 0 }
+  }
+  print(state)
+  print("\n")
+}

@@ -1,0 +1,8 @@
+fn main() !io {
+  threshold := 10
+  above := fn(x:i64) -> bool { ret x > threshold }
+  xs := [4, 12, 7, 18, 10]
+  count := 0
+  for x in xs { if above(x) { count += 1 } }
+  print(count); print("\n")
+}

@@ -1,0 +1,26 @@
+// 017 fsm_vending.tok — vending machine: coins, credit, change
+// Expected output:
+// 25
+// 50
+// 150
+// change 5
+fn main() !io {
+  price := 145
+  credit := 0
+  dispensed := 0
+  coins := [25, 25, 100, 10, 5]
+  for i in 0..5 {
+    coin := coins[i]
+    if dispensed == 0 {
+      credit += coin
+      print(credit)
+      print("\n")
+      if credit >= price {
+        print("change ")
+        print(credit - price)
+        print("\n")
+        dispensed = 1
+      }
+    }
+  }
+}

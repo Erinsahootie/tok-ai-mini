@@ -1,0 +1,22 @@
+fn main() !io {
+  adj := [0,1,0,0, 1,0,1,0, 0,1,0,0, 0,0,0,0]
+  seen := alloc(bool, 4)
+  q := alloc(i64, 4)
+  head := 0
+  tail := 1
+  q[0] = 0
+  seen[0] = true
+  for head < tail {
+    v := q[head]
+    head += 1
+    for u in 0..4 {
+      if adj[v * 4 + u] == 1 && !seen[u] {
+        seen[u] = true
+        q[tail] = u
+        tail += 1
+      }
+    }
+  }
+  print(tail)
+  print("\n")
+}

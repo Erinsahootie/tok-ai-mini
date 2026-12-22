@@ -1,0 +1,5 @@
+fn main() !io {
+  n := 243
+  for n > 1 { if n % 3 != 0 { break }; n = n / 3 }
+  if n == 1 { print("yes\n") } else { print("no\n") }
+}

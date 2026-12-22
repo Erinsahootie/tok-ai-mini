@@ -1,0 +1,5 @@
+fn main() !io {
+  a := true
+  b := false
+  print(a && !b); print(" "); print(a || b); print(" "); print(b && a); print("\n")
+}

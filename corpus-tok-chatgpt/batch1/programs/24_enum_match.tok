@@ -1,0 +1,7 @@
+enum Signal { Red, Yellow, Green }
+fn duration(s:Signal) -> i64 {
+  ret match s { Red => 30, Yellow => 5, Green => 25 }
+}
+fn main() !io {
+  print(duration(Signal.Yellow)); print("\n")
+}

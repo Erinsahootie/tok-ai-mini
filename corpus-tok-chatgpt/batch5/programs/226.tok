@@ -1,0 +1,9 @@
+fn main() !io {
+ x := 45
+ count := 0
+ for i in 0..64 {
+  if (x & (1 << i)) != 0 { count += 1 }
+ }
+ print(count)
+ print("\n")
+}

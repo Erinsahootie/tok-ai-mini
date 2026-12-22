@@ -1,0 +1,6 @@
+fn main() !io {
+  total := 0
+  for n in 1..11 { total += n }
+  print(total)
+  print("\n")
+}

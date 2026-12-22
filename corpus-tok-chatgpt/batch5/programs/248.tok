@@ -1,0 +1,6 @@
+fn main() !io {
+ factor := 6
+ scale := fn(x:i64) -> i64 { ret x * factor }
+ print(scale(7))
+ print("\n")
+}

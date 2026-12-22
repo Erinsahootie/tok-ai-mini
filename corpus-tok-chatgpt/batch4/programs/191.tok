@@ -1,0 +1,8 @@
+fn main() !io {
+  base := 3
+  exp := 5
+  result := 1
+  for exp > 0 { if exp % 2 == 1 { result *= base }; base *= base; exp = exp / 2 }
+  print(result)
+  print("\n")
+}

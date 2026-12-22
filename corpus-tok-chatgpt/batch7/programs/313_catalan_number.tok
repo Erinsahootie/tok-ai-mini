@@ -1,0 +1,12 @@
+fn main() !io {
+  n := 5
+  c := alloc(i64, 6)
+  c[0] = 1
+  for i in 1..6 {
+    total := 0
+    for j in 0..i { total += c[j] * c[i - 1 - j] }
+    c[i] = total
+  }
+  print(c[n])
+  print("\n")
+}

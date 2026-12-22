@@ -1,0 +1,6 @@
+fn main() !io {
+  xs := [9, 2, 7, 4, 5]
+  for i in 0..5 { for j in 0..4 { if j + 1 < 5 && xs[j] > xs[j + 1] { t := xs[j]; xs[j] = xs[j + 1]; xs[j + 1] = t } } }
+  print(xs[2])
+  print("\n")
+}

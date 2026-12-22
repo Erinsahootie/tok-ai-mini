@@ -1,0 +1,33 @@
+// 050 sim_collatz.tok — Collatz steps and peak for 6, 9, 27
+// Expected output:
+// 6 8 16
+// 9 19 52
+// 27 111 9232
+fn collatz(n0:i64) !io {
+  n := n0
+  steps := 0
+  peak := n0
+  for n != 1 {
+    if n % 2 == 0 {
+      n /= 2
+    } else {
+      n = 3 * n + 1
+    }
+    if n > peak {
+      peak = n
+    }
+    steps += 1
+  }
+  print(n0)
+  print(" ")
+  print(steps)
+  print(" ")
+  print(peak)
+  print("\n")
+}
+
+fn main() !io {
+  collatz(6)
+  collatz(9)
+  collatz(27)
+}

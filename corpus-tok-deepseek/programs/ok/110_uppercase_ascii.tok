@@ -1,0 +1,5 @@
+fn up(c:u8) -> u8 {
+    if c >= 'a' && c <= 'z' { ret u8(c - 32) }
+    ret c
+}
+fn main() !io { print(up('h')); print("\n") }

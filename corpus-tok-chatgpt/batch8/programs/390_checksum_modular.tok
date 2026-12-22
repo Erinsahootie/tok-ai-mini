@@ -1,0 +1,7 @@
+fn main() !io {
+  xs := [17, 23, 9, 41, 12]
+  checksum := 0
+  for x in xs { checksum = (checksum * 31 + x) % 97 }
+  print(checksum)
+  print("\n")
+}

@@ -1,0 +1,2 @@
+counter := 41
+export fn bump() -> i64 { counter += 1; ret counter }

@@ -1,0 +1,6 @@
+fn main() !io {
+  n := 141
+  r := ((n << 2) | (n >> 6)) & 255
+  print(r)
+  print("\n")
+}

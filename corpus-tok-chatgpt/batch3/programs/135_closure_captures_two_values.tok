@@ -1,0 +1,7 @@
+fn main() !io {
+  a := 6
+  b := 9
+  combine := fn(x:i64) -> i64 { ret x + a * b }
+  print(combine(2))
+  print("\n")
+}

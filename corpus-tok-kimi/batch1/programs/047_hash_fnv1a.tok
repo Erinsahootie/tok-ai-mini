@@ -1,0 +1,33 @@
+// 047 hash_fnv1a.tok — FNV-1a 64-bit hash with hex printer
+// Expected output:
+// a430d84680aabd0b
+// 56f9b71944659fbd
+fn hex16(v:i64) -> []u8 {
+  buf := alloc(u8, 16)
+  for i in 0..16 {
+    nib := (v >> (60 - i * 4)) & 15
+    d := u8(nib)
+    if d < 10 {
+      buf[i] = '0' + d
+    } else {
+      buf[i] = 'a' + (d - 10)
+    }
+  }
+  ret buf
+}
+
+fn fnv1a(s:[]u8) -> i64 {
+  h := 0xcbf29ce484222325
+  prime := 0x100000001b3
+  for i in 0..len(s) {
+    h = (h ^ i64(s[i])) * prime
+  }
+  ret h
+}
+
+fn main() !io {
+  print(hex16(fnv1a("hello")))
+  print("\n")
+  print(hex16(fnv1a("tok")))
+  print("\n")
+}

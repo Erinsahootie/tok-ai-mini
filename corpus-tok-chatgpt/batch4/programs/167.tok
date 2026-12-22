@@ -1,0 +1,7 @@
+fn main() !io {
+  xs := [1, 5, 2, 7, 3, 4, 1]
+  count := 0
+  for i in 1..6 { if xs[i] > xs[i - 1] && xs[i] > xs[i + 1] { count += 1 } }
+  print(count)
+  print("\n")
+}

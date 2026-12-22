@@ -1,0 +1,5 @@
+fn sum(n:i64, acc:i64) -> i64 {
+    if n == 0 { ret acc }
+    ret sum(n - 1, acc + n)
+}
+fn main() !io { print(sum(100, 0)); print("\n") }

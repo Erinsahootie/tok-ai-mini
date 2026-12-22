@@ -1,0 +1,6 @@
+fn main() !io {
+    xs := [1, 2, 3, 4]
+    s := 0
+    for x in xs { s += x }
+    print(s); print("\n")
+}

@@ -1,0 +1,2 @@
+fn greet() { print("hi\n") }
+fn main() !io { greet() }

@@ -1,0 +1,6 @@
+fn main() !io {
+  n := 9875
+  for n >= 10 { s := 0; for n > 0 { s += n % 10; n = n / 10 }; n = s }
+  print(n)
+  print("\n")
+}

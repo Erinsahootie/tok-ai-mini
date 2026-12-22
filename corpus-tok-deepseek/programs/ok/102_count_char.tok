@@ -1,0 +1,6 @@
+fn count(s:[]u8, c:u8) -> i64 {
+    n := 0
+    for x in s { if x == c { n += 1 } }
+    ret n
+}
+fn main() !io { print(count("banana", 'a')); print("\n") }

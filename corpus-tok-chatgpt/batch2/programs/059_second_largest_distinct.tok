@@ -1,0 +1,15 @@
+fn main() !io {
+  xs := [7, 2, 9, 9, 4, 7]
+  largest := -9223372036854775807
+  second := -9223372036854775807
+  for x in xs {
+    if x > largest {
+      second = largest
+      largest = x
+    } else if x > second && x < largest {
+      second = x
+    }
+  }
+  print(second)
+  print("\n")
+}

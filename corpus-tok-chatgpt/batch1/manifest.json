@@ -1,0 +1,315 @@
+{
+  "batch": 1,
+  "range": "1-50",
+  "language": "Tok",
+  "source_basis": [
+    "SPEC.md",
+    "llms.txt"
+  ],
+  "program_count": 50,
+  "default_target_assumption": "x86_64 Linux",
+  "expected_exit_code": 0,
+  "verification": "Expected observables derived from the supplied language documentation; compiler execution was not available in this session.",
+  "programs": [
+    {
+      "number": 1,
+      "file": "01_hello.tok",
+      "expected_stdout": "Hello, Tok!\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 2,
+      "file": "02_arithmetic.tok",
+      "expected_stdout": "22 12 85 3 2\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 3,
+      "file": "03_even_odd.tok",
+      "expected_stdout": "OEOEOE\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 4,
+      "file": "04_countdown.tok",
+      "expected_stdout": "4 3 2 1 0\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 5,
+      "file": "05_sum_range.tok",
+      "expected_stdout": "55\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 6,
+      "file": "06_factorial.tok",
+      "expected_stdout": "720\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 7,
+      "file": "07_fibonacci.tok",
+      "expected_stdout": "0 1 1 2 3 5 8 13 21 \n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 8,
+      "file": "08_gcd.tok",
+      "expected_stdout": "6\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 9,
+      "file": "09_array_sum.tok",
+      "expected_stdout": "108\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 10,
+      "file": "10_array_reverse.tok",
+      "expected_stdout": "8 6 4 2 \n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 11,
+      "file": "11_slice_view.tok",
+      "expected_stdout": "20 30 40 \n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 12,
+      "file": "12_mutate_array.tok",
+      "expected_stdout": "8 1 2 7 5 \n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 13,
+      "file": "13_search_array.tok",
+      "expected_stdout": "true\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 14,
+      "file": "14_min_max.tok",
+      "expected_stdout": "-3 19\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 15,
+      "file": "15_prime_check.tok",
+      "expected_stdout": "2 3 5 7 11 \n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 16,
+      "file": "16_fizzbuzz.tok",
+      "expected_stdout": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 17,
+      "file": "17_bit_flags.tok",
+      "expected_stdout": "5 53 22\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 18,
+      "file": "18_shift_mask.tok",
+      "expected_stdout": "48 12 255\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 19,
+      "file": "19_wrapping_u8.tok",
+      "expected_stdout": "4\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 20,
+      "file": "20_bool_logic.tok",
+      "expected_stdout": "true true false\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 21,
+      "file": "21_struct_point.tok",
+      "expected_stdout": "25\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 22,
+      "file": "22_struct_copy.tok",
+      "expected_stdout": "12 99\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 23,
+      "file": "23_struct_array.tok",
+      "expected_stdout": "22\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 24,
+      "file": "24_enum_match.tok",
+      "expected_stdout": "5\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 25,
+      "file": "25_enum_payload.tok",
+      "expected_stdout": "value=73\nmissing\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 26,
+      "file": "26_closure_capture.tok",
+      "expected_stdout": "12\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 27,
+      "file": "27_closure_twice.tok",
+      "expected_stdout": "12 27\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 28,
+      "file": "28_closure_pipeline.tok",
+      "expected_stdout": "12 14 16 \n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 29,
+      "file": "29_closure_callback.tok",
+      "expected_stdout": "11\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 30,
+      "file": "30_top_level_callback.tok",
+      "expected_stdout": "42\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 31,
+      "file": "31_closure_predicate.tok",
+      "expected_stdout": "2\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 32,
+      "file": "32_closure_composition.tok",
+      "expected_stdout": "14\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 33,
+      "file": "33_float_rounding.tok",
+      "expected_stdout": "3.0 4.0 2.0 -3.0\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 34,
+      "file": "34_float_geometry.tok",
+      "expected_stdout": "5.0\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 35,
+      "file": "35_float_clamp.tok",
+      "expected_stdout": "10.0\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 36,
+      "file": "36_float_abs.tok",
+      "expected_stdout": "12.5 2.25\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 37,
+      "file": "37_float_trig.tok",
+      "expected_stdout": "0.0 1.0\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 38,
+      "file": "38_float_log_exp.tok",
+      "expected_stdout": "2.0 3.0\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 39,
+      "file": "39_float_hypot.tok",
+      "expected_stdout": "13.0\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 40,
+      "file": "40_recursion_power.tok",
+      "expected_stdout": "243\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 41,
+      "file": "41_loop_continue.tok",
+      "expected_stdout": "25\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 42,
+      "file": "42_loop_break.tok",
+      "expected_stdout": "15\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 43,
+      "file": "43_while_loop.tok",
+      "expected_stdout": "120\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 44,
+      "file": "44_global_state.tok",
+      "expected_stdout": "1 2 3\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 45,
+      "file": "45_nested_calls.tok",
+      "expected_stdout": "25\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 46,
+      "file": "46_ascii_bytes.tok",
+      "expected_stdout": "84 79 75 \n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 47,
+      "file": "47_string_slice.tok",
+      "expected_stdout": "comp-iler\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 48,
+      "file": "48_alloc_fill.tok",
+      "expected_stdout": "1 4 9 16 25 \n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 49,
+      "file": "49_arena_reuse.tok",
+      "expected_stdout": "42\n",
+      "expected_exit_code": 0
+    },
+    {
+      "number": 50,
+      "file": "50_short_circuit.tok",
+      "expected_stdout": "safe\n",
+      "expected_exit_code": 0
+    }
+  ]
+}

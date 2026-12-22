@@ -1,0 +1,18 @@
+fn main() !io {
+  q := alloc(i64, 8)
+  head := 0
+  tail := 0
+  q[tail] = 7
+  tail += 1
+  q[tail] = 9
+  tail += 1
+  q[tail] = 12
+  tail += 1
+  total := 0
+  for head < tail {
+    total += q[head]
+    head += 1
+  }
+  print(total)
+  print("\n")
+}

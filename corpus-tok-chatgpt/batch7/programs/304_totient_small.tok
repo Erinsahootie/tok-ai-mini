@@ -1,0 +1,12 @@
+fn main() !io {
+  n := 12
+  count := 0
+  for x in 1..n {
+    a := x
+    b := n
+    for b != 0 { t := a % b; a = b; b = t }
+    if a == 1 { count += 1 }
+  }
+  print(count)
+  print("\n")
+}

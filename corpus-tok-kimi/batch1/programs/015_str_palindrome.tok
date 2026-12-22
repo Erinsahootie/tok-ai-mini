@@ -1,0 +1,33 @@
+// 015 str_palindrome.tok — palindrome check with two pointers
+// Expected output:
+// yes
+// no
+// yes
+fn palindrome(s:[]u8) -> i64 {
+  lo := 0
+  hi := len(s) - 1
+  for lo < hi {
+    if s[lo] != s[hi] { ret 0 }
+    lo += 1
+    hi -= 1
+  }
+  ret 1
+}
+
+fn main() !io {
+  if palindrome("racecar") == 1 {
+    print("yes\n")
+  } else {
+    print("no\n")
+  }
+  if palindrome("hello") == 1 {
+    print("yes\n")
+  } else {
+    print("no\n")
+  }
+  if palindrome("abba") == 1 {
+    print("yes\n")
+  } else {
+    print("no\n")
+  }
+}

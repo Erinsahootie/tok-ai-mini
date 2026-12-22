@@ -1,0 +1,11 @@
+fn main() !io {
+  xs := [-2, 3, -1, 4, -5, 2]
+  best := xs[0]
+  current := xs[0]
+  for i in 1..len(xs) {
+    if current + xs[i] < xs[i] { current = xs[i] } else { current += xs[i] }
+    if current > best { best = current }
+  }
+  print(best)
+  print("\n")
+}

@@ -1,0 +1,9 @@
+fn main() !io {
+  text := "level"
+  valid := true
+  for i in 0..len(text) / 2 {
+    if text[i] != text[len(text) - 1 - i] { valid = false }
+  }
+  print(valid)
+  print("\n")
+}

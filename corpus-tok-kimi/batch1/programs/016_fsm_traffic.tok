@@ -1,0 +1,46 @@
+// 016 fsm_traffic.tok — traffic light FSM: enum + match expressions
+// Expected output:
+// Green Green Green Amber Red Red Red Green Green Green 
+enum Light {
+  Red,
+  Amber,
+  Green
+}
+
+fn name(l:Light) !io {
+  match l {
+    Red => { print("Red ") }
+    Amber => { print("Amber ") }
+    Green => { print("Green ") }
+  }
+}
+
+fn dur(l:Light) -> i64 {
+  ret match l {
+    Red => 3,
+    Amber => 1,
+    Green => 3
+  }
+}
+
+fn next(l:Light) -> Light {
+  ret match l {
+    Red => Light.Green,
+    Amber => Light.Red,
+    Green => Light.Amber
+  }
+}
+
+fn main() !io {
+  l := Light.Green
+  timer := dur(l)
+  for step in 0..10 {
+    name(l)
+    timer -= 1
+    if timer == 0 {
+      l = next(l)
+      timer = dur(l)
+    }
+  }
+  print("\n")
+}

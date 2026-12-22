@@ -1,0 +1,6 @@
+fn main() !io {
+  n := 40
+  bit := n & -n
+  print(bit)
+  print("\n")
+}

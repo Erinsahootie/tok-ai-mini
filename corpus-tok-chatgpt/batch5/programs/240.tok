@@ -1,0 +1,11 @@
+fn main() !io {
+ n := 58243
+ target := 8
+ found := false
+ for i in 0..5 {
+  if n % 10 == target { found = true }
+  n = n / 10
+ }
+ print(found)
+ print("\n")
+}

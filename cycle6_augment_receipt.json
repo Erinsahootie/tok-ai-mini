@@ -1,0 +1,9 @@
+{
+ "sample": 40,
+ "original": 40,
+ "renamed": 40,
+ "renamed_names": 101,
+ "mutated": 40,
+ "mutated_lits": 68,
+ "both": 40
+}

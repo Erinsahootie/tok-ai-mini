@@ -1,0 +1,9 @@
+fn collatz(n:i64) -> i64 {
+    c := 0
+    for n != 1 {
+        if n % 2 == 0 { n = n / 2 } else { n = 3 * n + 1 }
+        c += 1
+    }
+    ret c
+}
+fn main() !io { print(collatz(27)); print("\n") }

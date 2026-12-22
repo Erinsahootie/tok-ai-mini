@@ -1,0 +1,33 @@
+// 001 alg_gcd_lcm.tok — iterative + recursive Euclid gcd, lcm via gcd
+// Expected output:
+// 21
+// 21
+// 252
+fn gcd_it(a:i64, b:i64) -> i64 {
+  x := a
+  y := b
+  for y != 0 {
+    t := x % y
+    x = y
+    y = t
+  }
+  ret x
+}
+
+fn gcd_rec(a:i64, b:i64) -> i64 {
+  if b == 0 { ret a }
+  ret gcd_rec(b, a % b)
+}
+
+fn lcm(a:i64, b:i64) -> i64 {
+  ret a / gcd_it(a, b) * b
+}
+
+fn main() !io {
+  print(gcd_it(1071, 462))
+  print("\n")
+  print(gcd_rec(1071, 462))
+  print("\n")
+  print(lcm(84, 18))
+  print("\n")
+}

@@ -1,0 +1,7 @@
+fn main() !io {
+    a := "foo"; b := "bar"
+    buf := alloc(u8, 6)
+    for i in 0..len(a) { buf[i] = a[i] }
+    for i in 0..len(b) { buf[len(a) + i] = b[i] }
+    print(buf); print("\n")
+}

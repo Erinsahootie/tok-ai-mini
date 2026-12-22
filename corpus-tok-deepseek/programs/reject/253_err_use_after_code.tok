@@ -1,0 +1,2 @@
+fn main() !io { print("x\n") }
+use "math.tok"

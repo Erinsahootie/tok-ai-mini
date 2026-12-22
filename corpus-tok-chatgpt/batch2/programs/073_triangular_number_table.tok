@@ -1,0 +1,7 @@
+fn main() !io {
+  for n in 1..6 {
+    print(n * (n + 1) / 2)
+    print(" ")
+  }
+  print("\n")
+}

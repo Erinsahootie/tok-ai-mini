@@ -1,0 +1,14 @@
+fn main() !io {
+  xs := [8, 6, 4, 2, 0]
+  for i in 0..len(xs) {
+    m := i
+    for j in i + 1..len(xs) {
+      if xs[j] < xs[m] { m = j }
+    }
+    t := xs[i]
+    xs[i] = xs[m]
+    xs[m] = t
+  }
+  for x in xs { print(x); print(" ") }
+  print("\n")
+}

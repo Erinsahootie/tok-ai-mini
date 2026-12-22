@@ -1,0 +1,5 @@
+fn main() !io {
+  x := 0
+  if false && (10 / x > 1) { print("bad") } else { print("safe") }
+  print("\n")
+}

@@ -1,0 +1,12 @@
+fn main() !io {
+  text := "red blue  green"
+  words := 0
+  inside := false
+  for i in 0..len(text) {
+    space := text[i] == 32
+    if !space && !inside { words += 1 }
+    inside = !space
+  }
+  print(words)
+  print("\n")
+}

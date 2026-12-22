@@ -1,0 +1,9 @@
+fn main() !io {
+  xs := [2, 2, 2, 5, 5, 1, 1, 1, 1]
+  runs := 0
+  for i in 0..len(xs) {
+    if i == 0 || xs[i] != xs[i - 1] { runs += 1 }
+  }
+  print(runs)
+  print("\n")
+}

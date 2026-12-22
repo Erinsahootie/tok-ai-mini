@@ -1,0 +1,16 @@
+enum Direction { North, East, South, West }
+fn opposite(d:Direction) -> Direction {
+  ret match d {
+    North => Direction.South,
+    East => Direction.West,
+    South => Direction.North,
+    West => Direction.East
+  }
+}
+fn code(d:Direction) -> i64 {
+  ret match d { North => 0, East => 1, South => 2, West => 3 }
+}
+fn main() !io {
+  print(code(opposite(Direction.East)))
+  print("\n")
+}

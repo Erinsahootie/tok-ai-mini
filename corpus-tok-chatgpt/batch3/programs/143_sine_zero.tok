@@ -1,0 +1,4 @@
+fn main() !io {
+  print(sin(0.0) == 0.0)
+  print("\n")
+}

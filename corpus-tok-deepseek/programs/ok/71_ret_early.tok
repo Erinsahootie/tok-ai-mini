@@ -1,0 +1,5 @@
+fn f() -> i64 {
+    ret 5
+    ret 10
+}
+fn main() !io { print(f()); print("\n") }

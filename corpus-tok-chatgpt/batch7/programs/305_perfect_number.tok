@@ -1,0 +1,7 @@
+fn main() !io {
+  n := 28
+  sum := 0
+  for d in 1..n { if n % d == 0 { sum += d } }
+  print(sum == n)
+  print("\n")
+}

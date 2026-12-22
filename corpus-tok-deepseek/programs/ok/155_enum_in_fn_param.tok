@@ -1,0 +1,10 @@
+enum Dir { Up, Down }
+fn move(d:Dir, n:i64) -> i64 {
+    ret match d {
+        Up => n + 1,
+        Down => n - 1
+    }
+}
+fn main() !io {
+    print(move(Dir.Up, 10)); print("\n")
+}

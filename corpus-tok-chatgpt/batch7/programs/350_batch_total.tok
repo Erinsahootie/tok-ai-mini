@@ -1,0 +1,7 @@
+fn main() !io {
+  values := [6, 10, 14, 18, 22]
+  total := 0
+  for x in values { total += x }
+  print(total)
+  print("\n")
+}

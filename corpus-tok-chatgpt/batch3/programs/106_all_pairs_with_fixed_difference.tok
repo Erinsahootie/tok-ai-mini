@@ -1,0 +1,11 @@
+fn main() !io {
+  xs := [1, 4, 6, 8, 10]
+  count := 0
+  for i in 0..len(xs) {
+    for j in (i + 1)..len(xs) {
+      if xs[j] - xs[i] == 4 { count += 1 }
+    }
+  }
+  print(count)
+  print("\n")
+}

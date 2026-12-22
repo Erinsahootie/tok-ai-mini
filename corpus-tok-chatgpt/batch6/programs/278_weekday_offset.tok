@@ -1,0 +1,7 @@
+fn main() !io {
+  start := 4
+  offset := 17
+  day := (start + offset) % 7
+  print(day)
+  print("\n")
+}

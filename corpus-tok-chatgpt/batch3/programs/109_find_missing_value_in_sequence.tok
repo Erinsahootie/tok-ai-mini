@@ -1,0 +1,9 @@
+fn main() !io {
+  xs := [1, 2, 3, 5, 6, 7]
+  n := 7
+  expected := n * (n + 1) / 2
+  actual := 0
+  for x in xs { actual += x }
+  print(expected - actual)
+  print("\n")
+}

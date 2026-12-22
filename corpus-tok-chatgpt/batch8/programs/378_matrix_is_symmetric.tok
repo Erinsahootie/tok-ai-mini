@@ -1,0 +1,11 @@
+fn main() !io {
+  a := [1, 2, 3, 2, 5, 6, 3, 6, 9]
+  valid := true
+  for r in 0..3 {
+    for c in 0..3 {
+      if a[r * 3 + c] != a[c * 3 + r] { valid = false }
+    }
+  }
+  print(valid)
+  print("\n")
+}

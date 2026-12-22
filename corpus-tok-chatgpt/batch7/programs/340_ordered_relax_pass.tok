@@ -1,0 +1,12 @@
+fn main() !io {
+  dist := [0, 99, 99, 99]
+  weight := [0, 4, 2, 99, 4, 0, 1, 5, 2, 1, 0, 8, 99, 5, 8, 0]
+  for u in 0..4 {
+    for v in 0..4 {
+      alt := dist[u] + weight[u * 4 + v]
+      if alt < dist[v] { dist[v] = alt }
+    }
+  }
+  print(dist[3])
+  print("\n")
+}

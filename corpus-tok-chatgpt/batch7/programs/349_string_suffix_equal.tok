@@ -1,0 +1,10 @@
+fn main() !io {
+  a := "walking"
+  b := "talking"
+  same := 0
+  for i in 0..len(a) {
+    if i < len(b) && a[len(a) - 1 - i] == b[len(b) - 1 - i] { same += 1 } else { break }
+  }
+  print(same)
+  print("\n")
+}

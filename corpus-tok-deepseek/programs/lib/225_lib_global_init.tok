@@ -1,0 +1,2 @@
+base := 100
+export fn get() -> i64 { ret base }

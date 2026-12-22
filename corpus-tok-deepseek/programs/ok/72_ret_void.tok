@@ -1,0 +1,2 @@
+fn f() { ret }
+fn main() !io { f(); print("done\n") }

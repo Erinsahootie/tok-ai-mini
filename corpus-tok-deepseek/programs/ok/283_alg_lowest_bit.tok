@@ -1,0 +1,2 @@
+fn lowbit(n:i64) -> i64 { ret n & (~n + 1) }
+fn main() !io { print(lowbit(12)); print("\n") }

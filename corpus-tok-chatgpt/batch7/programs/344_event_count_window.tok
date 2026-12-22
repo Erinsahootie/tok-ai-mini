@@ -1,0 +1,7 @@
+fn main() !io {
+  events := [2, 5, 7, 8, 12, 14, 18]
+  count := 0
+  for t in events { if t >= 6 && t <= 14 { count += 1 } }
+  print(count)
+  print("\n")
+}

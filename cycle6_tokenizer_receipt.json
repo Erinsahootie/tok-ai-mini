@@ -1,0 +1,773 @@
+{
+ "experiment": "Tok-aware BPE retrain on cycle5 train text only",
+ "train_chars": 518804,
+ "held_chars": 56138,
+ "candidates": {
+  "bpe512_current": {
+   "vocab": 512,
+   "held_chars": 56138,
+   "held_tokens": 35205,
+   "chars_per_token": 1.595,
+   "round_trip_ok": true,
+   "keyword_tokens": {
+    "fn ": [
+     "fn",
+     " "
+    ],
+    "ret ": [
+     "ret",
+     " "
+    ],
+    "match": [
+     "m",
+     "atch"
+    ],
+    "enum": [
+     "en",
+     "um"
+    ],
+    "struct": [
+     "struct"
+    ],
+    "else": [
+     "el",
+     "se"
+    ],
+    "false": [
+     "f",
+     "alse"
+    ],
+    "!io": [
+     "!",
+     "i",
+     "o"
+    ],
+    " += ": [
+     " ",
+     "+",
+     "=",
+     " "
+    ],
+    " := ": [
+     " ",
+     ":=",
+     " "
+    ],
+    "->": [
+     "->"
+    ],
+    "print(": [
+     "print("
+    ],
+    "alloc(": [
+     "alloc("
+    ],
+    "i64": [
+     "i64"
+    ],
+    "for ": [
+     "for",
+     " "
+    ],
+    "if ": [
+     "if",
+     " "
+    ],
+    "len(": [
+     "len("
+    ],
+    "sub(": [
+     "s",
+     "ub",
+     "("
+    ],
+    "addr(": [
+     "add",
+     "r",
+     "("
+    ],
+    "break": [
+     "b",
+     "re",
+     "a",
+     "k"
+    ],
+    "continue": [
+     "cont",
+     "in",
+     "ue"
+    ]
+   },
+   "longest": [
+    "\n                ",
+    "AAAAAAAAAAAAAAAA",
+    "\u0000<instruction>",
+    "\n            ",
+    "\u0000<instruction",
+    "instruction",
+    "background:",
+    "<response>",
+    "\n        ",
+    "struction",
+    "implement",
+    "<response",
+    "backgroun",
+    "AAAAAAAA",
+    "function"
+   ]
+  },
+  "bpe_tok507": {
+   "vocab": 507,
+   "held_chars": 56138,
+   "held_tokens": 29170,
+   "chars_per_token": 1.925,
+   "round_trip_ok": true,
+   "keyword_tokens": {
+    "fn ": [
+     "fn",
+     " "
+    ],
+    "ret ": [
+     "ret",
+     " "
+    ],
+    "match": [
+     "match"
+    ],
+    "enum": [
+     "enum"
+    ],
+    "struct": [
+     "struct"
+    ],
+    "else": [
+     "else"
+    ],
+    "false": [
+     "false"
+    ],
+    "!io": [
+     "!io"
+    ],
+    " += ": [
+     " ",
+     "+=",
+     " "
+    ],
+    " := ": [
+     " ",
+     ":=",
+     " "
+    ],
+    "->": [
+     "->"
+    ],
+    "print(": [
+     "print("
+    ],
+    "alloc(": [
+     "alloc("
+    ],
+    "i64": [
+     "i64"
+    ],
+    "for ": [
+     "for",
+     " "
+    ],
+    "if ": [
+     "if",
+     " "
+    ],
+    "len(": [
+     "len("
+    ],
+    "sub(": [
+     "s",
+     "ub",
+     "("
+    ],
+    "addr(": [
+     "ad",
+     "d",
+     "r("
+    ],
+    "break": [
+     "b",
+     "re",
+     "a",
+     "k"
+    ],
+    "continue": [
+     "co",
+     "nt",
+     "in",
+     "ue"
+    ]
+   },
+   "longest": [
+    "expanded/algorithms/",
+    "expanded/tok-ui/",
+    "print(click(i));",
+    "expanded/tok-ui",
+    "claude/batch1/",
+    "chatgpt/batch",
+    "click(id:i64)",
+    "gemini/batch",
+    "print(click(",
+    "claude/batch",
+    "print(\"\\n\")",
+    "algorithms/",
+    "expansion/",
+    "alloc(i64,",
+    "print(\",\")"
+   ]
+  },
+  "bpe_tok771": {
+   "vocab": 771,
+   "held_chars": 56138,
+   "held_tokens": 27272,
+   "chars_per_token": 2.058,
+   "round_trip_ok": true,
+   "keyword_tokens": {
+    "fn ": [
+     "fn",
+     " "
+    ],
+    "ret ": [
+     "ret",
+     " "
+    ],
+    "match": [
+     "match"
+    ],
+    "enum": [
+     "enum"
+    ],
+    "struct": [
+     "struct"
+    ],
+    "else": [
+     "else"
+    ],
+    "false": [
+     "false"
+    ],
+    "!io": [
+     "!io"
+    ],
+    " += ": [
+     " ",
+     "+=",
+     " "
+    ],
+    " := ": [
+     " ",
+     ":=",
+     " "
+    ],
+    "->": [
+     "->"
+    ],
+    "print(": [
+     "print("
+    ],
+    "alloc(": [
+     "alloc("
+    ],
+    "i64": [
+     "i64"
+    ],
+    "for ": [
+     "for",
+     " "
+    ],
+    "if ": [
+     "if",
+     " "
+    ],
+    "len(": [
+     "len("
+    ],
+    "sub(": [
+     "sub",
+     "("
+    ],
+    "addr(": [
+     "add",
+     "r("
+    ],
+    "break": [
+     "b",
+     "re",
+     "a",
+     "k"
+    ],
+    "continue": [
+     "co",
+     "nt",
+     "in",
+     "ue"
+    ]
+   },
+   "longest": [
+    "claude/batch1/programs/0",
+    "claude/batch1/programs/",
+    "expanded/algorithms/",
+    "claude/batch1/progra",
+    "expanded/strings/",
+    "expanded/tok-ui/",
+    "print(click(i));",
+    "expanded/basics/",
+    "expanded/tok-ui",
+    "claude/batch1/",
+    "\u0000<instruction>",
+    "chatgpt/batch",
+    "click(id:i64)",
+    "gemini/batch",
+    "print(click("
+   ]
+  },
+  "bpe_tok771_op": {
+   "vocab": 771,
+   "held_chars": 56138,
+   "held_tokens": 33324,
+   "chars_per_token": 1.685,
+   "round_trip_ok": true,
+   "keyword_tokens": {
+    "fn ": [
+     "fn",
+     " "
+    ],
+    "ret ": [
+     "ret",
+     " "
+    ],
+    "match": [
+     "match"
+    ],
+    "enum": [
+     "enum"
+    ],
+    "struct": [
+     "struct"
+    ],
+    "else": [
+     "else"
+    ],
+    "false": [
+     "false"
+    ],
+    "!io": [
+     "!",
+     "io"
+    ],
+    " += ": [
+     " ",
+     "+=",
+     " "
+    ],
+    " := ": [
+     " ",
+     ":=",
+     " "
+    ],
+    "->": [
+     "->"
+    ],
+    "print(": [
+     "print",
+     "("
+    ],
+    "alloc(": [
+     "alloc",
+     "("
+    ],
+    "i64": [
+     "i64"
+    ],
+    "for ": [
+     "for",
+     " "
+    ],
+    "if ": [
+     "if",
+     " "
+    ],
+    "len(": [
+     "len",
+     "("
+    ],
+    "sub(": [
+     "sub",
+     "("
+    ],
+    "addr(": [
+     "addr",
+     "("
+    ],
+    "break": [
+     "b",
+     "re",
+     "a",
+     "k"
+    ],
+    "continue": [
+     "co",
+     "nt",
+     "in",
+     "ue"
+    ]
+   },
+   "longest": [
+    "instruction",
+    "\n          ",
+    "algorithms",
+    "\n        ",
+    "expansion",
+    "recursion",
+    "expanded",
+    "algorith",
+    "instruct",
+    "identity",
+    "dispatch",
+    "programs",
+    "response",
+    "Expected",
+    "progress"
+   ]
+  }
+ },
+ "exact_1m_tied_rope_configs": {
+  "vocab507": "L2 d216 mlp620 heads6/8 (216=6*36)",
+  "vocab771": "L2 d224 mlp496 heads7/8 (224=7*32)",
+  "vocab789": "L3 d176 mlp480 heads8 (176=8*22)"
+ },
+ "current_arch_waste": "d204 vocab512 untied+pos: emb 104448 + head 104960 + pos 52224 = 261632 (25.6%) of 1024000 params outside transformer blocks",
+ "header_stripped": {
+  "bpe512_current_on_stripped": {
+   "vocab": 512,
+   "held_chars": 49836,
+   "held_tokens": 31235,
+   "chars_per_token": 1.596,
+   "round_trip_ok": true,
+   "keyword_tokens": {
+    "fn ": [
+     "fn",
+     " "
+    ],
+    "ret ": [
+     "ret",
+     " "
+    ],
+    "match": [
+     "m",
+     "atch"
+    ],
+    "enum": [
+     "en",
+     "um"
+    ],
+    "struct": [
+     "struct"
+    ],
+    "else": [
+     "el",
+     "se"
+    ],
+    "false": [
+     "f",
+     "alse"
+    ],
+    "!io": [
+     "!",
+     "i",
+     "o"
+    ],
+    " += ": [
+     " ",
+     "+",
+     "=",
+     " "
+    ],
+    " := ": [
+     " ",
+     ":=",
+     " "
+    ],
+    "->": [
+     "->"
+    ],
+    "print(": [
+     "print("
+    ],
+    "alloc(": [
+     "alloc("
+    ],
+    "i64": [
+     "i64"
+    ],
+    "for ": [
+     "for",
+     " "
+    ],
+    "if ": [
+     "if",
+     " "
+    ],
+    "len(": [
+     "len("
+    ],
+    "sub(": [
+     "s",
+     "ub",
+     "("
+    ],
+    "addr(": [
+     "add",
+     "r",
+     "("
+    ],
+    "break": [
+     "b",
+     "re",
+     "a",
+     "k"
+    ],
+    "continue": [
+     "cont",
+     "in",
+     "ue"
+    ]
+   },
+   "longest": [
+    "\n                ",
+    "AAAAAAAAAAAAAAAA",
+    "\u0000<instruction>",
+    "\n            ",
+    "\u0000<instruction",
+    "instruction",
+    "background:",
+    "<response>",
+    "\n        ",
+    "struction",
+    "implement",
+    "<response",
+    "backgroun",
+    "AAAAAAAA",
+    "function"
+   ]
+  },
+  "bpe_tok507_stripped": {
+   "vocab": 507,
+   "held_chars": 49836,
+   "held_tokens": 26326,
+   "chars_per_token": 1.893,
+   "round_trip_ok": true,
+   "keyword_tokens": {
+    "fn ": [
+     "fn",
+     " "
+    ],
+    "ret ": [
+     "ret",
+     " "
+    ],
+    "match": [
+     "match"
+    ],
+    "enum": [
+     "enum"
+    ],
+    "struct": [
+     "struct"
+    ],
+    "else": [
+     "else"
+    ],
+    "false": [
+     "false"
+    ],
+    "!io": [
+     "!io"
+    ],
+    " += ": [
+     " ",
+     "+=",
+     " "
+    ],
+    " := ": [
+     " ",
+     ":=",
+     " "
+    ],
+    "->": [
+     "->"
+    ],
+    "print(": [
+     "print("
+    ],
+    "alloc(": [
+     "alloc("
+    ],
+    "i64": [
+     "i64"
+    ],
+    "for ": [
+     "for",
+     " "
+    ],
+    "if ": [
+     "if",
+     " "
+    ],
+    "len(": [
+     "len("
+    ],
+    "sub(": [
+     "sub",
+     "("
+    ],
+    "addr(": [
+     "add",
+     "r("
+    ],
+    "break": [
+     "b",
+     "re",
+     "a",
+     "k"
+    ],
+    "continue": [
+     "co",
+     "nt",
+     "in",
+     "ue"
+    ]
+   },
+   "longest": [
+    "print(click(i));",
+    "expanded/tok-ui/",
+    "click(id:i64)",
+    "print(click(",
+    "instruction>",
+    "print(\"\\n\")",
+    "print(total",
+    "instruction",
+    "alloc(i64,",
+    "print(\",\")",
+    "\n        ",
+    "expanded/",
+    "identity)",
+    "alloc(u8,",
+    "print(x);"
+   ]
+  },
+  "bpe_tok771_stripped": {
+   "vocab": 771,
+   "held_chars": 49836,
+   "held_tokens": 24792,
+   "chars_per_token": 2.01,
+   "round_trip_ok": true,
+   "keyword_tokens": {
+    "fn ": [
+     "fn",
+     " "
+    ],
+    "ret ": [
+     "ret",
+     " "
+    ],
+    "match": [
+     "match"
+    ],
+    "enum": [
+     "enum"
+    ],
+    "struct": [
+     "struct"
+    ],
+    "else": [
+     "else"
+    ],
+    "false": [
+     "false"
+    ],
+    "!io": [
+     "!io"
+    ],
+    " += ": [
+     " ",
+     "+=",
+     " "
+    ],
+    " := ": [
+     " ",
+     ":=",
+     " "
+    ],
+    "->": [
+     "->"
+    ],
+    "print(": [
+     "print("
+    ],
+    "alloc(": [
+     "alloc("
+    ],
+    "i64": [
+     "i64"
+    ],
+    "for ": [
+     "for",
+     " "
+    ],
+    "if ": [
+     "if",
+     " "
+    ],
+    "len(": [
+     "len("
+    ],
+    "sub(": [
+     "sub",
+     "("
+    ],
+    "addr(": [
+     "add",
+     "r("
+    ],
+    "break": [
+     "b",
+     "re",
+     "a",
+     "k"
+    ],
+    "continue": [
+     "co",
+     "nt",
+     "in",
+     "ue"
+    ]
+   },
+   "longest": [
+    "print(click(i));",
+    "expanded/tok-ui/",
+    "\u0000<instruction>",
+    "click(id:i64)",
+    "print(click(",
+    "instruction>",
+    "print(count)",
+    "print(\"\\n\")",
+    "print(total",
+    "instruction",
+    "print(match",
+    "icon=folder",
+    "print(count",
+    "\n          ",
+    "alloc(i64,"
+   ]
+  }
+ },
+ "header_note": "path header lines (// author/.../x.tok) and </tok> closers stripped from train+held; headers waste merges and do not occur in IDE code"
+}

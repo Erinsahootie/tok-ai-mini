@@ -1,0 +1,402 @@
+[
+  {
+    "number": 51,
+    "title": "Insertion sort",
+    "file": "051_insertion_sort.tok",
+    "expected_stdout": "1 3 5 7 9 \n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 52,
+    "title": "Bubble sort",
+    "file": "052_bubble_sort.tok",
+    "expected_stdout": "1 2 3 4 5 \n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 53,
+    "title": "Selection sort",
+    "file": "053_selection_sort.tok",
+    "expected_stdout": "0 2 4 6 8 \n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 54,
+    "title": "Binary search hit",
+    "file": "054_binary_search_hit.tok",
+    "expected_stdout": "4\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 55,
+    "title": "Binary search miss",
+    "file": "055_binary_search_miss.tok",
+    "expected_stdout": "false\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 56,
+    "title": "Prefix sums",
+    "file": "056_prefix_sums.tok",
+    "expected_stdout": "3 4 8 9 14 \n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 57,
+    "title": "Range sum queries",
+    "file": "057_range_sum_queries.tok",
+    "expected_stdout": "18\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 58,
+    "title": "Frequency count",
+    "file": "058_frequency_count.tok",
+    "expected_stdout": "1 3 1 2 \n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 59,
+    "title": "Second largest distinct",
+    "file": "059_second_largest_distinct.tok",
+    "expected_stdout": "7\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 60,
+    "title": "Rotate left by two",
+    "file": "060_rotate_left_by_two.tok",
+    "expected_stdout": "30 40 50 10 20 \n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 61,
+    "title": "Rotate right by one",
+    "file": "061_rotate_right_by_one.tok",
+    "expected_stdout": "16 4 8 12 \n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 62,
+    "title": "Merge two sorted slices",
+    "file": "062_merge_two_sorted_slices.tok",
+    "expected_stdout": "1 2 3 4 7 8 9 \n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 63,
+    "title": "Deduplicate sorted values",
+    "file": "063_deduplicate_sorted_values.tok",
+    "expected_stdout": "1 2 4 7 \n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 64,
+    "title": "Partition negatives first",
+    "file": "064_partition_negatives_first.tok",
+    "expected_stdout": "-1 -4 -2 3 0 2 \n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 65,
+    "title": "Stable even-odd grouping",
+    "file": "065_stable_even_odd_grouping.tok",
+    "expected_stdout": "2 4 6 5 7 1 \n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 66,
+    "title": "Dot product",
+    "file": "066_dot_product.tok",
+    "expected_stdout": "56\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 67,
+    "title": "Manhattan distance",
+    "file": "067_manhattan_distance.tok",
+    "expected_stdout": "11\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 68,
+    "title": "Transpose 2x3 matrix",
+    "file": "068_transpose_2x3_matrix.tok",
+    "expected_stdout": "1 4 \n2 5 \n3 6 \n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 69,
+    "title": "Matrix diagonal sum",
+    "file": "069_matrix_diagonal_sum.tok",
+    "expected_stdout": "13\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 70,
+    "title": "Matrix row sums",
+    "file": "070_matrix_row_sums.tok",
+    "expected_stdout": "6 15 \n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 71,
+    "title": "Matrix column sums",
+    "file": "071_matrix_column_sums.tok",
+    "expected_stdout": "5 7 9 \n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 72,
+    "title": "Pascal row five",
+    "file": "072_pascal_row_five.tok",
+    "expected_stdout": "1 5 10 10 5 1 \n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 73,
+    "title": "Triangular number table",
+    "file": "073_triangular_number_table.tok",
+    "expected_stdout": "1 3 6 10 15 \n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 74,
+    "title": "Collatz steps",
+    "file": "074_collatz_steps.tok",
+    "expected_stdout": "20\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 75,
+    "title": "Digit sum",
+    "file": "075_digit_sum.tok",
+    "expected_stdout": "20\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 76,
+    "title": "Reverse decimal digits",
+    "file": "076_reverse_decimal_digits.tok",
+    "expected_stdout": "54021\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 77,
+    "title": "Palindrome integer",
+    "file": "077_palindrome_integer.tok",
+    "expected_stdout": "true\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 78,
+    "title": "Armstrong number 153",
+    "file": "078_armstrong_number_153.tok",
+    "expected_stdout": "true\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 79,
+    "title": "Count decimal digits",
+    "file": "079_count_decimal_digits.tok",
+    "expected_stdout": "6\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 80,
+    "title": "Base ten to binary digits",
+    "file": "080_base_ten_to_binary_digits.tok",
+    "expected_stdout": "10110\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 81,
+    "title": "Count set bits",
+    "file": "081_count_set_bits.tok",
+    "expected_stdout": "4\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 82,
+    "title": "Lowest set bit mask",
+    "file": "082_lowest_set_bit_mask.tok",
+    "expected_stdout": "8\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 83,
+    "title": "Power-of-two test",
+    "file": "083_power_of_two_test.tok",
+    "expected_stdout": "true\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 84,
+    "title": "Clear lowest set bit",
+    "file": "084_clear_lowest_set_bit.tok",
+    "expected_stdout": "56\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 85,
+    "title": "Bit field extract",
+    "file": "085_bit_field_extract.tok",
+    "expected_stdout": "6\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 86,
+    "title": "Gray code",
+    "file": "086_gray_code.tok",
+    "expected_stdout": "11\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 87,
+    "title": "XOR swap result",
+    "file": "087_xor_swap_result.tok",
+    "expected_stdout": "29 17\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 88,
+    "title": "Byte string length",
+    "file": "088_byte_string_length.tok",
+    "expected_stdout": "12\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 89,
+    "title": "String byte concatenation",
+    "file": "089_string_byte_concatenation.tok",
+    "expected_stdout": "northstar\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 90,
+    "title": "String equality by bytes",
+    "file": "090_string_equality_by_bytes.tok",
+    "expected_stdout": "true false\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 91,
+    "title": "Count vowels in ASCII",
+    "file": "091_count_vowels_in_ascii.tok",
+    "expected_stdout": "4\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 92,
+    "title": "Count words by spaces",
+    "file": "092_count_words_by_spaces.tok",
+    "expected_stdout": "4\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 93,
+    "title": "ASCII uppercase conversion",
+    "file": "093_ascii_uppercase_conversion.tok",
+    "expected_stdout": "TOK\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 94,
+    "title": "String reverse",
+    "file": "094_string_reverse.tok",
+    "expected_stdout": "desserts\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 95,
+    "title": "Find byte index",
+    "file": "095_find_byte_index.tok",
+    "expected_stdout": "4\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 96,
+    "title": "Trim trailing periods",
+    "file": "096_trim_trailing_periods.tok",
+    "expected_stdout": "done\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 97,
+    "title": "Struct distance squared",
+    "file": "097_struct_distance_squared.tok",
+    "expected_stdout": "25\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 98,
+    "title": "Enum status match",
+    "file": "098_enum_status_match.tok",
+    "expected_stdout": "7\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 99,
+    "title": "Closure captures by value",
+    "file": "099_closure_captures_by_value.tok",
+    "expected_stdout": "17\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 100,
+    "title": "Closure pipeline",
+    "file": "100_closure_pipeline.tok",
+    "expected_stdout": "17\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  }
+]

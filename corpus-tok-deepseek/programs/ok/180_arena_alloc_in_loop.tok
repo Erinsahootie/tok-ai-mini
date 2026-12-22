@@ -1,0 +1,8 @@
+fn main() !io {
+    for i in 0..5 {
+        m := arena_mark()
+        xs := alloc(i64, 10)
+        arena_reset(m)
+    }
+    print("ok\n")
+}

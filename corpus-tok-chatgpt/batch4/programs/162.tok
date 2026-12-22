@@ -1,0 +1,9 @@
+fn main() !io {
+  n := 175
+  hi := n / 16
+  lo := n % 16
+  print(hi)
+  print(" ")
+  print(lo)
+  print("\n")
+}

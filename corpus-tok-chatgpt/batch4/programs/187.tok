@@ -1,0 +1,8 @@
+fn main() !io {
+  n := 8
+  a := 1
+  b := 1
+  for i in 2..n + 1 { t := a + b; a = b; b = t }
+  print(b)
+  print("\n")
+}

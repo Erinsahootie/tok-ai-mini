@@ -1,0 +1,17 @@
+// 006 ds_stack_slice.tok — stack push/pop over an arena slice
+// Expected output:
+// 28 21 14 7 0 
+fn main() !io {
+  st := alloc(i64, 8)
+  sp := 0
+  for i in 0..5 {
+    st[sp] = i * 7
+    sp += 1
+  }
+  for sp > 0 {
+    sp -= 1
+    print(st[sp])
+    print(" ")
+  }
+  print("\n")
+}

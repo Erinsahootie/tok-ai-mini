@@ -1,0 +1,7 @@
+fn main() !io {
+  a := 12
+  b := 28
+  midpoint := (a + b) / 2
+  print(midpoint)
+  print("\n")
+}

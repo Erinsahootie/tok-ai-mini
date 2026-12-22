@@ -1,0 +1,2 @@
+fn f() { print("no io\n") }
+fn main() !io { f() }

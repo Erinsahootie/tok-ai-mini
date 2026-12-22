@@ -1,0 +1,7 @@
+struct Meter { value:i64 }
+fn main() !io {
+  a := Meter{value:12}
+  b := a
+  b.value = 99
+  print(a.value); print(" "); print(b.value); print("\n")
+}

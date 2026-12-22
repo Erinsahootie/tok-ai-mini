@@ -1,0 +1,10 @@
+fn main() !io {
+  a := [1, 2, 3, 4, 5, 6]
+  for r in 0..2 {
+    t := a[r * 3]
+    a[r * 3] = a[r * 3 + 2]
+    a[r * 3 + 2] = t
+  }
+  for x in a { print(x); print(" ") }
+  print("\n")
+}

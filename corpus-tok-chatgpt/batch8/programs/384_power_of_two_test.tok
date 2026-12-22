@@ -1,0 +1,6 @@
+fn main() !io {
+  n := 128
+  valid := n > 0 && (n & (n - 1)) == 0
+  print(valid)
+  print("\n")
+}

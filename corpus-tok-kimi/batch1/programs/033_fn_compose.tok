@@ -1,0 +1,26 @@
+// 033 fn_compose.tok — compose fn values: order matters
+// Expected output:
+// 12
+// 11
+fn inc(x:i64) -> i64 {
+  ret x + 1
+}
+
+fn dbl(x:i64) -> i64 {
+  ret x * 2
+}
+
+fn compose(f:fn(i64) -> i64, g:fn(i64) -> i64) -> fn(i64) -> i64 {
+  ret fn(x) {
+    ret f(g(x))
+  }
+}
+
+fn main() !io {
+  h := compose(dbl, inc)
+  print(h(5))
+  print("\n")
+  h2 := compose(inc, dbl)
+  print(h2(5))
+  print("\n")
+}

@@ -1,0 +1,5 @@
+fn main() !io {
+  word := "TOK"
+  for b in word { print(i64(b)); print(" ") }
+  print("\n")
+}

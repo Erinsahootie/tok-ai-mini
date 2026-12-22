@@ -1,0 +1,7 @@
+fn main() !io {
+  s := "Tok"
+  total := 0
+  for c in s { total += i64(c) }
+  print(total)
+  print("\n")
+}

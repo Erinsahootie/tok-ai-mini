@@ -1,0 +1,2 @@
+fn is_digit(c:u8) -> bool { ret c >= '0' && c <= '9' }
+fn main() !io { print(is_digit('7')); print("\n") }

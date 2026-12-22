@@ -1,0 +1,26 @@
+{
+ "checkpoint": "checkpoints/cycle5_all_corpora.npz",
+ "blocks": 86,
+ "results": {
+  "0.0": {
+   "nll_per_token": 2.2653,
+   "n": 5807
+  },
+  "0.05": {
+   "nll_per_token": 2.1022,
+   "n": 5807
+  },
+  "0.1": {
+   "nll_per_token": 2.0727,
+   "n": 5807
+  },
+  "0.2": {
+   "nll_per_token": 2.069,
+   "n": 5807
+  },
+  "0.3": {
+   "nll_per_token": 2.0993,
+   "n": 5807
+  }
+ }
+}

@@ -1,0 +1,8 @@
+fn main() !io {
+  xs := [2, 4, 7, 9, 12]
+  value := 8
+  pos := 0
+  for x in xs { if x < value { pos += 1 } }
+  print(pos)
+  print("\n")
+}

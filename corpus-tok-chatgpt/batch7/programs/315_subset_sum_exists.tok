@@ -1,0 +1,12 @@
+fn main() !io {
+  xs := [2, 4, 7, 9]
+  target := 11
+  found := false
+  for mask in 0..16 {
+    sum := 0
+    for i in 0..4 { if (mask & (1 << i)) != 0 { sum += xs[i] } }
+    if sum == target { found = true }
+  }
+  print(found)
+  print("\n")
+}

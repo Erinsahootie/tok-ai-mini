@@ -1,0 +1,4 @@
+fn main() !io {
+    x := 0
+    print(10 % x)
+}

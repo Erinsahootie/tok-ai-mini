@@ -1,0 +1,10 @@
+fn main() !io {
+ n := 407
+ reversed := 0
+ for i in 0..3 {
+  reversed = reversed * 10 + n % 10
+  n = n / 10
+ }
+ print(reversed)
+ print("\n")
+}

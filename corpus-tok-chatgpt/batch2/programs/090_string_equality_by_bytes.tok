@@ -1,0 +1,11 @@
+fn same(a:[]u8, b:[]u8) -> bool {
+  if len(a) != len(b) { ret false }
+  for i in 0..len(a) { if a[i] != b[i] { ret false } }
+  ret true
+}
+fn main() !io {
+  print(same("amber", "amber"))
+  print(" ")
+  print(same("amber", "amBer"))
+  print("\n")
+}

@@ -1,0 +1,9 @@
+fn main() !io {
+  s := "compiler"
+  found := -1
+  for i in 0..len(s) {
+    if s[i] == 'i' { found = i; break }
+  }
+  print(found)
+  print("\n")
+}

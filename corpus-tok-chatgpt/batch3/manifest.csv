@@ -1,0 +1,101 @@
+number,title,file,expected_stdout,expected_exit_code,validation
+101,Running maximum,101_running_maximum.tok,"4 9 9 11 11 13 13 
+",0,reasoned; not compiler-executed
+102,Running minimum,102_running_minimum.tok,"8 6 6 3 3 1 
+",0,reasoned; not compiler-executed
+103,Count values above average,103_count_values_above_average.tok,"2
+",0,reasoned; not compiler-executed
+104,First repeated value,104_first_repeated_value.tok,"6
+",0,reasoned; not compiler-executed
+105,Pair sum count,105_pair_sum_count.tok,"3
+",0,reasoned; not compiler-executed
+106,All pairs with fixed difference,106_all_pairs_with_fixed_difference.tok,"2
+",0,reasoned; not compiler-executed
+107,Longest increasing contiguous run,107_longest_increasing_contiguous_run.tok,"4
+",0,reasoned; not compiler-executed
+108,Longest equal-value run,108_longest_equal_value_run.tok,"4
+",0,reasoned; not compiler-executed
+109,Find missing value in sequence,109_find_missing_value_in_sequence.tok,"4
+",0,reasoned; not compiler-executed
+110,Check array is nondecreasing,110_check_array_is_nondecreasing.tok,"true
+",0,reasoned; not compiler-executed
+111,Check array is strictly increasing,111_check_array_is_strictly_increasing.tok,"false
+",0,reasoned; not compiler-executed
+112,Cyclic adjacent differences,112_cyclic_adjacent_differences.tok,"5 -6 4 -3 
+",0,reasoned; not compiler-executed
+113,Clamp values to interval,113_clamp_values_to_interval.tok,"2 2 4 9 10 
+",0,reasoned; not compiler-executed
+114,Saturating counter,114_saturating_counter.tok,"10
+",0,reasoned; not compiler-executed
+115,Alternating sum,115_alternating_sum.tok,"14
+",0,reasoned; not compiler-executed
+116,Weighted sum,116_weighted_sum.tok,"46
+",0,reasoned; not compiler-executed
+117,Count sign changes,117_count_sign_changes.tok,"3
+",0,reasoned; not compiler-executed
+118,Euclidean distance comparison,118_euclidean_distance_comparison.tok,"true
+",0,reasoned; not compiler-executed
+119,Rectangle perimeter,119_rectangle_perimeter.tok,"38
+",0,reasoned; not compiler-executed
+120,Triangle classification,120_triangle_classification.tok,"2
+",0,reasoned; not compiler-executed
+121,Leap year predicate,121_leap_year_predicate.tok,"true false true
+",0,reasoned; not compiler-executed
+122,Days in month,122_days_in_month.tok,"29 30
+",0,reasoned; not compiler-executed
+123,Grade from score,123_grade_from_score.tok,"66
+",0,reasoned; not compiler-executed
+124,Piecewise integer function,124_piecewise_integer_function.tok,"30 -1
+",0,reasoned; not compiler-executed
+125,Enum direction opposite,125_enum_direction_opposite.tok,"3
+",0,reasoned; not compiler-executed
+126,Enum payload total,126_enum_payload_total.tok,"42
+",0,reasoned; not compiler-executed
+127,Struct update copy,127_struct_update_copy.tok,"12 40
+",0,reasoned; not compiler-executed
+128,Nested struct field access,128_nested_struct_field_access.tok,"17
+",0,reasoned; not compiler-executed
+129,Array of structs,129_array_of_structs.tok,"31
+",0,reasoned; not compiler-executed
+130,Struct field mutation in slice,130_struct_field_mutation_in_slice.tok,"1 5 11 
+",0,reasoned; not compiler-executed
+131,Closure multiplier factory,131_closure_multiplier_factory.tok,"24
+",0,reasoned; not compiler-executed
+132,Closure threshold predicate,132_closure_threshold_predicate.tok,"true false
+",0,reasoned; not compiler-executed
+133,Closure map values,133_closure_map_values.tok,"5 7 9 11 
+",0,reasoned; not compiler-executed
+134,Closure composition,134_closure_composition.tok,"17
+",0,reasoned; not compiler-executed
+135,Closure captures two values,135_closure_captures_two_values.tok,"56
+",0,reasoned; not compiler-executed
+136,Square root predicate,136_square_root_predicate.tok,"true true
+",0,reasoned; not compiler-executed
+137,Floor and ceiling predicates,137_floor_and_ceiling_predicates.tok,"true true
+",0,reasoned; not compiler-executed
+138,Round half-to-even,138_round_half_to_even.tok,"true true
+",0,reasoned; not compiler-executed
+139,Truncate positive and negative,139_truncate_positive_and_negative.tok,"true true
+",0,reasoned; not compiler-executed
+140,Absolute value comparison,140_absolute_value_comparison.tok,"true
+",0,reasoned; not compiler-executed
+141,Minimum and maximum,141_minimum_and_maximum.tok,"true true
+",0,reasoned; not compiler-executed
+142,Hypotenuse identity,142_hypotenuse_identity.tok,"true
+",0,reasoned; not compiler-executed
+143,Sine zero,143_sine_zero.tok,"true
+",0,reasoned; not compiler-executed
+144,Cosine zero,144_cosine_zero.tok,"true
+",0,reasoned; not compiler-executed
+145,Exponential logarithm round trip,145_exponential_logarithm_round_trip.tok,"true
+",0,reasoned; not compiler-executed
+146,Power and square comparison,146_power_and_square_comparison.tok,"true
+",0,reasoned; not compiler-executed
+147,Arena mark and reset,147_arena_mark_and_reset.tok,"15
+",0,reasoned; not compiler-executed
+148,Error value success branch,148_error_value_success_branch.tok,"70
+",0,reasoned; not compiler-executed
+149,Error value failure branch,149_error_value_failure_branch.tok,"1
+",0,reasoned; not compiler-executed
+150,Error propagation with question mark,150_error_propagation_with_question_mark.tok,"22
+",0,reasoned; not compiler-executed

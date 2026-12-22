@@ -1,0 +1,10 @@
+struct Point { x:i64, y:i64 }
+fn bump(p:Point) -> Point {
+    p.x += 1
+    ret p
+}
+fn main() !io {
+    a := Point{x:1, y:2}
+    b := bump(a)
+    print(a.x); print(" "); print(b.x); print("\n")
+}

@@ -1,0 +1,32 @@
+// 031 math_exp_log.tok — exp/log/log2/log10/pow identities
+// Expected output:
+// 1.0
+// 2.718282
+// 1.0
+// 0.0
+// 3.0
+// 3.0
+// 1024.0
+// 27.0
+// 2.25
+fn main() !io {
+  e := exp(1.0)
+  print(exp(0.0))
+  print("\n")
+  print(e)
+  print("\n")
+  print(log(e))
+  print("\n")
+  print(log(1.0))
+  print("\n")
+  print(log2(8.0))
+  print("\n")
+  print(log10(1000.0))
+  print("\n")
+  print(pow(2.0, 10.0))
+  print("\n")
+  print(pow(3.0, 3.0))
+  print("\n")
+  print(pow(1.5, 2.0))
+  print("\n")
+}

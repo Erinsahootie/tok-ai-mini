@@ -1,0 +1,10 @@
+fn main() !io {
+  a := "token"
+  b := "tokyo"
+  same := 0
+  for i in 0..len(a) {
+    if i < len(b) && a[i] == b[i] { same += 1 } else { break }
+  }
+  print(same)
+  print("\n")
+}

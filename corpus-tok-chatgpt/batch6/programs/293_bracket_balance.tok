@@ -1,0 +1,13 @@
+fn main() !io {
+  text := "(()())()"
+  balance := 0
+  valid := true
+  for i in 0..len(text) {
+    if text[i] == 40 { balance += 1 }
+    if text[i] == 41 { balance -= 1 }
+    if balance < 0 { valid = false }
+  }
+  if balance != 0 { valid = false }
+  print(valid)
+  print("\n")
+}

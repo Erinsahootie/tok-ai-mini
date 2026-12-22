@@ -1,0 +1,1 @@
+fn main() !io { x := u8(200); x += 100; print(x); print("\n") }

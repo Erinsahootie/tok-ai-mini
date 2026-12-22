@@ -1,0 +1,3 @@
+fn main() !io {
+  print(round(sin(0.0))); print(" "); print(round(cos(0.0))); print("\n")
+}

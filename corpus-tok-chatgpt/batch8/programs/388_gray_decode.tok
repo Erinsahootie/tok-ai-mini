@@ -1,0 +1,11 @@
+fn main() !io {
+  gray := 6
+  value := gray
+  shift := gray >> 1
+  for shift > 0 {
+    value = value ^ shift
+    shift = shift >> 1
+  }
+  print(value)
+  print("\n")
+}

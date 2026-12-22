@@ -1,0 +1,9 @@
+fn main() !io {
+  xs := [9, 4, 7, 2, 5, 1]
+  total := 0
+  for i in 0..len(xs) {
+    if i % 2 == 0 { total += xs[i] } else { total -= xs[i] }
+  }
+  print(total)
+  print("\n")
+}

@@ -1,0 +1,6 @@
+fn main() !io {
+  n := 123
+  count := 0
+  for n > 0 { count += n & 1; n = n >> 1 }
+  if count % 2 == 0 { print("even\n") } else { print("odd\n") }
+}

@@ -1,0 +1,7 @@
+fn main() !io {
+  s := "done..."
+  n := len(s)
+  for n > 0 && s[n - 1] == '.' { n -= 1 }
+  print(sub(s, 0, n))
+  print("\n")
+}

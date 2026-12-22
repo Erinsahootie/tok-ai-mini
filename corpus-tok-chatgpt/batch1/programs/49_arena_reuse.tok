@@ -1,0 +1,10 @@
+fn main() !io {
+  mark := arena_mark()
+  scratch := alloc(i64, 3)
+  scratch[0] = 8
+  scratch[1] = 13
+  scratch[2] = 21
+  total := scratch[0] + scratch[1] + scratch[2]
+  arena_reset(mark)
+  print(total); print("\n")
+}

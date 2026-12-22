@@ -1,0 +1,6 @@
+fn main() !io {
+  xs := [10, 20, 30, 40, 50]
+  mid := sub(xs, 1, 4)
+  for x in mid { print(x); print(" ") }
+  print("\n")
+}

@@ -1,0 +1,9 @@
+fn main() !io {
+  phase := 0
+  for i in 0..8 {
+    phase += 1
+    if phase == 4 { phase = 0 }
+  }
+  print(phase)
+  print("\n")
+}

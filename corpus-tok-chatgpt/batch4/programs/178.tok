@@ -1,0 +1,9 @@
+fn main() !io {
+  xs := [3, 3, 4, 3, 2, 3, 3]
+  candidate := xs[0]
+  balance := 0
+  for x in xs { if balance == 0 { candidate = x }; if x == candidate { balance += 1 } else { balance -= 1 } }
+  count := 0
+  for x in xs { if x == candidate { count += 1 } }
+  if count > len(xs) / 2 { print(candidate); print("\n") } else { print("none\n") }
+}

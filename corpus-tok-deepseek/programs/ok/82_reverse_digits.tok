@@ -1,0 +1,6 @@
+fn rev(n:i64) -> i64 {
+    r := 0
+    for n > 0 { r = r * 10 + n % 10; n /= 10 }
+    ret r
+}
+fn main() !io { print(rev(1234)); print("\n") }

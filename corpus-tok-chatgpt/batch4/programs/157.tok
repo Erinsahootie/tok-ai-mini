@@ -1,0 +1,9 @@
+fn main() !io {
+  a := 220
+  b := 284
+  sa := 0
+  sb := 0
+  for i in 1..a { if a % i == 0 { sa += i } }
+  for i in 1..b { if b % i == 0 { sb += i } }
+  if sa == b && sb == a { print("amicable\n") } else { print("no\n") }
+}

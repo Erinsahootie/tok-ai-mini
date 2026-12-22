@@ -1,0 +1,44 @@
+// 026 bit_swar_count.tok — SWAR word-at-a-time byte counting
+// Expected output:
+// swar 10
+// loop 10
+// SWAR byte-compare: exact here because no 0x60 byte follows a match in this input
+// (word loads assume little-endian, as on x86-64 and riscv64)
+fn count_a_sw(s:[]u8) -> i64 {
+  reps := 0x6161616161616161
+  ones := 0x0101010101010101
+  highm := ~0x7F7F7F7F7F7F7F7F
+  total := 0
+  i := 0
+  for i + 8 <= len(s) {
+    w := i64(s[i]) | i64(s[i + 1]) << 8 | i64(s[i + 2]) << 16 | i64(s[i + 3]) << 24 |
+         i64(s[i + 4]) << 32 | i64(s[i + 5]) << 40 | i64(s[i + 6]) << 48 | i64(s[i + 7]) << 56
+    x := w ^ reps
+    z := (x - ones) & ~x & highm
+    total += ((z >> 7) & ones) * ones >> 56
+    i += 8
+  }
+  for i < len(s) {
+    if s[i] == 'a' {
+      total += 1
+    }
+    i += 1
+  }
+  ret total
+}
+
+fn main() !io {
+  s := "abracadabra abracadabra"
+  print("swar ")
+  print(count_a_sw(s))
+  print("\n")
+  n := 0
+  for i in 0..len(s) {
+    if s[i] == 'a' {
+      n += 1
+    }
+  }
+  print("loop ")
+  print(n)
+  print("\n")
+}

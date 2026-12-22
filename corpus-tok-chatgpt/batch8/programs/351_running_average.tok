@@ -1,0 +1,10 @@
+fn main() !io {
+  xs := [4, 8, 6, 10, 12]
+  total := 0
+  for i in 0..len(xs) {
+    total += xs[i]
+    print(total / (i + 1))
+    print(" ")
+  }
+  print("\n")
+}

@@ -1,0 +1,41 @@
+// 042 sim_langtons_ant.tok — Langton's ant, 100 steps on 11x11
+// Expected output:
+// black 20 at 3 5
+fn main() !io {
+  g := alloc(i64, 121)
+  r := 5
+  c := 5
+  d := 0
+  for step in 0..100 {
+    if g[r * 11 + c] == 0 {
+      g[r * 11 + c] = 1
+      d = (d + 1) % 4
+    } else {
+      g[r * 11 + c] = 0
+      d = (d + 3) % 4
+    }
+    if d == 0 {
+      r -= 1
+    }
+    if d == 1 {
+      c += 1
+    }
+    if d == 2 {
+      r += 1
+    }
+    if d == 3 {
+      c -= 1
+    }
+  }
+  black := 0
+  for i in 0..121 {
+    black += g[i]
+  }
+  print("black ")
+  print(black)
+  print(" at ")
+  print(r)
+  print(" ")
+  print(c)
+  print("\n")
+}

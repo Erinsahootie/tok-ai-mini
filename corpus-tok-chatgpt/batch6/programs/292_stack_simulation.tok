@@ -1,0 +1,16 @@
+fn main() !io {
+  s := alloc(i64, 8)
+  top := 0
+  s[top] = 3
+  top += 1
+  s[top] = 8
+  top += 1
+  s[top] = 5
+  top += 1
+  top -= 1
+  value := s[top]
+  top -= 1
+  value += s[top]
+  print(value)
+  print("\n")
+}

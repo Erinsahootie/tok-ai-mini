@@ -1,0 +1,6 @@
+struct Big { a:i64, b:i64, c:i64, d:i64 }
+fn mk() -> Big { ret Big{a:1,b:2,c:3,d:4} }
+fn main() !io {
+    b := mk()
+    print(b.d); print("\n")
+}

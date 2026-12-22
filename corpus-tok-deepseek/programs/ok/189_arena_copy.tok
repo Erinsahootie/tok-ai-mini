@@ -1,0 +1,6 @@
+fn main() !io {
+    a := [1, 2, 3]
+    b := alloc(i64, len(a))
+    for i in 0..len(a) { b[i] = a[i] }
+    print(b[2]); print("\n")
+}

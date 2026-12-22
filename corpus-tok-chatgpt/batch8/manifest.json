@@ -1,0 +1,302 @@
+[
+  {
+    "id": 351,
+    "file": "351_running_average.tok",
+    "expected_stdout": "4 6 6 7 8 \n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 352,
+    "file": "352_mean_floor.tok",
+    "expected_stdout": "7\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 353,
+    "file": "353_range_width.tok",
+    "expected_stdout": "16\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 354,
+    "file": "354_median_sorted_odd.tok",
+    "expected_stdout": "7\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 355,
+    "file": "355_median_sorted_even.tok",
+    "expected_stdout": "8\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 356,
+    "file": "356_count_below_mean.tok",
+    "expected_stdout": "2\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 357,
+    "file": "357_cumulative_product.tok",
+    "expected_stdout": "2 6 12 48 \n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 358,
+    "file": "358_alternating_product_sum.tok",
+    "expected_stdout": "-2\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 359,
+    "file": "359_pairwise_minima.tok",
+    "expected_stdout": "14\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 360,
+    "file": "360_pairwise_maxima.tok",
+    "expected_stdout": "30\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 361,
+    "file": "361_sorted_insert_position.tok",
+    "expected_stdout": "3\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 362,
+    "file": "362_count_equal_pairs.tok",
+    "expected_stdout": "4\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 363,
+    "file": "363_count_distinct.tok",
+    "expected_stdout": "4\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 364,
+    "file": "364_frequency_of_target.tok",
+    "expected_stdout": "4\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 365,
+    "file": "365_first_last_index.tok",
+    "expected_stdout": "0 4\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 366,
+    "file": "366_longest_increasing_run.tok",
+    "expected_stdout": "4\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 367,
+    "file": "367_longest_decreasing_run.tok",
+    "expected_stdout": "4\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 368,
+    "file": "368_count_local_peaks.tok",
+    "expected_stdout": "3\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 369,
+    "file": "369_count_local_valleys.tok",
+    "expected_stdout": "3\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 370,
+    "file": "370_circular_adjacent_sum.tok",
+    "expected_stdout": "34\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 371,
+    "file": "371_matrix_row_maxima.tok",
+    "expected_stdout": "8 9 \n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 372,
+    "file": "372_matrix_column_minima.tok",
+    "expected_stdout": "3 1 2 \n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 373,
+    "file": "373_matrix_row_swap.tok",
+    "expected_stdout": "4 5 6 1 2 3 \n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 374,
+    "file": "374_matrix_column_swap.tok",
+    "expected_stdout": "3 2 1 6 5 4 \n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 375,
+    "file": "375_matrix_main_diagonal_sum.tok",
+    "expected_stdout": "14\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 376,
+    "file": "376_matrix_anti_diagonal_sum.tok",
+    "expected_stdout": "10\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 377,
+    "file": "377_matrix_is_identity.tok",
+    "expected_stdout": "true\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 378,
+    "file": "378_matrix_is_symmetric.tok",
+    "expected_stdout": "true\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 379,
+    "file": "379_matrix_row_column_total.tok",
+    "expected_stdout": "18\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 380,
+    "file": "380_matrix_border_product.tok",
+    "expected_stdout": "72576\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 381,
+    "file": "381_binary_popcount_loop.tok",
+    "expected_stdout": "5\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 382,
+    "file": "382_trailing_zero_bits.tok",
+    "expected_stdout": "3\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 383,
+    "file": "383_lowest_set_bit_value.tok",
+    "expected_stdout": "8\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 384,
+    "file": "384_power_of_two_test.tok",
+    "expected_stdout": "true\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 385,
+    "file": "385_bit_field_extract.tok",
+    "expected_stdout": "3\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 386,
+    "file": "386_bit_field_insert.tok",
+    "expected_stdout": "180\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 387,
+    "file": "387_gray_code_sequence.tok",
+    "expected_stdout": "0 1 3 2 6 7 5 4 \n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 388,
+    "file": "388_gray_decode.tok",
+    "expected_stdout": "4\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 389,
+    "file": "389_checksum_xor.tok",
+    "expected_stdout": "42\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 390,
+    "file": "390_checksum_modular.tok",
+    "expected_stdout": "42\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 391,
+    "file": "391_ascii_upper_count.tok",
+    "expected_stdout": "5\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 392,
+    "file": "392_ascii_space_count.tok",
+    "expected_stdout": "6\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 393,
+    "file": "393_ascii_replace_spaces.tok",
+    "expected_stdout": "a-b-c\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 394,
+    "file": "394_ascii_trim_edges.tok",
+    "expected_stdout": "tok\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 395,
+    "file": "395_ascii_is_decimal.tok",
+    "expected_stdout": "true\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 396,
+    "file": "396_ascii_parse_decimal.tok",
+    "expected_stdout": "4072\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 397,
+    "file": "397_ascii_format_pair.tok",
+    "expected_stdout": "7,42\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 398,
+    "file": "398_ascii_count_vowels.tok",
+    "expected_stdout": "5\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 399,
+    "file": "399_ascii_palindrome_check.tok",
+    "expected_stdout": "true\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 400,
+    "file": "400_batch_checksum.tok",
+    "expected_stdout": "453\n",
+    "expected_exit_code": 0
+  }
+]

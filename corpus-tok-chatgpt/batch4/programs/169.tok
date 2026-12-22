@@ -1,0 +1,7 @@
+fn main() !io {
+  xs := [4, 4, 1, 1, 1, 7, 2, 2]
+  changes := 0
+  for i in 1..len(xs) { if xs[i] != xs[i - 1] { changes += 1 } }
+  print(changes)
+  print("\n")
+}

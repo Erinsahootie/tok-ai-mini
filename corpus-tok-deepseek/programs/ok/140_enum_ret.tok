@@ -1,0 +1,11 @@
+enum Opt { Some(i64), None }
+fn find(xs:[]i64, v:i64) -> Opt {
+    for x in xs { if x == v { ret Opt.Some(v) } }
+    ret Opt.None
+}
+fn main() !io {
+    match find([1,2,3], 2) {
+        Some(v) => { print(v); print("\n") }
+        None => { print("none\n") }
+    }
+}

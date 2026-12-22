@@ -1,0 +1,28 @@
+// 039 arena_mark_reset.tok — arena mark/reset scratch pattern in a loop
+// Expected output:
+// 0 0
+// 408384
+fn main() !io {
+  marks := alloc(i64, 3)
+  total := 0
+  for r in 0..3 {
+    m := arena_mark()
+    marks[r] = m
+    buf := alloc(i64, 128)
+    for i in 0..128 {
+      buf[i] = r * 1000 + i
+    }
+    s := 0
+    for i in 0..128 {
+      s += buf[i]
+    }
+    total += s
+    arena_reset(m)
+  }
+  print(marks[1] - marks[0])
+  print(" ")
+  print(marks[2] - marks[1])
+  print("\n")
+  print(total)
+  print("\n")
+}

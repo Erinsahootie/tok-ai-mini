@@ -1,0 +1,11 @@
+fn leap(y:i64) -> bool {
+  ret y % 400 == 0 || (y % 4 == 0 && y % 100 != 0)
+}
+fn main() !io {
+  print(leap(2000))
+  print(" ")
+  print(leap(1900))
+  print(" ")
+  print(leap(2024))
+  print("\n")
+}

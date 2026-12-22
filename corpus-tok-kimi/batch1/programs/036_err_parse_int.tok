@@ -1,0 +1,62 @@
+// 036 err_parse_int.tok — parse i64 with sign; ok/err + ? propagate
+// Expected output:
+// 766
+// err 1
+fn parse_dec(s:[]u8) -> !i64 {
+  if len(s) == 0 {
+    ret err(1)
+  }
+  i := 0
+  neg := false
+  if s[0] == '-' {
+    neg = true
+    i = 1
+  }
+  if i == len(s) {
+    ret err(1)
+  }
+  v := 0
+  for i < len(s) {
+    c := s[i]
+    if c < '0' || c > '9' {
+      ret err(1)
+    }
+    v = v * 10 + i64(c - '0')
+    i += 1
+  }
+  if neg {
+    v = -v
+  }
+  ret ok(v)
+}
+
+fn run() -> !i64 {
+  a := parse_dec("-1234")?
+  b := parse_dec("2000")?
+  ret ok(a + b)
+}
+
+fn main() !io {
+  match run() {
+    Ok(v) => {
+      print(v)
+      print("\n")
+    }
+    Err(e) => {
+      print("err ")
+      print(e)
+      print("\n")
+    }
+  }
+  match parse_dec("12a3") {
+    Ok(v) => {
+      print(v)
+      print("\n")
+    }
+    Err(e) => {
+      print("err ")
+      print(e)
+      print("\n")
+    }
+  }
+}

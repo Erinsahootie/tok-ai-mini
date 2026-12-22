@@ -1,0 +1,22 @@
+// 044 text_rle.tok — run-length encode into an arena buffer
+// Expected output:
+// a3b3c3d1a4
+fn main() !io {
+  s := "aaabbbcccdaaaa"
+  buf := alloc(u8, 64)
+  i := 0
+  j := 0
+  for i < len(s) {
+    c := s[i]
+    n := 1
+    for i + n < len(s) && s[i + n] == c {
+      n += 1
+    }
+    buf[j] = c
+    buf[j + 1] = u8('0') + u8(n)
+    j += 2
+    i += n
+  }
+  print(sub(buf, 0, j))
+  print("\n")
+}

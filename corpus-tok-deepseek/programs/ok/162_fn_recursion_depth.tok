@@ -1,0 +1,5 @@
+fn down(n:i64) -> i64 {
+    if n == 0 { ret 0 }
+    ret down(n - 1)
+}
+fn main() !io { print(down(1000)); print("\n") }

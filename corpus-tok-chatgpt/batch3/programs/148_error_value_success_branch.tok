@@ -1,0 +1,11 @@
+fn parse_small(x:i64) -> !i64 {
+  if x >= 0 && x <= 9 { ret ok(x * 10) }
+  ret err(1)
+}
+fn main() !io {
+  match parse_small(7) {
+    Ok(v) => print(v),
+    Err(code) => print(code)
+  }
+  print("\n")
+}

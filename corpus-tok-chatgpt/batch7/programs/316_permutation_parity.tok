@@ -1,0 +1,9 @@
+fn main() !io {
+  p := [2, 0, 1, 4, 3]
+  inversions := 0
+  for i in 0..len(p) {
+    for j in i + 1..len(p) { if p[i] > p[j] { inversions += 1 } }
+  }
+  print(inversions % 2)
+  print("\n")
+}

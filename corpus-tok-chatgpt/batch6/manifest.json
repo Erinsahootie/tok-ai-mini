@@ -1,0 +1,302 @@
+[
+  {
+    "id": 251,
+    "file": "251_state_toggle.tok",
+    "expected_stdout": "1\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 252,
+    "file": "252_traffic_cycle.tok",
+    "expected_stdout": "0\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 253,
+    "file": "253_counter_saturate.tok",
+    "expected_stdout": "10\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 254,
+    "file": "254_grid_row_sums.tok",
+    "expected_stdout": "6 15 \n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 255,
+    "file": "255_grid_column_sums.tok",
+    "expected_stdout": "5 7 9 \n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 256,
+    "file": "256_grid_diagonal.tok",
+    "expected_stdout": "30\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 257,
+    "file": "257_grid_border_sum.tok",
+    "expected_stdout": "40\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 258,
+    "file": "258_grid_checkerboard.tok",
+    "expected_stdout": "25\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 259,
+    "file": "259_flatten_index.tok",
+    "expected_stdout": "17\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 260,
+    "file": "260_grid_neighbor_count.tok",
+    "expected_stdout": "4\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 261,
+    "file": "261_bucket_frequency.tok",
+    "expected_stdout": "1 2 3 1 \n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 262,
+    "file": "262_histogram_max.tok",
+    "expected_stdout": "2\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 263,
+    "file": "263_first_unique.tok",
+    "expected_stdout": "3\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 264,
+    "file": "264_mode_small.tok",
+    "expected_stdout": "3\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 265,
+    "file": "265_interpolation_midpoint.tok",
+    "expected_stdout": "20\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 266,
+    "file": "266_linear_value.tok",
+    "expected_stdout": "26\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 267,
+    "file": "267_piecewise_score.tok",
+    "expected_stdout": "3\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 268,
+    "file": "268_clamp_range.tok",
+    "expected_stdout": "0\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 269,
+    "file": "269_linear_interpolate.tok",
+    "expected_stdout": "18\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 270,
+    "file": "270_step_function.tok",
+    "expected_stdout": "1\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 271,
+    "file": "271_base2_encode.tok",
+    "expected_stdout": "1101\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 272,
+    "file": "272_base8_encode.tok",
+    "expected_stdout": "123\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 273,
+    "file": "273_base16_encode.tok",
+    "expected_stdout": "FE\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 274,
+    "file": "274_binary_decode.tok",
+    "expected_stdout": "53\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 275,
+    "file": "275_base_digit_sum.tok",
+    "expected_stdout": "30\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 276,
+    "file": "276_days_from_months.tok",
+    "expected_stdout": "181\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 277,
+    "file": "277_leap_year_count.tok",
+    "expected_stdout": "3\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 278,
+    "file": "278_weekday_offset.tok",
+    "expected_stdout": "0\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 279,
+    "file": "279_clock_minutes.tok",
+    "expected_stdout": "165\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 280,
+    "file": "280_clock_add.tok",
+    "expected_stdout": "0:15\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 281,
+    "file": "281_dp_stairs.tok",
+    "expected_stdout": "13\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 282,
+    "file": "282_dp_min_coins.tok",
+    "expected_stdout": "2\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 283,
+    "file": "283_dp_max_nonadjacent.tok",
+    "expected_stdout": "22\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 284,
+    "file": "284_dp_grid_paths.tok",
+    "expected_stdout": "20\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 285,
+    "file": "285_dp_frog_jump.tok",
+    "expected_stdout": "15\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 286,
+    "file": "286_run_length_count.tok",
+    "expected_stdout": "3\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 287,
+    "file": "287_longest_equal_run.tok",
+    "expected_stdout": "3\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 288,
+    "file": "288_prefix_xor.tok",
+    "expected_stdout": "5 6 1 3 \n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 289,
+    "file": "289_checksum_weighted.tok",
+    "expected_stdout": "62\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 290,
+    "file": "290_round_robin.tok",
+    "expected_stdout": "3\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 291,
+    "file": "291_queue_simulation.tok",
+    "expected_stdout": "28\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 292,
+    "file": "292_stack_simulation.tok",
+    "expected_stdout": "13\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 293,
+    "file": "293_bracket_balance.tok",
+    "expected_stdout": "true\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 294,
+    "file": "294_ascii_digit_count.tok",
+    "expected_stdout": "6\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 295,
+    "file": "295_ascii_word_count.tok",
+    "expected_stdout": "3\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 296,
+    "file": "296_ascii_lowercase_count.tok",
+    "expected_stdout": "4\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 297,
+    "file": "297_ascii_reverse.tok",
+    "expected_stdout": "!KOT\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 298,
+    "file": "298_ascii_caesar.tok",
+    "expected_stdout": "cde zab\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 299,
+    "file": "299_error_code_select.tok",
+    "expected_stdout": "missing\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 300,
+    "file": "300_final_total.tok",
+    "expected_stdout": "50\n",
+    "expected_exit_code": 0
+  }
+]

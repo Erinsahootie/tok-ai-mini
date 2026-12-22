@@ -1,0 +1,9 @@
+struct Point { x:i64, y:i64 }
+enum Shape { Rect(Point), Empty }
+fn main() !io {
+    s := Shape.Rect(Point{x:3, y:4})
+    match s {
+        Rect(p) => { print(p.x * p.y); print("\n") }
+        Empty => { print("0\n") }
+    }
+}

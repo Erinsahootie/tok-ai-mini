@@ -1,0 +1,3 @@
+tab := alloc(i64, 4)
+fn set(i:i64, v:i64) { tab[i] = v }
+fn main() !io { set(2, 7); print(tab[2]); print("\n") }

@@ -1,0 +1,1 @@
+fn main() !io { print("tab\there\nquote\"here\n") }

@@ -1,0 +1,87 @@
+// 041 sim_game_of_life.tok — Conway blinker oscillator, 4 generations
+// Expected output:
+// gen 0 pop 3
+// .....
+// .....
+// .###.
+// .....
+// .....
+// gen 1 pop 3
+// .....
+// ..#..
+// ..#..
+// ..#..
+// .....
+// gen 2 pop 3
+// .....
+// .....
+// .###.
+// .....
+// .....
+// gen 3 pop 3
+// .....
+// ..#..
+// ..#..
+// ..#..
+// .....
+fn main() !io {
+  g := [0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0,
+        0, 1, 1, 1, 0,
+        0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0]
+  ng := alloc(i64, 25)
+  for gen in 0..4 {
+    pop := 0
+    for i in 0..25 {
+      pop += g[i]
+    }
+    print("gen ")
+    print(gen)
+    print(" pop ")
+    print(pop)
+    print("\n")
+    for r in 0..5 {
+      for c in 0..5 {
+        if g[r * 5 + c] == 1 {
+          print("#")
+        } else {
+          print(".")
+        }
+      }
+      print("\n")
+    }
+    for r in 0..5 {
+      for c in 0..5 {
+        n := 0
+        for dr in -1..2 {
+          for dc in -1..2 {
+            rr := r + dr
+            cc := c + dc
+            if rr >= 0 && rr < 5 && cc >= 0 && cc < 5 {
+              if dr != 0 || dc != 0 {
+                n += g[rr * 5 + cc]
+              }
+            }
+          }
+        }
+        if g[r * 5 + c] == 1 {
+          if n == 2 || n == 3 {
+            ng[r * 5 + c] = 1
+          } else {
+            ng[r * 5 + c] = 0
+          }
+        } else {
+          if n == 3 {
+            ng[r * 5 + c] = 1
+          } else {
+            ng[r * 5 + c] = 0
+          }
+        }
+      }
+    }
+    for i in 0..25 {
+      g[i] = ng[i]
+    }
+  }
+}

@@ -1,0 +1,5 @@
+fn main() !io {
+  n := 13
+  print(n ^ (n >> 1))
+  print("\n")
+}

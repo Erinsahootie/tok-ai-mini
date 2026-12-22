@@ -1,0 +1,35 @@
+// 025 bit_gray_code.tok — Gray code encode/decode for 0..15
+// Expected output:
+// 0 0 0
+// 1 1 1
+// 2 3 2
+// 3 2 3
+// 4 6 4
+// 5 7 5
+// 6 5 6
+// 7 4 7
+// 8 12 8
+// 9 13 9
+// 10 15 10
+// 11 14 11
+// 12 10 12
+// 13 11 13
+// 14 9 14
+// 15 8 15
+fn main() !io {
+  for i in 0..16 {
+    g := i ^ (i >> 1)
+    n := 0
+    gg := g
+    for gg != 0 {
+      n ^= gg
+      gg >>= 1
+    }
+    print(i)
+    print(" ")
+    print(g)
+    print(" ")
+    print(n)
+    print("\n")
+  }
+}

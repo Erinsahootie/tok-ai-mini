@@ -1,0 +1,7 @@
+fn power(base:i64, exp:i64) -> i64 {
+  if exp == 0 { ret 1 }
+  ret base * power(base, exp - 1)
+}
+fn main() !io {
+  print(power(3, 5)); print("\n")
+}

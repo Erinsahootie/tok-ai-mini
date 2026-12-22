@@ -1,0 +1,4 @@
+fn main() !io {
+  x := 13.25
+  print(fmin(fmax(x, 0.0), 10.0)); print("\n")
+}

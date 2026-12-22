@@ -1,0 +1,4 @@
+// a leading comment
+fn main() !io { // trailing
+    print("hi\n") // after
+}

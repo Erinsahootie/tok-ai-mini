@@ -1,0 +1,8 @@
+fn fib(n:i64) -> i64 {
+  if n < 2 { ret n }
+  ret fib(n - 1) + fib(n - 2)
+}
+fn main() !io {
+  for n in 0..9 { print(fib(n)); print(" ") }
+  print("\n")
+}

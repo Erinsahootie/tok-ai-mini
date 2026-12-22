@@ -1,0 +1,6664 @@
+{
+ "01_hello.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "hello, tok",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "hello, tok",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "02_hello_newline.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "hello\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "hello\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "03_hello_eprint.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "",
+     "to stderr\n",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "",
+     "to stderr\n",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "04_hello_twice.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "ab\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "ab\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "05_hello_empty.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "06_hello_semis.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "ok\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "ok\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "07_hello_comment.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "hi\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "hi\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "08_hello_escape.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "tab\there\nquote\"here\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "tab\there\nquote\"here\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "09_hello_chars.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "10410510",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "10410510",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "100_slice_return.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "123\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "123\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "101_string_concat_manual.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "foobar\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "foobar\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "102_count_char.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "3\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "3\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "103_contains_byte.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "true\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "true\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "104_reverse_slice.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "54321\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "54321\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "105_map_double.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "2 4 6 \n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "2 4 6 \n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "106_filter_even.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "2 4 6 \n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "2 4 6 \n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "107_reduce_sum.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "10\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "10\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "108_strcmp.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "true\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "true\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "109_char_arith.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "98\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "98\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "10_hello_bool.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "true\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "true\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "110_uppercase_ascii.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "72\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "72\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "111_struct_point.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "3 4\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "3 4\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "112_struct_any_order.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "3\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "3\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "113_struct_copy.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "3 10\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "3 10\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "114_struct_field_assign.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "11\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "11\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "115_struct_compound.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "11\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "11\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "116_struct_nested.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "4\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "4\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "117_struct_slice.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "1\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "1\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "118_struct_alloc.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "2\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "2\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "119_struct_for_in.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "1 3 \n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "1 3 \n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "11_i64_decl.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "42\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "42\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "120_struct_arg.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "7\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "7\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "121_struct_ret.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "2\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "2\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "122_struct_large.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "4\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "4\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "123_struct_slice_field.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "tok\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "tok\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "124_struct_array_field.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "3\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "3\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "125_struct_self_slice.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/ok/125_struct_self_slice.tok: line 3: empty array literal has no element type"
+    ]
+   ],
+   "no-opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/ok/125_struct_self_slice.tok: line 3: empty array literal has no element type"
+    ]
+   ]
+  },
+  "verdict": "EXPECTED-FAIL"
+ },
+ "126_struct_eq_fields.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "true\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "true\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "127_struct_print_fields.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "1,2\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "1,2\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "128_struct_mutate_in_fn.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "1 2\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "1 2\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "129_struct_alloc_default.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "0\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "0\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "12_i64_neg.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "-7\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "-7\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "130_struct_zero_check.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "0\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "0\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "131_enum_empty.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "red\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "red\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "132_enum_payload.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "5\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "5\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "133_enum_match_expr.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "7\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "7\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "134_enum_wildcard.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "other\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "other\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "135_enum_ignore_payload.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "circle\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "circle\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "136_enum_struct_payload.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "12\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "12\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "137_enum_slice_payload.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "hello\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "hello\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "138_enum_nested.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "3\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "3\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "139_enum_arg.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "16\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "16\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "13_i64_hex.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "255\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "255\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "140_enum_ret.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "2\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "2\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "141_enum_copy.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "5\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "5\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "142_enum_in_slice.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "1 - 3 \n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "1 - 3 \n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "143_enum_alloc.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "4\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "4\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "144_match_stmt_block.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "1\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "1\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "145_match_shadow.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "10\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "10\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "146_match_int_lit_adapt.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "3\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "3\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "147_match_bool_result.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "true\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "true\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "148_match_slice_result.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "hi\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "hi\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "149_enum_eq_tag.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "both red\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "both red\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "14_i64_underscore.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "1000000\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "1000000\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "150_enum_deep_match.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "10\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "10\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "151_enum_payload_struct_return.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "7\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "7\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "152_enum_many_variants.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "3\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "3\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "153_enum_match_nested_slice.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "9\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "9\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "154_match_default.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "not red\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "not red\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "155_enum_in_fn_param.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "11\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "11\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "156_fn_void.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/ok/156_fn_void.tok: line 1: print needs !io on the function signature"
+    ]
+   ],
+   "no-opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/ok/156_fn_void.tok: line 1: print needs !io on the function signature"
+    ]
+   ]
+  },
+  "verdict": "EXPECTED-FAIL"
+ },
+ "157_fn_ret.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "2\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "2\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "158_fn_many_args.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "6\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "6\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "159_fn_slice_arg.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "3\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "3\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "15_i32_decl.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "5\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "5\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "160_fn_io_propagate.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "hi\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "hi\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "161_fn_pure.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "16\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "16\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "162_fn_recursion_depth.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "0\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "0\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "163_fn_mutual.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "true\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "true\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "164_fn_shadow_param.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "6\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "6\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "165_fn_i32_param.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "6\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "6\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "166_fn_u8_param.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "6\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "6\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "167_fn_bool_param.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "1\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "1\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "168_fn_global_read.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "42\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "42\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "169_fn_global_write.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "1\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "1\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "16_u8_decl.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "200\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "200\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "170_fn_global_array.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "7\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "7\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "171_fn_global_init_fn.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "5\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "5\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "172_fn_local_shadow_global.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "2\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "2\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "173_fn_many_args_reject_free.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/ok/173_fn_many_args_reject_free.tok: line 1: f needs 7 argument registers; x86_64 subset allows 6"
+    ]
+   ],
+   "no-opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/ok/173_fn_many_args_reject_free.tok: line 1: f needs 7 argument registers; x86_64 subset allows 6"
+    ]
+   ]
+  },
+  "verdict": "EXPECTED-FAIL"
+ },
+ "174_fn_slice_len_pass.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "15\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "15\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "175_fn_early_ret_io.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "neg\nnonneg\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "neg\nnonneg\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "176_arena_alloc.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "10\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "10\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "177_arena_zero.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "0\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "0\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "178_arena_mark_reset.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "10\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "10\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "179_arena_mark_roundtrip.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "true\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "true\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "17_add.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "7\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "7\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "180_arena_alloc_in_loop.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "ok\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "ok\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "181_arena_bytes.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "65\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "65\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "182_arena_slice_of_slices.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/ok/182_arena_slice_of_slices.tok: line 2: expected ',', got 'i64'"
+    ]
+   ],
+   "no-opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/ok/182_arena_slice_of_slices.tok: line 2: expected ',', got 'i64'"
+    ]
+   ]
+  },
+  "verdict": "EXPECTED-FAIL"
+ },
+ "183_arena_large_alloc.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "1000000\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "1000000\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "184_arena_align.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "11\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "11\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "185_arena_reset_reuse.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "1\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "1\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "186_arena_struct.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "4\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "4\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "187_arena_enum.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "1\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "1\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "188_arena_str_buf.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "ABCDE\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "ABCDE\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "189_arena_copy.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "3\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "3\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "18_sub.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "7\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "7\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "190_arena_reset_zero.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "5\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "5\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "191_host_nargs.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "1\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "1\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "192_host_arg0.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "/tmp/deepseek-x3p6o3td/192_host_arg0.tok.opt.elf\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "/tmp/deepseek-x3p6o3td/192_host_arg0.tok.no-opt.elf\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "193_host_arg_oob.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "194_host_exit.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "bye\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "bye\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "195_host_exit_code.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "",
+     "",
+     3
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "",
+     "",
+     3
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "196_host_readfile_fail.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "0\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "0\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "197_host_writefile.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "true\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "true\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "198_host_roundtrip.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "abc\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "abc\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "199_host_main_exit_i64.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "",
+     "",
+     7
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "",
+     "",
+     7
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "19_mul.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "42\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "42\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "200_host_main_exit_i32.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "",
+     "",
+     2
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "",
+     "",
+     2
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "201_host_io_print_only.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "0 1 2 \n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "0 1 2 \n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "202_host_writefile_then_len.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "5\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "5\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "203_host_readfile_empty.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "0\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "0\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "204_host_arg_bounds.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "/tmp/deepseek-x3p6o3td/204_host_arg_bounds.tok.opt.elf\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "/tmp/deepseek-x3p6o3td/204_host_arg_bounds.tok.no-opt.elf\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "205_host_exit_after_loop.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "",
+     "",
+     1
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "",
+     "",
+     1
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "206_mod_use.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "5\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "5\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "207_mod_two_uses.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "5 2\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "5 2\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "208_mod_diamond_a.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/ok/208_mod_diamond_a.tok: no main function"
+    ]
+   ],
+   "no-opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/ok/208_mod_diamond_a.tok: no main function"
+    ]
+   ]
+  },
+  "verdict": "EXPECTED-FAIL"
+ },
+ "209_mod_diamond_b.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/ok/209_mod_diamond_b.tok: no main function"
+    ]
+   ],
+   "no-opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/ok/209_mod_diamond_b.tok: no main function"
+    ]
+   ]
+  },
+  "verdict": "EXPECTED-FAIL"
+ },
+ "20_div.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "6\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "6\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "210_mod_diamond_main.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "6\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "6\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "211_extern_puts.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "hello\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "hello\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "212_extern_abs.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "5\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "5\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "213_extern_printf_like.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "x=42\ntrap: index out of bounds\ntrap: division by zero\ntrap: arena exhausted\ntrap: bad arena mark\ntruefalse",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "x=42\ntrap: index out of bounds\ntrap: division by zero\ntrap: arena exhausted\ntrap: bad arena mark\ntruefalse",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "214_extern_strlen.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "5\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "5\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "215_extern_puts_fflush.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "c side\ntok side\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "c side\ntok side\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "216_extern_many_args.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "reject",
+    [
+     "tokc: assemble/link failed for x86_64: Command '['/usr/local/bin/clang', '/tmp/deepseek-x3p6o3td/216_extern_many_args.tok.opt.s.o', '-o', '/tmp/deepseek-x3p6o3td/216_extern_many_args.tok.opt.elf']' returned non-zero exit status 1."
+    ]
+   ],
+   "no-opt": [
+    "reject",
+    [
+     "tokc: assemble/link failed for x86_64: Command '['/usr/local/bin/clang', '/tmp/deepseek-x3p6o3td/216_extern_many_args.tok.no-opt.s.o', '-o', '/tmp/deepseek-x3p6o3td/216_extern_many_args.tok.no-opt.elf']' returned non-zero exit status 1."
+    ]
+   ]
+  },
+  "verdict": "EXPECTED-FAIL"
+ },
+ "217_extern_void.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "",
+     "err: Success\n",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "",
+     "err: Success\n",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "218_extern_i64_ret.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "reject",
+    [
+     "tokc: assemble/link failed for x86_64: Command '['/usr/local/bin/clang', '/tmp/deepseek-x3p6o3td/218_extern_i64_ret.tok.opt.s.o', '-o', '/tmp/deepseek-x3p6o3td/218_extern_i64_ret.tok.opt.elf']' returned non-zero exit status 1."
+    ]
+   ],
+   "no-opt": [
+    "reject",
+    [
+     "tokc: assemble/link failed for x86_64: Command '['/usr/local/bin/clang', '/tmp/deepseek-x3p6o3td/218_extern_i64_ret.tok.no-opt.s.o', '-o', '/tmp/deepseek-x3p6o3td/218_extern_i64_ret.tok.no-opt.elf']' returned non-zero exit status 1."
+    ]
+   ]
+  },
+  "verdict": "EXPECTED-FAIL"
+ },
+ "219_extern_pure_call.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "16\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "16\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "21_mod.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "2\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "2\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "220_extern_addr_struct.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "reject",
+    [
+     "tokc: assemble/link failed for x86_64: Command '['/usr/local/bin/clang', '/tmp/deepseek-x3p6o3td/220_extern_addr_struct.tok.opt.s.o', '-o', '/tmp/deepseek-x3p6o3td/220_extern_addr_struct.tok.opt.elf']' returned non-zero exit status 1."
+    ]
+   ],
+   "no-opt": [
+    "reject",
+    [
+     "tokc: assemble/link failed for x86_64: Command '['/usr/local/bin/clang', '/tmp/deepseek-x3p6o3td/220_extern_addr_struct.tok.no-opt.s.o', '-o', '/tmp/deepseek-x3p6o3td/220_extern_addr_struct.tok.no-opt.elf']' returned non-zero exit status 1."
+    ]
+   ]
+  },
+  "verdict": "EXPECTED-FAIL"
+ },
+ "22_div_neg.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "-6\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "-6\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "23_mod_neg.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "-2\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "-2\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "24_precedence.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "14\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "14\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "254_opt_bounds_elide.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "10\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "10\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "255_opt_literal_index.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "30\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "30\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "256_opt_const_fold_arith.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "26\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "26\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "257_opt_const_fold_bit.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "255\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "255\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "258_opt_and_identity.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "123\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "123\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "259_opt_or_zero.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "123\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "123\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "25_parens.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "20\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "20\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "260_opt_xor_zero.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "123\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "123\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "261_opt_shl_zero.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "123\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "123\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "262_opt_double_not.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "123\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "123\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "263_opt_vector_and.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "7\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "7\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "264_opt_vector_or.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "19\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "19\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "265_opt_vector_xor.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "250\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "250\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "266_opt_tail_call.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "0\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "0\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "267_opt_strength_reduce.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "40\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "40\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "268_opt_dead_branch.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "always\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "always\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "269_alg_bubble_sort.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "1 2 3 5 9 \n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "1 2 3 5 9 \n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "26_wrap_u8.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "44\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "44\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "270_alg_linear_search.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "1\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "1\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "271_alg_binary_search.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "3\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "3\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "272_alg_sum_slice.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "55\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "55\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "273_alg_count_if.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "4\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "4\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "274_alg_max_slice.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "9\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "9\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "275_alg_min_slice.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "1\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "1\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "276_alg_count_negative.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "2\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "2\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "277_alg_avg.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "5\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "5\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "278_alg_dot.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "32\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "32\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "279_alg_abs.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "42\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "42\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "27_wrap_i64.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "-9223372036854775808\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "-9223372036854775808\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "280_alg_clamp.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "10\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "10\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "281_alg_is_power2.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "true\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "true\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "282_alg_popcount.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "8\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "8\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "283_alg_lowest_bit.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "4\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "4\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "284_alg_swap.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "2 1\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "2 1\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "285_alg_str_len_manual.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "5\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "5\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "286_alg_vowel_count.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "5\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "5\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "287_alg_word_len.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "10\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "10\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "288_alg_uppercase_slice.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "ABC\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "ABC\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "289_alg_lowercase_slice.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "abc\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "abc\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "28_compare_eq.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "true\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "true\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "290_alg_trim_spaces.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "hi\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "hi\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "291_alg_str_rev.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "cba\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "cba\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "292_alg_count_words.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "3\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "3\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "293_alg_int_to_str.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "123\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "123\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "294_alg_is_upper.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "true\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "true\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "295_alg_is_digit.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "true\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "true\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "296_alg_atoi.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "1234\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "1234\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "297_alg_hex_digit.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "15\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "15\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "298_alg_sieve_count.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "25\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "25\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "299_edge_i64_max.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "9223372036854775807\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "9223372036854775807\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "29_compare_lt.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "true\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "true\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "300_edge_i64_min.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "-9223372036854775808\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "-9223372036854775808\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "301_edge_u8_zero.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "0\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "0\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "302_edge_u8_255.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "255\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "255\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "303_edge_i32_max.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "2147483647\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "2147483647\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "304_edge_i32_min.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "-2147483648\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "-2147483648\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "305_edge_shift_63.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "-9223372036854775808\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "-9223372036854775808\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "306_edge_shift_64_wrap.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "1\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "1\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "307_edge_neg_shift.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "0\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "0\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "308_edge_not_all_ones.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "0\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "0\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "309_edge_wrap_sub.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "255\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "255\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "30_compare_ge.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "true\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "true\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "310_edge_narrow_loop.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "4\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "4\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "31_compound_add.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "6\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "6\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "32_compound_mul.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "10\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "10\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "33_narrow_add.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "30\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "30\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "34_convert_i64_u8.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "200\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "200\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "35_convert_u8_i64.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "200\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "200\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "36_and.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "15\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "15\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "37_or.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "255\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "255\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "38_xor.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "240\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "240\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "39_not.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "-1\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "-1\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "40_shl.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "16\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "16\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "41_shr.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "4\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "4\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "42_shr_sign.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "-4\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "-4\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "43_shl_mask.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "1\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "1\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "44_shr_negcount.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "0\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "0\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "45_bitwise_prec.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "true\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "true\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "46_shift_prec.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "8\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "8\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "47_compound_and.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "15\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "15\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "48_compound_or.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "255\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "255\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "49_compound_xor.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "240\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "240\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "50_compound_shl.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "8\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "8\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "51_compound_shr.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "4\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "4\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "52_identity_and.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "7\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "7\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "53_identity_or.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "7\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "7\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "54_identity_xor.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "7\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "7\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "55_double_not.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "42\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "42\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "56_if_true.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "yes\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "yes\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "57_if_false.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "no\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "no\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "58_if_elseif.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "two\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "two\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "59_while_style.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "012\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "012\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "60_for_range.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "012\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "012\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "61_for_range_start.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "567\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "567\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "62_for_range_empty.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "done\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "done\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "63_break.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "012\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "012\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "64_continue.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "0134\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "0134\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "65_nested_loops.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "00 01 10 11 \n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "00 01 10 11 \n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "66_shortcircuit_and.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "ok\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "ok\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "67_shortcircuit_or.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "ok\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "ok\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "68_bool_and.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "false\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "false\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "69_bool_or.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "true\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "true\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "70_bool_not.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "false\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "false\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "71_ret_early.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "5\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "5\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "72_ret_void.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "done\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "done\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "73_shadow_inner.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/ok/73_shadow_inner.tok: line 3: unexpected '{'"
+    ]
+   ],
+   "no-opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/ok/73_shadow_inner.tok: line 3: unexpected '{'"
+    ]
+   ]
+  },
+  "verdict": "EXPECTED-FAIL"
+ },
+ "74_fib.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "55\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "55\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "75_fact.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "3628800\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "3628800\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "76_tail_sum.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "5050\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "5050\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "77_gcd.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "6\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "6\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "78_collatz_len.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "111\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "111\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "79_prime_count.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "25\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "25\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "80_power.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "1024\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "1024\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "81_sum_digits.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "15\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "15\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "82_reverse_digits.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "4321\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "4321\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "83_is_palindrome.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "true\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "true\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "84_max_fn.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "7\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "7\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "85_min_fn.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "3\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "3\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "86_string_lit.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "hello\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "hello\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "87_string_len.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "5\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "5\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "88_string_index.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "101\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "101\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "89_string_compare_byte.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "starts with h\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "starts with h\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "90_slice_alloc.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "20\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "20\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "91_slice_alloc_u8.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "6566\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "6566\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "92_array_lit.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "4\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "4\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "93_array_lit_sum.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "10\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "10\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "94_for_in_slice.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "10 20 30 \n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "10 20 30 \n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "95_sub_slice.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "123\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "reject",
+    [
+     "SyntaxError: unterminated f-string literal (detected at line 598)"
+    ]
+   ]
+  },
+  "verdict": "DIVERGE"
+ },
+ "96_slice_copy_sem.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "99 99\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "99 99\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "97_index_proven.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "123\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "123\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "98_len_in_loop.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "979899\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "979899\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "99_slice_arg.tok": {
+  "cat": "ok",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "10\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "10\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "229_trap_div_zero.tok": {
+  "cat": "trap",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "trap: division by zero\n",
+     "",
+     1
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "trap: division by zero\n",
+     "",
+     1
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "230_trap_mod_zero.tok": {
+  "cat": "trap",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "trap: division by zero\n",
+     "",
+     1
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "trap: division by zero\n",
+     "",
+     1
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "231_trap_oob.tok": {
+  "cat": "trap",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "trap: index out of bounds\n",
+     "",
+     1
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "trap: index out of bounds\n",
+     "",
+     1
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "232_trap_oob_neg.tok": {
+  "cat": "trap",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "trap: index out of bounds\n",
+     "",
+     1
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "trap: index out of bounds\n",
+     "",
+     1
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "233_trap_bad_mark.tok": {
+  "cat": "trap",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "trap: bad arena mark\n",
+     "",
+     1
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "trap: bad arena mark\n",
+     "",
+     1
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "234_trap_arena_exhaust.tok": {
+  "cat": "trap",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "trap: arena exhausted\n",
+     "",
+     1
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "trap: arena exhausted\n",
+     "",
+     1
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "235_trap_sub_oob_lo.tok": {
+  "cat": "trap",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "trap: index out of bounds\n",
+     "",
+     1
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "trap: index out of bounds\n",
+     "",
+     1
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "236_trap_sub_oob_hi.tok": {
+  "cat": "trap",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "trap: index out of bounds\n",
+     "",
+     1
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "trap: index out of bounds\n",
+     "",
+     1
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "237_trap_i64_min_div_neg1_ok.tok": {
+  "cat": "trap",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "-9223372036854775808\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "-9223372036854775808\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "238_trap_i64_min_mod_neg1_ok.tok": {
+  "cat": "trap",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "0\n",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "0\n",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "239_err_type_mismatch.tok": {
+  "cat": "reject",
+  "modes": {
+   "opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/reject/239_err_type_mismatch.tok: line 4: +: i64 and i32 differ (no implicit conversion; write i64(x))"
+    ]
+   ],
+   "no-opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/reject/239_err_type_mismatch.tok: line 4: +: i64 and i32 differ (no implicit conversion; write i64(x))"
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "240_err_no_implicit.tok": {
+  "cat": "reject",
+  "modes": {
+   "opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/reject/240_err_no_implicit.tok: line 4: +: u8 and i64 differ (no implicit conversion; write u8(x))"
+    ]
+   ],
+   "no-opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/reject/240_err_no_implicit.tok: line 4: +: u8 and i64 differ (no implicit conversion; write u8(x))"
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "241_err_literal_overflow_u8.tok": {
+  "cat": "reject",
+  "modes": {
+   "opt": [
+    "run",
+    [
+     "44",
+     "",
+     0
+    ]
+   ],
+   "no-opt": [
+    "run",
+    [
+     "44",
+     "",
+     0
+    ]
+   ]
+  },
+  "verdict": "EXPECTED-FAIL"
+ },
+ "242_err_neg_literal_u8.tok": {
+  "cat": "reject",
+  "modes": {
+   "opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/reject/242_err_neg_literal_u8.tok: line 1: ret: -1 does not fit in u8"
+    ]
+   ],
+   "no-opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/reject/242_err_neg_literal_u8.tok: line 1: ret: -1 does not fit in u8"
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "243_err_missing_ret.tok": {
+  "cat": "reject",
+  "modes": {
+   "opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/reject/243_err_missing_ret.tok: line 1: f may reach its end without ret"
+    ]
+   ],
+   "no-opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/reject/243_err_missing_ret.tok: line 1: f may reach its end without ret"
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "244_err_assign_undecl.tok": {
+  "cat": "reject",
+  "modes": {
+   "opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/reject/244_err_assign_undecl.tok: line 1: unknown variable x"
+    ]
+   ],
+   "no-opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/reject/244_err_assign_undecl.tok: line 1: unknown variable x"
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "245_err_dup_in_scope.tok": {
+  "cat": "reject",
+  "modes": {
+   "opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/reject/245_err_dup_in_scope.tok: line 3: x already declared in this scope"
+    ]
+   ],
+   "no-opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/reject/245_err_dup_in_scope.tok: line 3: x already declared in this scope"
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "246_err_enum_missing_arm.tok": {
+  "cat": "reject",
+  "modes": {
+   "opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/reject/246_err_enum_missing_arm.tok: line 4: match on Color is not exhaustive: missing Blue (or add a _ arm)"
+    ]
+   ],
+   "no-opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/reject/246_err_enum_missing_arm.tok: line 4: match on Color is not exhaustive: missing Blue (or add a _ arm)"
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "247_err_enum_no_payload.tok": {
+  "cat": "reject",
+  "modes": {
+   "opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/reject/247_err_enum_no_payload.tok: line 3: variant Empty has no payload: write Shape.Empty"
+    ]
+   ],
+   "no-opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/reject/247_err_enum_no_payload.tok: line 3: variant Empty has no payload: write Shape.Empty"
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "248_err_enum_payload_missing.tok": {
+  "cat": "reject",
+  "modes": {
+   "opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/reject/248_err_enum_payload_missing.tok: line 3: variant Circle needs a payload: Shape.Circle(value)"
+    ]
+   ],
+   "no-opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/reject/248_err_enum_payload_missing.tok: line 3: variant Circle needs a payload: Shape.Circle(value)"
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "249_err_bitwise_on_i32.tok": {
+  "cat": "reject",
+  "modes": {
+   "opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/reject/249_err_bitwise_on_i32.tok: line 3: & needs i64 operands, got i32 and i32 (bitwise is i64-only; write i64(x))"
+    ]
+   ],
+   "no-opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/reject/249_err_bitwise_on_i32.tok: line 3: & needs i64 operands, got i32 and i32 (bitwise is i64-only; write i64(x))"
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "250_err_shift_on_u8.tok": {
+  "cat": "reject",
+  "modes": {
+   "opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/reject/250_err_shift_on_u8.tok: line 3: << needs i64 operands, got u8 and int (bitwise is i64-only; write i64(x))"
+    ]
+   ],
+   "no-opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/reject/250_err_shift_on_u8.tok: line 3: << needs i64 operands, got u8 and int (bitwise is i64-only; write i64(x))"
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "251_err_io_without_decl.tok": {
+  "cat": "reject",
+  "modes": {
+   "opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/reject/251_err_io_without_decl.tok: line 1: print needs !io on the function signature"
+    ]
+   ],
+   "no-opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/reject/251_err_io_without_decl.tok: line 1: print needs !io on the function signature"
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "252_err_struct_self_value.tok": {
+  "cat": "reject",
+  "modes": {
+   "opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/reject/252_err_struct_self_value.tok: line 1: Node contains itself by value (use a slice for recursion)"
+    ]
+   ],
+   "no-opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/reject/252_err_struct_self_value.tok: line 1: Node contains itself by value (use a slice for recursion)"
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "253_err_use_after_code.tok": {
+  "cat": "reject",
+  "modes": {
+   "opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/reject/253_err_use_after_code.tok: line 2: expected 'fn', got 'use'"
+    ]
+   ],
+   "no-opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/reject/253_err_use_after_code.tok: line 2: expected 'fn', got 'use'"
+    ]
+   ]
+  },
+  "verdict": "OK"
+ },
+ "221_lib_bump.tok": {
+  "cat": "lib",
+  "modes": {
+   "opt": [
+    "lib-ok",
+    null
+   ],
+   "no-opt": [
+    "lib-ok",
+    null
+   ]
+  },
+  "verdict": "OK"
+ },
+ "222_lib_add.tok": {
+  "cat": "lib",
+  "modes": {
+   "opt": [
+    "lib-ok",
+    null
+   ],
+   "no-opt": [
+    "lib-ok",
+    null
+   ]
+  },
+  "verdict": "OK"
+ },
+ "223_lib_sum_bytes.tok": {
+  "cat": "lib",
+  "modes": {
+   "opt": [
+    "lib-ok",
+    null
+   ],
+   "no-opt": [
+    "lib-ok",
+    null
+   ]
+  },
+  "verdict": "OK"
+ },
+ "224_lib_void.tok": {
+  "cat": "lib",
+  "modes": {
+   "opt": [
+    "lib-ok",
+    null
+   ],
+   "no-opt": [
+    "lib-ok",
+    null
+   ]
+  },
+  "verdict": "OK"
+ },
+ "225_lib_global_init.tok": {
+  "cat": "lib",
+  "modes": {
+   "opt": [
+    "lib-ok",
+    null
+   ],
+   "no-opt": [
+    "lib-ok",
+    null
+   ]
+  },
+  "verdict": "OK"
+ },
+ "226_lib_struct_ptr.tok": {
+  "cat": "lib",
+  "modes": {
+   "opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/lib/226_lib_struct_ptr.tok: line 3: unexpected '{'"
+    ]
+   ],
+   "no-opt": [
+    "reject",
+    [
+     "tokc: /home/hatch/workspace/tok-ai-model/corpus-tok-deepseek/programs/lib/226_lib_struct_ptr.tok: line 3: unexpected '{'"
+    ]
+   ]
+  },
+  "verdict": "EXPECTED-FAIL"
+ },
+ "227_lib_two_exports.tok": {
+  "cat": "lib",
+  "modes": {
+   "opt": [
+    "lib-ok",
+    null
+   ],
+   "no-opt": [
+    "lib-ok",
+    null
+   ]
+  },
+  "verdict": "OK"
+ },
+ "228_lib_slice_arg.tok": {
+  "cat": "lib",
+  "modes": {
+   "opt": [
+    "lib-ok",
+    null
+   ],
+   "no-opt": [
+    "lib-ok",
+    null
+   ]
+  },
+  "verdict": "OK"
+ }
+}

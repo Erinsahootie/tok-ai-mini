@@ -1,0 +1,10 @@
+fn main() !io {
+  edges := [0, 1, 1, 2, 2, 0, 2, 3]
+  degree := alloc(i64, 4)
+  for i in 0..4 {
+    degree[edges[i * 2]] += 1
+    degree[edges[i * 2 + 1]] += 1
+  }
+  for i in 0..4 { print(degree[i]); print(" ") }
+  print("\n")
+}

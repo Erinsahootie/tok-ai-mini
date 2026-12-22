@@ -1,0 +1,9 @@
+fn main() !io {
+  n := 1
+  product := 1
+  for n <= 5 {
+    product *= n
+    n += 1
+  }
+  print(product); print("\n")
+}

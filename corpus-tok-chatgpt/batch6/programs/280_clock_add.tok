@@ -1,0 +1,13 @@
+fn main() !io {
+  hour := 23
+  minute := 50
+  add := 25
+  total := hour * 60 + minute + add
+  new_hour := (total / 60) % 24
+  new_minute := total % 60
+  print(new_hour)
+  print(":")
+  if new_minute < 10 { print("0") }
+  print(new_minute)
+  print("\n")
+}

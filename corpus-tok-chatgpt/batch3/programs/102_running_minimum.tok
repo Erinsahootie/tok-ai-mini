@@ -1,0 +1,10 @@
+fn main() !io {
+  xs := [8, 6, 10, 3, 5, 1]
+  best := xs[0]
+  for x in xs {
+    if x < best { best = x }
+    print(best)
+    print(" ")
+  }
+  print("\n")
+}

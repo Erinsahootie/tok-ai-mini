@@ -1,0 +1,8 @@
+visits := 0
+fn visit() -> i64 {
+  visits += 1
+  ret visits
+}
+fn main() !io {
+  print(visit()); print(" "); print(visit()); print(" "); print(visit()); print("\n")
+}

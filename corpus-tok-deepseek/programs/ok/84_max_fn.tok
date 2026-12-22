@@ -1,0 +1,5 @@
+fn max(a:i64, b:i64) -> i64 {
+    if a > b { ret a }
+    ret b
+}
+fn main() !io { print(max(3, 7)); print("\n") }

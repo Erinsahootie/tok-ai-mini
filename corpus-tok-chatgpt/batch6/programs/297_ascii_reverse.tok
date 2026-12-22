@@ -1,0 +1,7 @@
+fn main() !io {
+  text := "TOK!"
+  out := alloc(u8, len(text))
+  for i in 0..len(text) { out[i] = text[len(text) - 1 - i] }
+  print(out)
+  print("\n")
+}

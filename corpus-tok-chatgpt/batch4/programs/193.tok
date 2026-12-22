@@ -1,0 +1,9 @@
+fn main() !io {
+  a := 18
+  b := 30
+  x := a
+  y := b
+  for y != 0 { t := x % y; x = y; y = t }
+  print((a / x) * b)
+  print("\n")
+}

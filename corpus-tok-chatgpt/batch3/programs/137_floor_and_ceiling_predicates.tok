@@ -1,0 +1,7 @@
+fn main() !io {
+  x := 3.25
+  print(floor(x) == 3.0)
+  print(" ")
+  print(ceil(x) == 4.0)
+  print("\n")
+}

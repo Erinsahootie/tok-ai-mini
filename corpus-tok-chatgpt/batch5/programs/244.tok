@@ -1,0 +1,9 @@
+fn main() !io {
+ x := -7
+ y := 0
+ if x < 0 { y = 0 - x * 2 }
+ else if x == 0 { y = 0 }
+ else { y = x * 2 }
+ print(y)
+ print("\n")
+}

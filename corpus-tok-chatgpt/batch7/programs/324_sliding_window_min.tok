@@ -1,0 +1,12 @@
+fn main() !io {
+  xs := [8, 2, 5, 1, 7, 3]
+  k := 3
+  best := xs[0]
+  for start in 0..len(xs) - k + 1 {
+    current := xs[start]
+    for j in start..start + k { if xs[j] < current { current = xs[j] } }
+    if start == 0 || current < best { best = current }
+  }
+  print(best)
+  print("\n")
+}

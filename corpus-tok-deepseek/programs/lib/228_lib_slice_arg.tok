@@ -1,0 +1,1 @@
+export fn count(xs:[]i64) -> i64 { ret len(xs) }

@@ -1,0 +1,9 @@
+fn main() !io {
+  text := "AbCxyz-9"
+  count := 0
+  for i in 0..len(text) {
+    if text[i] >= 97 && text[i] <= 122 { count += 1 }
+  }
+  print(count)
+  print("\n")
+}

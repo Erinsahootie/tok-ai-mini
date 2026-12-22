@@ -1,0 +1,11 @@
+fn main() !io {
+ xs := alloc(i64, 5)
+ xs[0] = 4
+ xs[1] = 9
+ xs[2] = 7
+ xs[3] = 12
+ xs[4] = 10
+ print(xs[0])
+ print("\n")
+ for i in 1..5 { print(xs[i] - xs[i - 1]); print("\n") }
+}

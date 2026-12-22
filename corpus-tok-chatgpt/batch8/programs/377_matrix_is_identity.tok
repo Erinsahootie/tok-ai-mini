@@ -1,0 +1,13 @@
+fn main() !io {
+  a := [1, 0, 0, 0, 1, 0, 0, 0, 1]
+  valid := true
+  for r in 0..3 {
+    for c in 0..3 {
+      expected := 0
+      if r == c { expected = 1 }
+      if a[r * 3 + c] != expected { valid = false }
+    }
+  }
+  print(valid)
+  print("\n")
+}

@@ -1,0 +1,10 @@
+fn main() !io {
+  buf := alloc(i64, 3)
+  next := 0
+  for x in [4, 5, 6, 7, 8] {
+    buf[next] = x
+    next = (next + 1) % 3
+  }
+  for i in 0..3 { print(buf[i]); print(" ") }
+  print("\n")
+}

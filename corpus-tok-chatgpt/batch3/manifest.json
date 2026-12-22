@@ -1,0 +1,402 @@
+[
+  {
+    "number": 101,
+    "title": "Running maximum",
+    "file": "101_running_maximum.tok",
+    "expected_stdout": "4 9 9 11 11 13 13 \n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 102,
+    "title": "Running minimum",
+    "file": "102_running_minimum.tok",
+    "expected_stdout": "8 6 6 3 3 1 \n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 103,
+    "title": "Count values above average",
+    "file": "103_count_values_above_average.tok",
+    "expected_stdout": "2\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 104,
+    "title": "First repeated value",
+    "file": "104_first_repeated_value.tok",
+    "expected_stdout": "6\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 105,
+    "title": "Pair sum count",
+    "file": "105_pair_sum_count.tok",
+    "expected_stdout": "3\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 106,
+    "title": "All pairs with fixed difference",
+    "file": "106_all_pairs_with_fixed_difference.tok",
+    "expected_stdout": "2\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 107,
+    "title": "Longest increasing contiguous run",
+    "file": "107_longest_increasing_contiguous_run.tok",
+    "expected_stdout": "4\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 108,
+    "title": "Longest equal-value run",
+    "file": "108_longest_equal_value_run.tok",
+    "expected_stdout": "4\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 109,
+    "title": "Find missing value in sequence",
+    "file": "109_find_missing_value_in_sequence.tok",
+    "expected_stdout": "4\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 110,
+    "title": "Check array is nondecreasing",
+    "file": "110_check_array_is_nondecreasing.tok",
+    "expected_stdout": "true\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 111,
+    "title": "Check array is strictly increasing",
+    "file": "111_check_array_is_strictly_increasing.tok",
+    "expected_stdout": "false\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 112,
+    "title": "Cyclic adjacent differences",
+    "file": "112_cyclic_adjacent_differences.tok",
+    "expected_stdout": "5 -6 4 -3 \n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 113,
+    "title": "Clamp values to interval",
+    "file": "113_clamp_values_to_interval.tok",
+    "expected_stdout": "2 2 4 9 10 \n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 114,
+    "title": "Saturating counter",
+    "file": "114_saturating_counter.tok",
+    "expected_stdout": "10\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 115,
+    "title": "Alternating sum",
+    "file": "115_alternating_sum.tok",
+    "expected_stdout": "14\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 116,
+    "title": "Weighted sum",
+    "file": "116_weighted_sum.tok",
+    "expected_stdout": "46\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 117,
+    "title": "Count sign changes",
+    "file": "117_count_sign_changes.tok",
+    "expected_stdout": "3\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 118,
+    "title": "Euclidean distance comparison",
+    "file": "118_euclidean_distance_comparison.tok",
+    "expected_stdout": "true\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 119,
+    "title": "Rectangle perimeter",
+    "file": "119_rectangle_perimeter.tok",
+    "expected_stdout": "38\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 120,
+    "title": "Triangle classification",
+    "file": "120_triangle_classification.tok",
+    "expected_stdout": "2\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 121,
+    "title": "Leap year predicate",
+    "file": "121_leap_year_predicate.tok",
+    "expected_stdout": "true false true\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 122,
+    "title": "Days in month",
+    "file": "122_days_in_month.tok",
+    "expected_stdout": "29 30\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 123,
+    "title": "Grade from score",
+    "file": "123_grade_from_score.tok",
+    "expected_stdout": "66\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 124,
+    "title": "Piecewise integer function",
+    "file": "124_piecewise_integer_function.tok",
+    "expected_stdout": "30 -1\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 125,
+    "title": "Enum direction opposite",
+    "file": "125_enum_direction_opposite.tok",
+    "expected_stdout": "3\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 126,
+    "title": "Enum payload total",
+    "file": "126_enum_payload_total.tok",
+    "expected_stdout": "42\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 127,
+    "title": "Struct update copy",
+    "file": "127_struct_update_copy.tok",
+    "expected_stdout": "12 40\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 128,
+    "title": "Nested struct field access",
+    "file": "128_nested_struct_field_access.tok",
+    "expected_stdout": "17\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 129,
+    "title": "Array of structs",
+    "file": "129_array_of_structs.tok",
+    "expected_stdout": "31\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 130,
+    "title": "Struct field mutation in slice",
+    "file": "130_struct_field_mutation_in_slice.tok",
+    "expected_stdout": "1 5 11 \n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 131,
+    "title": "Closure multiplier factory",
+    "file": "131_closure_multiplier_factory.tok",
+    "expected_stdout": "24\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 132,
+    "title": "Closure threshold predicate",
+    "file": "132_closure_threshold_predicate.tok",
+    "expected_stdout": "true false\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 133,
+    "title": "Closure map values",
+    "file": "133_closure_map_values.tok",
+    "expected_stdout": "5 7 9 11 \n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 134,
+    "title": "Closure composition",
+    "file": "134_closure_composition.tok",
+    "expected_stdout": "17\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 135,
+    "title": "Closure captures two values",
+    "file": "135_closure_captures_two_values.tok",
+    "expected_stdout": "56\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 136,
+    "title": "Square root predicate",
+    "file": "136_square_root_predicate.tok",
+    "expected_stdout": "true true\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 137,
+    "title": "Floor and ceiling predicates",
+    "file": "137_floor_and_ceiling_predicates.tok",
+    "expected_stdout": "true true\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 138,
+    "title": "Round half-to-even",
+    "file": "138_round_half_to_even.tok",
+    "expected_stdout": "true true\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 139,
+    "title": "Truncate positive and negative",
+    "file": "139_truncate_positive_and_negative.tok",
+    "expected_stdout": "true true\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 140,
+    "title": "Absolute value comparison",
+    "file": "140_absolute_value_comparison.tok",
+    "expected_stdout": "true\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 141,
+    "title": "Minimum and maximum",
+    "file": "141_minimum_and_maximum.tok",
+    "expected_stdout": "true true\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 142,
+    "title": "Hypotenuse identity",
+    "file": "142_hypotenuse_identity.tok",
+    "expected_stdout": "true\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 143,
+    "title": "Sine zero",
+    "file": "143_sine_zero.tok",
+    "expected_stdout": "true\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 144,
+    "title": "Cosine zero",
+    "file": "144_cosine_zero.tok",
+    "expected_stdout": "true\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 145,
+    "title": "Exponential logarithm round trip",
+    "file": "145_exponential_logarithm_round_trip.tok",
+    "expected_stdout": "true\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 146,
+    "title": "Power and square comparison",
+    "file": "146_power_and_square_comparison.tok",
+    "expected_stdout": "true\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 147,
+    "title": "Arena mark and reset",
+    "file": "147_arena_mark_and_reset.tok",
+    "expected_stdout": "15\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 148,
+    "title": "Error value success branch",
+    "file": "148_error_value_success_branch.tok",
+    "expected_stdout": "70\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 149,
+    "title": "Error value failure branch",
+    "file": "149_error_value_failure_branch.tok",
+    "expected_stdout": "1\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  },
+  {
+    "number": 150,
+    "title": "Error propagation with question mark",
+    "file": "150_error_propagation_with_question_mark.tok",
+    "expected_stdout": "22\n",
+    "expected_exit_code": 0,
+    "validation": "reasoned; not compiler-executed"
+  }
+]

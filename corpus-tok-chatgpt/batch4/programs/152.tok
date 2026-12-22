@@ -1,0 +1,6 @@
+fn main() !io {
+  p := 1
+  for p <= 100 { p *= 2 }
+  print(p)
+  print("\n")
+}

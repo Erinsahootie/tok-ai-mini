@@ -1,0 +1,2 @@
+extern fn strlen(s:[]u8) -> i64
+fn main() !io { print(strlen("hello\0")); print("\n") }

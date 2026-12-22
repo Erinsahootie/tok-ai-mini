@@ -1,0 +1,50 @@
+// 010 ds_binary_heap.tok — binary min-heap with sift-up/sift-down (globals)
+// Expected output:
+// 1 3 4 7 8 9 
+heap := alloc(i64, 8)
+hsize := 0
+
+fn hpush(v:i64) {
+  if hsize == len(heap) { ret }
+  i := hsize
+  hsize += 1
+  heap[i] = v
+  for i > 0 {
+    p := (i - 1) / 2
+    if heap[p] <= heap[i] { break }
+    t := heap[p]
+    heap[p] = heap[i]
+    heap[i] = t
+    i = p
+  }
+}
+
+fn hpop() -> i64 {
+  top := heap[0]
+  hsize -= 1
+  heap[0] = heap[hsize]
+  i := 0
+  for i * 2 + 1 < hsize {
+    l := i * 2 + 1
+    r := i * 2 + 2
+    m := l
+    if r < hsize && heap[r] < heap[l] { m = r }
+    if heap[m] >= heap[i] { break }
+    t := heap[i]
+    heap[i] = heap[m]
+    heap[m] = t
+    i = m
+  }
+  ret top
+}
+
+fn main() !io {
+  for v in [9, 4, 7, 1, 8, 3] {
+    hpush(v)
+  }
+  for i in 0..6 {
+    print(hpop())
+    print(" ")
+  }
+  print("\n")
+}

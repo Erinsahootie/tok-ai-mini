@@ -1,0 +1,6 @@
+struct Point { x:i64, y:i64 }
+extern fn take(p:i64) -> i64
+fn main() !io {
+    p := Point{x:1, y:2}
+    print(take(addr(p))); print("\n")
+}

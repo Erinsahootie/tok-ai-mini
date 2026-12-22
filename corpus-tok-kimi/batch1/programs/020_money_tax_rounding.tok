@@ -1,0 +1,38 @@
+// 020 money_tax_rounding.tok — discount + tax with integer rounding
+// Expected output:
+// $19.99
+// $16.99
+// $1.49
+// $18.48
+fn fmt_money(c:i64) !io {
+  v := c
+  if v < 0 {
+    print("-")
+    v = -v
+  }
+  print(v / 100)
+  print(".")
+  r := v % 100
+  if r < 10 {
+    print("0")
+  }
+  print(r)
+}
+
+fn main() !io {
+  sub := 1999
+  print("$")
+  fmt_money(sub)
+  print("\n")
+  disc := sub * 85 / 100
+  print("$")
+  fmt_money(disc)
+  print("\n")
+  tax := (disc * 875 + 5000) / 10000
+  print("$")
+  fmt_money(tax)
+  print("\n")
+  print("$")
+  fmt_money(disc + tax)
+  print("\n")
+}

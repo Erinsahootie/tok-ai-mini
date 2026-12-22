@@ -1,0 +1,15 @@
+fn main() !io {
+ a := alloc(i64, 4)
+ b := alloc(i64, 4)
+ out := alloc(i64, 4)
+ a[0] = 3
+ a[1] = 5
+ a[2] = 7
+ a[3] = 9
+ b[0] = 1
+ b[1] = 2
+ b[2] = 3
+ b[3] = 4
+ for i in 0..4 { out[i] = a[i] + b[i] }
+ for x in out { print(x); print("\n") }
+}

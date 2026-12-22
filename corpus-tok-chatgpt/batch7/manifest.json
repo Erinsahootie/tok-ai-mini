@@ -1,0 +1,302 @@
+[
+  {
+    "id": 301,
+    "file": "301_fibonacci_table.tok",
+    "expected_stdout": "0 1 1 2 3 5 8 13 21 34 \n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 302,
+    "file": "302_prime_gap.tok",
+    "expected_stdout": "2\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 303,
+    "file": "303_prime_factor_count.tok",
+    "expected_stdout": "3\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 304,
+    "file": "304_totient_small.tok",
+    "expected_stdout": "4\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 305,
+    "file": "305_perfect_number.tok",
+    "expected_stdout": "true\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 306,
+    "file": "306_abundant_number.tok",
+    "expected_stdout": "12\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 307,
+    "file": "307_lcm_pair.tok",
+    "expected_stdout": "90\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 308,
+    "file": "308_bezout_gcd.tok",
+    "expected_stdout": "5 1\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 309,
+    "file": "309_modular_power.tok",
+    "expected_stdout": "2\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 310,
+    "file": "310_modular_inverse_bruteforce.tok",
+    "expected_stdout": "15\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 311,
+    "file": "311_pascal_triangle_row.tok",
+    "expected_stdout": "1 5 10 10 5 1 \n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 312,
+    "file": "312_binomial_coefficient.tok",
+    "expected_stdout": "56\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 313,
+    "file": "313_catalan_number.tok",
+    "expected_stdout": "42\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 314,
+    "file": "314_subset_sum_count.tok",
+    "expected_stdout": "2\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 315,
+    "file": "315_subset_sum_exists.tok",
+    "expected_stdout": "true\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 316,
+    "file": "316_permutation_parity.tok",
+    "expected_stdout": "1\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 317,
+    "file": "317_inversion_count.tok",
+    "expected_stdout": "8\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 318,
+    "file": "318_majority_element.tok",
+    "expected_stdout": "2\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 319,
+    "file": "319_kadane_max_subarray.tok",
+    "expected_stdout": "6\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 320,
+    "file": "320_max_product_subarray.tok",
+    "expected_stdout": "6\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 321,
+    "file": "321_two_sum_indices.tok",
+    "expected_stdout": "2 3\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 322,
+    "file": "322_three_sum_zero_count.tok",
+    "expected_stdout": "2\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 323,
+    "file": "323_sliding_window_sum.tok",
+    "expected_stdout": "9\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 324,
+    "file": "324_sliding_window_min.tok",
+    "expected_stdout": "1\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 325,
+    "file": "325_matrix_transpose.tok",
+    "expected_stdout": "1 4 |2 5 |3 6 |\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 326,
+    "file": "326_matrix_trace.tok",
+    "expected_stdout": "18\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 327,
+    "file": "327_matrix_scalar_add.tok",
+    "expected_stdout": "6 7 8 9 \n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 328,
+    "file": "328_matrix_multiply_2x2.tok",
+    "expected_stdout": "19 22 43 50 \n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 329,
+    "file": "329_saddle_candidate.tok",
+    "expected_stdout": "6 2\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 330,
+    "file": "330_spiral_boundary_count.tok",
+    "expected_stdout": "20\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 331,
+    "file": "331_graph_degree_sequence.tok",
+    "expected_stdout": "2 2 3 1 \n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 332,
+    "file": "332_graph_edge_count.tok",
+    "expected_stdout": "4\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 333,
+    "file": "333_graph_isolated_vertices.tok",
+    "expected_stdout": "3\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 334,
+    "file": "334_graph_triangle_count.tok",
+    "expected_stdout": "1\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 335,
+    "file": "335_graph_path_length.tok",
+    "expected_stdout": "4\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 336,
+    "file": "336_bfs_queue_order.tok",
+    "expected_stdout": "0 1 2 3 \n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 337,
+    "file": "337_dfs_stack_order.tok",
+    "expected_stdout": "0 2 3 1 \n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 338,
+    "file": "338_graph_component_size.tok",
+    "expected_stdout": "3\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 339,
+    "file": "339_topological_indegree.tok",
+    "expected_stdout": "0 0 2 2 \n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 340,
+    "file": "340_ordered_relax_pass.tok",
+    "expected_stdout": "9\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 341,
+    "file": "341_state_machine_steps.tok",
+    "expected_stdout": "1\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 342,
+    "file": "342_debounce_counter.tok",
+    "expected_stdout": "1\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 343,
+    "file": "343_run_detector.tok",
+    "expected_stdout": "3\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 344,
+    "file": "344_event_count_window.tok",
+    "expected_stdout": "4\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 345,
+    "file": "345_circular_buffer_sum.tok",
+    "expected_stdout": "27\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 346,
+    "file": "346_ring_buffer_overwrite.tok",
+    "expected_stdout": "7 8 6 \n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 347,
+    "file": "347_tokenize_spaces.tok",
+    "expected_stdout": "3\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 348,
+    "file": "348_string_prefix_equal.tok",
+    "expected_stdout": "3\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 349,
+    "file": "349_string_suffix_equal.tok",
+    "expected_stdout": "6\n",
+    "expected_exit_code": 0
+  },
+  {
+    "id": 350,
+    "file": "350_batch_total.tok",
+    "expected_stdout": "70\n",
+    "expected_exit_code": 0
+  }
+]

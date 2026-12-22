@@ -1,0 +1,9 @@
+fn is_even(n:i64) -> bool {
+    if n == 0 { ret true }
+    ret is_odd(n - 1)
+}
+fn is_odd(n:i64) -> bool {
+    if n == 0 { ret false }
+    ret is_even(n - 1)
+}
+fn main() !io { print(is_even(10)); print("\n") }

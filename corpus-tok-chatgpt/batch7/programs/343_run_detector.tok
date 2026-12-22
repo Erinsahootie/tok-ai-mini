@@ -1,0 +1,11 @@
+fn main() !io {
+  xs := [0, 1, 1, 1, 0, 1, 1, 0]
+  longest := 0
+  current := 0
+  for x in xs {
+    if x == 1 { current += 1 } else { current = 0 }
+    if current > longest { longest = current }
+  }
+  print(longest)
+  print("\n")
+}

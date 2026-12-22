@@ -1,0 +1,5 @@
+fn has(s:[]u8, c:u8) -> bool {
+    for x in s { if x == c { ret true } }
+    ret false
+}
+fn main() !io { print(has("hello", 'l')); print("\n") }

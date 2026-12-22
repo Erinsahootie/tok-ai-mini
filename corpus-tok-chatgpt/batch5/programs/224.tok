@@ -1,0 +1,11 @@
+fn main() !io {
+ n := 91
+ answer := n
+ for d in 2..n {
+  if answer == n {
+   if n % d == 0 { answer = d }
+  }
+ }
+ print(answer)
+ print("\n")
+}

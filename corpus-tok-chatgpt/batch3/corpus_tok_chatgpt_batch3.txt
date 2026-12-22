@@ -1,0 +1,599 @@
+<tok>
+// chatgpt/batch3/101_running_maximum.tok
+fn main() !io {
+  xs := [4, 9, 2, 11, 7, 13, 5]
+  best := xs[0]
+  for x in xs {
+    if x > best { best = x }
+    print(best)
+    print(" ")
+  }
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/102_running_minimum.tok
+fn main() !io {
+  xs := [8, 6, 10, 3, 5, 1]
+  best := xs[0]
+  for x in xs {
+    if x < best { best = x }
+    print(best)
+    print(" ")
+  }
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/103_count_values_above_average.tok
+fn main() !io {
+  xs := [2, 4, 6, 8, 10]
+  total := 0
+  for x in xs { total += x }
+  count := 0
+  for x in xs { if x * len(xs) > total { count += 1 } }
+  print(count)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/104_first_repeated_value.tok
+fn main() !io {
+  xs := [6, 3, 8, 2, 3, 6]
+  answer := -1
+  for i in 0..len(xs) {
+    for j in (i + 1)..len(xs) {
+      if xs[i] == xs[j] {
+        answer = xs[i]
+        break
+      }
+    }
+    if answer != -1 { break }
+  }
+  print(answer)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/105_pair_sum_count.tok
+fn main() !io {
+  xs := [1, 4, 2, 3, 5, 0]
+  count := 0
+  for i in 0..len(xs) {
+    for j in (i + 1)..len(xs) {
+      if xs[i] + xs[j] == 5 { count += 1 }
+    }
+  }
+  print(count)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/106_all_pairs_with_fixed_difference.tok
+fn main() !io {
+  xs := [1, 4, 6, 8, 10]
+  count := 0
+  for i in 0..len(xs) {
+    for j in (i + 1)..len(xs) {
+      if xs[j] - xs[i] == 4 { count += 1 }
+    }
+  }
+  print(count)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/107_longest_increasing_contiguous_run.tok
+fn main() !io {
+  xs := [1, 3, 5, 2, 4, 6, 8, 1]
+  run := 1
+  best := 1
+  for i in 1..len(xs) {
+    if xs[i] > xs[i - 1] { run += 1 } else { run = 1 }
+    if run > best { best = run }
+  }
+  print(best)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/108_longest_equal_value_run.tok
+fn main() !io {
+  xs := [2, 2, 2, 1, 1, 4, 4, 4, 4]
+  run := 1
+  best := 1
+  for i in 1..len(xs) {
+    if xs[i] == xs[i - 1] { run += 1 } else { run = 1 }
+    if run > best { best = run }
+  }
+  print(best)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/109_find_missing_value_in_sequence.tok
+fn main() !io {
+  xs := [1, 2, 3, 5, 6, 7]
+  n := 7
+  expected := n * (n + 1) / 2
+  actual := 0
+  for x in xs { actual += x }
+  print(expected - actual)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/110_check_array_is_nondecreasing.tok
+fn main() !io {
+  xs := [1, 2, 2, 5, 9]
+  good := true
+  for i in 1..len(xs) {
+    if xs[i] < xs[i - 1] { good = false }
+  }
+  print(good)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/111_check_array_is_strictly_increasing.tok
+fn main() !io {
+  xs := [1, 2, 2, 5, 9]
+  good := true
+  for i in 1..len(xs) {
+    if xs[i] <= xs[i - 1] { good = false }
+  }
+  print(good)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/112_cyclic_adjacent_differences.tok
+fn main() !io {
+  xs := [3, 8, 2, 6]
+  for i in 0..len(xs) {
+    j := (i + 1) % len(xs)
+    print(xs[j] - xs[i])
+    print(" ")
+  }
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/113_clamp_values_to_interval.tok
+fn main() !io {
+  xs := [-5, 0, 4, 9, 15]
+  for x in xs {
+    if x < 2 { x = 2 }
+    if x > 10 { x = 10 }
+    print(x)
+    print(" ")
+  }
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/114_saturating_counter.tok
+fn main() !io {
+  value := 8
+  for i in 0..5 {
+    value += 3
+    if value > 10 { value = 10 }
+  }
+  print(value)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/115_alternating_sum.tok
+fn main() !io {
+  xs := [9, 4, 7, 2, 5, 1]
+  total := 0
+  for i in 0..len(xs) {
+    if i % 2 == 0 { total += xs[i] } else { total -= xs[i] }
+  }
+  print(total)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/116_weighted_sum.tok
+fn main() !io {
+  xs := [3, 1, 4, 1, 5]
+  total := 0
+  for i in 0..len(xs) { total += (i + 1) * xs[i] }
+  print(total)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/117_count_sign_changes.tok
+fn main() !io {
+  xs := [-2, -1, 3, 4, -5, -6, 7]
+  changes := 0
+  for i in 1..len(xs) {
+    if (xs[i] < 0 && xs[i - 1] > 0) || (xs[i] > 0 && xs[i - 1] < 0) {
+      changes += 1
+    }
+  }
+  print(changes)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/118_euclidean_distance_comparison.tok
+fn main() !io {
+  ax := 0
+  ay := 0
+  bx := 3
+  by := 4
+  dx := ax - bx
+  dy := ay - by
+  print(dx * dx + dy * dy == 25)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/119_rectangle_perimeter.tok
+fn main() !io {
+  width := 12
+  height := 7
+  print(2 * (width + height))
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/120_triangle_classification.tok
+fn main() !io {
+  a := 5
+  b := 5
+  c := 8
+  kind := 0
+  if a == b && b == c { kind = 3 }
+  else if a == b || b == c || a == c { kind = 2 }
+  else { kind = 1 }
+  print(kind)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/121_leap_year_predicate.tok
+fn leap(y:i64) -> bool {
+  ret y % 400 == 0 || (y % 4 == 0 && y % 100 != 0)
+}
+fn main() !io {
+  print(leap(2000))
+  print(" ")
+  print(leap(1900))
+  print(" ")
+  print(leap(2024))
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/122_days_in_month.tok
+fn days(m:i64, leap_year:bool) -> i64 {
+  if m == 2 {
+    if leap_year { ret 29 }
+    ret 28
+  }
+  if m == 4 || m == 6 || m == 9 || m == 11 { ret 30 }
+  if m >= 1 && m <= 12 { ret 31 }
+  ret 0
+}
+fn main() !io {
+  print(days(2, true))
+  print(" ")
+  print(days(11, false))
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/123_grade_from_score.tok
+fn grade(score:i64) -> i64 {
+  band := score / 10
+  if band >= 9 { ret i64('A') }
+  if band == 8 { ret i64('B') }
+  if band == 7 { ret i64('C') }
+  if band == 6 { ret i64('D') }
+  ret i64('F')
+}
+fn main() !io {
+  print(grade(84))
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/124_piecewise_integer_function.tok
+fn value(x:i64) -> i64 {
+  if x == 0 { ret 0 }
+  if x == 1 { ret 10 }
+  if x == 2 { ret 20 }
+  if x == 3 { ret 30 }
+  ret -1
+}
+fn main() !io {
+  print(value(3))
+  print(" ")
+  print(value(8))
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/125_enum_direction_opposite.tok
+enum Direction { North, East, South, West }
+fn opposite(d:Direction) -> Direction {
+  ret match d {
+    North => Direction.South,
+    East => Direction.West,
+    South => Direction.North,
+    West => Direction.East
+  }
+}
+fn code(d:Direction) -> i64 {
+  ret match d { North => 0, East => 1, South => 2, West => 3 }
+}
+fn main() !io {
+  print(code(opposite(Direction.East)))
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/126_enum_payload_total.tok
+enum Measure { Exact(i64), Unknown }
+fn amount(m:Measure) -> i64 {
+  ret match m {
+    Exact(n) => n,
+    Unknown => 0
+  }
+}
+fn main() !io {
+  print(amount(Measure.Exact(42)) + amount(Measure.Unknown))
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/127_struct_update_copy.tok
+struct Box { width:i64, height:i64 }
+fn area(b:Box) -> i64 { ret b.width * b.height }
+fn main() !io {
+  a := Box{width:3, height:4}
+  b := a
+  b.width = 10
+  print(area(a))
+  print(" ")
+  print(area(b))
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/128_nested_struct_field_access.tok
+struct Point { x:i64, y:i64 }
+struct Rect { origin:Point, width:i64, height:i64 }
+fn main() !io {
+  r := Rect{origin:Point{x:2, y:3}, width:5, height:7}
+  print(r.origin.x + r.origin.y + r.width + r.height)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/129_array_of_structs.tok
+struct Pair { left:i64, right:i64 }
+fn main() !io {
+  ps := [Pair{left:2, right:5}, Pair{left:3, right:7}]
+  total := 0
+  for p in ps { total += p.left * p.right }
+  print(total)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/130_struct_field_mutation_in_slice.tok
+struct Counter { value:i64 }
+fn main() !io {
+  xs := [Counter{value:1}, Counter{value:4}, Counter{value:9}]
+  for i in 0..len(xs) { xs[i].value += i }
+  for c in xs { print(c.value); print(" ") }
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/131_closure_multiplier_factory.tok
+fn main() !io {
+  factor := 4
+  mul := fn(x:i64) -> i64 { ret x * factor }
+  print(mul(6))
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/132_closure_threshold_predicate.tok
+fn main() !io {
+  limit := 7
+  above := fn(x:i64) -> bool { ret x > limit }
+  print(above(9))
+  print(" ")
+  print(above(3))
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/133_closure_map_values.tok
+fn main() !io {
+  bias := 3
+  transform := fn(x:i64) -> i64 { ret x * 2 + bias }
+  xs := [1, 2, 3, 4]
+  for x in xs {
+    print(transform(x))
+    print(" ")
+  }
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/134_closure_composition.tok
+fn main() !io {
+  double := fn(x:i64) -> i64 { ret x * 2 }
+  plus_one := fn(x:i64) -> i64 { ret x + 1 }
+  composed := fn(x:i64) -> i64 { ret plus_one(double(x)) }
+  print(composed(8))
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/135_closure_captures_two_values.tok
+fn main() !io {
+  a := 6
+  b := 9
+  combine := fn(x:i64) -> i64 { ret x + a * b }
+  print(combine(2))
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/136_square_root_predicate.tok
+fn main() !io {
+  print(sqrt(144.0) == 12.0)
+  print(" ")
+  print(sqrt(2.0) > 1.4)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/137_floor_and_ceiling_predicates.tok
+fn main() !io {
+  x := 3.25
+  print(floor(x) == 3.0)
+  print(" ")
+  print(ceil(x) == 4.0)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/138_round_half_to_even.tok
+fn main() !io {
+  print(round(2.5) == 2.0)
+  print(" ")
+  print(round(3.5) == 4.0)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/139_truncate_positive_and_negative.tok
+fn main() !io {
+  print(trunc(4.9) == 4.0)
+  print(" ")
+  print(trunc(-4.9) == -4.0)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/140_absolute_value_comparison.tok
+fn main() !io {
+  print(fabs(-8.25) == 8.25)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/141_minimum_and_maximum.tok
+fn main() !io {
+  print(fmin(8.0, 3.0) == 3.0)
+  print(" ")
+  print(fmax(8.0, 3.0) == 8.0)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/142_hypotenuse_identity.tok
+fn main() !io {
+  print(hypot(3.0, 4.0) == 5.0)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/143_sine_zero.tok
+fn main() !io {
+  print(sin(0.0) == 0.0)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/144_cosine_zero.tok
+fn main() !io {
+  print(cos(0.0) == 1.0)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/145_exponential_logarithm_round_trip.tok
+fn main() !io {
+  x := 2.0
+  print(fabs(log(exp(x)) - x) < 0.000001)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/146_power_and_square_comparison.tok
+fn main() !io {
+  print(pow(3.0, 4.0) == 81.0)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/147_arena_mark_and_reset.tok
+fn main() !io {
+  mark := arena_mark()
+  xs := alloc(i64, 3)
+  xs[0] = 4
+  xs[1] = 5
+  xs[2] = 6
+  total := xs[0] + xs[1] + xs[2]
+  print(total)
+  print("\n")
+  arena_reset(mark)
+}
+
+<tok>
+// chatgpt/batch3/148_error_value_success_branch.tok
+fn parse_small(x:i64) -> !i64 {
+  if x >= 0 && x <= 9 { ret ok(x * 10) }
+  ret err(1)
+}
+fn main() !io {
+  match parse_small(7) {
+    Ok(v) => print(v),
+    Err(code) => print(code)
+  }
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/149_error_value_failure_branch.tok
+fn parse_small(x:i64) -> !i64 {
+  if x >= 0 && x <= 9 { ret ok(x * 10) }
+  ret err(1)
+}
+fn main() !io {
+  match parse_small(12) {
+    Ok(v) => print(v),
+    Err(code) => print(code)
+  }
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch3/150_error_propagation_with_question_mark.tok
+fn positive(x:i64) -> !i64 {
+  if x < 0 { ret err(2) }
+  ret ok(x)
+}
+fn doubled(x:i64) -> !i64 {
+  v := positive(x)?
+  ret ok(v * 2)
+}
+fn main() !io {
+  match doubled(11) {
+    Ok(v) => print(v),
+    Err(code) => print(code)
+  }
+  print("\n")
+}

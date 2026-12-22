@@ -1,0 +1,7 @@
+fn main() !io {
+  xs := [4, 8, 2, 9]
+  sum := 0
+  for i in 0..len(xs) { sum += (i + 1) * xs[i] }
+  print(sum)
+  print("\n")
+}

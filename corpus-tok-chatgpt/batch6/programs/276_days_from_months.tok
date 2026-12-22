@@ -1,0 +1,7 @@
+fn main() !io {
+  days := [31, 28, 31, 30, 31, 30]
+  total := 0
+  for d in days { total += d }
+  print(total)
+  print("\n")
+}

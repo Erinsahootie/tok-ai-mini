@@ -1,0 +1,6 @@
+fn hexval(c:u8) -> i64 {
+    if c >= '0' && c <= '9' { ret i64(c - 48) }
+    if c >= 'a' && c <= 'f' { ret i64(c - 87) }
+    ret 0
+}
+fn main() !io { print(hexval('f')); print("\n") }

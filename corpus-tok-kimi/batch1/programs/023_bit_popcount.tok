@@ -1,0 +1,25 @@
+// 023 bit_popcount.tok — popcount by Kernighan clearing
+// Expected output:
+// 0 0
+// 255 8
+// 81985529216486895 32
+// 9223372036854775807 63
+fn popcount(x:i64) -> i64 {
+  n := 0
+  v := x
+  for v != 0 {
+    v &= v - 1
+    n += 1
+  }
+  ret n
+}
+
+fn main() !io {
+  xs := [0, 255, 81985529216486895, 9223372036854775807]
+  for x in xs {
+    print(x)
+    print(" ")
+    print(popcount(x))
+    print("\n")
+  }
+}

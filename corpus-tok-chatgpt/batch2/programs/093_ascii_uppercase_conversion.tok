@@ -1,0 +1,11 @@
+fn main() !io {
+  s := "tok"
+  out := alloc(u8, len(s))
+  for i in 0..len(s) {
+    ch := s[i]
+    if ch >= 'a' && ch <= 'z' { ch = ch - 32 }
+    out[i] = ch
+  }
+  print(out)
+  print("\n")
+}

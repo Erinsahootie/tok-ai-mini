@@ -1,0 +1,1 @@
+fn n(xs:[]u8) -> i64 { ret len(xs) }

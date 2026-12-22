@@ -1,0 +1,4 @@
+fn main() !io {
+    ok := writefile("tok_out.txt", "hello\n")
+    print(ok); print("\n")
+}

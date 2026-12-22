@@ -1,0 +1,13 @@
+enum Opt { Some(i64), None }
+fn first_some(xs:[]Opt) -> i64 {
+    for o in xs {
+        match o {
+            Some(v) => { ret v }
+            None => { }
+        }
+    }
+    ret -1
+}
+fn main() !io {
+    print(first_some([Opt.None, Opt.Some(9)])); print("\n")
+}

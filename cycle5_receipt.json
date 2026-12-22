@@ -1,0 +1,363 @@
+{
+ "cycle": 5,
+ "question": "all Tok author corpora (claude/gemini-new/kimi/deepseek/chatgpt) + 600 steps + dr x8, bundled?",
+ "seed": 20261219,
+ "params": 1024000,
+ "cfg": {
+  "vocab": 512,
+  "d": 204,
+  "layers": 2,
+  "heads": 6,
+  "ctx": 256,
+  "mlp": 520,
+  "rope": 0,
+  "tied": 0,
+  "act": "relu",
+  "rms": 0
+ },
+ "recipe": "muon-hidden lr0.02 + adamw beta2=0.95 wd=0.1 + wsd, no ema",
+ "mix": "syn5/dr8/exp_old1/gem_old0 + expanded x2 + claude x4 + gemini_new x4 + kimi x4 + deepseek x2 + chatgpt x2",
+ "steps": 600,
+ "batch": 8,
+ "seq": 128,
+ "token_positions": 614400,
+ "data": {
+  "unique_tokens": {
+   "syn": 21875,
+   "dr": 30283,
+   "exp_old": 34862,
+   "gem_old": 16023,
+   "expanded": 107051,
+   "claude": 24372,
+   "gemini_new": 21804,
+   "kimi": 18006,
+   "deepseek": 17910,
+   "chatgpt": 49549
+  },
+  "unique_train_tokens": 325712,
+  "pool_tokens": 992249,
+  "pool_hash": "d8069d9865be3937",
+  "weights": {
+   "syn": 5,
+   "dr": 8,
+   "exp_old": 1,
+   "expanded": 2,
+   "claude": 4,
+   "gemini_new": 4,
+   "kimi": 4,
+   "deepseek": 2,
+   "chatgpt": 2
+  },
+  "shares": {
+   "syn": 0.1102,
+   "dr": 0.2442,
+   "exp_old": 0.0351,
+   "expanded": 0.2158,
+   "claude": 0.0982,
+   "gemini_new": 0.0879,
+   "kimi": 0.0726,
+   "deepseek": 0.0361,
+   "chatgpt": 0.0999
+  },
+  "est_epochs_at_positions": {
+   "syn": 3.1,
+   "dr": 4.95,
+   "exp_old": 0.62,
+   "expanded": 1.24,
+   "claude": 2.48,
+   "gemini_new": 2.48,
+   "kimi": 2.48,
+   "deepseek": 1.24,
+   "chatgpt": 1.24
+  },
+  "expanded": {
+   "blocks": 647,
+   "train_blocks": 583,
+   "held_blocks": 64,
+   "train_tok": 484,
+   "train_tui": 99,
+   "held_tok": 53,
+   "held_tui": 11
+  },
+  "author": {
+   "claude": {
+    "blocks": 150,
+    "train": 135,
+    "held": 15,
+    "dropped_dup": 0,
+    "per_file": {
+     "corpus-tok-claude": {
+      "blocks": 150,
+      "train": 135,
+      "held": 15
+     }
+    }
+   },
+   "gemini_new": {
+    "blocks": 165,
+    "train": 151,
+    "held": 14,
+    "dropped_dup": 0,
+    "per_file": {
+     "batch3": {
+      "blocks": 36,
+      "train": 33,
+      "held": 3
+     },
+     "batch4": {
+      "blocks": 30,
+      "train": 27,
+      "held": 3
+     },
+     "batch5": {
+      "blocks": 28,
+      "train": 26,
+      "held": 2
+     },
+     "batch6": {
+      "blocks": 32,
+      "train": 29,
+      "held": 3
+     },
+     "batch7": {
+      "blocks": 39,
+      "train": 36,
+      "held": 3
+     }
+    }
+   },
+   "kimi": {
+    "blocks": 50,
+    "train": 45,
+    "held": 5,
+    "dropped_dup": 0,
+    "per_file": {
+     "batch1": {
+      "blocks": 50,
+      "train": 45,
+      "held": 5
+     }
+    }
+   },
+   "deepseek": {
+    "blocks": 267,
+    "train": 237,
+    "held": 26,
+    "dropped_dup": 4,
+    "per_file": {
+     "corpus-tok-deepseek": {
+      "blocks": 267,
+      "train": 241,
+      "held": 26
+     }
+    }
+   },
+   "chatgpt": {
+    "blocks": 400,
+    "train": 358,
+    "held": 40,
+    "dropped_dup": 2,
+    "per_file": {
+     "batch1": {
+      "blocks": 50,
+      "train": 45,
+      "held": 5
+     },
+     "batch2": {
+      "blocks": 50,
+      "train": 45,
+      "held": 5
+     },
+     "batch3": {
+      "blocks": 50,
+      "train": 45,
+      "held": 5
+     },
+     "batch4": {
+      "blocks": 50,
+      "train": 45,
+      "held": 5
+     },
+     "batch5": {
+      "blocks": 50,
+      "train": 45,
+      "held": 5
+     },
+     "batch6": {
+      "blocks": 50,
+      "train": 45,
+      "held": 5
+     },
+     "batch7": {
+      "blocks": 50,
+      "train": 45,
+      "held": 5
+     },
+     "batch8": {
+      "blocks": 50,
+      "train": 45,
+      "held": 5
+     }
+    }
+   },
+   "_existing_norm_hashes": 1438
+  },
+  "excluded": {
+   "gemini_old": "320 programs / 4 normalized templates, x0 since cycle 2",
+   "selfdistill": "2 degenerate cycle-3 harvest programs, quality filter owed",
+   "shell_gambas": "not Tok; medium is Tok-only",
+   "hf_original": "multi-language; medium is Tok-only",
+   "deepseek_trap_reject_lib": "excluded by deepseek training file (267 ok only)",
+   "claude_gemini_rejects": "must-rejects already excluded from training files"
+  },
+  "held_blocks_note": "every-10th block per author/batch, never trained"
+ },
+ "bases": {
+  "cycle2_B": {
+   "checkpoint": "checkpoints/cycle2_B_r2_plus_expanded.npz",
+   "held_bpc": {
+    "tok_synthetic": 1.8907,
+    "dr_useful": 2.1929,
+    "gemini_old": 2.5829,
+    "expansion": 2.2726,
+    "expanded": 1.7756,
+    "claude": 2.8866,
+    "gemini_new": 3.1226,
+    "kimi": 3.6026,
+    "deepseek": 2.3069,
+    "chatgpt": 2.7697,
+    "primary": 2.0418,
+    "author_mean": 2.9377,
+    "mean_all10": 2.5403
+   }
+  },
+  "cycle4": {
+   "checkpoint": "checkpoints/cycle4_author_mix.npz",
+   "held_bpc": {
+    "tok_synthetic": 1.8933,
+    "dr_useful": 2.2426,
+    "gemini_old": 2.2297,
+    "expansion": 2.259,
+    "expanded": 1.7788,
+    "claude": 2.4299,
+    "gemini_new": 2.2564,
+    "kimi": 3.2678,
+    "deepseek": 1.9462,
+    "chatgpt": 2.4299,
+    "primary": 2.0679,
+    "author_mean": 2.466,
+    "mean_all10": 2.2734
+   }
+  }
+ },
+ "arm": {
+  "pool_tokens": 992249,
+  "loss_first10": 5.3396,
+  "loss_last10": 1.2686,
+  "train_seconds": 1391.0,
+  "held_bpc": {
+   "tok_synthetic": 1.9307,
+   "dr_useful": 2.2074,
+   "gemini_old": 2.3447,
+   "expansion": 2.3653,
+   "expanded": 1.9048,
+   "claude": 2.4517,
+   "gemini_new": 2.3833,
+   "kimi": 2.8705,
+   "deepseek": 1.6935,
+   "chatgpt": 2.222,
+   "primary": 2.069,
+   "author_mean": 2.3242,
+   "mean_all10": 2.2374
+  },
+  "compile_rate": 0.0,
+  "compile_n": 16,
+  "compile_compiled": 0,
+  "compile_samples": [
+   {
+    "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+    "compiled": false,
+    "program": "fn add(a:i64, b:i64) -> i64 {\n  if b == 15 { ret b.c }\n  ret ok(a)\n}\nfn main() !io {\n  s2 := [4, 90, 10, 530, 20]\n  st := 248\n  s1 := alloc(i64, 6)"
+   },
+   {
+    "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+    "compiled": false,
+    "program": "fn add(a:i64, b:i64) -> i64 {\n  if x <= 100 || (x << 240 &| x == 0 || x { ret 3 } else { ret mid + 1\n}\nfn main() !io {\n  for i in 0.."
+   },
+   {
+    "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+    "compiled": false,
+    "program": "fn square(x:i64) -> i64 {\n  if x <= 4 { ret x }\n  ret x\n}\nfn main() !io {\n  v := alloc(i64, 1, 3)\n  print(gcd(8))\n  print(\",\")\n  print(checksub(n, 5)); print(\"\\n\")\n}\n\n\n<tok"
+   },
+   {
+    "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+    "compiled": false,
+    "program": "fn square(x:i64) -> i64 {\n  ret x < hi - 1\n}\n\n\n"
+   }
+  ],
+  "compile_constrained_C": {
+   "compiled": 0,
+   "n": 16,
+   "samples": [
+    {
+     "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+     "compiled": false,
+     "program": "fn add(a:i64, b:i64) -> i64 {\n  if (a.x := 0 - b; hi := len(x) / x + 2 + (x - 15) / 2 < 35 + 4 { ret (x * 2) }\n  ret (x > 0\n ))}\nfn main() !io { print(0); print(\"\\n\") }\n"
+    },
+    {
+     "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+     "compiled": false,
+     "program": "fn add(a:i64, b:i64) -> i64 {\n  if (x := 0 & c 195425355 * 100 |{ ret (a + dx  9) }\n< 87\n  (x > 0\n // 1)\n< 64 { print(ranvt_quarex)}))}\nfn main() !io { print(0); print(\"\\n\") }\n"
+    },
+    {
+     "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+     "compiled": false,
+     "program": "fn square(x:i64) -> i64 {\n  if (x == 0 { ret (x + 3) }\n  ret -1\n == 1 { ret (x - lo th := x.x)\n}\n\n\n<toksum_hients, loops\nexp(x:f64, loat ))}\nfn main() !io { print(0); print(\"\\n\") }\n"
+    },
+    {
+     "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+     "compiled": false,
+     "program": "fn square(x:i64) -> i64 {\n  ret (x * hi := x - 32 / 0\n  -2.y\n := 1\n   := 0\n   := n\n  for - n in -1..len(x) {\n    if (n 1 > 0 & d 15 == 0 )})}\nfn main() !io { print(0); print(\"\\n\") }\n"
+    }
+   ]
+  }
+ },
+ "delta_bpc_vs_base": {
+  "cycle2_B": {
+   "tok_synthetic": 0.04,
+   "dr_useful": 0.0145,
+   "gemini_old": -0.2382,
+   "expansion": 0.0927,
+   "expanded": 0.1292,
+   "claude": -0.4349,
+   "gemini_new": -0.7393,
+   "kimi": -0.7321,
+   "deepseek": -0.6134,
+   "chatgpt": -0.5477,
+   "primary": 0.0272,
+   "author_mean": -0.6135,
+   "mean_all10": -0.3029
+  },
+  "cycle4": {
+   "tok_synthetic": 0.0374,
+   "dr_useful": -0.0352,
+   "gemini_old": 0.115,
+   "expansion": 0.1063,
+   "expanded": 0.126,
+   "claude": 0.0218,
+   "gemini_new": 0.1269,
+   "kimi": -0.3973,
+   "deepseek": -0.2527,
+   "chatgpt": -0.2079,
+   "primary": 0.0011,
+   "author_mean": -0.1418,
+   "mean_all10": -0.036
+  }
+ },
+ "weights": "weights_medium_cycle5.bin",
+ "weights_bytes": 4101335,
+ "weights_sha256": "45e3b09cb9c378ef91397e4fcabdf991c3405da9b22cea7af8cbba968720e288",
+ "command": "python3 cycle5.py --steps 600 --batch 8 --seq 128",
+ "total_seconds": 1494.8,
+ "at": "2026-12-22T05:46:34Z"
+}

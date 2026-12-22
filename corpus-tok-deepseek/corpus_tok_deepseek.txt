@@ -1,0 +1,1749 @@
+<tok>
+fn main() !io { print("hello, tok") }
+</tok>
+<tok>
+fn main() !io { print("hello\n") }
+</tok>
+<tok>
+fn main() !io { eprint("to stderr\n") }
+</tok>
+<tok>
+fn main() !io { print("a"); print("b"); print("\n") }
+</tok>
+<tok>
+fn main() !io { }
+</tok>
+<tok>
+fn main() !io { print("ok"); ; print("\n"); }
+</tok>
+<tok>
+// a leading comment
+fn main() !io { // trailing
+    print("hi\n") // after
+}
+</tok>
+<tok>
+fn main() !io { print("tab\there\nquote\"here\n") }
+</tok>
+<tok>
+fn main() !io {
+    print('h'); print('i'); print('\n')
+}
+</tok>
+<tok>
+fn make() -> []i64 {
+    ret [1, 2, 3]
+}
+fn main() !io {
+    xs := make()
+    for x in xs { print(x) }
+    print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    a := "foo"; b := "bar"
+    buf := alloc(u8, 6)
+    for i in 0..len(a) { buf[i] = a[i] }
+    for i in 0..len(b) { buf[len(a) + i] = b[i] }
+    print(buf); print("\n")
+}
+</tok>
+<tok>
+fn count(s:[]u8, c:u8) -> i64 {
+    n := 0
+    for x in s { if x == c { n += 1 } }
+    ret n
+}
+fn main() !io { print(count("banana", 'a')); print("\n") }
+</tok>
+<tok>
+fn has(s:[]u8, c:u8) -> bool {
+    for x in s { if x == c { ret true } }
+    ret false
+}
+fn main() !io { print(has("hello", 'l')); print("\n") }
+</tok>
+<tok>
+fn main() !io {
+    xs := [1, 2, 3, 4, 5]
+    i := 0; j := len(xs) - 1
+    for i < j {
+        t := xs[i]; xs[i] = xs[j]; xs[j] = t
+        i += 1; j -= 1
+    }
+    for x in xs { print(x) }
+    print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    xs := [1, 2, 3]
+    ys := alloc(i64, len(xs))
+    i := 0
+    for x in xs { ys[i] = x * 2; i += 1 }
+    for y in ys { print(y); print(" ") }
+    print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    xs := [1, 2, 3, 4, 5, 6]
+    ys := alloc(i64, len(xs))
+    n := 0
+    for x in xs { if x % 2 == 0 { ys[n] = x; n += 1 } }
+    for i in 0..n { print(ys[i]); print(" ") }
+    print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    xs := [1, 2, 3, 4]
+    s := 0
+    for x in xs { s += x }
+    print(s); print("\n")
+}
+</tok>
+<tok>
+fn str_eq(a:[]u8, b:[]u8) -> bool {
+    if len(a) != len(b) { ret false }
+    for i in 0..len(a) { if a[i] != b[i] { ret false } }
+    ret true
+}
+fn main() !io { print(str_eq("abc", "abc")); print("\n") }
+</tok>
+<tok>
+fn main() !io {
+    c := 'a'
+    c = u8(c + 1)
+    print(c); print("\n")
+}
+</tok>
+<tok>
+fn main() !io { print(true); print("\n") }
+</tok>
+<tok>
+fn up(c:u8) -> u8 {
+    if c >= 'a' && c <= 'z' { ret u8(c - 32) }
+    ret c
+}
+fn main() !io { print(up('h')); print("\n") }
+</tok>
+<tok>
+struct Point { x:i64, y:i64 }
+fn main() !io {
+    p := Point{x:3, y:4}
+    print(p.x); print(" "); print(p.y); print("\n")
+}
+</tok>
+<tok>
+struct Point { x:i64, y:i64 }
+fn main() !io {
+    p := Point{y:4, x:3}
+    print(p.x); print("\n")
+}
+</tok>
+<tok>
+struct Point { x:i64, y:i64 }
+fn main() !io {
+    p := Point{x:3, y:4}
+    q := p
+    q.x = 10
+    print(p.x); print(" "); print(q.x); print("\n")
+}
+</tok>
+<tok>
+struct Point { x:i64, y:i64 }
+fn main() !io {
+    p := Point{x:0, y:0}
+    p.x = 5; p.y = 6
+    print(p.x + p.y); print("\n")
+}
+</tok>
+<tok>
+struct Point { x:i64, y:i64 }
+fn main() !io {
+    p := Point{x:1, y:2}
+    p.x += 10
+    print(p.x); print("\n")
+}
+</tok>
+<tok>
+struct Point { x:i64, y:i64 }
+struct Rect { a:Point, b:Point }
+fn main() !io {
+    r := Rect{a:Point{x:0,y:0}, b:Point{x:3,y:4}}
+    print(r.b.y); print("\n")
+}
+</tok>
+<tok>
+struct Point { x:i64, y:i64 }
+fn main() !io {
+    p := Point{x:1, y:2}
+    xs := [p, p]
+    print(xs[0].x); print("\n")
+}
+</tok>
+<tok>
+struct Point { x:i64, y:i64 }
+fn main() !io {
+    ps := alloc(Point, 3)
+    ps[0] = Point{x:1, y:2}
+    print(ps[0].y); print("\n")
+}
+</tok>
+<tok>
+struct Point { x:i64, y:i64 }
+fn main() !io {
+    ps := [Point{x:1,y:2}, Point{x:3,y:4}]
+    for p in ps { print(p.x); print(" ") }
+    print("\n")
+}
+</tok>
+<tok>
+fn main() !io { x := 42; print(x); print("\n") }
+</tok>
+<tok>
+struct Point { x:i64, y:i64 }
+fn sum(p:Point) -> i64 { ret p.x + p.y }
+fn main() !io { print(sum(Point{x:3, y:4})); print("\n") }
+</tok>
+<tok>
+struct Point { x:i64, y:i64 }
+fn mk(x:i64, y:i64) -> Point { ret Point{x:x, y:y} }
+fn main() !io {
+    p := mk(2, 3)
+    print(p.x); print("\n")
+}
+</tok>
+<tok>
+struct Big { a:i64, b:i64, c:i64, d:i64 }
+fn mk() -> Big { ret Big{a:1,b:2,c:3,d:4} }
+fn main() !io {
+    b := mk()
+    print(b.d); print("\n")
+}
+</tok>
+<tok>
+struct Named { name:[]u8, n:i64 }
+fn main() !io {
+    x := Named{name:"tok", n:3}
+    print(x.name); print("\n")
+}
+</tok>
+<tok>
+struct Pair { xs:[]i64, n:i64 }
+fn main() !io {
+    p := Pair{xs:[1, 2, 3], n:3}
+    print(len(p.xs)); print("\n")
+}
+</tok>
+<tok>
+struct Point { x:i64, y:i64 }
+fn eq(a:Point, b:Point) -> bool { ret a.x == b.x && a.y == b.y }
+fn main() !io {
+    print(eq(Point{x:1,y:2}, Point{x:1,y:2})); print("\n")
+}
+</tok>
+<tok>
+struct Point { x:i64, y:i64 }
+fn show(p:Point) !io { print(p.x); print(","); print(p.y); print("\n") }
+fn main() !io { show(Point{x:1, y:2}) }
+</tok>
+<tok>
+struct Point { x:i64, y:i64 }
+fn bump(p:Point) -> Point {
+    p.x += 1
+    ret p
+}
+fn main() !io {
+    a := Point{x:1, y:2}
+    b := bump(a)
+    print(a.x); print(" "); print(b.x); print("\n")
+}
+</tok>
+<tok>
+struct Point { x:i64, y:i64 }
+fn main() !io {
+    ps := alloc(Point, 2)
+    print(ps[0].x); print("\n")
+}
+</tok>
+<tok>
+fn main() !io { x := -7; print(x); print("\n") }
+</tok>
+<tok>
+struct Point { x:i64, y:i64 }
+fn main() !io {
+    ps := alloc(Point, 4)
+    s := 0
+    for i in 0..len(ps) { s += ps[i].x }
+    print(s); print("\n")
+}
+</tok>
+<tok>
+enum Color { Red, Green, Blue }
+fn main() !io {
+    c := Color.Red
+    match c {
+        Red => { print("red\n") }
+        Green => { print("green\n") }
+        Blue => { print("blue\n") }
+    }
+}
+</tok>
+<tok>
+enum Shape { Circle(i64), Empty }
+fn main() !io {
+    s := Shape.Circle(5)
+    match s {
+        Circle(r) => { print(r); print("\n") }
+        Empty => { print("empty\n") }
+    }
+}
+</tok>
+<tok>
+enum Opt { Some(i64), None }
+fn unwrap(o:Opt) -> i64 {
+    ret match o {
+        Some(v) => v,
+        None => 0
+    }
+}
+fn main() !io { print(unwrap(Opt.Some(7))); print("\n") }
+</tok>
+<tok>
+enum Color { Red, Green, Blue }
+fn main() !io {
+    c := Color.Green
+    match c {
+        Red => { print("r\n") }
+        _ => { print("other\n") }
+    }
+}
+</tok>
+<tok>
+enum Shape { Circle(i64), Empty }
+fn main() !io {
+    s := Shape.Circle(5)
+    match s {
+        Circle(_) => { print("circle\n") }
+        Empty => { print("empty\n") }
+    }
+}
+</tok>
+<tok>
+struct Point { x:i64, y:i64 }
+enum Shape { Rect(Point), Empty }
+fn main() !io {
+    s := Shape.Rect(Point{x:3, y:4})
+    match s {
+        Rect(p) => { print(p.x * p.y); print("\n") }
+        Empty => { print("0\n") }
+    }
+}
+</tok>
+<tok>
+enum Data { Bytes([]u8), Empty }
+fn main() !io {
+    d := Data.Bytes("hello")
+    match d {
+        Bytes(s) => { print(s); print("\n") }
+        Empty => { print("none\n") }
+    }
+}
+</tok>
+<tok>
+enum Inner { A(i64), B }
+enum Outer { X(Inner), Y }
+fn main() !io {
+    o := Outer.X(Inner.A(3))
+    match o {
+        X(i) => {
+            match i {
+                A(v) => { print(v); print("\n") }
+                B => { print("b\n") }
+            }
+        }
+        Y => { print("y\n") }
+    }
+}
+</tok>
+<tok>
+enum Shape { Circle(i64), Empty }
+fn area(s:Shape) -> i64 {
+    ret match s {
+        Circle(r) => r * r,
+        Empty => 0
+    }
+}
+fn main() !io { print(area(Shape.Circle(4))); print("\n") }
+</tok>
+<tok>
+fn main() !io { x := 0xff; print(x); print("\n") }
+</tok>
+<tok>
+enum Opt { Some(i64), None }
+fn find(xs:[]i64, v:i64) -> Opt {
+    for x in xs { if x == v { ret Opt.Some(v) } }
+    ret Opt.None
+}
+fn main() !io {
+    match find([1,2,3], 2) {
+        Some(v) => { print(v); print("\n") }
+        None => { print("none\n") }
+    }
+}
+</tok>
+<tok>
+enum Opt { Some(i64), None }
+fn main() !io {
+    a := Opt.Some(5)
+    b := a
+    match b {
+        Some(v) => { print(v); print("\n") }
+        None => { print("n\n") }
+    }
+}
+</tok>
+<tok>
+enum Opt { Some(i64), None }
+fn main() !io {
+    xs := [Opt.Some(1), Opt.None, Opt.Some(3)]
+    for x in xs {
+        match x {
+            Some(v) => { print(v); print(" ") }
+            None => { print("- ") }
+        }
+    }
+    print("\n")
+}
+</tok>
+<tok>
+enum Opt { Some(i64), None }
+fn main() !io {
+    xs := alloc(Opt, 2)
+    xs[0] = Opt.Some(4)
+    xs[1] = Opt.None
+    match xs[0] {
+        Some(v) => { print(v); print("\n") }
+        None => { print("n\n") }
+    }
+}
+</tok>
+<tok>
+enum Color { Red, Blue }
+fn main() !io {
+    c := Color.Red
+    match c {
+        Red => { x := 1; print(x); print("\n") }
+        Blue => { print("blue\n") }
+    }
+}
+</tok>
+<tok>
+enum Opt { Some(i64), None }
+fn main() !io {
+    o := Opt.Some(3)
+    match o {
+        Some(v) => { v := 10; print(v); print("\n") }
+        None => { print("n\n") }
+    }
+}
+</tok>
+<tok>
+enum Opt { Some(i64), None }
+fn main() !io {
+    o := Opt.Some(3)
+    x := match o { Some(v) => v, None => 0 }
+    print(x); print("\n")
+}
+</tok>
+<tok>
+enum Opt { Some(i64), None }
+fn is_some(o:Opt) -> bool {
+    ret match o {
+        Some(_) => true,
+        None => false
+    }
+}
+fn main() !io { print(is_some(Opt.Some(1))); print("\n") }
+</tok>
+<tok>
+enum Data { Bytes([]u8), Empty }
+fn get(d:Data) -> []u8 {
+    ret match d {
+        Bytes(s) => s,
+        Empty => ""
+    }
+}
+fn main() !io {
+    print(get(Data.Bytes("hi"))); print("\n")
+}
+</tok>
+<tok>
+enum Color { Red, Green }
+fn main() !io {
+    a := Color.Red
+    b := Color.Red
+    match a {
+        Red => {
+            match b {
+                Red => { print("both red\n") }
+                Green => { print("mixed\n") }
+            }
+        }
+        Green => { print("a green\n") }
+    }
+}
+</tok>
+<tok>
+fn main() !io { x := 1_000_000; print(x); print("\n") }
+</tok>
+<tok>
+enum Expr { Lit(i64), Add(i64), Mul(i64) }
+fn eval(e:Expr) -> i64 {
+    ret match e {
+        Lit(n) => n,
+        Add(n) => n + 1,
+        Mul(n) => n * 2
+    }
+}
+fn main() !io { print(eval(Expr.Mul(5))); print("\n") }
+</tok>
+<tok>
+struct Point { x:i64, y:i64 }
+enum Shape { P(Point), Empty }
+fn first(s:Shape) -> i64 {
+    ret match s {
+        P(p) => p.x,
+        Empty => 0
+    }
+}
+fn main() !io {
+    print(first(Shape.P(Point{x:7, y:8}))); print("\n")
+}
+</tok>
+<tok>
+enum Digit { Zero, One, Two, Three, Four }
+fn val(d:Digit) -> i64 {
+    ret match d {
+        Zero => 0,
+        One => 1,
+        Two => 2,
+        Three => 3,
+        Four => 4
+    }
+}
+fn main() !io { print(val(Digit.Three)); print("\n") }
+</tok>
+<tok>
+enum Opt { Some(i64), None }
+fn first_some(xs:[]Opt) -> i64 {
+    for o in xs {
+        match o {
+            Some(v) => { ret v }
+            None => { }
+        }
+    }
+    ret -1
+}
+fn main() !io {
+    print(first_some([Opt.None, Opt.Some(9)])); print("\n")
+}
+</tok>
+<tok>
+enum Color { Red, Green, Blue }
+fn main() !io {
+    c := Color.Blue
+    match c {
+        Red => { print("r\n") }
+        _ => { print("not red\n") }
+    }
+}
+</tok>
+<tok>
+enum Dir { Up, Down }
+fn move(d:Dir, n:i64) -> i64 {
+    ret match d {
+        Up => n + 1,
+        Down => n - 1
+    }
+}
+fn main() !io {
+    print(move(Dir.Up, 10)); print("\n")
+}
+</tok>
+<tok>
+fn two() -> i64 { ret 2 }
+fn main() !io { print(two()); print("\n") }
+</tok>
+<tok>
+fn add3(a:i64, b:i64, c:i64) -> i64 { ret a + b + c }
+fn main() !io { print(add3(1, 2, 3)); print("\n") }
+</tok>
+<tok>
+fn n(xs:[]i64) -> i64 { ret len(xs) }
+fn main() !io { print(n([1,2,3])); print("\n") }
+</tok>
+<tok>
+fn main() !io { x := i32(5); print(x); print("\n") }
+</tok>
+<tok>
+fn say() !io { print("hi\n") }
+fn main() !io { say() }
+</tok>
+<tok>
+fn sq(x:i64) -> i64 { ret x * x }
+fn main() !io { print(sq(4)); print("\n") }
+</tok>
+<tok>
+fn down(n:i64) -> i64 {
+    if n == 0 { ret 0 }
+    ret down(n - 1)
+}
+fn main() !io { print(down(1000)); print("\n") }
+</tok>
+<tok>
+fn is_even(n:i64) -> bool {
+    if n == 0 { ret true }
+    ret is_odd(n - 1)
+}
+fn is_odd(n:i64) -> bool {
+    if n == 0 { ret false }
+    ret is_even(n - 1)
+}
+fn main() !io { print(is_even(10)); print("\n") }
+</tok>
+<tok>
+fn f(x:i64) -> i64 {
+    x := x + 1
+    ret x
+}
+fn main() !io { print(f(5)); print("\n") }
+</tok>
+<tok>
+fn f(x:i32) -> i32 { ret x + i32(1) }
+fn main() !io { print(f(i32(5))); print("\n") }
+</tok>
+<tok>
+fn f(x:u8) -> u8 { ret u8(x + u8(1)) }
+fn main() !io { print(f(u8(5))); print("\n") }
+</tok>
+<tok>
+fn f(b:bool) -> i64 { if b { ret 1 } ret 0 }
+fn main() !io { print(f(true)); print("\n") }
+</tok>
+<tok>
+count := 42
+fn main() !io { print(count); print("\n") }
+</tok>
+<tok>
+count := 0
+fn bump() -> i64 { count += 1; ret count }
+fn main() !io { print(bump()); print("\n") }
+</tok>
+<tok>
+fn main() !io { x := u8(200); print(x); print("\n") }
+</tok>
+<tok>
+tab := alloc(i64, 4)
+fn set(i:i64, v:i64) { tab[i] = v }
+fn main() !io { set(2, 7); print(tab[2]); print("\n") }
+</tok>
+<tok>
+fn seed() -> i64 { ret 5 }
+base := seed()
+fn main() !io { print(base); print("\n") }
+</tok>
+<tok>
+x := 1
+fn main() !io {
+    x := 2
+    print(x); print("\n")
+}
+</tok>
+<tok>
+fn total(xs:[]i64) -> i64 {
+    s := 0
+    for x in xs { s += x }
+    ret s
+}
+fn main() !io { print(total([1,2,3,4,5])); print("\n") }
+</tok>
+<tok>
+fn maybe(n:i64) !io {
+    if n < 0 { print("neg\n"); ret }
+    print("nonneg\n")
+}
+fn main() !io { maybe(-1); maybe(1) }
+</tok>
+<tok>
+fn main() !io {
+    xs := alloc(i64, 10)
+    print(len(xs)); print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    xs := alloc(i64, 4)
+    print(xs[0]); print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    m := arena_mark()
+    xs := alloc(i64, 100)
+    arena_reset(m)
+    ys := alloc(i64, 10)
+    print(len(ys)); print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    m := arena_mark()
+    print(m >= 0); print("\n")
+}
+</tok>
+<tok>
+fn main() !io { print(3 + 4); print("\n") }
+</tok>
+<tok>
+fn main() !io {
+    for i in 0..5 {
+        m := arena_mark()
+        xs := alloc(i64, 10)
+        arena_reset(m)
+    }
+    print("ok\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    b := alloc(u8, 16)
+    b[0] = u8(65)
+    print(b[0]); print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    xs := alloc(i64, 1000000)
+    print(len(xs)); print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    a := alloc(u8, 1)
+    b := alloc(i64, 1)
+    print(len(a)); print(len(b)); print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    m := arena_mark()
+    a := alloc(i64, 10)
+    a[0] = 1
+    arena_reset(m)
+    b := alloc(i64, 10)
+    print(b[0]); print("\n")
+}
+</tok>
+<tok>
+struct Point { x:i64, y:i64 }
+fn main() !io {
+    ps := alloc(Point, 2)
+    ps[0] = Point{x:1, y:2}
+    ps[1] = Point{x:3, y:4}
+    print(ps[1].y); print("\n")
+}
+</tok>
+<tok>
+enum Opt { Some(i64), None }
+fn main() !io {
+    os := alloc(Opt, 2)
+    os[0] = Opt.Some(1)
+    os[1] = Opt.None
+    match os[0] {
+        Some(v) => { print(v); print("\n") }
+        None => { print("n\n") }
+    }
+}
+</tok>
+<tok>
+fn main() !io {
+    b := alloc(u8, 5)
+    for i in 0..5 { b[i] = u8(65 + i) }
+    print(b); print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    a := [1, 2, 3]
+    b := alloc(i64, len(a))
+    for i in 0..len(a) { b[i] = a[i] }
+    print(b[2]); print("\n")
+}
+</tok>
+<tok>
+fn main() !io { print(10 - 3); print("\n") }
+</tok>
+<tok>
+fn main() !io {
+    m := arena_mark()
+    a := alloc(i64, 4)
+    a[0] = 5
+    arena_reset(m)
+    b := alloc(i64, 4)
+    print(b[0]); print("\n")
+}
+</tok>
+<tok>
+fn main() !io { print(nargs()); print("\n") }
+</tok>
+<tok>
+fn main() !io { print(arg(0)); print("\n") }
+</tok>
+<tok>
+fn main() !io { print(arg(99)); print("\n") }
+</tok>
+<tok>
+fn main() !io { print("bye\n"); exit(0) }
+</tok>
+<tok>
+fn main() !io { exit(3) }
+</tok>
+<tok>
+fn main() !io {
+    d := readfile("definitely_not_here")
+    print(len(d)); print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    ok := writefile("tok_out.txt", "hello\n")
+    print(ok); print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    writefile("tok_rt.txt", "abc")
+    d := readfile("tok_rt.txt")
+    print(d); print("\n")
+}
+</tok>
+<tok>
+fn main() -> i64 { ret 7 }
+</tok>
+<tok>
+fn main() !io { print(6 * 7); print("\n") }
+</tok>
+<tok>
+fn main() -> i32 { ret i32(2) }
+</tok>
+<tok>
+fn main() !io {
+    for i in 0..3 { print(i); print(" ") }
+    print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    writefile("tok_len.txt", "12345")
+    d := readfile("tok_len.txt")
+    print(len(d)); print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    d := readfile("")
+    print(len(d)); print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    n := nargs()
+    if n > 0 { print(arg(0)); print("\n") }
+}
+</tok>
+<tok>
+fn main() !io {
+    for i in 0..100 { if i == 5 { exit(1) } }
+}
+</tok>
+<tok>
+use "math.tok"
+fn main() !io { print(add(2, 3)); print("\n") }
+</tok>
+<tok>
+use "math.tok"
+use "text.tok"
+fn main() !io { print(add(2, 3)); print(" "); print(len("hi")); print("\n") }
+</tok>
+<tok>
+fn main() !io { print(20 / 3); print("\n") }
+</tok>
+<tok>
+use "a.tok"
+use "b.tok"
+fn main() !io { print(a() + b()); print("\n") }
+</tok>
+<tok>
+extern fn puts(s:[]u8) -> i32 !io
+fn main() !io { puts("hello\0") }
+</tok>
+<tok>
+extern fn abs(x:i32) -> i32
+fn main() !io { print(abs(i32(-5))); print("\n") }
+</tok>
+<tok>
+extern fn printf(fmt:i64, x:i64) -> i32 !io
+fn main() !io {
+    printf(addr("x=%d\n"), 42)
+}
+</tok>
+<tok>
+extern fn strlen(s:[]u8) -> i64
+fn main() !io { print(strlen("hello\0")); print("\n") }
+</tok>
+<tok>
+extern fn puts(s:[]u8) -> i32 !io
+extern fn fflush(f:i64) -> i32 !io
+fn main() !io {
+    puts("c side\0")
+    fflush(0)
+    print("tok side\n")
+}
+</tok>
+<tok>
+extern fn perror(s:[]u8) !io
+fn main() !io { perror("err\0") }
+</tok>
+<tok>
+extern fn abs(x:i32) -> i32
+fn sq_abs(x:i32) -> i32 {
+    a := abs(x)
+    ret a * a
+}
+fn main() !io { print(sq_abs(i32(-4))); print("\n") }
+</tok>
+<tok>
+fn main() !io { print(20 % 3); print("\n") }
+</tok>
+<tok>
+fn main() !io { print(-20 / 3); print("\n") }
+</tok>
+<tok>
+fn main() !io { print(-20 % 3); print("\n") }
+</tok>
+<tok>
+fn main() !io { print(2 + 3 * 4); print("\n") }
+</tok>
+<tok>
+fn main() !io {
+    xs := [1, 2, 3, 4]
+    s := 0
+    for i in 0..len(xs) { s += xs[i] }
+    print(s); print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    xs := [10, 20, 30]
+    print(xs[2]); print("\n")
+}
+</tok>
+<tok>
+fn main() !io { print(2 * 3 + 4 * 5); print("\n") }
+</tok>
+<tok>
+fn main() !io { print((0xff & 0x0f) | (0xf0 << 0)); print("\n") }
+</tok>
+<tok>
+fn f(x:i64) -> i64 { ret x & -1 }
+fn main() !io { print(f(123)); print("\n") }
+</tok>
+<tok>
+fn f(x:i64) -> i64 { ret x | 0 }
+fn main() !io { print(f(123)); print("\n") }
+</tok>
+<tok>
+fn main() !io { print((2 + 3) * 4); print("\n") }
+</tok>
+<tok>
+fn f(x:i64) -> i64 { ret x ^ 0 }
+fn main() !io { print(f(123)); print("\n") }
+</tok>
+<tok>
+fn f(x:i64) -> i64 { ret x << 0 }
+fn main() !io { print(f(123)); print("\n") }
+</tok>
+<tok>
+fn f(x:i64) -> i64 { ret ~~x }
+fn main() !io { print(f(123)); print("\n") }
+</tok>
+<tok>
+fn main() !io {
+    a := alloc(i64, 8)
+    b := alloc(i64, 8)
+    c := alloc(i64, 8)
+    for i in 0..8 { a[i] = i; b[i] = 255 }
+    for i in 0..8 { c[i] = a[i] & b[i] }
+    print(c[7]); print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    a := alloc(i64, 8)
+    b := alloc(i64, 8)
+    c := alloc(i64, 8)
+    for i in 0..8 { a[i] = i; b[i] = 16 }
+    for i in 0..8 { c[i] = a[i] | b[i] }
+    print(c[3]); print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    a := alloc(i64, 8)
+    b := alloc(i64, 8)
+    c := alloc(i64, 8)
+    for i in 0..8 { a[i] = i; b[i] = 0xff }
+    for i in 0..8 { c[i] = a[i] ^ b[i] }
+    print(c[5]); print("\n")
+}
+</tok>
+<tok>
+fn loop(n:i64) -> i64 {
+    if n == 0 { ret 0 }
+    ret loop(n - 1)
+}
+fn main() !io { print(loop(100000)); print("\n") }
+</tok>
+<tok>
+fn main() !io {
+    x := 5
+    print(x * 8); print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    if 1 == 1 { print("always\n") } else { print("never\n") }
+}
+</tok>
+<tok>
+fn main() !io {
+    xs := [5, 2, 9, 1, 3]
+    n := len(xs)
+    for i in 0..n {
+        for j in 0..n - 1 - i {
+            if xs[j] > xs[j + 1] {
+                t := xs[j]; xs[j] = xs[j + 1]; xs[j + 1] = t
+            }
+        }
+    }
+    for x in xs { print(x); print(" ") }
+    print("\n")
+}
+</tok>
+<tok>
+fn main() !io { x := u8(200); x += 100; print(x); print("\n") }
+</tok>
+<tok>
+fn find(xs:[]i64, v:i64) -> i64 {
+    for i in 0..len(xs) { if xs[i] == v { ret i } }
+    ret -1
+}
+fn main() !io { print(find([4,5,6], 5)); print("\n") }
+</tok>
+<tok>
+fn bsearch(xs:[]i64, v:i64) -> i64 {
+    lo := 0; hi := len(xs)
+    for lo < hi {
+        mid := (lo + hi) / 2
+        if xs[mid] == v { ret mid }
+        if xs[mid] < v { lo = mid + 1 } else { hi = mid }
+    }
+    ret -1
+}
+fn main() !io { print(bsearch([1,2,3,4,5], 4)); print("\n") }
+</tok>
+<tok>
+fn main() !io {
+    xs := [1,2,3,4,5,6,7,8,9,10]
+    s := 0
+    for x in xs { s += x }
+    print(s); print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    xs := [1,2,3,4,5,6,7,8]
+    c := 0
+    for x in xs { if x % 2 == 0 { c += 1 } }
+    print(c); print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    xs := [3, 7, 1, 9, 4]
+    m := xs[0]
+    for x in xs { if x > m { m = x } }
+    print(m); print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    xs := [3, 7, 1, 9, 4]
+    m := xs[0]
+    for x in xs { if x < m { m = x } }
+    print(m); print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    xs := [-1, 2, -3, 4]
+    c := 0
+    for x in xs { if x < 0 { c += 1 } }
+    print(c); print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    xs := [2, 4, 6, 8]
+    s := 0
+    for x in xs { s += x }
+    print(s / len(xs)); print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    a := [1,2,3]
+    b := [4,5,6]
+    s := 0
+    for i in 0..len(a) { s += a[i] * b[i] }
+    print(s); print("\n")
+}
+</tok>
+<tok>
+fn abs(x:i64) -> i64 { if x < 0 { ret -x } ret x }
+fn main() !io { print(abs(-42)); print("\n") }
+</tok>
+<tok>
+fn main() !io {
+    x := 9223372036854775807
+    x += 1
+    print(x); print("\n")
+}
+</tok>
+<tok>
+fn clamp(x:i64, lo:i64, hi:i64) -> i64 {
+    if x < lo { ret lo }
+    if x > hi { ret hi }
+    ret x
+}
+fn main() !io { print(clamp(15, 0, 10)); print("\n") }
+</tok>
+<tok>
+fn is_pow2(n:i64) -> bool {
+    if n <= 0 { ret false }
+    ret n & (n - 1) == 0
+}
+fn main() !io { print(is_pow2(16)); print("\n") }
+</tok>
+<tok>
+fn popcount(n:i64) -> i64 {
+    c := 0
+    for n != 0 {
+        c += n & 1
+        n >>= 1
+    }
+    ret c
+}
+fn main() !io { print(popcount(0xff)); print("\n") }
+</tok>
+<tok>
+fn lowbit(n:i64) -> i64 { ret n & (~n + 1) }
+fn main() !io { print(lowbit(12)); print("\n") }
+</tok>
+<tok>
+fn main() !io {
+    a := 1; b := 2
+    t := a; a = b; b = t
+    print(a); print(" "); print(b); print("\n")
+}
+</tok>
+<tok>
+fn slen(s:[]u8) -> i64 {
+    n := 0
+    for c in s { n += 1 }
+    ret n
+}
+fn main() !io { print(slen("hello")); print("\n") }
+</tok>
+<tok>
+fn is_vowel(c:u8) -> bool {
+    ret c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u'
+}
+fn main() !io {
+    c := 0
+    for ch in "education" { if is_vowel(ch) { c += 1 } }
+    print(c); print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    s := "hello world"
+    n := 0
+    for c in s { if c != ' ' { n += 1 } }
+    print(n); print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    s := "abc"
+    out := alloc(u8, len(s))
+    for i in 0..len(s) { out[i] = u8(s[i] - 32) }
+    print(out); print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    s := "ABC"
+    out := alloc(u8, len(s))
+    for i in 0..len(s) { out[i] = u8(s[i] + 32) }
+    print(out); print("\n")
+}
+</tok>
+<tok>
+fn main() !io { print(3 == 3); print("\n") }
+</tok>
+<tok>
+fn main() !io {
+    s := "  hi  "
+    lo := 0; hi := len(s)
+    for lo < hi && s[lo] == ' ' { lo += 1 }
+    for hi > lo && s[hi - 1] == ' ' { hi -= 1 }
+    print(sub(s, lo, hi)); print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    s := "abc"
+    out := alloc(u8, len(s))
+    for i in 0..len(s) { out[i] = s[len(s) - 1 - i] }
+    print(out); print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    s := "a bb ccc"
+    in_word := false
+    w := 0
+    for c in s {
+        if c != ' ' {
+            if !in_word { w += 1; in_word = true }
+        } else { in_word = false }
+    }
+    print(w); print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    n := 123
+    buf := alloc(u8, 16)
+    i := 0
+    for n > 0 {
+        buf[i] = u8(48 + n % 10)
+        n /= 10
+        i += 1
+    }
+    // digits are reversed; reverse in place
+    lo := 0; hi := i - 1
+    for lo < hi {
+        t := buf[lo]; buf[lo] = buf[hi]; buf[hi] = t
+        lo += 1; hi -= 1
+    }
+    print(sub(buf, 0, i)); print("\n")
+}
+</tok>
+<tok>
+fn is_upper(c:u8) -> bool { ret c >= 'A' && c <= 'Z' }
+fn main() !io { print(is_upper('Q')); print("\n") }
+</tok>
+<tok>
+fn is_digit(c:u8) -> bool { ret c >= '0' && c <= '9' }
+fn main() !io { print(is_digit('7')); print("\n") }
+</tok>
+<tok>
+fn atoi(s:[]u8) -> i64 {
+    n := 0
+    for c in s { n = n * 10 + i64(c - 48) }
+    ret n
+}
+fn main() !io { print(atoi("1234")); print("\n") }
+</tok>
+<tok>
+fn hexval(c:u8) -> i64 {
+    if c >= '0' && c <= '9' { ret i64(c - 48) }
+    if c >= 'a' && c <= 'f' { ret i64(c - 87) }
+    ret 0
+}
+fn main() !io { print(hexval('f')); print("\n") }
+</tok>
+<tok>
+fn main() !io {
+    n := 100
+    flags := alloc(u8, n)
+    for i in 2..n {
+        if flags[i] == u8(0) {
+            j := i * i
+            for j < n { flags[j] = u8(1); j += i }
+        }
+    }
+    c := 0
+    for i in 2..n { if flags[i] == u8(0) { c += 1 } }
+    print(c); print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    x := 9223372036854775807
+    print(x); print("\n")
+}
+</tok>
+<tok>
+fn main() !io { print(3 < 5); print("\n") }
+</tok>
+<tok>
+fn main() !io {
+    x := -9223372036854775807 - 1
+    print(x); print("\n")
+}
+</tok>
+<tok>
+fn main() !io { print(u8(0)); print("\n") }
+</tok>
+<tok>
+fn main() !io { print(u8(255)); print("\n") }
+</tok>
+<tok>
+fn main() !io { print(i32(2147483647)); print("\n") }
+</tok>
+<tok>
+fn main() !io {
+    x := i32(-2147483647 - 1)
+    print(x); print("\n")
+}
+</tok>
+<tok>
+fn main() !io { print(1 << 63); print("\n") }
+</tok>
+<tok>
+fn main() !io { print(1 << 64); print("\n") }
+</tok>
+<tok>
+fn main() !io { print(8 >> -1); print("\n") }
+</tok>
+<tok>
+fn main() !io { print(~-1); print("\n") }
+</tok>
+<tok>
+fn main() !io {
+    x := u8(0)
+    x -= 1
+    print(x); print("\n")
+}
+</tok>
+<tok>
+fn main() !io { print(5 >= 5); print("\n") }
+</tok>
+<tok>
+fn main() !io {
+    x := u8(250)
+    x += 10
+    print(x); print("\n")
+}
+</tok>
+<tok>
+fn main() !io { x := 1; x += 2; x += 3; print(x); print("\n") }
+</tok>
+<tok>
+fn main() !io { x := 2; x *= 5; print(x); print("\n") }
+</tok>
+<tok>
+fn main() !io { x := u8(10); y := u8(20); z := u8(x + y); print(z); print("\n") }
+</tok>
+<tok>
+fn main() !io { x := i64(200); print(x); print("\n") }
+</tok>
+<tok>
+fn main() !io { x := u8(200); print(i64(x)); print("\n") }
+</tok>
+<tok>
+fn main() !io { print(0xff & 0x0f); print("\n") }
+</tok>
+<tok>
+fn main() !io { print(0xf0 | 0x0f); print("\n") }
+</tok>
+<tok>
+fn main() !io { print(0xff ^ 0x0f); print("\n") }
+</tok>
+<tok>
+fn main() !io { print(~0); print("\n") }
+</tok>
+<tok>
+fn main() !io { print(1 << 4); print("\n") }
+</tok>
+<tok>
+fn main() !io { print(16 >> 2); print("\n") }
+</tok>
+<tok>
+fn main() !io { print(-8 >> 1); print("\n") }
+</tok>
+<tok>
+fn main() !io { print(1 << 64); print("\n") }
+</tok>
+<tok>
+fn main() !io { print(8 >> -1); print("\n") }
+</tok>
+<tok>
+fn main() !io { x := 0xff; print(x & 0x0f == 0x0f); print("\n") }
+</tok>
+<tok>
+fn main() !io { print(1 << 1 + 2); print("\n") }
+</tok>
+<tok>
+fn main() !io { x := 0xff; x &= 0x0f; print(x); print("\n") }
+</tok>
+<tok>
+fn main() !io { x := 0xf0; x |= 0x0f; print(x); print("\n") }
+</tok>
+<tok>
+fn main() !io { x := 0xff; x ^= 0x0f; print(x); print("\n") }
+</tok>
+<tok>
+fn main() !io { x := 1; x <<= 3; print(x); print("\n") }
+</tok>
+<tok>
+fn main() !io { x := 16; x >>= 2; print(x); print("\n") }
+</tok>
+<tok>
+fn main() !io { x := 7; print(x & -1); print("\n") }
+</tok>
+<tok>
+fn main() !io { x := 7; print(x | 0); print("\n") }
+</tok>
+<tok>
+fn main() !io { x := 7; print(x ^ 0); print("\n") }
+</tok>
+<tok>
+fn main() !io { x := 42; print(~~x); print("\n") }
+</tok>
+<tok>
+fn main() !io {
+    if 1 < 2 { print("yes\n") }
+}
+</tok>
+<tok>
+fn main() !io {
+    if 1 > 2 { print("yes\n") } else { print("no\n") }
+}
+</tok>
+<tok>
+fn main() !io {
+    x := 2
+    if x == 1 { print("one\n") }
+    else if x == 2 { print("two\n") }
+    else { print("other\n") }
+}
+</tok>
+<tok>
+fn main() !io {
+    i := 0
+    for i < 3 { print(i); i += 1 }
+    print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    for i in 0..3 { print(i) }
+    print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    for i in 5..8 { print(i) }
+    print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    for i in 3..3 { print(i) }
+    print("done\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    for i in 0..10 {
+        if i == 3 { break }
+        print(i)
+    }
+    print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    for i in 0..5 {
+        if i == 2 { continue }
+        print(i)
+    }
+    print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    for i in 0..2 {
+        for j in 0..2 {
+            print(i); print(j); print(" ")
+        }
+    }
+    print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    if 1 == 2 && 3 == 3 { print("bad\n") } else { print("ok\n") }
+}
+</tok>
+<tok>
+fn main() !io {
+    if 1 == 1 || 3 == 4 { print("ok\n") }
+}
+</tok>
+<tok>
+fn main() !io {
+    a := true; b := false
+    print(a && b); print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    a := true; b := false
+    print(a || b); print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    print(!true); print("\n")
+}
+</tok>
+<tok>
+fn f() -> i64 {
+    ret 5
+    ret 10
+}
+fn main() !io { print(f()); print("\n") }
+</tok>
+<tok>
+fn f() { ret }
+fn main() !io { f(); print("done\n") }
+</tok>
+<tok>
+fn fib(n:i64) -> i64 {
+    if n < 2 { ret n }
+    ret fib(n - 1) + fib(n - 2)
+}
+fn main() !io { print(fib(10)); print("\n") }
+</tok>
+<tok>
+fn fact(n:i64) -> i64 {
+    if n <= 1 { ret 1 }
+    ret n * fact(n - 1)
+}
+fn main() !io { print(fact(10)); print("\n") }
+</tok>
+<tok>
+fn sum(n:i64, acc:i64) -> i64 {
+    if n == 0 { ret acc }
+    ret sum(n - 1, acc + n)
+}
+fn main() !io { print(sum(100, 0)); print("\n") }
+</tok>
+<tok>
+fn gcd(a:i64, b:i64) -> i64 {
+    for b != 0 {
+        t := b
+        b = a % b
+        a = t
+    }
+    ret a
+}
+fn main() !io { print(gcd(48, 18)); print("\n") }
+</tok>
+<tok>
+fn collatz(n:i64) -> i64 {
+    c := 0
+    for n != 1 {
+        if n % 2 == 0 { n = n / 2 } else { n = 3 * n + 1 }
+        c += 1
+    }
+    ret c
+}
+fn main() !io { print(collatz(27)); print("\n") }
+</tok>
+<tok>
+fn is_prime(n:i64) -> bool {
+    if n < 2 { ret false }
+    i := 2
+    for i * i <= n {
+        if n % i == 0 { ret false }
+        i += 1
+    }
+    ret true
+}
+fn main() !io {
+    c := 0
+    for i in 0..100 { if is_prime(i) { c += 1 } }
+    print(c); print("\n")
+}
+</tok>
+<tok>
+fn pow(b:i64, e:i64) -> i64 {
+    r := 1
+    for e > 0 {
+        if e & 1 == 1 { r *= b }
+        b *= b
+        e >>= 1
+    }
+    ret r
+}
+fn main() !io { print(pow(2, 10)); print("\n") }
+</tok>
+<tok>
+fn digit_sum(n:i64) -> i64 {
+    s := 0
+    for n > 0 { s += n % 10; n /= 10 }
+    ret s
+}
+fn main() !io { print(digit_sum(12345)); print("\n") }
+</tok>
+<tok>
+fn rev(n:i64) -> i64 {
+    r := 0
+    for n > 0 { r = r * 10 + n % 10; n /= 10 }
+    ret r
+}
+fn main() !io { print(rev(1234)); print("\n") }
+</tok>
+<tok>
+fn pal(n:i64) -> bool {
+    orig := n
+    r := 0
+    for n > 0 { r = r * 10 + n % 10; n /= 10 }
+    ret r == orig
+}
+fn main() !io { print(pal(12321)); print("\n") }
+</tok>
+<tok>
+fn max(a:i64, b:i64) -> i64 {
+    if a > b { ret a }
+    ret b
+}
+fn main() !io { print(max(3, 7)); print("\n") }
+</tok>
+<tok>
+fn min(a:i64, b:i64) -> i64 {
+    if a < b { ret a }
+    ret b
+}
+fn main() !io { print(min(3, 7)); print("\n") }
+</tok>
+<tok>
+fn main() !io { s := "hello"; print(s); print("\n") }
+</tok>
+<tok>
+fn main() !io { print(len("hello")); print("\n") }
+</tok>
+<tok>
+fn main() !io { s := "hello"; print(s[1]); print("\n") }
+</tok>
+<tok>
+fn main() !io {
+    s := "hello"
+    if s[0] == 'h' { print("starts with h\n") }
+}
+</tok>
+<tok>
+fn main() !io {
+    xs := alloc(i64, 3)
+    xs[0] = 10; xs[1] = 20; xs[2] = 30
+    print(xs[1]); print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    b := alloc(u8, 4)
+    b[0] = u8(65); b[1] = u8(66)
+    print(b[0]); print(b[1]); print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    xs := [1, 2, 3, 4]
+    print(len(xs)); print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    xs := [1, 2, 3, 4]
+    s := 0
+    for x in xs { s += x }
+    print(s); print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    xs := [10, 20, 30]
+    for x in xs { print(x); print(" ") }
+    print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    xs := [0, 1, 2, 3, 4]
+    ys := sub(xs, 1, 4)
+    for y in ys { print(y) }
+    print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    xs := [1, 2, 3]
+    ys := xs
+    ys[0] = 99
+    print(xs[0]); print(" "); print(ys[0]); print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    xs := [1, 2, 3]
+    for i in 0..len(xs) { print(xs[i]) }
+    print("\n")
+}
+</tok>
+<tok>
+fn main() !io {
+    s := "abc"
+    for i in 0..len(s) { print(s[i]) }
+    print("\n")
+}
+</tok>
+<tok>
+fn sum(xs:[]i64) -> i64 {
+    s := 0
+    for x in xs { s += x }
+    ret s
+}
+fn main() !io {
+    print(sum([1, 2, 3, 4])); print("\n")
+}
+</tok>

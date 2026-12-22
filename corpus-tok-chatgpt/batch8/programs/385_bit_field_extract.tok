@@ -1,0 +1,8 @@
+fn main() !io {
+  value := 173
+  shift := 2
+  mask := 7
+  field := (value >> shift) & mask
+  print(field)
+  print("\n")
+}

@@ -1,0 +1,11 @@
+struct Point { x:i64, y:i64 }
+enum Shape { P(Point), Empty }
+fn first(s:Shape) -> i64 {
+    ret match s {
+        P(p) => p.x,
+        Empty => 0
+    }
+}
+fn main() !io {
+    print(first(Shape.P(Point{x:7, y:8}))); print("\n")
+}

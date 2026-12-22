@@ -1,0 +1,3 @@
+fn main() !io {
+  print(fabs(-12.5)); print(" "); print(fabs(0.0 - 2.25)); print("\n")
+}

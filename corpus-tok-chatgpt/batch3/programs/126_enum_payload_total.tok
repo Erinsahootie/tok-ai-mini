@@ -1,0 +1,11 @@
+enum Measure { Exact(i64), Unknown }
+fn amount(m:Measure) -> i64 {
+  ret match m {
+    Exact(n) => n,
+    Unknown => 0
+  }
+}
+fn main() !io {
+  print(amount(Measure.Exact(42)) + amount(Measure.Unknown))
+  print("\n")
+}

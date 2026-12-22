@@ -1,0 +1,4 @@
+fn main() !io {
+    s := "hello"
+    if s[0] == 'h' { print("starts with h\n") }
+}

@@ -1,0 +1,352 @@
+[
+  {
+    "program": 201,
+    "file": "programs/201.tok",
+    "title": "Count positive, negative, and zero values",
+    "expected_stdout": "3\n3\n2\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 202,
+    "file": "programs/202.tok",
+    "title": "Count values in an inclusive interval",
+    "expected_stdout": "4\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 203,
+    "file": "programs/203.tok",
+    "title": "Find the first index matching a target",
+    "expected_stdout": "1\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 204,
+    "file": "programs/204.tok",
+    "title": "Find the last index matching a target",
+    "expected_stdout": "5\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 205,
+    "file": "programs/205.tok",
+    "title": "Count adjacent equal pairs",
+    "expected_stdout": "4\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 206,
+    "file": "programs/206.tok",
+    "title": "Check whether an array is a palindrome",
+    "expected_stdout": "true\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 207,
+    "file": "programs/207.tok",
+    "title": "Find the longest nondecreasing prefix length",
+    "expected_stdout": "4\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 208,
+    "file": "programs/208.tok",
+    "title": "Count distinct values in a small array",
+    "expected_stdout": "4\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 209,
+    "file": "programs/209.tok",
+    "title": "Find the smallest positive missing value in 1 through n",
+    "expected_stdout": "3\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 210,
+    "file": "programs/210.tok",
+    "title": "Count inversions in a short array",
+    "expected_stdout": "4\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 211,
+    "file": "programs/211.tok",
+    "title": "Compute the product of even-indexed elements",
+    "expected_stdout": "24\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 212,
+    "file": "programs/212.tok",
+    "title": "Compute the sum of odd-indexed elements",
+    "expected_stdout": "24\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 213,
+    "file": "programs/213.tok",
+    "title": "Interleave two equal-length arrays",
+    "expected_stdout": "1\n2\n3\n4\n5\n6\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 214,
+    "file": "programs/214.tok",
+    "title": "Zip two arrays by addition",
+    "expected_stdout": "4\n7\n10\n13\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 215,
+    "file": "programs/215.tok",
+    "title": "Compute elementwise absolute differences",
+    "expected_stdout": "5\n5\n0\n8\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 216,
+    "file": "programs/216.tok",
+    "title": "Build a running product array",
+    "expected_stdout": "2\n6\n6\n24\n48\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 217,
+    "file": "programs/217.tok",
+    "title": "Build a difference array",
+    "expected_stdout": "4\n5\n-2\n5\n-2\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 218,
+    "file": "programs/218.tok",
+    "title": "Find the maximum adjacent sum",
+    "expected_stdout": "11\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 219,
+    "file": "programs/219.tok",
+    "title": "Find the minimum adjacent absolute difference",
+    "expected_stdout": "1\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 220,
+    "file": "programs/220.tok",
+    "title": "Generate a multiplication table row",
+    "expected_stdout": "7\n14\n21\n28\n35\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 221,
+    "file": "programs/221.tok",
+    "title": "Count divisors of a number",
+    "expected_stdout": "8\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 222,
+    "file": "programs/222.tok",
+    "title": "Sum proper divisors",
+    "expected_stdout": "28\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 223,
+    "file": "programs/223.tok",
+    "title": "Test whether a number is perfect",
+    "expected_stdout": "true\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 224,
+    "file": "programs/224.tok",
+    "title": "Find the smallest divisor greater than one",
+    "expected_stdout": "7\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 225,
+    "file": "programs/225.tok",
+    "title": "Compute least common multiple using gcd",
+    "expected_stdout": "90\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 226,
+    "file": "programs/226.tok",
+    "title": "Count set bits in a nonnegative integer",
+    "expected_stdout": "4\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 227,
+    "file": "programs/227.tok",
+    "title": "Extract the low four bits",
+    "expected_stdout": "13\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 228,
+    "file": "programs/228.tok",
+    "title": "Test whether a number is a power of two",
+    "expected_stdout": "true\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 229,
+    "file": "programs/229.tok",
+    "title": "Pack four small values into one integer",
+    "expected_stdout": "51539\n3\n5\n9\n12\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 230,
+    "file": "programs/230.tok",
+    "title": "Compute a simple rolling checksum",
+    "expected_stdout": "956\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 231,
+    "file": "programs/231.tok",
+    "title": "Generate the first ten square numbers",
+    "expected_stdout": "1\n4\n9\n16\n25\n36\n49\n64\n81\n100\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 232,
+    "file": "programs/232.tok",
+    "title": "Generate triangular numbers through n equals six",
+    "expected_stdout": "1\n3\n6\n10\n15\n21\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 233,
+    "file": "programs/233.tok",
+    "title": "Count lattice points on a small rectangle boundary",
+    "expected_stdout": "14\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 234,
+    "file": "programs/234.tok",
+    "title": "Enumerate ordered pairs with a fixed sum",
+    "expected_stdout": "6\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 235,
+    "file": "programs/235.tok",
+    "title": "Count triples with strictly increasing values",
+    "expected_stdout": "10\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 236,
+    "file": "programs/236.tok",
+    "title": "Compute binomial coefficient n choose two",
+    "expected_stdout": "36\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 237,
+    "file": "programs/237.tok",
+    "title": "Compute binomial coefficient n choose three",
+    "expected_stdout": "56\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 238,
+    "file": "programs/238.tok",
+    "title": "Find the number of two-digit numbers with digit sum nine",
+    "expected_stdout": "9\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 239,
+    "file": "programs/239.tok",
+    "title": "Reverse the digits of a three-digit number",
+    "expected_stdout": "704\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 240,
+    "file": "programs/240.tok",
+    "title": "Check whether a number contains a chosen digit",
+    "expected_stdout": "true\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 241,
+    "file": "programs/241.tok",
+    "title": "Count occurrences of a digit",
+    "expected_stdout": "3\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 242,
+    "file": "programs/242.tok",
+    "title": "Compute digital root by repeated digit sums",
+    "expected_stdout": "2\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 243,
+    "file": "programs/243.tok",
+    "title": "Convert a small integer to binary digits in reverse order",
+    "expected_stdout": "1\n0\n1\n1\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 244,
+    "file": "programs/244.tok",
+    "title": "Evaluate a piecewise integer function",
+    "expected_stdout": "14\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 245,
+    "file": "programs/245.tok",
+    "title": "Clamp values into the range zero through ten",
+    "expected_stdout": "0\n0\n6\n10\n10\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 246,
+    "file": "programs/246.tok",
+    "title": "Use a struct to accumulate a rectangle's dimensions",
+    "expected_stdout": "28\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 247,
+    "file": "programs/247.tok",
+    "title": "Use an enum to represent a simple traffic signal",
+    "expected_stdout": "5\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 248,
+    "file": "programs/248.tok",
+    "title": "Apply a captured multiplier closure",
+    "expected_stdout": "42\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 249,
+    "file": "programs/249.tok",
+    "title": "Compose two simple integer functions",
+    "expected_stdout": "18\n",
+    "expected_exit_code": 0
+  },
+  {
+    "program": 250,
+    "file": "programs/250.tok",
+    "title": "Use a global counter across function calls",
+    "expected_stdout": "1\n2\n3\n",
+    "expected_exit_code": 0
+  }
+]

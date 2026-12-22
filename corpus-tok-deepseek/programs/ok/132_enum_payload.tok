@@ -1,0 +1,8 @@
+enum Shape { Circle(i64), Empty }
+fn main() !io {
+    s := Shape.Circle(5)
+    match s {
+        Circle(r) => { print(r); print("\n") }
+        Empty => { print("empty\n") }
+    }
+}

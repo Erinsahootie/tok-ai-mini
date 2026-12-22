@@ -1,0 +1,6 @@
+fn main() !io {
+  a := [1, 2, 3, 2, 4, 5, 3, 5, 6]
+  ok := true
+  for r in 0..3 { for c in 0..3 { if a[r * 3 + c] != a[c * 3 + r] { ok = false } } }
+  if ok { print("symmetric\n") } else { print("not symmetric\n") }
+}

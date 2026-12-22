@@ -1,0 +1,13 @@
+fn main() !io {
+  xs := [2, 1, 2, 2, 3, 2, 2]
+  candidate := 0
+  votes := 0
+  for x in xs {
+    if votes == 0 { candidate = x }
+    if x == candidate { votes += 1 } else { votes -= 1 }
+  }
+  count := 0
+  for x in xs { if x == candidate { count += 1 } }
+  if count > len(xs) / 2 { print(candidate) } else { print(-1) }
+  print("\n")
+}

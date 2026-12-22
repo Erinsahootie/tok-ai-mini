@@ -1,0 +1,5 @@
+enum Shape { Circle(i64), Empty }
+fn main() !io {
+    s := Shape.Circle
+    print("x\n")
+}

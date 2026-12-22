@@ -1,0 +1,61 @@
+// 027 bit_tricks.tok — power-of-2 tests, lowest bit, next pow2
+// Expected output:
+// 16 1
+// 18 0
+// 0 0
+// 12 4
+// 96 32
+// 13 16
+// 1000 1024
+// 1 1
+fn is_pow2(x:i64) -> i64 {
+  if x > 0 && (x & (x - 1)) == 0 {
+    ret 1
+  }
+  ret 0
+}
+
+fn low_bit(x:i64) -> i64 {
+  ret x & -x
+}
+
+fn next_pow2(x:i64) -> i64 {
+  if x <= 1 {
+    ret 1
+  }
+  v := x - 1
+  v |= v >> 1
+  v |= v >> 2
+  v |= v >> 4
+  v |= v >> 8
+  v |= v >> 16
+  v |= v >> 32
+  ret v + 1
+}
+
+fn main() !io {
+  print("16 ")
+  print(is_pow2(16))
+  print("\n")
+  print("18 ")
+  print(is_pow2(18))
+  print("\n")
+  print("0 ")
+  print(is_pow2(0))
+  print("\n")
+  print("12 ")
+  print(low_bit(12))
+  print("\n")
+  print("96 ")
+  print(low_bit(96))
+  print("\n")
+  print("13 ")
+  print(next_pow2(13))
+  print("\n")
+  print("1000 ")
+  print(next_pow2(1000))
+  print("\n")
+  print("1 ")
+  print(next_pow2(1))
+  print("\n")
+}

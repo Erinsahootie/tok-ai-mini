@@ -1,0 +1,1 @@
+fn main() !io { x := 0xff; x ^= 0x0f; print(x); print("\n") }

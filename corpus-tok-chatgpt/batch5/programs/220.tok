@@ -1,0 +1,4 @@
+fn main() !io {
+ n := 7
+ for i in 1..6 { print(n * i); print("\n") }
+}

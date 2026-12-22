@@ -1,0 +1,11 @@
+fn main() !io {
+  samples := [1, 1, 0, 1, 1, 1, 0, 1]
+  streak := 0
+  stable := 0
+  for x in samples {
+    if x == 1 { streak += 1 } else { streak = 0 }
+    if streak >= 2 { stable = 1 }
+  }
+  print(stable)
+  print("\n")
+}

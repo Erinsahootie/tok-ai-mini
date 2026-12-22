@@ -1,0 +1,14 @@
+fn main() !io {
+ xs := alloc(i64, 5)
+ xs[0] = 4
+ xs[1] = 7
+ xs[2] = 9
+ xs[3] = 7
+ xs[4] = 4
+ same := true
+ for i in 0..3 {
+  if xs[i] != xs[len(xs) - 1 - i] { same = false }
+ }
+ print(same)
+ print("\n")
+}

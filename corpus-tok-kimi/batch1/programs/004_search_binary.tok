@@ -1,0 +1,26 @@
+// 004 search_binary.tok — binary search: indices found, or -1
+// Expected output:
+// 2 7 -1 0 
+fn bsearch(xs:[]i64, key:i64) -> i64 {
+  lo := 0
+  hi := len(xs)
+  for lo < hi {
+    mid := lo + (hi - lo) / 2
+    if xs[mid] == key { ret mid }
+    if xs[mid] < key {
+      lo = mid + 1
+    } else {
+      hi = mid
+    }
+  }
+  ret -1
+}
+
+fn main() !io {
+  xs := [3, 5, 8, 13, 21, 34, 55, 89]
+  for k in [8, 89, 4, 3] {
+    print(bsearch(xs, k))
+    print(" ")
+  }
+  print("\n")
+}

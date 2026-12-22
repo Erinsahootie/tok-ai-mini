@@ -1,0 +1,18 @@
+// 030 math_trig_table.tok — sin/cos table at 15-degree steps
+// Expected output:
+// 0 0.0 1.0
+// 15 0.258819 0.965926
+// 30 0.5 0.866025
+// 45 0.707107 0.707107
+// 60 0.866025 0.5
+fn main() !io {
+  for d in [0, 15, 30, 45, 60] {
+    rad := f64(d) * 0.017453292519943295
+    print(d)
+    print(" ")
+    print(sin(rad))
+    print(" ")
+    print(cos(rad))
+    print("\n")
+  }
+}

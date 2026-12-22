@@ -1,0 +1,43 @@
+// 009 ds_paren_check.tok — bracket matcher with a u8 stack
+// Expected output:
+// ok
+// bad
+// ok
+fn check(s:[]u8) -> i64 {
+  st := alloc(u8, 64)
+  sp := 0
+  for i in 0..len(s) {
+    c := s[i]
+    if c == '(' || c == '[' {
+      st[sp] = c
+      sp += 1
+    }
+    if c == ')' || c == ']' {
+      if sp == 0 { ret 0 }
+      sp -= 1
+      o := st[sp]
+      if c == ')' && o != '(' { ret 0 }
+      if c == ']' && o != '[' { ret 0 }
+    }
+  }
+  if sp != 0 { ret 0 }
+  ret 1
+}
+
+fn main() !io {
+  if check("([])") == 1 {
+    print("ok\n")
+  } else {
+    print("bad\n")
+  }
+  if check("([)]") == 1 {
+    print("ok\n")
+  } else {
+    print("bad\n")
+  }
+  if check("((a)(b[c]))") == 1 {
+    print("ok\n")
+  } else {
+    print("bad\n")
+  }
+}

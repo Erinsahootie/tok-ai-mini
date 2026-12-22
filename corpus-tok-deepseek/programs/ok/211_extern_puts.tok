@@ -1,0 +1,2 @@
+extern fn puts(s:[]u8) -> i32 !io
+fn main() !io { puts("hello\0") }

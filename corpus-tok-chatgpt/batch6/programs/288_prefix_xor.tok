@@ -1,0 +1,10 @@
+fn main() !io {
+  xs := [5, 3, 7, 2]
+  acc := 0
+  for x in xs {
+    acc = acc ^ x
+    print(acc)
+    print(" ")
+  }
+  print("\n")
+}

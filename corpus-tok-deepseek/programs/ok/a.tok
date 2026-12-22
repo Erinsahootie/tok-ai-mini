@@ -1,0 +1,2 @@
+use "math.tok"
+fn a() -> i64 { ret add(1, 1) }

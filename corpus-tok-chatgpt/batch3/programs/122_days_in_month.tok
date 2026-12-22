@@ -1,0 +1,15 @@
+fn days(m:i64, leap_year:bool) -> i64 {
+  if m == 2 {
+    if leap_year { ret 29 }
+    ret 28
+  }
+  if m == 4 || m == 6 || m == 9 || m == 11 { ret 30 }
+  if m >= 1 && m <= 12 { ret 31 }
+  ret 0
+}
+fn main() !io {
+  print(days(2, true))
+  print(" ")
+  print(days(11, false))
+  print("\n")
+}

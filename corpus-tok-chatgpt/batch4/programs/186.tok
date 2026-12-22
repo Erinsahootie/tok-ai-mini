@@ -1,0 +1,9 @@
+fn main() !io {
+  n := 6
+  k := 2
+  top := 1
+  bot := 1
+  for i in 1..k + 1 { top *= n - k + i; bot *= i }
+  print(top / bot)
+  print("\n")
+}

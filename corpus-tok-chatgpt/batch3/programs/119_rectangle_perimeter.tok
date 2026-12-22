@@ -1,0 +1,6 @@
+fn main() !io {
+  width := 12
+  height := 7
+  print(2 * (width + height))
+  print("\n")
+}

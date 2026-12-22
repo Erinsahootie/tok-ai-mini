@@ -1,0 +1,6 @@
+fn apply(x:i64, cb:fn(i64) -> i64) -> i64 { ret cb(x) }
+fn main() !io {
+  step := 6
+  result := apply(5, fn(x:i64) -> i64 { ret x + step })
+  print(result); print("\n")
+}

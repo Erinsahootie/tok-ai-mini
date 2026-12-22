@@ -1,0 +1,11 @@
+enum Opt { Some(i64), None }
+fn main() !io {
+    xs := [Opt.Some(1), Opt.None, Opt.Some(3)]
+    for x in xs {
+        match x {
+            Some(v) => { print(v); print(" ") }
+            None => { print("- ") }
+        }
+    }
+    print("\n")
+}

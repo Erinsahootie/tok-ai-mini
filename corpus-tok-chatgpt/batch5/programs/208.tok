@@ -1,0 +1,20 @@
+fn main() !io {
+ xs := alloc(i64, 7)
+ xs[0] = 4
+ xs[1] = 2
+ xs[2] = 4
+ xs[3] = 7
+ xs[4] = 2
+ xs[5] = 9
+ xs[6] = 7
+ distinct := 0
+ for i in 0..len(xs) {
+  seen := false
+  for j in 0..i {
+   if xs[j] == xs[i] { seen = true }
+  }
+  if !seen { distinct += 1 }
+ }
+ print(distinct)
+ print("\n")
+}

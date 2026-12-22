@@ -1,0 +1,12 @@
+enum Status { Ready, Busy, Failed(i64) }
+fn code(s:Status) -> i64 {
+  ret match s {
+    Ready => 0,
+    Busy => 1,
+    Failed(n) => n
+  }
+}
+fn main() !io {
+  print(code(Status.Failed(7)))
+  print("\n")
+}

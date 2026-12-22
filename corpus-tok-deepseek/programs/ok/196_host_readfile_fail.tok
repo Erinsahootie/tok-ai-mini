@@ -1,0 +1,4 @@
+fn main() !io {
+    d := readfile("definitely_not_here")
+    print(len(d)); print("\n")
+}

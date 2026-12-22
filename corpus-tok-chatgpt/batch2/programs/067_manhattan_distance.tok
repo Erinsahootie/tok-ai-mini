@@ -1,0 +1,12 @@
+fn main() !io {
+  ax := 2
+  ay := 7
+  bx := 9
+  by := 3
+  dx := ax - bx
+  dy := ay - by
+  if dx < 0 { dx = -dx }
+  if dy < 0 { dy = -dy }
+  print(dx + dy)
+  print("\n")
+}

@@ -1,0 +1,6 @@
+extern fn abs(x:i32) -> i32
+fn sq_abs(x:i32) -> i32 {
+    a := abs(x)
+    ret a * a
+}
+fn main() !io { print(sq_abs(i32(-4))); print("\n") }

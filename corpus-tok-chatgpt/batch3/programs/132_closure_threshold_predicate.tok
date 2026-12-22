@@ -1,0 +1,8 @@
+fn main() !io {
+  limit := 7
+  above := fn(x:i64) -> bool { ret x > limit }
+  print(above(9))
+  print(" ")
+  print(above(3))
+  print("\n")
+}

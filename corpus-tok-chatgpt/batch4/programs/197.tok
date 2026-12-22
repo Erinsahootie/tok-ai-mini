@@ -1,0 +1,8 @@
+fn main() !io {
+  s := "one two  three"
+  words := 0
+  inside := false
+  for c in s { if c != 32 { if !inside { words += 1 }; inside = true } else { inside = false } }
+  print(words)
+  print("\n")
+}

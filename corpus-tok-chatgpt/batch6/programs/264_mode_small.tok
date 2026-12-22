@@ -1,0 +1,12 @@
+fn main() !io {
+  xs := [3, 1, 3, 2, 1, 3, 2]
+  counts := alloc(i64, 4)
+  for x in xs { counts[x] += 1 }
+  best := 0
+  value := 0
+  for i in 0..4 {
+    if counts[i] > best { best = counts[i]; value = i }
+  }
+  print(value)
+  print("\n")
+}

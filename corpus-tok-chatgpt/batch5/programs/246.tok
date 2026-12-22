@@ -1,0 +1,7 @@
+struct Rect { w:i64, h:i64 }
+fn area(r:Rect) -> i64 { ret r.w * r.h }
+fn main() !io {
+ r := Rect{w:7, h:4}
+ print(area(r))
+ print("\n")
+}

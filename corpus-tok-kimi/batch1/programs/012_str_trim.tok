@@ -1,0 +1,20 @@
+// 012 str_trim.tok — trim spaces and tabs, print view + length
+// Expected output:
+// hello tok
+// 9
+fn main() !io {
+  s := " \t hello tok \t "
+  lo := 0
+  for lo < len(s) && (s[lo] == ' ' || s[lo] == '\t') {
+    lo += 1
+  }
+  hi := len(s)
+  for hi > lo && (s[hi - 1] == ' ' || s[hi - 1] == '\t') {
+    hi -= 1
+  }
+  t := sub(s, lo, hi)
+  print(t)
+  print("\n")
+  print(len(t))
+  print("\n")
+}

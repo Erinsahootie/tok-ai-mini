@@ -1,0 +1,15 @@
+fn main() !io {
+ xs := alloc(i64, 6)
+ xs[0] = 8
+ xs[1] = 3
+ xs[2] = 6
+ xs[3] = 3
+ xs[4] = 9
+ xs[5] = 3
+ found := -1
+ for i in 0..len(xs) {
+  if xs[i] == 3 { found = i }
+ }
+ print(found)
+ print("\n")
+}

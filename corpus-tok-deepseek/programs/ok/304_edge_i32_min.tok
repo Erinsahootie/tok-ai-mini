@@ -1,0 +1,4 @@
+fn main() !io {
+    x := i32(-2147483647 - 1)
+    print(x); print("\n")
+}

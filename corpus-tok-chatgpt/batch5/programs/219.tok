@@ -1,0 +1,16 @@
+fn main() !io {
+ xs := alloc(i64, 5)
+ xs[0] = 4
+ xs[1] = 10
+ xs[2] = 9
+ xs[3] = 15
+ xs[4] = 14
+ best := 1000000
+ for i in 1..5 {
+  d := xs[i] - xs[i - 1]
+  if d < 0 { d = 0 - d }
+  if d < best { best = d }
+ }
+ print(best)
+ print("\n")
+}

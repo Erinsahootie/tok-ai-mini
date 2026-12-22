@@ -1,0 +1,5 @@
+fn main() !io {
+    i := 0
+    for i < 3 { print(i); i += 1 }
+    print("\n")
+}

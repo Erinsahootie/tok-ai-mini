@@ -1,0 +1,10 @@
+fn bsearch(xs:[]i64, v:i64) -> i64 {
+    lo := 0; hi := len(xs)
+    for lo < hi {
+        mid := (lo + hi) / 2
+        if xs[mid] == v { ret mid }
+        if xs[mid] < v { lo = mid + 1 } else { hi = mid }
+    }
+    ret -1
+}
+fn main() !io { print(bsearch([1,2,3,4,5], 4)); print("\n") }

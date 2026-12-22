@@ -1,0 +1,14 @@
+enum Inner { A(i64), B }
+enum Outer { X(Inner), Y }
+fn main() !io {
+    o := Outer.X(Inner.A(3))
+    match o {
+        X(i) => {
+            match i {
+                A(v) => { print(v); print("\n") }
+                B => { print("b\n") }
+            }
+        }
+        Y => { print("y\n") }
+    }
+}

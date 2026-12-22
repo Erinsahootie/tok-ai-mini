@@ -1,0 +1,11 @@
+fn main() !io {
+  xs := [4, 2, 4, 3, 2, 5]
+  found := -1
+  for i in 0..len(xs) {
+    count := 0
+    for j in 0..len(xs) { if xs[j] == xs[i] { count += 1 } }
+    if count == 1 && found == -1 { found = xs[i] }
+  }
+  print(found)
+  print("\n")
+}

@@ -1,0 +1,28 @@
+// 049 matrix_transpose.tok — 3x3 transpose, trace, printed rows
+// Expected output:
+// 15
+// 1 4 7 
+// 2 5 8 
+// 3 6 9 
+fn main() !io {
+  m := [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  t := alloc(i64, 9)
+  for r in 0..3 {
+    for c in 0..3 {
+      t[c * 3 + r] = m[r * 3 + c]
+    }
+  }
+  tr := 0
+  for i in 0..3 {
+    tr += m[i * 3 + i]
+  }
+  print(tr)
+  print("\n")
+  for r in 0..3 {
+    for c in 0..3 {
+      print(t[r * 3 + c])
+      print(" ")
+    }
+    print("\n")
+  }
+}

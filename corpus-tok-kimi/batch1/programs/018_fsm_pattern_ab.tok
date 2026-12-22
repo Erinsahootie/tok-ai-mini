@@ -1,0 +1,66 @@
+// 018 fsm_pattern_ab.tok — DFA for a*b* with an enum state
+// Expected output:
+// yes
+// no
+// yes
+// no
+enum Ph {
+  Astar,
+  Bstar,
+  Dead
+}
+
+fn accept(s:[]u8) -> i64 {
+  st := Ph.Astar
+  acc := 1
+  for i in 0..len(s) {
+    c := s[i]
+    match st {
+      Astar => {
+        if c == 'a' {
+          st = Ph.Astar
+        } else if c == 'b' {
+          st = Ph.Bstar
+        } else {
+          st = Ph.Dead
+          acc = 0
+        }
+      }
+      Bstar => {
+        if c == 'b' {
+          st = Ph.Bstar
+        } else {
+          st = Ph.Dead
+          acc = 0
+        }
+      }
+      Dead => {
+        acc = 0
+      }
+    }
+  }
+  ret acc
+}
+
+fn main() !io {
+  if accept("aaabbb") == 1 {
+    print("yes\n")
+  } else {
+    print("no\n")
+  }
+  if accept("abba") == 1 {
+    print("yes\n")
+  } else {
+    print("no\n")
+  }
+  if accept("bbb") == 1 {
+    print("yes\n")
+  } else {
+    print("no\n")
+  }
+  if accept("cab") == 1 {
+    print("yes\n")
+  } else {
+    print("no\n")
+  }
+}

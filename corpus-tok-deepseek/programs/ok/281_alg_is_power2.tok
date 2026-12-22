@@ -1,0 +1,5 @@
+fn is_pow2(n:i64) -> bool {
+    if n <= 0 { ret false }
+    ret n & (n - 1) == 0
+}
+fn main() !io { print(is_pow2(16)); print("\n") }

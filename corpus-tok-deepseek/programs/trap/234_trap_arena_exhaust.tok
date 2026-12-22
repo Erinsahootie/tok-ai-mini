@@ -1,0 +1,5 @@
+fn main() !io {
+    for i in 0..1000000 {
+        xs := alloc(i64, 1000)
+    }
+}

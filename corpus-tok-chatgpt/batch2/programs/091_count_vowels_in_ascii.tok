@@ -1,0 +1,11 @@
+fn main() !io {
+  s := "systems programming"
+  count := 0
+  for ch in s {
+    if ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u' {
+      count += 1
+    }
+  }
+  print(count)
+  print("\n")
+}

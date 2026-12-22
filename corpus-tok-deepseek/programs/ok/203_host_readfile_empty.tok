@@ -1,0 +1,4 @@
+fn main() !io {
+    d := readfile("")
+    print(len(d)); print("\n")
+}

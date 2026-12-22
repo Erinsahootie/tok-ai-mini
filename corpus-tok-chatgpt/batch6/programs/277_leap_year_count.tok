@@ -1,0 +1,11 @@
+fn main() !io {
+  years := [1996, 1900, 2000, 2024, 2025]
+  count := 0
+  for y in years {
+    leap := y % 4 == 0
+    if y % 100 == 0 { leap = y % 400 == 0 }
+    if leap { count += 1 }
+  }
+  print(count)
+  print("\n")
+}

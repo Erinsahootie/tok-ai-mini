@@ -1,0 +1,8 @@
+fn main() !io {
+  for n in 0..8 {
+    gray := n ^ (n >> 1)
+    print(gray)
+    print(" ")
+  }
+  print("\n")
+}

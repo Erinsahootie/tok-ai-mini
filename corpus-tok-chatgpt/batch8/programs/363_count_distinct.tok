@@ -1,0 +1,11 @@
+fn main() !io {
+  xs := [4, 2, 4, 1, 2, 3, 1]
+  count := 0
+  for i in 0..len(xs) {
+    unique := true
+    for j in 0..i { if xs[j] == xs[i] { unique = false } }
+    if unique { count += 1 }
+  }
+  print(count)
+  print("\n")
+}

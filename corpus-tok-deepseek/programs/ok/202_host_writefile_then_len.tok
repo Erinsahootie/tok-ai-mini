@@ -1,0 +1,5 @@
+fn main() !io {
+    writefile("tok_len.txt", "12345")
+    d := readfile("tok_len.txt")
+    print(len(d)); print("\n")
+}

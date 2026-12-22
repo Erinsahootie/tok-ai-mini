@@ -1,0 +1,8 @@
+enum Opt { Some(i64), None }
+fn is_some(o:Opt) -> bool {
+    ret match o {
+        Some(_) => true,
+        None => false
+    }
+}
+fn main() !io { print(is_some(Opt.Some(1))); print("\n") }

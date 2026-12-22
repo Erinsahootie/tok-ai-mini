@@ -1,0 +1,632 @@
+<tok>
+// chatgpt/batch2/051_insertion_sort.tok
+fn main() !io {
+  xs := [9, 3, 7, 1, 5]
+  for i in 1..len(xs) {
+    key := xs[i]
+    j := i
+    for j > 0 && xs[j - 1] > key {
+      xs[j] = xs[j - 1]
+      j -= 1
+    }
+    xs[j] = key
+  }
+  for x in xs { print(x); print(" ") }
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/052_bubble_sort.tok
+fn main() !io {
+  xs := [4, 2, 5, 1, 3]
+  for i in 0..len(xs) {
+    for j in 0..len(xs) - 1 - i {
+      if xs[j] > xs[j + 1] {
+        t := xs[j]
+        xs[j] = xs[j + 1]
+        xs[j + 1] = t
+      }
+    }
+  }
+  for x in xs { print(x); print(" ") }
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/053_selection_sort.tok
+fn main() !io {
+  xs := [8, 6, 4, 2, 0]
+  for i in 0..len(xs) {
+    m := i
+    for j in i + 1..len(xs) {
+      if xs[j] < xs[m] { m = j }
+    }
+    t := xs[i]
+    xs[i] = xs[m]
+    xs[m] = t
+  }
+  for x in xs { print(x); print(" ") }
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/054_binary_search_hit.tok
+fn main() !io {
+  xs := [2, 4, 6, 8, 10, 12, 14]
+  target := 10
+  lo := 0
+  hi := len(xs)
+  found := -1
+  for lo < hi {
+    mid := lo + (hi - lo) / 2
+    if xs[mid] == target {
+      found = mid
+      break
+    }
+    if xs[mid] < target { lo = mid + 1 } else { hi = mid }
+  }
+  print(found)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/055_binary_search_miss.tok
+fn main() !io {
+  xs := [3, 6, 9, 12, 15]
+  target := 10
+  lo := 0
+  hi := len(xs)
+  found := false
+  for lo < hi {
+    mid := lo + (hi - lo) / 2
+    if xs[mid] == target { found = true; break }
+    if xs[mid] < target { lo = mid + 1 } else { hi = mid }
+  }
+  print(found)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/056_prefix_sums.tok
+fn main() !io {
+  xs := [3, 1, 4, 1, 5]
+  sums := alloc(i64, len(xs))
+  total := 0
+  for i in 0..len(xs) {
+    total += xs[i]
+    sums[i] = total
+  }
+  for x in sums { print(x); print(" ") }
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/057_range_sum_queries.tok
+fn main() !io {
+  xs := [2, 7, 1, 8, 2, 8]
+  prefix := alloc(i64, len(xs) + 1)
+  for i in 0..len(xs) { prefix[i + 1] = prefix[i] + xs[i] }
+  print(prefix[5] - prefix[1])
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/058_frequency_count.tok
+fn main() !io {
+  xs := [1, 3, 1, 2, 3, 1, 0]
+  counts := alloc(i64, 4)
+  for x in xs { counts[x] += 1 }
+  for n in counts { print(n); print(" ") }
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/059_second_largest_distinct.tok
+fn main() !io {
+  xs := [7, 2, 9, 9, 4, 7]
+  largest := -9223372036854775807
+  second := -9223372036854775807
+  for x in xs {
+    if x > largest {
+      second = largest
+      largest = x
+    } else if x > second && x < largest {
+      second = x
+    }
+  }
+  print(second)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/060_rotate_left_by_two.tok
+fn main() !io {
+  xs := [10, 20, 30, 40, 50]
+  out := alloc(i64, len(xs))
+  for i in 0..len(xs) { out[i] = xs[(i + 2) % len(xs)] }
+  for x in out { print(x); print(" ") }
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/061_rotate_right_by_one.tok
+fn main() !io {
+  xs := [4, 8, 12, 16]
+  out := alloc(i64, len(xs))
+  for i in 0..len(xs) { out[(i + 1) % len(xs)] = xs[i] }
+  for x in out { print(x); print(" ") }
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/062_merge_two_sorted_slices.tok
+fn main() !io {
+  a := [1, 4, 7]
+  b := [2, 3, 8, 9]
+  out := alloc(i64, len(a) + len(b))
+  i := 0
+  j := 0
+  k := 0
+  for i < len(a) && j < len(b) {
+    if a[i] < b[j] { out[k] = a[i]; i += 1 }
+    else { out[k] = b[j]; j += 1 }
+    k += 1
+  }
+  for i < len(a) { out[k] = a[i]; i += 1; k += 1 }
+  for j < len(b) { out[k] = b[j]; j += 1; k += 1 }
+  for x in out { print(x); print(" ") }
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/063_deduplicate_sorted_values.tok
+fn main() !io {
+  xs := [1, 1, 2, 2, 2, 4, 4, 7]
+  out := alloc(i64, len(xs))
+  n := 0
+  for x in xs {
+    if n == 0 || out[n - 1] != x { out[n] = x; n += 1 }
+  }
+  for i in 0..n { print(out[i]); print(" ") }
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/064_partition_negatives_first.tok
+fn main() !io {
+  xs := [3, -1, 0, -4, 2, -2]
+  out := alloc(i64, len(xs))
+  k := 0
+  for x in xs { if x < 0 { out[k] = x; k += 1 } }
+  for x in xs { if x >= 0 { out[k] = x; k += 1 } }
+  for x in out { print(x); print(" ") }
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/065_stable_even_odd_grouping.tok
+fn main() !io {
+  xs := [5, 2, 7, 4, 1, 6]
+  out := alloc(i64, len(xs))
+  k := 0
+  for x in xs { if x % 2 == 0 { out[k] = x; k += 1 } }
+  for x in xs { if x % 2 != 0 { out[k] = x; k += 1 } }
+  for x in out { print(x); print(" ") }
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/066_dot_product.tok
+fn main() !io {
+  a := [2, 3, 4]
+  b := [5, 6, 7]
+  total := 0
+  for i in 0..len(a) { total += a[i] * b[i] }
+  print(total)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/067_manhattan_distance.tok
+fn main() !io {
+  ax := 2
+  ay := 7
+  bx := 9
+  by := 3
+  dx := ax - bx
+  dy := ay - by
+  if dx < 0 { dx = -dx }
+  if dy < 0 { dy = -dy }
+  print(dx + dy)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/068_transpose_2x3_matrix.tok
+fn main() !io {
+  a := [1, 2, 3, 4, 5, 6]
+  for c in 0..3 {
+    for r in 0..2 {
+      print(a[r * 3 + c])
+      print(" ")
+    }
+    print("\n")
+  }
+}
+
+<tok>
+// chatgpt/batch2/069_matrix_diagonal_sum.tok
+fn main() !io {
+  a := [2, 1, 0, 4, 3, 5, 7, 6, 8]
+  total := 0
+  for i in 0..3 { total += a[i * 3 + i] }
+  print(total)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/070_matrix_row_sums.tok
+fn main() !io {
+  a := [1, 2, 3, 4, 5, 6]
+  for r in 0..2 {
+    total := 0
+    for c in 0..3 { total += a[r * 3 + c] }
+    print(total)
+    print(" ")
+  }
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/071_matrix_column_sums.tok
+fn main() !io {
+  a := [1, 2, 3, 4, 5, 6]
+  for c in 0..3 {
+    total := 0
+    for r in 0..2 { total += a[r * 3 + c] }
+    print(total)
+    print(" ")
+  }
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/072_pascal_row_five.tok
+fn main() !io {
+  row := [1, 0, 0, 0, 0, 0]
+  for n in 0..5 {
+    j := n + 1
+    for j > 0 {
+      row[j] += row[j - 1]
+      j -= 1
+    }
+  }
+  for i in 0..6 { print(row[i]); print(" ") }
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/073_triangular_number_table.tok
+fn main() !io {
+  for n in 1..6 {
+    print(n * (n + 1) / 2)
+    print(" ")
+  }
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/074_collatz_steps.tok
+fn main() !io {
+  n := 19
+  steps := 0
+  for n != 1 {
+    if n % 2 == 0 { n = n / 2 } else { n = 3 * n + 1 }
+    steps += 1
+  }
+  print(steps)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/075_digit_sum.tok
+fn main() !io {
+  n := 58304
+  total := 0
+  for n > 0 {
+    total += n % 10
+    n = n / 10
+  }
+  print(total)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/076_reverse_decimal_digits.tok
+fn main() !io {
+  n := 12045
+  rev := 0
+  for n > 0 {
+    rev = rev * 10 + n % 10
+    n = n / 10
+  }
+  print(rev)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/077_palindrome_integer.tok
+fn main() !io {
+  n := 12321
+  original := n
+  rev := 0
+  for n > 0 {
+    rev = rev * 10 + n % 10
+    n = n / 10
+  }
+  print(original == rev)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/078_armstrong_number_153.tok
+fn main() !io {
+  n := 153
+  t := n
+  total := 0
+  for t > 0 {
+    d := t % 10
+    total += d * d * d
+    t = t / 10
+  }
+  print(total == n)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/079_count_decimal_digits.tok
+fn main() !io {
+  n := 900001
+  digits := 0
+  for n > 0 { digits += 1; n = n / 10 }
+  print(digits)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/080_base_ten_to_binary_digits.tok
+fn main() !io {
+  n := 22
+  bits := alloc(i64, 8)
+  count := 0
+  for n > 0 {
+    bits[count] = n % 2
+    count += 1
+    n = n / 2
+  }
+  for i in 0..count {
+    print(bits[count - 1 - i])
+  }
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/081_count_set_bits.tok
+fn main() !io {
+  n := 45
+  count := 0
+  for n > 0 {
+    count += n & 1
+    n = n >> 1
+  }
+  print(count)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/082_lowest_set_bit_mask.tok
+fn main() !io {
+  n := 40
+  print(n & -n)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/083_power_of_two_test.tok
+fn main() !io {
+  n := 128
+  print(n > 0 && (n & (n - 1)) == 0)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/084_clear_lowest_set_bit.tok
+fn main() !io {
+  n := 58
+  print(n & (n - 1))
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/085_bit_field_extract.tok
+fn main() !io {
+  flags := 0x5A
+  field := (flags >> 2) & 7
+  print(field)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/086_gray_code.tok
+fn main() !io {
+  n := 13
+  print(n ^ (n >> 1))
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/087_xor_swap_result.tok
+fn main() !io {
+  a := 17
+  b := 29
+  a = a ^ b
+  b = a ^ b
+  a = a ^ b
+  print(a)
+  print(" ")
+  print(b)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/088_byte_string_length.tok
+fn main() !io {
+  s := "tok language"
+  print(len(s))
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/089_string_byte_concatenation.tok
+fn main() !io {
+  a := "north"
+  b := "star"
+  out := alloc(u8, len(a) + len(b))
+  for i in 0..len(a) { out[i] = a[i] }
+  for i in 0..len(b) { out[len(a) + i] = b[i] }
+  print(out)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/090_string_equality_by_bytes.tok
+fn same(a:[]u8, b:[]u8) -> bool {
+  if len(a) != len(b) { ret false }
+  for i in 0..len(a) { if a[i] != b[i] { ret false } }
+  ret true
+}
+fn main() !io {
+  print(same("amber", "amber"))
+  print(" ")
+  print(same("amber", "amBer"))
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/091_count_vowels_in_ascii.tok
+fn main() !io {
+  s := "systems programming"
+  count := 0
+  for ch in s {
+    if ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u' {
+      count += 1
+    }
+  }
+  print(count)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/092_count_words_by_spaces.tok
+fn main() !io {
+  s := "red green blue gold"
+  words := 1
+  for ch in s { if ch == ' ' { words += 1 } }
+  print(words)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/093_ascii_uppercase_conversion.tok
+fn main() !io {
+  s := "tok"
+  out := alloc(u8, len(s))
+  for i in 0..len(s) {
+    ch := s[i]
+    if ch >= 'a' && ch <= 'z' { ch = ch - 32 }
+    out[i] = ch
+  }
+  print(out)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/094_string_reverse.tok
+fn main() !io {
+  s := "stressed"
+  out := alloc(u8, len(s))
+  for i in 0..len(s) { out[i] = s[len(s) - 1 - i] }
+  print(out)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/095_find_byte_index.tok
+fn main() !io {
+  s := "compiler"
+  found := -1
+  for i in 0..len(s) {
+    if s[i] == 'i' { found = i; break }
+  }
+  print(found)
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/096_trim_trailing_periods.tok
+fn main() !io {
+  s := "done..."
+  n := len(s)
+  for n > 0 && s[n - 1] == '.' { n -= 1 }
+  print(sub(s, 0, n))
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/097_struct_distance_squared.tok
+struct Point { x:i64, y:i64 }
+fn dist2(a:Point, b:Point) -> i64 {
+  dx := a.x - b.x
+  dy := a.y - b.y
+  ret dx * dx + dy * dy
+}
+fn main() !io {
+  a := Point{x:1, y:2}
+  b := Point{x:4, y:6}
+  print(dist2(a, b))
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/098_enum_status_match.tok
+enum Status { Ready, Busy, Failed(i64) }
+fn code(s:Status) -> i64 {
+  ret match s {
+    Ready => 0,
+    Busy => 1,
+    Failed(n) => n
+  }
+}
+fn main() !io {
+  print(code(Status.Failed(7)))
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/099_closure_captures_by_value.tok
+fn main() !io {
+  base := 10
+  add := fn(x:i64) -> i64 { ret x + base }
+  print(add(7))
+  print("\n")
+}
+
+<tok>
+// chatgpt/batch2/100_closure_pipeline.tok
+fn main() !io {
+  scale := fn(x:i64) -> i64 { ret x * 3 }
+  shift := fn(x:i64) -> i64 { ret x + 2 }
+  value := shift(scale(5))
+  print(value)
+  print("\n")
+}

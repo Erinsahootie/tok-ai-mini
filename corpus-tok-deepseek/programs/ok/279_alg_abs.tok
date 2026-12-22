@@ -1,0 +1,2 @@
+fn abs(x:i64) -> i64 { if x < 0 { ret -x } ret x }
+fn main() !io { print(abs(-42)); print("\n") }

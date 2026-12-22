@@ -1,0 +1,9 @@
+fn main() !io {
+  text := "  tok  "
+  lo := 0
+  hi := len(text)
+  for lo < hi && text[lo] == 32 { lo += 1 }
+  for hi > lo && text[hi - 1] == 32 { hi -= 1 }
+  print(sub(text, lo, hi))
+  print("\n")
+}

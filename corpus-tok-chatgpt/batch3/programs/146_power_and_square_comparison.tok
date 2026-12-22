@@ -1,0 +1,4 @@
+fn main() !io {
+  print(pow(3.0, 4.0) == 81.0)
+  print("\n")
+}

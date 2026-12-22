@@ -1,0 +1,5 @@
+fn main() !io {
+  x := 3.0
+  y := 4.0
+  print(sqrt(x * x + y * y)); print("\n")
+}

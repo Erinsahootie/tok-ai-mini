@@ -1,0 +1,6 @@
+fn main() !io {
+  xs := [2, 4, 7, 9, 12, 16]
+  n := len(xs)
+  print((xs[n / 2 - 1] + xs[n / 2]) / 2)
+  print("\n")
+}

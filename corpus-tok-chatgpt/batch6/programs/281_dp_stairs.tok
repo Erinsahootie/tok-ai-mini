@@ -1,0 +1,11 @@
+fn main() !io {
+  a := 1
+  b := 2
+  for i in 2..6 {
+    c := a + b
+    a = b
+    b = c
+  }
+  print(b)
+  print("\n")
+}

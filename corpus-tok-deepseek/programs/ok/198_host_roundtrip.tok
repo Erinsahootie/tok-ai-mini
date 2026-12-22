@@ -1,0 +1,5 @@
+fn main() !io {
+    writefile("tok_rt.txt", "abc")
+    d := readfile("tok_rt.txt")
+    print(d); print("\n")
+}

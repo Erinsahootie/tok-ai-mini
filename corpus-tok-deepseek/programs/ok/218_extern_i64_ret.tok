@@ -1,0 +1,2 @@
+extern fn abs64(x:i64) -> i64
+fn main() !io { print(abs64(-9)); print("\n") }

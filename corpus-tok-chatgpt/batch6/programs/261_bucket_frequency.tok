@@ -1,0 +1,7 @@
+fn main() !io {
+  xs := [2, 1, 2, 3, 1, 2, 0]
+  counts := alloc(i64, 4)
+  for x in xs { counts[x] += 1 }
+  for i in 0..4 { print(counts[i]); print(" ") }
+  print("\n")
+}

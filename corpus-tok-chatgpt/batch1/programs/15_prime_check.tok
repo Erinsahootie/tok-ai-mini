@@ -1,0 +1,9 @@
+fn prime(n:i64) -> bool {
+  if n < 2 { ret false }
+  for d in 2..n { if n % d == 0 { ret false } }
+  ret true
+}
+fn main() !io {
+  for n in 1..13 { if prime(n) { print(n); print(" ") } }
+  print("\n")
+}

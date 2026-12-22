@@ -1,0 +1,6 @@
+fn main() !io {
+  x := u8(250)
+  x += 10
+  print(x)
+  print("\n")
+}

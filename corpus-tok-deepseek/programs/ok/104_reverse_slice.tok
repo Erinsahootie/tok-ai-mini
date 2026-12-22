@@ -1,0 +1,10 @@
+fn main() !io {
+    xs := [1, 2, 3, 4, 5]
+    i := 0; j := len(xs) - 1
+    for i < j {
+        t := xs[i]; xs[i] = xs[j]; xs[j] = t
+        i += 1; j -= 1
+    }
+    for x in xs { print(x) }
+    print("\n")
+}

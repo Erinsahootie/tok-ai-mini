@@ -1,0 +1,7 @@
+fn main() !io {
+  n := 900001
+  digits := 0
+  for n > 0 { digits += 1; n = n / 10 }
+  print(digits)
+  print("\n")
+}

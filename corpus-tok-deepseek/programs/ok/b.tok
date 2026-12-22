@@ -1,0 +1,2 @@
+use "math.tok"
+fn b() -> i64 { ret mul(2, 2) }

@@ -1,0 +1,9 @@
+fn main() !io {
+  text := "2048"
+  valid := len(text) > 0
+  for i in 0..len(text) {
+    if text[i] < 48 || text[i] > 57 { valid = false }
+  }
+  print(valid)
+  print("\n")
+}

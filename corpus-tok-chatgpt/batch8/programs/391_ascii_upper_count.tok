@@ -1,0 +1,9 @@
+fn main() !io {
+  text := "Tok LANG 123"
+  count := 0
+  for i in 0..len(text) {
+    if text[i] >= 65 && text[i] <= 90 { count += 1 }
+  }
+  print(count)
+  print("\n")
+}

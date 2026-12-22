@@ -1,0 +1,12 @@
+fn main() !io {
+ w := 4
+ h := 3
+ count := 0
+ for x in 0..w + 1 {
+  for y in 0..h + 1 {
+   if x == 0 || x == w || y == 0 || y == h { count += 1 }
+  }
+ }
+ print(count)
+ print("\n")
+}

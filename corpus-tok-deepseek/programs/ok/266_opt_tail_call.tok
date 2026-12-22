@@ -1,0 +1,5 @@
+fn loop(n:i64) -> i64 {
+    if n == 0 { ret 0 }
+    ret loop(n - 1)
+}
+fn main() !io { print(loop(100000)); print("\n") }

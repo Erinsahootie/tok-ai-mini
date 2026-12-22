@@ -1,0 +1,51 @@
+program,file,title,expected_stdout,expected_exit_code
+201,programs/201.tok,"Count positive, negative, and zero values",3\n3\n2\n,0
+202,programs/202.tok,Count values in an inclusive interval,4\n,0
+203,programs/203.tok,Find the first index matching a target,1\n,0
+204,programs/204.tok,Find the last index matching a target,5\n,0
+205,programs/205.tok,Count adjacent equal pairs,4\n,0
+206,programs/206.tok,Check whether an array is a palindrome,true\n,0
+207,programs/207.tok,Find the longest nondecreasing prefix length,4\n,0
+208,programs/208.tok,Count distinct values in a small array,4\n,0
+209,programs/209.tok,Find the smallest positive missing value in 1 through n,3\n,0
+210,programs/210.tok,Count inversions in a short array,4\n,0
+211,programs/211.tok,Compute the product of even-indexed elements,24\n,0
+212,programs/212.tok,Compute the sum of odd-indexed elements,24\n,0
+213,programs/213.tok,Interleave two equal-length arrays,1\n2\n3\n4\n5\n6\n,0
+214,programs/214.tok,Zip two arrays by addition,4\n7\n10\n13\n,0
+215,programs/215.tok,Compute elementwise absolute differences,5\n5\n0\n8\n,0
+216,programs/216.tok,Build a running product array,2\n6\n6\n24\n48\n,0
+217,programs/217.tok,Build a difference array,4\n5\n-2\n5\n-2\n,0
+218,programs/218.tok,Find the maximum adjacent sum,11\n,0
+219,programs/219.tok,Find the minimum adjacent absolute difference,1\n,0
+220,programs/220.tok,Generate a multiplication table row,7\n14\n21\n28\n35\n,0
+221,programs/221.tok,Count divisors of a number,8\n,0
+222,programs/222.tok,Sum proper divisors,28\n,0
+223,programs/223.tok,Test whether a number is perfect,true\n,0
+224,programs/224.tok,Find the smallest divisor greater than one,7\n,0
+225,programs/225.tok,Compute least common multiple using gcd,90\n,0
+226,programs/226.tok,Count set bits in a nonnegative integer,4\n,0
+227,programs/227.tok,Extract the low four bits,13\n,0
+228,programs/228.tok,Test whether a number is a power of two,true\n,0
+229,programs/229.tok,Pack four small values into one integer,51539\n3\n5\n9\n12\n,0
+230,programs/230.tok,Compute a simple rolling checksum,956\n,0
+231,programs/231.tok,Generate the first ten square numbers,1\n4\n9\n16\n25\n36\n49\n64\n81\n100\n,0
+232,programs/232.tok,Generate triangular numbers through n equals six,1\n3\n6\n10\n15\n21\n,0
+233,programs/233.tok,Count lattice points on a small rectangle boundary,14\n,0
+234,programs/234.tok,Enumerate ordered pairs with a fixed sum,6\n,0
+235,programs/235.tok,Count triples with strictly increasing values,10\n,0
+236,programs/236.tok,Compute binomial coefficient n choose two,36\n,0
+237,programs/237.tok,Compute binomial coefficient n choose three,56\n,0
+238,programs/238.tok,Find the number of two-digit numbers with digit sum nine,9\n,0
+239,programs/239.tok,Reverse the digits of a three-digit number,704\n,0
+240,programs/240.tok,Check whether a number contains a chosen digit,true\n,0
+241,programs/241.tok,Count occurrences of a digit,3\n,0
+242,programs/242.tok,Compute digital root by repeated digit sums,2\n,0
+243,programs/243.tok,Convert a small integer to binary digits in reverse order,1\n0\n1\n1\n,0
+244,programs/244.tok,Evaluate a piecewise integer function,14\n,0
+245,programs/245.tok,Clamp values into the range zero through ten,0\n0\n6\n10\n10\n,0
+246,programs/246.tok,Use a struct to accumulate a rectangle's dimensions,28\n,0
+247,programs/247.tok,Use an enum to represent a simple traffic signal,5\n,0
+248,programs/248.tok,Apply a captured multiplier closure,42\n,0
+249,programs/249.tok,Compose two simple integer functions,18\n,0
+250,programs/250.tok,Use a global counter across function calls,1\n2\n3\n,0

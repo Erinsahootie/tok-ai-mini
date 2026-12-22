@@ -1,0 +1,19 @@
+// 014 str_rot13.tok — rot13 via an arena copy (string data is ro)
+// Expected output:
+// Uryyb, Jbeyq!
+fn main() !io {
+  s := "Hello, World!"
+  buf := alloc(u8, len(s))
+  for i in 0..len(s) {
+    c := s[i]
+    if c >= 'a' && c <= 'z' {
+      buf[i] = 'a' + ((c - 'a' + 13) % 26)
+    } else if c >= 'A' && c <= 'Z' {
+      buf[i] = 'A' + ((c - 'A' + 13) % 26)
+    } else {
+      buf[i] = c
+    }
+  }
+  print(buf)
+  print("\n")
+}

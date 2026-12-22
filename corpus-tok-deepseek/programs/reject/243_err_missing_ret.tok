@@ -1,0 +1,4 @@
+fn f() -> i64 {
+    x := 1
+}
+fn main() !io { print(f()) }

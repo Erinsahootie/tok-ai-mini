@@ -1,0 +1,7 @@
+fn main() !io {
+  s := "red green blue gold"
+  words := 1
+  for ch in s { if ch == ' ' { words += 1 } }
+  print(words)
+  print("\n")
+}

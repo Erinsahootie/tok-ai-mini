@@ -1,0 +1,5 @@
+export fn sum_bytes(xs:[]u8) -> i64 {
+    s := 0
+    for x in xs { s += i64(x) }
+    ret s
+}

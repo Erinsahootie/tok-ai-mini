@@ -1,0 +1,1 @@
+fn main() !io { print(1 << 63); print("\n") }

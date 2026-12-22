@@ -1,0 +1,101 @@
+id,file,expected_stdout,expected_exit_code
+301,301_fibonacci_table.tok,"0 1 1 2 3 5 8 13 21 34 
+",0
+302,302_prime_gap.tok,"2
+",0
+303,303_prime_factor_count.tok,"3
+",0
+304,304_totient_small.tok,"4
+",0
+305,305_perfect_number.tok,"true
+",0
+306,306_abundant_number.tok,"12
+",0
+307,307_lcm_pair.tok,"90
+",0
+308,308_bezout_gcd.tok,"5 1
+",0
+309,309_modular_power.tok,"2
+",0
+310,310_modular_inverse_bruteforce.tok,"15
+",0
+311,311_pascal_triangle_row.tok,"1 5 10 10 5 1 
+",0
+312,312_binomial_coefficient.tok,"56
+",0
+313,313_catalan_number.tok,"42
+",0
+314,314_subset_sum_count.tok,"2
+",0
+315,315_subset_sum_exists.tok,"true
+",0
+316,316_permutation_parity.tok,"1
+",0
+317,317_inversion_count.tok,"8
+",0
+318,318_majority_element.tok,"2
+",0
+319,319_kadane_max_subarray.tok,"6
+",0
+320,320_max_product_subarray.tok,"6
+",0
+321,321_two_sum_indices.tok,"2 3
+",0
+322,322_three_sum_zero_count.tok,"2
+",0
+323,323_sliding_window_sum.tok,"9
+",0
+324,324_sliding_window_min.tok,"1
+",0
+325,325_matrix_transpose.tok,"1 4 |2 5 |3 6 |
+",0
+326,326_matrix_trace.tok,"18
+",0
+327,327_matrix_scalar_add.tok,"6 7 8 9 
+",0
+328,328_matrix_multiply_2x2.tok,"19 22 43 50 
+",0
+329,329_saddle_candidate.tok,"6 2
+",0
+330,330_spiral_boundary_count.tok,"20
+",0
+331,331_graph_degree_sequence.tok,"2 2 3 1 
+",0
+332,332_graph_edge_count.tok,"4
+",0
+333,333_graph_isolated_vertices.tok,"3
+",0
+334,334_graph_triangle_count.tok,"1
+",0
+335,335_graph_path_length.tok,"4
+",0
+336,336_bfs_queue_order.tok,"0 1 2 3 
+",0
+337,337_dfs_stack_order.tok,"0 2 3 1 
+",0
+338,338_graph_component_size.tok,"3
+",0
+339,339_topological_indegree.tok,"0 0 2 2 
+",0
+340,340_ordered_relax_pass.tok,"9
+",0
+341,341_state_machine_steps.tok,"1
+",0
+342,342_debounce_counter.tok,"1
+",0
+343,343_run_detector.tok,"3
+",0
+344,344_event_count_window.tok,"4
+",0
+345,345_circular_buffer_sum.tok,"27
+",0
+346,346_ring_buffer_overwrite.tok,"7 8 6 
+",0
+347,347_tokenize_spaces.tok,"3
+",0
+348,348_string_prefix_equal.tok,"3
+",0
+349,349_string_suffix_equal.tok,"6
+",0
+350,350_batch_total.tok,"70
+",0

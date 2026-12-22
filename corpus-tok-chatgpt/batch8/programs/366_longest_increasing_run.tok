@@ -1,0 +1,11 @@
+fn main() !io {
+  xs := [1, 3, 5, 2, 4, 6, 8, 3]
+  best := 1
+  run := 1
+  for i in 1..len(xs) {
+    if xs[i] > xs[i - 1] { run += 1 } else { run = 1 }
+    if run > best { best = run }
+  }
+  print(best)
+  print("\n")
+}

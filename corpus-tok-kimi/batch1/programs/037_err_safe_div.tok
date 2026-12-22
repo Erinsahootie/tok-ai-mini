@@ -1,0 +1,41 @@
+// 037 err_safe_div.tok — checked division returning !i64
+// Expected output:
+// 65
+// caught 1
+fn safe_div(a:i64, b:i64) -> !i64 {
+  if b == 0 {
+    ret err(1)
+  }
+  ret ok(a / b)
+}
+
+fn run() -> !i64 {
+  x := safe_div(100, 4)?
+  y := safe_div(1000, x)?
+  ret ok(y + x)
+}
+
+fn main() !io {
+  match run() {
+    Ok(v) => {
+      print(v)
+      print("\n")
+    }
+    Err(e) => {
+      print("err ")
+      print(e)
+      print("\n")
+    }
+  }
+  match safe_div(5, 0) {
+    Ok(v) => {
+      print(v)
+      print("\n")
+    }
+    Err(e) => {
+      print("caught ")
+      print(e)
+      print("\n")
+    }
+  }
+}

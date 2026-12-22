@@ -1,0 +1,3 @@
+use "a.tok"
+use "b.tok"
+fn main() !io { print(a() + b()); print("\n") }

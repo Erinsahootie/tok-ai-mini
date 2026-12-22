@@ -1,0 +1,2 @@
+extern fn f(a:i64,b:i64,c:i64,d:i64,e:i64,g:i64,h:i64) -> i64
+fn main() !io { print(f(1,2,3,4,5,6,7)); print("\n") }

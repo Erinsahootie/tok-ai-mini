@@ -1,0 +1,15 @@
+fn main() !io {
+  xs := [3, 2, 7, 10, 12, 7]
+  prev2 := 0
+  prev1 := 0
+  for x in xs {
+    take := prev2 + x
+    skip := prev1
+    best := skip
+    if take > best { best = take }
+    prev2 = prev1
+    prev1 = best
+  }
+  print(prev1)
+  print("\n")
+}

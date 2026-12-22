@@ -1,0 +1,1 @@
+fn main() !io { eprint("to stderr\n") }

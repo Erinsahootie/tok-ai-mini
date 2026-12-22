@@ -1,0 +1,8 @@
+enum Opt { Some(i64), None }
+fn unwrap(o:Opt) -> i64 {
+    ret match o {
+        Some(v) => v,
+        None => 0
+    }
+}
+fn main() !io { print(unwrap(Opt.Some(7))); print("\n") }

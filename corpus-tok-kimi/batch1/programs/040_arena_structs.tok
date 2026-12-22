@@ -1,0 +1,26 @@
+// 040 arena_structs.tok — arena array of structs; copy stays independent
+// Expected output:
+// 6
+// 32
+struct Pt {
+  x:i64,
+  y:i64
+}
+
+fn main() !io {
+  ps := alloc(Pt, 4)
+  for i in 0..4 {
+    ps[i].x = i * 3
+    ps[i].y = i * i
+  }
+  sum := 0
+  for p in ps {
+    sum += p.x + p.y
+  }
+  q := ps[2]
+  q.x = 99
+  print(ps[2].x)
+  print("\n")
+  print(sum)
+  print("\n")
+}

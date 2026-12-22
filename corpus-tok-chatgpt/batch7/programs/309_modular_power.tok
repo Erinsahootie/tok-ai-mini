@@ -1,0 +1,13 @@
+fn main() !io {
+  base := 7
+  exponent := 13
+  modulus := 11
+  result := 1
+  for exponent > 0 {
+    if exponent % 2 == 1 { result = result * base % modulus }
+    base = base * base % modulus
+    exponent = exponent / 2
+  }
+  print(result)
+  print("\n")
+}

@@ -1,0 +1,6 @@
+fn total(xs:[]i64) -> i64 {
+    s := 0
+    for x in xs { s += x }
+    ret s
+}
+fn main() !io { print(total([1,2,3,4,5])); print("\n") }

@@ -1,0 +1,6 @@
+fn main() !io {
+  base := 10
+  add := fn(x:i64) -> i64 { ret x + base }
+  print(add(7))
+  print("\n")
+}

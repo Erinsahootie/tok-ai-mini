@@ -1,0 +1,35 @@
+// 008 ds_linked_list.tok — linked list built from index-linked struct slice
+// Expected output:
+// 55 44 33 22 11 0 
+// 2
+struct Node {
+  v:i64,
+  next:i64
+}
+
+fn main() !io {
+  nodes := alloc(Node, 6)
+  head := -1
+  for i in 0..6 {
+    nodes[i].v = i * 11
+    nodes[i].next = head
+    head = i
+  }
+  t := head
+  for t != -1 {
+    print(nodes[t].v)
+    print(" ")
+    t = nodes[t].next
+  }
+  print("\n")
+  t2 := head
+  idx := 0
+  found := -1
+  for t2 != -1 {
+    if nodes[t2].v == 33 { found = idx }
+    t2 = nodes[t2].next
+    idx += 1
+  }
+  print(found)
+  print("\n")
+}

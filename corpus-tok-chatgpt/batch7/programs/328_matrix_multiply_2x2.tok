@@ -1,0 +1,13 @@
+fn main() !io {
+  a := [1, 2, 3, 4]
+  b := [5, 6, 7, 8]
+  for r in 0..2 {
+    for c in 0..2 {
+      sum := 0
+      for k in 0..2 { sum += a[r * 2 + k] * b[k * 2 + c] }
+      print(sum)
+      print(" ")
+    }
+  }
+  print("\n")
+}

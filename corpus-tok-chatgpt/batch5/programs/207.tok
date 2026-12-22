@@ -1,0 +1,18 @@
+fn main() !io {
+ xs := alloc(i64, 7)
+ xs[0] = 2
+ xs[1] = 2
+ xs[2] = 4
+ xs[3] = 6
+ xs[4] = 5
+ xs[5] = 8
+ xs[6] = 9
+ n := 1
+ for i in 1..len(xs) {
+  if xs[i] >= xs[i - 1] {
+   if n == i { n += 1 }
+  }
+ }
+ print(n)
+ print("\n")
+}

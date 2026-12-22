@@ -1,0 +1,5 @@
+fn main() !io {
+  s := "tok language"
+  print(len(s))
+  print("\n")
+}

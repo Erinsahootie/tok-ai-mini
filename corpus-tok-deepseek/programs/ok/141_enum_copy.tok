@@ -1,0 +1,9 @@
+enum Opt { Some(i64), None }
+fn main() !io {
+    a := Opt.Some(5)
+    b := a
+    match b {
+        Some(v) => { print(v); print("\n") }
+        None => { print("n\n") }
+    }
+}

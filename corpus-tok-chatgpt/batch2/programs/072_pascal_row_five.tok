@@ -1,0 +1,12 @@
+fn main() !io {
+  row := [1, 0, 0, 0, 0, 0]
+  for n in 0..5 {
+    j := n + 1
+    for j > 0 {
+      row[j] += row[j - 1]
+      j -= 1
+    }
+  }
+  for i in 0..6 { print(row[i]); print(" ") }
+  print("\n")
+}

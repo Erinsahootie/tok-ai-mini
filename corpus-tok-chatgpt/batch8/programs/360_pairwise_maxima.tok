@@ -1,0 +1,10 @@
+fn main() !io {
+  a := [8, 3, 9, 4]
+  b := [5, 7, 2, 6]
+  total := 0
+  for i in 0..len(a) {
+    if a[i] > b[i] { total += a[i] } else { total += b[i] }
+  }
+  print(total)
+  print("\n")
+}

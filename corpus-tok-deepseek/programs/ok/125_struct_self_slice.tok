@@ -1,0 +1,5 @@
+struct Node { v:i64, next:[]Node }
+fn main() !io {
+    n := Node{v:1, next:[]}
+    print(n.v); print("\n")
+}

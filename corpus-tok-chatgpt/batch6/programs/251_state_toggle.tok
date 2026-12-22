@@ -1,0 +1,8 @@
+fn main() !io {
+  state := 0
+  for i in 0..7 {
+    if state == 0 { state = 1 } else { state = 0 }
+  }
+  print(state)
+  print("\n")
+}

@@ -1,0 +1,1 @@
+fn main() !io { x := 42; print(~~x); print("\n") }

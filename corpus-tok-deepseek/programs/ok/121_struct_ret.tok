@@ -1,0 +1,6 @@
+struct Point { x:i64, y:i64 }
+fn mk(x:i64, y:i64) -> Point { ret Point{x:x, y:y} }
+fn main() !io {
+    p := mk(2, 3)
+    print(p.x); print("\n")
+}

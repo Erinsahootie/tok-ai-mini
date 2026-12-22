@@ -1,0 +1,6 @@
+fn main() !io {
+  s := "50821"
+  ok := true
+  for c in s { if c < 48 || c > 57 { ok = false } }
+  if ok { print("digits\n") } else { print("other\n") }
+}

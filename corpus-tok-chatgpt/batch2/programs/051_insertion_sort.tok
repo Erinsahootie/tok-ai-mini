@@ -1,0 +1,14 @@
+fn main() !io {
+  xs := [9, 3, 7, 1, 5]
+  for i in 1..len(xs) {
+    key := xs[i]
+    j := i
+    for j > 0 && xs[j - 1] > key {
+      xs[j] = xs[j - 1]
+      j -= 1
+    }
+    xs[j] = key
+  }
+  for x in xs { print(x); print(" ") }
+  print("\n")
+}

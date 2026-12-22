@@ -1,0 +1,7 @@
+fn main() !io {
+  hours := 2
+  minutes := 45
+  total := hours * 60 + minutes
+  print(total)
+  print("\n")
+}

@@ -1,0 +1,101 @@
+id,file,title,expected_stdout,expected_exit_code
+151,151.tok,Count set bits by repeated division,"4
+",0
+152,152.tok,Find the first power of two above a threshold,"128
+",0
+153,153.tok,Compute integer square root by binary search,"9
+",0
+154,154.tok,Euclidean remainder normalization,"3
+",0
+155,155.tok,Count divisors,"9
+",0
+156,156.tok,Check perfect number,"perfect
+",0
+157,157.tok,Find amicable pair sum,"amicable
+",0
+158,158.tok,Generate multiplication table row,"7 14 21 28 35 42 49 56 63 70 
+",0
+159,159.tok,Sum of squares,"55
+",0
+160,160.tok,Sum of odd numbers in interval,"100
+",0
+161,161.tok,Count trailing zero bits,"3
+",0
+162,162.tok,Extract byte-sized hexadecimal nibbles,"10 15
+",0
+163,163.tok,Rotate a 8-bit value left by two,"54
+",0
+164,164.tok,Compute population parity,"even
+",0
+165,165.tok,Interleave two integer sequences,"12 34 56 
+",0
+166,166.tok,Find longest nondecreasing prefix,"3
+",0
+167,167.tok,Count local maxima,"3
+",0
+168,168.tok,Find first index of target,"1
+",0
+169,169.tok,Count distinct adjacent transitions,"3
+",0
+170,170.tok,Find minimum absolute difference,"3
+",0
+171,171.tok,Compute weighted checksum,"46
+",0
+172,172.tok,Find median of five values by sorting,"5
+",0
+173,173.tok,Compute array range,"22
+",0
+174,174.tok,Count values in a closed interval,"4
+",0
+175,175.tok,Find index of minimum value,"3
+",0
+176,176.tok,Compute prefix maximums,"4 4 9 9 9 
+",0
+177,177.tok,Count pairs with equal values,"4
+",0
+178,178.tok,Find majority candidate and verify,"3
+",0
+179,179.tok,Calculate matrix main diagonal sum,"13
+",0
+180,180.tok,Calculate matrix anti-diagonal sum,"19
+",0
+181,181.tok,Transpose a 2 by 3 matrix,"1 4 2 5 3 6 
+",0
+182,182.tok,Compute row sums of a matrix,"6 15 
+",0
+183,183.tok,Compute column sums of a matrix,"5 7 9 
+",0
+184,184.tok,Check whether a matrix is symmetric,"symmetric
+",0
+185,185.tok,Compute triangular number iteratively,"325
+",0
+186,186.tok,Compute binomial coefficient,"15
+",0
+187,187.tok,Count ways with one or two steps,"34
+",0
+188,188.tok,Compute digital root,"2
+",0
+189,189.tok,Check whether number is a power of three,"yes
+",0
+190,190.tok,Find greatest power of three not exceeding limit,"243
+",0
+191,191.tok,Compute integer exponentiation by squaring,"243
+",0
+192,192.tok,Compute gcd of a list,"42
+",0
+193,193.tok,Find least common multiple,"90
+",0
+194,194.tok,Count primes up to a limit,"10
+",0
+195,195.tok,Find next prime after a value,"31
+",0
+196,196.tok,Count vowels in lowercase ASCII text,"5
+",0
+197,197.tok,Count words separated by spaces,"3
+",0
+198,198.tok,Check whether ASCII text is all digits,"digits
+",0
+199,199.tok,Compute string byte checksum,"302
+",0
+200,200.tok,Convert lowercase ASCII to uppercase,"84 79 75 
+",0

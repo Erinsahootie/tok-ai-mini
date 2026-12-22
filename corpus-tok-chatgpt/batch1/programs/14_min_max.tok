@@ -1,0 +1,10 @@
+fn main() !io {
+  xs := [12, -3, 8, 0, 19, 5]
+  lo := xs[0]
+  hi := xs[0]
+  for x in xs {
+    if x < lo { lo = x }
+    if x > hi { hi = x }
+  }
+  print(lo); print(" "); print(hi); print("\n")
+}

@@ -1,0 +1,5 @@
+fn main() !io {
+    b := alloc(u8, 5)
+    for i in 0..5 { b[i] = u8(65 + i) }
+    print(b); print("\n")
+}

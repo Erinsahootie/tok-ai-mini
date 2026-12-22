@@ -1,0 +1,7 @@
+struct Pair { left:i64, right:i64 }
+fn main() !io {
+  ps := [Pair{left:2, right:7}, Pair{left:4, right:9}]
+  total := 0
+  for p in ps { total += p.left + p.right }
+  print(total); print("\n")
+}

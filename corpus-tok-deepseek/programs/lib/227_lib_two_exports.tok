@@ -1,0 +1,2 @@
+export fn one() -> i64 { ret 1 }
+export fn two() -> i64 { ret 2 }

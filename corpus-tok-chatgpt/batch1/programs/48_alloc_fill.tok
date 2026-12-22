@@ -1,0 +1,6 @@
+fn main() !io {
+  xs := alloc(i64, 5)
+  for i in 0..len(xs) { xs[i] = (i + 1) * (i + 1) }
+  for x in xs { print(x); print(" ") }
+  print("\n")
+}

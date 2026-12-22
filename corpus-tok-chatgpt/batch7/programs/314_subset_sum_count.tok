@@ -1,0 +1,12 @@
+fn main() !io {
+  xs := [1, 2, 3, 4]
+  target := 5
+  count := 0
+  for mask in 0..16 {
+    sum := 0
+    for i in 0..4 { if (mask & (1 << i)) != 0 { sum += xs[i] } }
+    if sum == target { count += 1 }
+  }
+  print(count)
+  print("\n")
+}

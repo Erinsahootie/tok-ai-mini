@@ -1,0 +1,6 @@
+fn main() !io {
+  print(sqrt(144.0) == 12.0)
+  print(" ")
+  print(sqrt(2.0) > 1.4)
+  print("\n")
+}

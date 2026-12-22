@@ -1,0 +1,4 @@
+fn main() !io {
+  x := 3
+  print(x << 4); print(" "); print((x << 4) >> 2); print(" "); print(255 & 0xff); print("\n")
+}

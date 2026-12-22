@@ -1,0 +1,65 @@
+// 021 date_weekday.tok — weekday from civil date algorithm
+// Expected output:
+// 2000-1-1 = Saturday
+// 2024-2-29 = Thursday
+// 1999-12-31 = Friday
+// 2026-12-22 = Tuesday
+fn mod7(x:i64) -> i64 {
+  r := x % 7
+  if r < 0 {
+    r += 7
+  }
+  ret r
+}
+
+fn days_from_civil(y:i64, m:i64, d:i64) -> i64 {
+  yy := y
+  if m <= 2 {
+    yy -= 1
+  }
+  era := yy / 400
+  yoe := yy - era * 400
+  mp := m + 9
+  if mp >= 12 {
+    mp -= 12
+  }
+  doy := (153 * mp + 2) / 5 + d - 1
+  doe := yoe * 365 + yoe / 4 - yoe / 100 + doy
+  ret era * 146097 + doe - 719468
+}
+
+fn weekday_name(w:i64) !io {
+  if w == 0 {
+    print("Sunday")
+  } else if w == 1 {
+    print("Monday")
+  } else if w == 2 {
+    print("Tuesday")
+  } else if w == 3 {
+    print("Wednesday")
+  } else if w == 4 {
+    print("Thursday")
+  } else if w == 5 {
+    print("Friday")
+  } else {
+    print("Saturday")
+  }
+}
+
+fn show(y:i64, m:i64, d:i64) !io {
+  print(y)
+  print("-")
+  print(m)
+  print("-")
+  print(d)
+  print(" = ")
+  weekday_name(mod7(days_from_civil(y, m, d) + 4))
+  print("\n")
+}
+
+fn main() !io {
+  show(2000, 1, 1)
+  show(2024, 2, 29)
+  show(1999, 12, 31)
+  show(2026, 12, 22)
+}

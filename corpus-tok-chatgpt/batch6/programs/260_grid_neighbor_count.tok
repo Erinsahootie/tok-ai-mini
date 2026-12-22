@@ -1,0 +1,13 @@
+fn main() !io {
+  rows := 4
+  cols := 5
+  r := 2
+  c := 3
+  n := 0
+  if r > 0 { n += 1 }
+  if r + 1 < rows { n += 1 }
+  if c > 0 { n += 1 }
+  if c + 1 < cols { n += 1 }
+  print(n)
+  print("\n")
+}

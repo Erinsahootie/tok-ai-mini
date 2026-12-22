@@ -1,0 +1,5 @@
+struct Named { name:[]u8, n:i64 }
+fn main() !io {
+    x := Named{name:"tok", n:3}
+    print(x.name); print("\n")
+}

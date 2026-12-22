@@ -1,0 +1,4 @@
+fn main() !io {
+    m := arena_mark()
+    print(m >= 0); print("\n")
+}

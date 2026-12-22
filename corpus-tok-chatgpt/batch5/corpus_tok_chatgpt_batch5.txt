@@ -1,0 +1,748 @@
+<tok>
+// chatgpt/batch5/201.tok
+fn main() !io {
+ xs := alloc(i64, 8)
+ xs[0] = 4
+ xs[1] = -2
+ xs[2] = 0
+ xs[3] = 7
+ xs[4] = -5
+ xs[5] = 0
+ xs[6] = 3
+ xs[7] = -1
+ pos := 0
+ neg := 0
+ zero := 0
+ for x in xs {
+  if x > 0 { pos += 1 }
+  else if x < 0 { neg += 1 }
+  else { zero += 1 }
+ }
+ print(pos)
+ print("\n")
+ print(neg)
+ print("\n")
+ print(zero)
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/202.tok
+fn main() !io {
+ xs := alloc(i64, 7)
+ xs[0] = 2
+ xs[1] = 5
+ xs[2] = 8
+ xs[3] = 5
+ xs[4] = 1
+ xs[5] = 9
+ xs[6] = 5
+ count := 0
+ for x in xs {
+  if x >= 5 {
+   if x <= 8 { count += 1 }
+  }
+ }
+ print(count)
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/203.tok
+fn main() !io {
+ xs := alloc(i64, 6)
+ xs[0] = 8
+ xs[1] = 3
+ xs[2] = 6
+ xs[3] = 3
+ xs[4] = 9
+ xs[5] = 3
+ target := 3
+ found := -1
+ for i in 0..len(xs) {
+  if found == -1 {
+   if xs[i] == target { found = i }
+  }
+ }
+ print(found)
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/204.tok
+fn main() !io {
+ xs := alloc(i64, 6)
+ xs[0] = 8
+ xs[1] = 3
+ xs[2] = 6
+ xs[3] = 3
+ xs[4] = 9
+ xs[5] = 3
+ found := -1
+ for i in 0..len(xs) {
+  if xs[i] == 3 { found = i }
+ }
+ print(found)
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/205.tok
+fn main() !io {
+ xs := alloc(i64, 8)
+ xs[0] = 1
+ xs[1] = 1
+ xs[2] = 2
+ xs[3] = 2
+ xs[4] = 2
+ xs[5] = 4
+ xs[6] = 4
+ xs[7] = 5
+ count := 0
+ for i in 1..len(xs) {
+  if xs[i] == xs[i - 1] { count += 1 }
+ }
+ print(count)
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/206.tok
+fn main() !io {
+ xs := alloc(i64, 5)
+ xs[0] = 4
+ xs[1] = 7
+ xs[2] = 9
+ xs[3] = 7
+ xs[4] = 4
+ same := true
+ for i in 0..3 {
+  if xs[i] != xs[len(xs) - 1 - i] { same = false }
+ }
+ print(same)
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/207.tok
+fn main() !io {
+ xs := alloc(i64, 7)
+ xs[0] = 2
+ xs[1] = 2
+ xs[2] = 4
+ xs[3] = 6
+ xs[4] = 5
+ xs[5] = 8
+ xs[6] = 9
+ n := 1
+ for i in 1..len(xs) {
+  if xs[i] >= xs[i - 1] {
+   if n == i { n += 1 }
+  }
+ }
+ print(n)
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/208.tok
+fn main() !io {
+ xs := alloc(i64, 7)
+ xs[0] = 4
+ xs[1] = 2
+ xs[2] = 4
+ xs[3] = 7
+ xs[4] = 2
+ xs[5] = 9
+ xs[6] = 7
+ distinct := 0
+ for i in 0..len(xs) {
+  seen := false
+  for j in 0..i {
+   if xs[j] == xs[i] { seen = true }
+  }
+  if !seen { distinct += 1 }
+ }
+ print(distinct)
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/209.tok
+fn main() !io {
+ xs := alloc(i64, 5)
+ xs[0] = 1
+ xs[1] = 2
+ xs[2] = 4
+ xs[3] = 5
+ xs[4] = 6
+ missing := 1
+ for x in xs {
+  if x == missing { missing += 1 }
+ }
+ print(missing)
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/210.tok
+fn main() !io {
+ xs := alloc(i64, 4)
+ xs[0] = 4
+ xs[1] = 1
+ xs[2] = 3
+ xs[3] = 2
+ count := 0
+ for i in 0..len(xs) {
+  for j in i + 1..len(xs) {
+   if xs[i] > xs[j] { count += 1 }
+  }
+ }
+ print(count)
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/211.tok
+fn main() !io {
+ xs := alloc(i64, 6)
+ xs[0] = 2
+ xs[1] = 9
+ xs[2] = 3
+ xs[3] = 8
+ xs[4] = 4
+ xs[5] = 7
+ product := 1
+ for i in 0..len(xs) {
+  if i % 2 == 0 { product *= xs[i] }
+ }
+ print(product)
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/212.tok
+fn main() !io {
+ xs := alloc(i64, 6)
+ xs[0] = 2
+ xs[1] = 9
+ xs[2] = 3
+ xs[3] = 8
+ xs[4] = 4
+ xs[5] = 7
+ total := 0
+ for i in 0..len(xs) {
+  if i % 2 == 1 { total += xs[i] }
+ }
+ print(total)
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/213.tok
+fn main() !io {
+ a := alloc(i64, 3)
+ b := alloc(i64, 3)
+ a[0] = 1
+ a[1] = 3
+ a[2] = 5
+ b[0] = 2
+ b[1] = 4
+ b[2] = 6
+ out := alloc(i64, 6)
+ for i in 0..3 {
+  out[2 * i] = a[i]
+  out[2 * i + 1] = b[i]
+ }
+ for x in out { print(x); print("\n") }
+}
+
+<tok>
+// chatgpt/batch5/214.tok
+fn main() !io {
+ a := alloc(i64, 4)
+ b := alloc(i64, 4)
+ out := alloc(i64, 4)
+ a[0] = 3
+ a[1] = 5
+ a[2] = 7
+ a[3] = 9
+ b[0] = 1
+ b[1] = 2
+ b[2] = 3
+ b[3] = 4
+ for i in 0..4 { out[i] = a[i] + b[i] }
+ for x in out { print(x); print("\n") }
+}
+
+<tok>
+// chatgpt/batch5/215.tok
+fn main() !io {
+ a := alloc(i64, 4)
+ b := alloc(i64, 4)
+ a[0] = 8
+ a[1] = 2
+ a[2] = 5
+ a[3] = 1
+ b[0] = 3
+ b[1] = 7
+ b[2] = 5
+ b[3] = 9
+ for i in 0..4 {
+  d := a[i] - b[i]
+  if d < 0 { d = 0 - d }
+  print(d)
+  print("\n")
+ }
+}
+
+<tok>
+// chatgpt/batch5/216.tok
+fn main() !io {
+ xs := alloc(i64, 5)
+ out := alloc(i64, 5)
+ xs[0] = 2
+ xs[1] = 3
+ xs[2] = 1
+ xs[3] = 4
+ xs[4] = 2
+ product := 1
+ for i in 0..5 {
+  product *= xs[i]
+  out[i] = product
+ }
+ for x in out { print(x); print("\n") }
+}
+
+<tok>
+// chatgpt/batch5/217.tok
+fn main() !io {
+ xs := alloc(i64, 5)
+ xs[0] = 4
+ xs[1] = 9
+ xs[2] = 7
+ xs[3] = 12
+ xs[4] = 10
+ print(xs[0])
+ print("\n")
+ for i in 1..5 { print(xs[i] - xs[i - 1]); print("\n") }
+}
+
+<tok>
+// chatgpt/batch5/218.tok
+fn main() !io {
+ xs := alloc(i64, 5)
+ xs[0] = 4
+ xs[1] = 1
+ xs[2] = 8
+ xs[3] = 3
+ xs[4] = 6
+ best := xs[0] + xs[1]
+ for i in 1..4 {
+  s := xs[i] + xs[i + 1]
+  if s > best { best = s }
+ }
+ print(best)
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/219.tok
+fn main() !io {
+ xs := alloc(i64, 5)
+ xs[0] = 4
+ xs[1] = 10
+ xs[2] = 9
+ xs[3] = 15
+ xs[4] = 14
+ best := 1000000
+ for i in 1..5 {
+  d := xs[i] - xs[i - 1]
+  if d < 0 { d = 0 - d }
+  if d < best { best = d }
+ }
+ print(best)
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/220.tok
+fn main() !io {
+ n := 7
+ for i in 1..6 { print(n * i); print("\n") }
+}
+
+<tok>
+// chatgpt/batch5/221.tok
+fn main() !io {
+ n := 24
+ count := 0
+ for d in 1..n + 1 {
+  if n % d == 0 { count += 1 }
+ }
+ print(count)
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/222.tok
+fn main() !io {
+ n := 28
+ total := 0
+ for d in 1..n {
+  if n % d == 0 { total += d }
+ }
+ print(total)
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/223.tok
+fn main() !io {
+ n := 28
+ total := 0
+ for d in 1..n {
+  if n % d == 0 { total += d }
+ }
+ print(total == n)
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/224.tok
+fn main() !io {
+ n := 91
+ answer := n
+ for d in 2..n {
+  if answer == n {
+   if n % d == 0 { answer = d }
+  }
+ }
+ print(answer)
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/225.tok
+fn gcd(a:i64, b:i64) -> i64 {
+ x := a
+ y := b
+ for y != 0 {
+  r := x % y
+  x = y
+  y = r
+ }
+ ret x
+}
+fn main() !io {
+ a := 18
+ b := 30
+ print((a / gcd(a, b)) * b)
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/226.tok
+fn main() !io {
+ x := 45
+ count := 0
+ for i in 0..64 {
+  if (x & (1 << i)) != 0 { count += 1 }
+ }
+ print(count)
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/227.tok
+fn main() !io {
+ x := 173
+ print(x & 15)
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/228.tok
+fn main() !io {
+ x := 64
+ print(x > 0 && (x & (x - 1)) == 0)
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/229.tok
+fn main() !io {
+ a := 3
+ b := 5
+ c := 9
+ d := 12
+ packed := a | (b << 4) | (c << 8) | (d << 12)
+ print(packed)
+ print("\n")
+ print(packed & 15)
+ print("\n")
+ print((packed >> 4) & 15)
+ print("\n")
+ print((packed >> 8) & 15)
+ print("\n")
+ print((packed >> 12) & 15)
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/230.tok
+fn main() !io {
+ xs := alloc(i64, 5)
+ xs[0] = 12
+ xs[1] = 7
+ xs[2] = 25
+ xs[3] = 4
+ xs[4] = 18
+ h := 0
+ for x in xs { h = (h * 31 + x) % 1000 }
+ print(h)
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/231.tok
+fn main() !io {
+ for i in 1..11 { print(i * i); print("\n") }
+}
+
+<tok>
+// chatgpt/batch5/232.tok
+fn main() !io {
+ total := 0
+ for i in 1..7 {
+  total += i
+  print(total)
+  print("\n")
+ }
+}
+
+<tok>
+// chatgpt/batch5/233.tok
+fn main() !io {
+ w := 4
+ h := 3
+ count := 0
+ for x in 0..w + 1 {
+  for y in 0..h + 1 {
+   if x == 0 || x == w || y == 0 || y == h { count += 1 }
+  }
+ }
+ print(count)
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/234.tok
+fn main() !io {
+ count := 0
+ for a in 0..6 {
+  for b in 0..6 {
+   if a + b == 5 { count += 1 }
+  }
+ }
+ print(count)
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/235.tok
+fn main() !io {
+ count := 0
+ for a in 0..5 {
+  for b in a + 1..5 {
+   for c in b + 1..5 { count += 1 }
+  }
+ }
+ print(count)
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/236.tok
+fn main() !io {
+ n := 9
+ print((n * (n - 1)) / 2)
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/237.tok
+fn main() !io {
+ n := 8
+ print((n * (n - 1) * (n - 2)) / 6)
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/238.tok
+fn main() !io {
+ count := 0
+ for n in 10..100 {
+  tens := n / 10
+  ones := n % 10
+  if tens + ones == 9 { count += 1 }
+ }
+ print(count)
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/239.tok
+fn main() !io {
+ n := 407
+ reversed := 0
+ for i in 0..3 {
+  reversed = reversed * 10 + n % 10
+  n = n / 10
+ }
+ print(reversed)
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/240.tok
+fn main() !io {
+ n := 58243
+ target := 8
+ found := false
+ for i in 0..5 {
+  if n % 10 == target { found = true }
+  n = n / 10
+ }
+ print(found)
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/241.tok
+fn main() !io {
+ n := 505050
+ count := 0
+ for i in 0..6 {
+  if n % 10 == 5 { count += 1 }
+  n = n / 10
+ }
+ print(count)
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/242.tok
+fn main() !io {
+ n := 9875
+ for step in 0..3 {
+  sum := 0
+  for n > 0 {
+   sum += n % 10
+   n = n / 10
+  }
+  n = sum
+ }
+ print(n)
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/243.tok
+fn main() !io {
+ n := 13
+ for i in 0..4 {
+  print(n % 2)
+  print("\n")
+  n = n / 2
+ }
+}
+
+<tok>
+// chatgpt/batch5/244.tok
+fn main() !io {
+ x := -7
+ y := 0
+ if x < 0 { y = 0 - x * 2 }
+ else if x == 0 { y = 0 }
+ else { y = x * 2 }
+ print(y)
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/245.tok
+fn main() !io {
+ xs := alloc(i64, 5)
+ xs[0] = -3
+ xs[1] = 0
+ xs[2] = 6
+ xs[3] = 12
+ xs[4] = 10
+ for i in 0..5 {
+  if xs[i] < 0 { xs[i] = 0 }
+  if xs[i] > 10 { xs[i] = 10 }
+  print(xs[i])
+  print("\n")
+ }
+}
+
+<tok>
+// chatgpt/batch5/246.tok
+struct Rect { w:i64, h:i64 }
+fn area(r:Rect) -> i64 { ret r.w * r.h }
+fn main() !io {
+ r := Rect{w:7, h:4}
+ print(area(r))
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/247.tok
+enum Signal { Red, Yellow, Green }
+fn duration(s:Signal) -> i64 {
+ ret match s {
+  Red => 30,
+  Yellow => 5,
+  Green => 25
+ }
+}
+fn main() !io {
+ print(duration(Signal.Yellow))
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/248.tok
+fn main() !io {
+ factor := 6
+ scale := fn(x:i64) -> i64 { ret x * factor }
+ print(scale(7))
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/249.tok
+fn main() !io {
+ add_two := fn(x:i64) -> i64 { ret x + 2 }
+ triple := fn(x:i64) -> i64 { ret x * 3 }
+ x := 4
+ print(triple(add_two(x)))
+ print("\n")
+}
+
+<tok>
+// chatgpt/batch5/250.tok
+count := 0
+fn next() -> i64 {
+ count += 1
+ ret count
+}
+fn main() !io {
+ print(next())
+ print("\n")
+ print(next())
+ print("\n")
+ print(next())
+ print("\n")
+}

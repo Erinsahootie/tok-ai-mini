@@ -1,0 +1,7 @@
+fn main() !io {
+    s := "  hi  "
+    lo := 0; hi := len(s)
+    for lo < hi && s[lo] == ' ' { lo += 1 }
+    for hi > lo && s[hi - 1] == ' ' { hi -= 1 }
+    print(sub(s, lo, hi)); print("\n")
+}

@@ -1,0 +1,6 @@
+fn main() !io {
+  print(trunc(4.9) == 4.0)
+  print(" ")
+  print(trunc(-4.9) == -4.0)
+  print("\n")
+}

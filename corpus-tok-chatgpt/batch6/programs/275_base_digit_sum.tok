@@ -1,0 +1,7 @@
+fn main() !io {
+  n := 255
+  s := 0
+  for n > 0 { s += n % 16; n = n / 16 }
+  print(s)
+  print("\n")
+}

@@ -1,0 +1,29 @@
+// 048 matrix_multiply.tok — 2x3 times 3x2 matrix multiply
+// Expected output:
+// 58 64 
+// 139 154 
+fn at(m:[]i64, cols:i64, r:i64, c:i64) -> i64 {
+  ret m[r * cols + c]
+}
+
+fn main() !io {
+  a := [1, 2, 3, 4, 5, 6]
+  b := [7, 8, 9, 10, 11, 12]
+  cc := alloc(i64, 4)
+  for r in 0..2 {
+    for c in 0..2 {
+      s := 0
+      for k in 0..3 {
+        s += at(a, 3, r, k) * at(b, 2, k, c)
+      }
+      cc[r * 2 + c] = s
+    }
+  }
+  for r in 0..2 {
+    for c in 0..2 {
+      print(cc[r * 2 + c])
+      print(" ")
+    }
+    print("\n")
+  }
+}

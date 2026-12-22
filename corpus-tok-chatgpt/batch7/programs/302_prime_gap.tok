@@ -1,0 +1,7 @@
+fn main() !io {
+  a := 29
+  b := 31
+  gap := b - a
+  print(gap)
+  print("\n")
+}

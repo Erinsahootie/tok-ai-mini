@@ -1,0 +1,4 @@
+fn main() !io {
+    n := nargs()
+    if n > 0 { print(arg(0)); print("\n") }
+}

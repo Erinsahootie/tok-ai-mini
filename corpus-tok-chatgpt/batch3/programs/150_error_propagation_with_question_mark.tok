@@ -1,0 +1,15 @@
+fn positive(x:i64) -> !i64 {
+  if x < 0 { ret err(2) }
+  ret ok(x)
+}
+fn doubled(x:i64) -> !i64 {
+  v := positive(x)?
+  ret ok(v * 2)
+}
+fn main() !io {
+  match doubled(11) {
+    Ok(v) => print(v),
+    Err(code) => print(code)
+  }
+  print("\n")
+}

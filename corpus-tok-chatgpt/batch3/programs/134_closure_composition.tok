@@ -1,0 +1,7 @@
+fn main() !io {
+  double := fn(x:i64) -> i64 { ret x * 2 }
+  plus_one := fn(x:i64) -> i64 { ret x + 1 }
+  composed := fn(x:i64) -> i64 { ret plus_one(double(x)) }
+  print(composed(8))
+  print("\n")
+}

@@ -1,0 +1,10 @@
+fn main() !io {
+  ax := 0
+  ay := 0
+  bx := 3
+  by := 4
+  dx := ax - bx
+  dy := ay - by
+  print(dx * dx + dy * dy == 25)
+  print("\n")
+}

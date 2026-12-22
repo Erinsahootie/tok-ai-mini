@@ -1,0 +1,2 @@
+fn add3(a:i64, b:i64, c:i64) -> i64 { ret a + b + c }
+fn main() !io { print(add3(1, 2, 3)); print("\n") }

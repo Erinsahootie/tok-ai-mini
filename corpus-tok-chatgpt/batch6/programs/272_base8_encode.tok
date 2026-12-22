@@ -1,0 +1,12 @@
+fn main() !io {
+  n := 83
+  digits := alloc(i64, 8)
+  k := 0
+  for n > 0 {
+    digits[k] = n % 8
+    n = n / 8
+    k += 1
+  }
+  for i in 0..k { print(digits[k - 1 - i]) }
+  print("\n")
+}

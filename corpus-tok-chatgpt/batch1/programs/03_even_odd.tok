@@ -1,0 +1,6 @@
+fn main() !io {
+  for n in 1..7 {
+    if n % 2 == 0 { print("E") } else { print("O") }
+  }
+  print("\n")
+}

@@ -1,0 +1,49 @@
+// 022 date_leap_years.tok — leap year rules + century counts
+// Expected output:
+// 1900 no
+// 2000 yes
+// 2100 no
+// 2400 yes
+// 24
+// 25
+fn is_leap(y:i64) -> i64 {
+  if y % 4 != 0 { ret 0 }
+  if y % 100 != 0 { ret 1 }
+  if y % 400 != 0 { ret 0 }
+  ret 1
+}
+
+fn main() !io {
+  if is_leap(1900) == 1 {
+    print("1900 yes\n")
+  } else {
+    print("1900 no\n")
+  }
+  if is_leap(2000) == 1 {
+    print("2000 yes\n")
+  } else {
+    print("2000 no\n")
+  }
+  if is_leap(2100) == 1 {
+    print("2100 yes\n")
+  } else {
+    print("2100 no\n")
+  }
+  if is_leap(2400) == 1 {
+    print("2400 yes\n")
+  } else {
+    print("2400 no\n")
+  }
+  c1 := 0
+  for y in 1900..2000 {
+    c1 += is_leap(y)
+  }
+  c2 := 0
+  for y in 2000..2100 {
+    c2 += is_leap(y)
+  }
+  print(c1)
+  print("\n")
+  print(c2)
+  print("\n")
+}

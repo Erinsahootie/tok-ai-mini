@@ -1,0 +1,10 @@
+fn main() !io {
+  n := 58304
+  total := 0
+  for n > 0 {
+    total += n % 10
+    n = n / 10
+  }
+  print(total)
+  print("\n")
+}

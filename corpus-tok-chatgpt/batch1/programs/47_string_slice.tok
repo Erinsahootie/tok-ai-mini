@@ -1,0 +1,5 @@
+fn main() !io {
+  word := "compiler"
+  part := sub(word, 0, 4)
+  print(part); print("-"); print(sub(word, 4, len(word))); print("\n")
+}

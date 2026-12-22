@@ -1,0 +1,14 @@
+fn main() !io {
+ xs := alloc(i64, 5)
+ xs[0] = 1
+ xs[1] = 2
+ xs[2] = 4
+ xs[3] = 5
+ xs[4] = 6
+ missing := 1
+ for x in xs {
+  if x == missing { missing += 1 }
+ }
+ print(missing)
+ print("\n")
+}

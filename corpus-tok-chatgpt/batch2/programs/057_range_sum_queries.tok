@@ -1,0 +1,7 @@
+fn main() !io {
+  xs := [2, 7, 1, 8, 2, 8]
+  prefix := alloc(i64, len(xs) + 1)
+  for i in 0..len(xs) { prefix[i + 1] = prefix[i] + xs[i] }
+  print(prefix[5] - prefix[1])
+  print("\n")
+}

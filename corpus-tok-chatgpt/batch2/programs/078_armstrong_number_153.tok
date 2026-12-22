@@ -1,0 +1,12 @@
+fn main() !io {
+  n := 153
+  t := n
+  total := 0
+  for t > 0 {
+    d := t % 10
+    total += d * d * d
+    t = t / 10
+  }
+  print(total == n)
+  print("\n")
+}

@@ -1,0 +1,7 @@
+struct Counter { value:i64 }
+fn main() !io {
+  xs := [Counter{value:1}, Counter{value:4}, Counter{value:9}]
+  for i in 0..len(xs) { xs[i].value += i }
+  for c in xs { print(c.value); print(" ") }
+  print("\n")
+}

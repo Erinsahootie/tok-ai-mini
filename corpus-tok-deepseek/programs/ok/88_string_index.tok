@@ -1,0 +1,1 @@
+fn main() !io { s := "hello"; print(s[1]); print("\n") }

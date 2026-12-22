@@ -1,0 +1,6 @@
+fn digit_sum(n:i64) -> i64 {
+    s := 0
+    for n > 0 { s += n % 10; n /= 10 }
+    ret s
+}
+fn main() !io { print(digit_sum(12345)); print("\n") }

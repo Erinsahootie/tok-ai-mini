@@ -1,0 +1,10 @@
+enum Data { Bytes([]u8), Empty }
+fn get(d:Data) -> []u8 {
+    ret match d {
+        Bytes(s) => s,
+        Empty => ""
+    }
+}
+fn main() !io {
+    print(get(Data.Bytes("hi"))); print("\n")
+}

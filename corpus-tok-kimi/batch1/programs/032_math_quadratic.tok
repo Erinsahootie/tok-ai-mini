@@ -1,0 +1,25 @@
+// 032 math_quadratic.tok — quadratic roots with three disc cases
+// Expected output:
+// 1.0 2.0
+// no real roots
+// 1.0 1.0
+fn roots(a:f64, b:f64, c:f64) !io {
+  disc := b * b - 4.0 * a * c
+  if disc < 0.0 {
+    print("no real roots")
+  } else {
+    s := sqrt(disc)
+    r1 := (-b - s) / (2.0 * a)
+    r2 := (-b + s) / (2.0 * a)
+    print(r1)
+    print(" ")
+    print(r2)
+  }
+  print("\n")
+}
+
+fn main() !io {
+  roots(1.0, -3.0, 2.0)
+  roots(1.0, 2.0, 5.0)
+  roots(1.0, -2.0, 1.0)
+}

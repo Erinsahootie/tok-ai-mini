@@ -1,0 +1,178 @@
+{
+ "cycle": 4,
+ "question": "Claude x4 + Gemini-new (batches 3-7) x4 added to cycle-2 arm B pool?",
+ "seed": 20261219,
+ "params": 1024000,
+ "cfg": {
+  "vocab": 512,
+  "d": 204,
+  "layers": 2,
+  "heads": 6,
+  "ctx": 256,
+  "mlp": 520,
+  "rope": 0,
+  "tied": 0,
+  "act": "relu",
+  "rms": 0
+ },
+ "recipe": "muon-hidden lr0.02 + adamw beta2=0.95 wd=0.1 + wsd, no ema",
+ "mix": "syn5/dr5/exp_old1/gem_old0 + expanded x2 + claude x4 + gemini_new x4",
+ "steps": 300,
+ "batch": 8,
+ "seq": 128,
+ "token_positions": 307200,
+ "data": {
+  "unique_tokens": {
+   "syn": 21875,
+   "dr": 30283,
+   "exp_old": 34862,
+   "gem_old": 16023,
+   "expanded": 107051,
+   "claude": 24372,
+   "gemini_new": 21804
+  },
+  "pool_b_tokens": 509754,
+  "pool_b_hash": "87fe01fbff2cc074",
+  "pool_tokens": 694458,
+  "pool_hash": "1f5d8f849be382a7",
+  "shares": {
+   "syn": 0.1575,
+   "dr": 0.218,
+   "exp_old": 0.0502,
+   "expanded": 0.3083,
+   "claude": 0.1404,
+   "gemini_new": 0.1256
+  },
+  "expanded": {
+   "blocks": 647,
+   "train_blocks": 583,
+   "held_blocks": 64,
+   "train_tok": 484,
+   "train_tui": 99,
+   "held_tok": 53,
+   "held_tui": 11
+  },
+  "author": {
+   "claude": {
+    "blocks": 150,
+    "train": 135,
+    "held": 15,
+    "dropped_dup": 0
+   },
+   "gemini_new": {
+    "blocks": 165,
+    "train": 151,
+    "held": 14,
+    "dropped_dup": 0,
+    "per_batch": {
+     "batch3": {
+      "blocks": 36,
+      "train": 33,
+      "held": 3
+     },
+     "batch4": {
+      "blocks": 30,
+      "train": 27,
+      "held": 3
+     },
+     "batch5": {
+      "blocks": 28,
+      "train": 26,
+      "held": 2
+     },
+     "batch6": {
+      "blocks": 32,
+      "train": 29,
+      "held": 3
+     },
+     "batch7": {
+      "blocks": 39,
+      "train": 36,
+      "held": 3
+     }
+    }
+   },
+   "existing_norm_hashes": 1438
+  },
+  "author_weight": 4,
+  "held_blocks_note": "every-10th block per author/batch, never trained"
+ },
+ "base": {
+  "checkpoint": "checkpoints/cycle2_B_r2_plus_expanded.npz",
+  "held_bpc": {
+   "tok_synthetic": 1.8907,
+   "dr_useful": 2.1929,
+   "gemini_old": 2.5829,
+   "expansion": 2.2726,
+   "expanded": 1.7756,
+   "claude": 2.8866,
+   "gemini_new": 3.1226,
+   "primary": 2.0418,
+   "author_mean": 3.0046,
+   "mean_all7": 2.3891
+  },
+  "primary_recorded_cycle2": 2.0418,
+  "compile_recorded": "0/16"
+ },
+ "arm": {
+  "pool_tokens": 694458,
+  "loss_first10": 5.3312,
+  "loss_last10": 1.5547,
+  "train_seconds": 1138.3,
+  "held_bpc": {
+   "tok_synthetic": 1.8933,
+   "dr_useful": 2.2426,
+   "gemini_old": 2.2297,
+   "expansion": 2.259,
+   "expanded": 1.7788,
+   "claude": 2.4299,
+   "gemini_new": 2.2564,
+   "primary": 2.0679,
+   "author_mean": 2.3432,
+   "mean_all7": 2.1557
+  },
+  "compile_rate": 0.0,
+  "compile_n": 16,
+  "compile_compiled": 0,
+  "compile_samples": [
+   {
+    "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+    "compiled": false,
+    "program": "fn add(a:i64, b:i64) -> i64 {\n  if c == 0 { print(c) }\n  print(\"\\n\")\n}\n\n\n"
+   },
+   {
+    "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+    "compiled": false,
+    "program": "fn add(a:i64, b:i64) -> i64 {\n  if id == 0 | c > 7 { ret c * x\n}\nfn main() !io {\n  for i in 0..4 {\n    print(clibitemsub(s:) += nz) += n }\n  print(n);"
+   },
+   {
+    "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+    "compiled": false,
+    "program": "fn square(x:i64) -> i64 {\n  if x <= 1 { ret err( > 153.n }\n  ret ok(a < 2)\n}\nfn main() !io {\n  print(popcount(10)); print(\"\\n\") }\n\n\n"
+   },
+   {
+    "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+    "compiled": false,
+    "program": "fn square(x:i64) -> i64 {\n  ret n / len(data) += c }\nfn main() !io {\n  for in 0..1 { print(are(i)); print(\"\\n\") }\n  print(s/tok\n}\n\n\n"
+   }
+  ]
+ },
+ "delta_bpc_vs_base": {
+  "tok_synthetic": 0.0026,
+  "dr_useful": 0.0497,
+  "gemini_old": -0.3532,
+  "expansion": -0.0136,
+  "expanded": 0.0032,
+  "claude": -0.4567,
+  "gemini_new": -0.8662,
+  "primary": 0.0261,
+  "author_mean": -0.6614,
+  "mean_all7": -0.2334
+ },
+ "weights": "weights_medium_cycle4.bin",
+ "weights_bytes": 4101335,
+ "weights_sha256": "861e56595c47b3055159d71e67e04134284c6181d8fed7860dcd0318c98a9092",
+ "command": "python3 cycle4.py --steps 300 --batch 8 --seq 128",
+ "total_seconds": 1219.3,
+ "at": "2026-12-21T20:44:47Z"
+}

@@ -1,0 +1,10 @@
+fn main() !io {
+ count := 0
+ for n in 10..100 {
+  tens := n / 10
+  ones := n % 10
+  if tens + ones == 9 { count += 1 }
+ }
+ print(count)
+ print("\n")
+}

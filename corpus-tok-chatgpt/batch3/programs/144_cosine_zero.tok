@@ -1,0 +1,4 @@
+fn main() !io {
+  print(cos(0.0) == 1.0)
+  print("\n")
+}

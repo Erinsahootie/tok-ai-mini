@@ -1,0 +1,17 @@
+fn main() !io {
+  xs := [2, 4, 6, 8, 10, 12, 14]
+  target := 10
+  lo := 0
+  hi := len(xs)
+  found := -1
+  for lo < hi {
+    mid := lo + (hi - lo) / 2
+    if xs[mid] == target {
+      found = mid
+      break
+    }
+    if xs[mid] < target { lo = mid + 1 } else { hi = mid }
+  }
+  print(found)
+  print("\n")
+}

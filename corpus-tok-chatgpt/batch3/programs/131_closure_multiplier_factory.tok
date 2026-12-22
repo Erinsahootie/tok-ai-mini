@@ -1,0 +1,6 @@
+fn main() !io {
+  factor := 4
+  mul := fn(x:i64) -> i64 { ret x * factor }
+  print(mul(6))
+  print("\n")
+}

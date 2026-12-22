@@ -1,0 +1,7 @@
+fn main() !io {
+  s := "tok language"
+  count := 0
+  for c in s { if c == 97 || c == 101 || c == 105 || c == 111 || c == 117 { count += 1 } }
+  print(count)
+  print("\n")
+}

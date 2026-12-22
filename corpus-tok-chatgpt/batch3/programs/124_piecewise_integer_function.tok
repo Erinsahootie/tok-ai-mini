@@ -1,0 +1,13 @@
+fn value(x:i64) -> i64 {
+  if x == 0 { ret 0 }
+  if x == 1 { ret 10 }
+  if x == 2 { ret 20 }
+  if x == 3 { ret 30 }
+  ret -1
+}
+fn main() !io {
+  print(value(3))
+  print(" ")
+  print(value(8))
+  print("\n")
+}

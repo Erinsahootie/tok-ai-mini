@@ -1,0 +1,19 @@
+// 011 str_split_fields.tok — split a string on commas, empty field kept
+// Expected output:
+// red
+// green
+//
+// blue
+fn main() !io {
+  s := "red,green,,blue"
+  start := 0
+  for i in 0..len(s) {
+    if s[i] == ',' {
+      print(sub(s, start, i))
+      print("\n")
+      start = i + 1
+    }
+  }
+  print(sub(s, start, len(s)))
+  print("\n")
+}

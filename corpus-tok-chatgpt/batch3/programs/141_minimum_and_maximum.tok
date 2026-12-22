@@ -1,0 +1,6 @@
+fn main() !io {
+  print(fmin(8.0, 3.0) == 3.0)
+  print(" ")
+  print(fmax(8.0, 3.0) == 8.0)
+  print("\n")
+}

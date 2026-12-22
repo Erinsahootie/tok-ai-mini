@@ -1,0 +1,7 @@
+fn main() !io {
+  n := 30
+  found := 0
+  for found == 0 { n += 1; prime := true; for d in 2..n { if d * d <= n && n % d == 0 { prime = false } }; if prime { found = n } }
+  print(found)
+  print("\n")
+}

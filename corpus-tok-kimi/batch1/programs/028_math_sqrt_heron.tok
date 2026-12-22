@@ -1,0 +1,25 @@
+// 028 math_sqrt_heron.tok — Heron iteration vs builtin sqrt
+// Expected output:
+// 13.0
+// 7.461538
+// 5.406027
+// 5.015248
+// 5.000023
+// 5.0
+// 5.0
+// 1.414214
+fn main() !io {
+  x := 25.0
+  g := x / 2.0 + 0.5
+  print(g)
+  print("\n")
+  for i in 0..5 {
+    g = (g + x / g) / 2.0
+    print(g)
+    print("\n")
+  }
+  print(sqrt(25.0))
+  print("\n")
+  print(sqrt(2.0))
+  print("\n")
+}

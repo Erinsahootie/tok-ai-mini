@@ -1,0 +1,9 @@
+fn main() !io {
+  xs := [3, 5, 2, 7]
+  total := 0
+  for i in 0..len(xs) {
+    total += xs[i] + xs[(i + 1) % len(xs)]
+  }
+  print(total)
+  print("\n")
+}

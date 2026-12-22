@@ -1,0 +1,11 @@
+fn main() !io {
+  xs := [1, 4, 2, 3, 5, 0]
+  count := 0
+  for i in 0..len(xs) {
+    for j in (i + 1)..len(xs) {
+      if xs[i] + xs[j] == 5 { count += 1 }
+    }
+  }
+  print(count)
+  print("\n")
+}

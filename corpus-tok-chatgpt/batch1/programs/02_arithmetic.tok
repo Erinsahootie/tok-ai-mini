@@ -1,0 +1,14 @@
+fn main() !io {
+  a := 17
+  b := 5
+  print(a + b)
+  print(" ")
+  print(a - b)
+  print(" ")
+  print(a * b)
+  print(" ")
+  print(a / b)
+  print(" ")
+  print(a % b)
+  print("\n")
+}

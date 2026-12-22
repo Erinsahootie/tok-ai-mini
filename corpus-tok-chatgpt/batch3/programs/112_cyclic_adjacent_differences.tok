@@ -1,0 +1,9 @@
+fn main() !io {
+  xs := [3, 8, 2, 6]
+  for i in 0..len(xs) {
+    j := (i + 1) % len(xs)
+    print(xs[j] - xs[i])
+    print(" ")
+  }
+  print("\n")
+}

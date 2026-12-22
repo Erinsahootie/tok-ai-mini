@@ -1,0 +1,10 @@
+fn main() !io {
+  a := [1, 2, 3, 4, 5, 6]
+  for c in 0..3 {
+    s := 0
+    for r in 0..2 { s += a[r * 3 + c] }
+    print(s)
+    print(" ")
+  }
+  print("\n")
+}

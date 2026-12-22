@@ -1,0 +1,535 @@
+{
+ "cycle": 6,
+ "question": "Tok-aware BPE (768+3 FIM specials=771) + tied/RoPE reallocation + 50% fill-in-the-middle + header stripping, bundled?",
+ "seed": 20261219,
+ "params": 1024000,
+ "cfg": {
+  "vocab": 771,
+  "d": 224,
+  "layers": 2,
+  "heads": 7,
+  "ctx": 256,
+  "mlp": 496,
+  "rope": 1,
+  "tied": 1,
+  "act": "relu",
+  "rms": 0
+ },
+ "recipe": "muon-hidden lr0.02 + adamw beta2=0.95 wd=0.1 + wsd, no ema; batch half L2R / half PSM FIM",
+ "mix": "syn5/dr8/exp_old1/gem_old0 + expanded x2 + claude x4 + gemini_new x4 + kimi x4 + deepseek x2 + chatgpt x2 (identical wiring/weights/held-outs to cycle 5)",
+ "steps": 600,
+ "batch": 8,
+ "seq": 128,
+ "token_positions": 614400,
+ "tokenizer": {
+  "file": "bpe_tok771_fim.json",
+  "base_merges_file": "bpe_tok768_stripped.json",
+  "vocab": 771,
+  "specials": [
+   "<fim_pre>",
+   "<fim_suf>",
+   "<fim_mid>"
+  ],
+  "trained_on": "stripped cycle-5 train text only",
+  "note": "prep candidate bpe_tok771 was 771 merges; 768+3 keeps exact-1M config with FIM specials inside the vocab budget"
+ },
+ "confounds": "bundled: tokenizer + tied/RoPE arch + FIM + header stripping; attribution vs cycle-5 checkpoint only, not single-variable",
+ "data": {
+  "unique_tokens": {
+   "syn": 16297,
+   "dr": 23769,
+   "exp_old": 23293,
+   "gem_old": 10702,
+   "expanded": 73911,
+   "claude": 17559,
+   "gemini_new": 14764,
+   "kimi": 14188,
+   "deepseek": 12917,
+   "chatgpt": 32153
+  },
+  "unique_train_tokens": 228851,
+  "pool_tokens": 718936,
+  "pool_hash": "034819d27f6d8975",
+  "weights": {
+   "syn": 5,
+   "dr": 8,
+   "exp_old": 1,
+   "expanded": 2,
+   "claude": 4,
+   "gemini_new": 4,
+   "kimi": 4,
+   "deepseek": 2,
+   "chatgpt": 2
+  },
+  "shares": {
+   "syn": 0.1133,
+   "dr": 0.2645,
+   "exp_old": 0.0324,
+   "expanded": 0.2056,
+   "claude": 0.0977,
+   "gemini_new": 0.0821,
+   "kimi": 0.0789,
+   "deepseek": 0.0359,
+   "chatgpt": 0.0894
+  },
+  "est_epochs_at_positions": {
+   "syn": 4.27,
+   "dr": 6.84,
+   "exp_old": 0.85,
+   "expanded": 1.71,
+   "claude": 3.42,
+   "gemini_new": 3.42,
+   "kimi": 3.42,
+   "deepseek": 1.71,
+   "chatgpt": 1.71
+  },
+  "held_tokens_orig": {
+   "tok_synthetic": 1716,
+   "dr_useful": 2750,
+   "gemini_old": 3295,
+   "expansion": 3073,
+   "expanded": 8681,
+   "claude": 2642,
+   "gemini_new": 1525,
+   "kimi": 1609,
+   "deepseek": 1547,
+   "chatgpt": 4600
+  },
+  "held_tokens_stripped": {
+   "tok_synthetic": 1542,
+   "dr_useful": 2505,
+   "gemini_old": 2677,
+   "expansion": 2705,
+   "expanded": 7982,
+   "claude": 2323,
+   "gemini_new": 1185,
+   "kimi": 1493,
+   "deepseek": 1443,
+   "chatgpt": 3627
+  },
+  "held_chars_orig": {
+   "tok_synthetic": 3481,
+   "dr_useful": 5243,
+   "gemini_old": 6241,
+   "expansion": 6070,
+   "expanded": 18732,
+   "claude": 4817,
+   "gemini_new": 2954,
+   "kimi": 2858,
+   "deepseek": 3277,
+   "chatgpt": 8706
+  },
+  "held_chars_stripped": {
+   "tok_synthetic": 3167,
+   "dr_useful": 4834,
+   "gemini_old": 5203,
+   "expansion": 5354,
+   "expanded": 16959,
+   "claude": 4306,
+   "gemini_new": 2368,
+   "kimi": 2667,
+   "deepseek": 3095,
+   "chatgpt": 7086
+  },
+  "expanded": {
+   "blocks": 647,
+   "train_blocks": 583,
+   "held_blocks": 64,
+   "train_tok": 484,
+   "train_tui": 99,
+   "held_tok": 53,
+   "held_tui": 11
+  },
+  "author": {
+   "claude": {
+    "blocks": 150,
+    "train": 135,
+    "held": 15,
+    "dropped_dup": 0,
+    "per_file": {
+     "corpus-tok-claude": {
+      "blocks": 150,
+      "train": 135,
+      "held": 15
+     }
+    }
+   },
+   "gemini_new": {
+    "blocks": 165,
+    "train": 151,
+    "held": 14,
+    "dropped_dup": 0,
+    "per_file": {
+     "batch3": {
+      "blocks": 36,
+      "train": 33,
+      "held": 3
+     },
+     "batch4": {
+      "blocks": 30,
+      "train": 27,
+      "held": 3
+     },
+     "batch5": {
+      "blocks": 28,
+      "train": 26,
+      "held": 2
+     },
+     "batch6": {
+      "blocks": 32,
+      "train": 29,
+      "held": 3
+     },
+     "batch7": {
+      "blocks": 39,
+      "train": 36,
+      "held": 3
+     }
+    }
+   },
+   "kimi": {
+    "blocks": 50,
+    "train": 45,
+    "held": 5,
+    "dropped_dup": 0,
+    "per_file": {
+     "batch1": {
+      "blocks": 50,
+      "train": 45,
+      "held": 5
+     }
+    }
+   },
+   "deepseek": {
+    "blocks": 267,
+    "train": 237,
+    "held": 26,
+    "dropped_dup": 4,
+    "per_file": {
+     "corpus-tok-deepseek": {
+      "blocks": 267,
+      "train": 241,
+      "held": 26
+     }
+    }
+   },
+   "chatgpt": {
+    "blocks": 400,
+    "train": 358,
+    "held": 40,
+    "dropped_dup": 2,
+    "per_file": {
+     "batch1": {
+      "blocks": 50,
+      "train": 45,
+      "held": 5
+     },
+     "batch2": {
+      "blocks": 50,
+      "train": 45,
+      "held": 5
+     },
+     "batch3": {
+      "blocks": 50,
+      "train": 45,
+      "held": 5
+     },
+     "batch4": {
+      "blocks": 50,
+      "train": 45,
+      "held": 5
+     },
+     "batch5": {
+      "blocks": 50,
+      "train": 45,
+      "held": 5
+     },
+     "batch6": {
+      "blocks": 50,
+      "train": 45,
+      "held": 5
+     },
+     "batch7": {
+      "blocks": 50,
+      "train": 45,
+      "held": 5
+     },
+     "batch8": {
+      "blocks": 50,
+      "train": 45,
+      "held": 5
+     }
+    }
+   },
+   "_existing_norm_hashes": 1438
+  },
+  "excluded": {
+   "gemini_old": "320 programs / 4 normalized templates, x0 since cycle 2",
+   "selfdistill": "2 degenerate cycle-3 harvest programs, quality filter owed",
+   "shell_gambas": "not Tok; medium is Tok-only",
+   "hf_original": "multi-language; medium is Tok-only",
+   "deepseek_trap_reject_lib": "excluded by deepseek training file (267 ok only)",
+   "claude_gemini_rejects": "must-rejects already excluded from training files"
+  }
+ },
+ "bases": {
+  "cycle5_original": {
+   "checkpoint": "checkpoints/cycle5_all_corpora.npz",
+   "held_bpc": {
+    "tok_synthetic": 1.9307,
+    "dr_useful": 2.2074,
+    "gemini_old": 2.3447,
+    "expansion": 2.3653,
+    "expanded": 1.9048,
+    "claude": 2.4517,
+    "gemini_new": 2.3833,
+    "kimi": 2.8705,
+    "deepseek": 1.6935,
+    "chatgpt": 2.222,
+    "primary": 2.069,
+    "author_mean": 2.3242,
+    "mean_all10": 2.2374
+   },
+   "source": "cycle5_receipt.json"
+  },
+  "cycle5_stripped": {
+   "checkpoint": "checkpoints/cycle5_all_corpora.npz",
+   "held_bpc": {
+    "tok_synthetic": 1.902,
+    "dr_useful": 2.2487,
+    "gemini_old": 2.142,
+    "expansion": 2.0899,
+    "expanded": 1.8407,
+    "claude": 2.3567,
+    "gemini_new": 1.937,
+    "kimi": 2.6904,
+    "deepseek": 2.0017,
+    "chatgpt": 1.9944,
+    "primary": 2.0753,
+    "author_mean": 2.196,
+    "mean_all10": 2.1203
+   }
+  },
+  "cycle2_primary": 2.0418,
+  "cycle4_primary": 2.0679
+ },
+ "arm": {
+  "pool_tokens": 718936,
+  "loss_first10": 5.5048,
+  "loss_last10": 1.3786,
+  "train_seconds": 612.8,
+  "held_bpc_original": {
+   "tok_synthetic": 1.1115,
+   "dr_useful": 1.5627,
+   "gemini_old": 1.8872,
+   "expansion": 1.4093,
+   "expanded": 1.0339,
+   "claude": 1.7457,
+   "gemini_new": 1.7179,
+   "kimi": 2.2678,
+   "deepseek": 1.4744,
+   "chatgpt": 1.6305,
+   "primary": 1.3371,
+   "author_mean": 1.7673,
+   "mean_all10": 1.5841
+  },
+  "held_bpc_stripped": {
+   "tok_synthetic": 1.0024,
+   "dr_useful": 1.2694,
+   "gemini_old": 1.3609,
+   "expansion": 1.0701,
+   "expanded": 0.7646,
+   "claude": 1.4791,
+   "gemini_new": 1.2663,
+   "kimi": 1.9392,
+   "deepseek": 0.9833,
+   "chatgpt": 1.1015,
+   "primary": 1.1359,
+   "author_mean": 1.3539,
+   "mean_all10": 1.2237
+  },
+  "fim": {
+   "eligible_blocks": 75,
+   "teacher_forced": {
+    "cycle6_fim": {
+     "middle_nll_per_token": 2.01,
+     "n_tokens": 1443,
+     "argmax_accuracy": 0.5669
+    },
+    "cycle6_l2r": {
+     "middle_nll_per_token": 1.6045,
+     "n_tokens": 1443,
+     "argmax_accuracy": 0.6438
+    },
+    "cycle5_l2r": {
+     "middle_nll_per_token": 1.4077,
+     "n_tokens": 1758,
+     "argmax_accuracy": 0.6684
+    }
+   },
+   "greedy_cycle6_fim": {
+    "n": 48,
+    "exact": 0,
+    "mean_edit_sim": 0.2663
+   },
+   "greedy_cycle5_l2r": {
+    "n": 48,
+    "exact": 0,
+    "mean_edit_sim": 0.444
+   },
+   "greedy_samples": [
+    {
+     "middle": " := 0\n  for i in 2..n {\n    if s[i] == 0",
+     "cycle6_fim": {
+      "text": " }\n    }\n    if i < len(a) { ret false }\n    if i < len(s) { ",
+      "exact": false,
+      "edit_sim": 0.3366
+     },
+     "cycle5_l2r": {
+      "text": " := 0\n  for i in 0..n {\n    if n > 0 { n = n +",
+      "exact": false,
+      "edit_sim": 0.7674
+     }
+    },
+    {
+     "middle": " !io {\n  x := i32(200",
+     "cycle6_fim": {
+      "text": "  0 [x] x] x in xs { print(x);",
+      "exact": false,
+      "edit_sim": 0.3137
+     },
+     "cycle5_l2r": {
+      "text": " !io {\n  for i in 0..1 { print(cli",
+      "exact": false,
+      "edit_sim": 0.4364
+     }
+    },
+    {
+     "middle": "in 1..len(xs) {\n    k := xs[i]\n    j := i - 1\n    for",
+     "cycle6_fim": {
+      "text": " }\n    }\n    if k < len(a) { out[k] = t; k += 1 ",
+      "exact": false,
+      "edit_sim": 0.3564
+     },
+     "cycle5_l2r": {
+      "text": "in 0..len(xs) {\n    if xs[i] == 0 { count += 1 } }\n  }\n  ret count\n}",
+      "exact": false,
+      "edit_sim": 0.5289
+     }
+    },
+    {
+     "middle": " len(s) - 1\n  for i < j {\n    if s[i] != s[j]",
+     "cycle6_fim": {
+      "text": " { print(words(\"tok\")); print(\"\\n\") }\n\n\n<tok>\n// 03 [string] integer string.",
+      "exact": false,
+      "edit_sim": 0.1653
+     },
+     "cycle5_l2r": {
+      "text": " len(s) - len(s) - len(s) - 1\n  for i in 0..len(s) {\n    if s",
+      "exact": false,
+      "edit_sim": 0.6038
+     }
+    }
+   ]
+  },
+  "cache_lm": {
+   "blocks": 100,
+   "suffix_chars": 9632,
+   "results": {
+    "0.0": {
+     "nll_per_token": 1.7892,
+     "n": 4774,
+     "bits_per_char": 1.2794
+    },
+    "0.05": {
+     "nll_per_token": 1.7128,
+     "n": 4774,
+     "bits_per_char": 1.2247
+    },
+    "0.1": {
+     "nll_per_token": 1.7079,
+     "n": 4774,
+     "bits_per_char": 1.2213
+    },
+    "0.2": {
+     "nll_per_token": 1.7358,
+     "n": 4774,
+     "bits_per_char": 1.2412
+    },
+    "0.3": {
+     "nll_per_token": 1.7896,
+     "n": 4774,
+     "bits_per_char": 1.2797
+    }
+   }
+  },
+  "compile_rate": 0.0,
+  "compile_n": 16,
+  "compile_compiled": 0,
+  "compile_samples": [
+   {
+    "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+    "compiled": false,
+    "program": "fn add(a:i64, b:i64) -> i64 {\n  if b != 0 { ret false }\n  if x != a { ret false } }\n  ret d - lib.y\n// Ab.\nstruct Min { a.x = b.y * diff > m { ret day"
+   },
+   {
+    "prompt": "<tok>\nfn add(a:i64, b:i64) -> i64 {\n  ",
+    "compiled": false,
+    "program": "fn add(a:i64, b:i64) -> i64 {\n  if b == 0 || x == 5 { ret lo } else { inside = true; lo += 1 }\n  print(lo)\n  print(\" \"); print(words(\"hello\")); print(\"\\n\")\n}\n\n\n"
+   },
+   {
+    "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+    "compiled": false,
+    "program": "fn square(x:i64) -> i64 {\n  if x < 0 { ret 0 }\n  if x >= 591 { ret \"B\" }\n  ret err(2)\n}\n\n\n"
+   },
+   {
+    "prompt": "<tok>\nfn square(x:i64) -> i64 {\n  ",
+    "compiled": false,
+    "program": "fn square(x:i64) -> i64 {\n  ret x + v(n - 1) * 255 + i64(129))\n  print(\" \")\n  print(neld(0.9)); print(\"\\n\")\n}\n\n\n"
+   }
+  ],
+  "compile_constrained": "not run: cycle-3 mask hardcodes vocab512/cycle-2 CFG; porting is grammar-mask-v3 work (queue item 3)",
+  "fim_first_eval_note": "first FIM eval capped prefix80/suffix60 -> seq up to 168, beyond trained seq128; middle NLL FIM 2.0646 vs L2R 1.6772. Re-evaluated with prefix<=50/suffix<=40 (seq<=118, inside training distribution); arm.fim is the corrected eval."
+ },
+ "delta_bpc": {
+  "vs_cycle5_original": {
+   "tok_synthetic": -0.8192,
+   "dr_useful": -0.6447,
+   "gemini_old": -0.4575,
+   "expansion": -0.956,
+   "expanded": -0.8709,
+   "claude": -0.706,
+   "gemini_new": -0.6654,
+   "kimi": -0.6027,
+   "deepseek": -0.2191,
+   "chatgpt": -0.5915,
+   "primary": -0.7319,
+   "author_mean": -0.5569,
+   "mean_all10": -0.6533
+  },
+  "vs_cycle5_stripped": {
+   "tok_synthetic": -0.8996,
+   "dr_useful": -0.9793,
+   "gemini_old": -0.7811,
+   "expansion": -1.0198,
+   "expanded": -1.0761,
+   "claude": -0.8776,
+   "gemini_new": -0.6707,
+   "kimi": -0.7512,
+   "deepseek": -1.0184,
+   "chatgpt": -0.8929,
+   "primary": -0.9394,
+   "author_mean": -0.8421,
+   "mean_all10": -0.8966
+  }
+ },
+ "verdict": "REVERT: cycle 5 stays breadth candidate",
+ "verdict_rule": "keep iff stripped mean_all10 < cycle5 stripped AND FIM middle NLL < cycle6 L2R middle NLL",
+ "weights": "weights_medium_cycle6.bin",
+ "weights_bytes": 4104747,
+ "weights_sha256": "ca1bc908f61888f6240720cfd8c7b8fb0413b32e275d9c82974311e2ffe8a792",
+ "weights_load_verified_params": 1024000,
+ "command": "python3 cycle6.py --steps 600 --batch 8 --seq 128",
+ "total_seconds": 937.6,
+ "at": "2026-12-22T09:23:38Z"
+}

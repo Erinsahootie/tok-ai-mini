@@ -1,0 +1,7 @@
+fn main() !io {
+  for n in 3..7 {
+    print(7 - n)
+    print(" ")
+  }
+  print("0\n")
+}

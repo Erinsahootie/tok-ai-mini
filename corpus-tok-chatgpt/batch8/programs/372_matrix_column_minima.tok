@@ -1,0 +1,10 @@
+fn main() !io {
+  a := [3, 8, 2, 4, 1, 9]
+  for c in 0..3 {
+    best := a[c]
+    for r in 1..2 { if a[r * 3 + c] < best { best = a[r * 3 + c] } }
+    print(best)
+    print(" ")
+  }
+  print("\n")
+}

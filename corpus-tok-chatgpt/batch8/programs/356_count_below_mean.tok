@@ -1,0 +1,10 @@
+fn main() !io {
+  xs := [2, 4, 6, 8, 10]
+  total := 0
+  for x in xs { total += x }
+  mean := total / len(xs)
+  count := 0
+  for x in xs { if x < mean { count += 1 } }
+  print(count)
+  print("\n")
+}

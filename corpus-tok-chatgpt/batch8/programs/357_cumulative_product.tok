@@ -1,0 +1,10 @@
+fn main() !io {
+  xs := [2, 3, 2, 4]
+  product := 1
+  for x in xs {
+    product *= x
+    print(product)
+    print(" ")
+  }
+  print("\n")
+}

@@ -1,0 +1,5 @@
+fn main() !io {
+    c := 'a'
+    c = u8(c + 1)
+    print(c); print("\n")
+}

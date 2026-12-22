@@ -1,0 +1,13 @@
+count := 0
+fn next() -> i64 {
+ count += 1
+ ret count
+}
+fn main() !io {
+ print(next())
+ print("\n")
+ print(next())
+ print("\n")
+ print(next())
+ print("\n")
+}

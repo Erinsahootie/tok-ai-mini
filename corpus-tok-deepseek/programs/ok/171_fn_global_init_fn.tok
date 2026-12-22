@@ -1,0 +1,3 @@
+fn seed() -> i64 { ret 5 }
+base := seed()
+fn main() !io { print(base); print("\n") }

@@ -1,0 +1,6 @@
+fn main() !io {
+  a := [1, 2, 3, 4]
+  for i in 0..len(a) { a[i] += 5 }
+  for x in a { print(x); print(" ") }
+  print("\n")
+}

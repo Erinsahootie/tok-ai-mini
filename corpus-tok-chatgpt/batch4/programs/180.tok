@@ -1,0 +1,7 @@
+fn main() !io {
+  a := [2, 1, 9, 4, 3, 5, 7, 6, 8]
+  total := 0
+  for i in 0..3 { total += a[i * 3 + (2 - i)] }
+  print(total)
+  print("\n")
+}

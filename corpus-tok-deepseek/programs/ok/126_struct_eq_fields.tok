@@ -1,0 +1,5 @@
+struct Point { x:i64, y:i64 }
+fn eq(a:Point, b:Point) -> bool { ret a.x == b.x && a.y == b.y }
+fn main() !io {
+    print(eq(Point{x:1,y:2}, Point{x:1,y:2})); print("\n")
+}

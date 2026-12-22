@@ -1,0 +1,9 @@
+fn main() !io {
+  code := 404
+  message := "unknown"
+  if code == 200 { message = "ok" }
+  if code == 404 { message = "missing" }
+  if code == 500 { message = "server" }
+  print(message)
+  print("\n")
+}

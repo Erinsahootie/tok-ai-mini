@@ -1,0 +1,24 @@
+// 035 fn_map_sum.tok — sum a slice through fn values, capture k
+// Expected output:
+// 91
+// 81
+fn apply_sum(xs:[]i64, f:fn(i64) -> i64) -> i64 {
+  s := 0
+  for x in xs {
+    s += f(x)
+  }
+  ret s
+}
+
+fn main() !io {
+  xs := [1, 2, 3, 4, 5, 6]
+  print(apply_sum(xs, fn(x) {
+    ret x * x
+  }))
+  print("\n")
+  k := 10
+  print(apply_sum(xs, fn(x) {
+    ret x + k
+  }))
+  print("\n")
+}
