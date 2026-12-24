@@ -483,3 +483,7 @@ trailer, loader refuses corrupt/truncated packs, tests
 -0.0001 bpc (`quantize_receipt.json`). Compute stays float32
 after dequant-on-load: size/embedding win, no speed claim.
 Identical packer in rust-ai-mini. Nothing pushed.
+
+## Licence
+
+GPL-3.0-or-later (see LICENSE). Dependencies keep their own licences.
